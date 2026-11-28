@@ -1351,8 +1351,9 @@ export type DowngradeSessionState =
 /**
  *  Terminal: a later Stripe run replaced the session (R587.6) or
  *  cancelled it on a tier change that stages none, an upgrade among
- *  them; or a reader under the user's lock (the timeout sweep, or the
- *  pick, decision or commit route) found it superseded, the tier the
+ *  them; or a reader under the user's lock (the timeout sweep, the
+ *  pick, decision or commit route, or a Stripe run whose tier does not
+ *  change, R725.1) found it superseded, the tier the
  *  user's grants give including the Private shards its `old_tier` did,
  *  whichever route raised it (R712). The cancel itself writes no shard; a held session's commit has
  *  already applied its `BuyAddon` and `Archive` decisions (R689.1), and
