@@ -864,8 +864,10 @@ export const payments = {
 
 // --- Subscription downgrade choice flow (ME-TIER-001 v6 §2, Commit 7B backend + 7C UI) ---
 //
-// The Stripe webhook stages a DowngradeSession when a subscription
-// downgrade reduces the user's included-shard count. The user has 24
+// A DowngradeSession is staged when the user's tier falls to one that
+// includes fewer Private Shards: by the Stripe webhook's run, or by the
+// tier-fall stager after any other writer lowers the tier, with the
+// downgrade sweep's hourly catch-up for a fall still owed. The user has 24
 // hours to decide per-shard: BuyAddon, UpgradeBack, or Archive. These
 // 4 endpoints drive the DowngradeChoicePage state machine.
 //

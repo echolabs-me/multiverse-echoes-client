@@ -1284,9 +1284,11 @@ export type DiscordLinkStatus = {
  * 
  *  Schema notes:
  *  - `stripe_event_id` names the Stripe event whose run staged the
- *    session, and is unique. A user has at most one non-terminal
- *    session: the run that stages one cancels any open one first, on
- *    the same transaction under the user's row lock.
+ *    session (`evt_…`), or, for a session staged outside Stripe by a fall
+ *    another writer of the tier made (`me_api::tier_fall`, R730.2),
+ *    `tier-fall:` followed by a UUID v7; it is unique. A user has at most
+ *    one non-terminal session: the run that stages one cancels any open one
+ *    first, on the same transaction under the user's row lock.
  *  - `picked_included_shard_id` is `Some` only for God Mode → Creator
  *    sessions after the user's `pick-included-shard` call. Other
  *    downgrades never set it.
@@ -1351,9 +1353,10 @@ export type DowngradeSessionState =
 /**
  *  Terminal: a later Stripe run replaced the session (R587.6) or
  *  cancelled it on a tier change that stages none, an upgrade among
- *  them; or a reader under the user's lock (the timeout sweep, the
- *  pick, decision or commit route, or a Stripe run whose tier does not
- *  change, R725.1) found it superseded, the tier the
+ *  them; the tier-fall stager replaced it (R730.1(e)); or a reader under
+ *  the user's lock (the timeout sweep, the pick, decision or commit
+ *  route, a Stripe run whose tier does not change, R725.1, or the
+ *  tier-fall stager, R730.1(c)) found it superseded, the tier the
  *  user's grants give including the Private shards its `old_tier` did,
  *  whichever route raised it (R712). The cancel itself writes no shard; a held session's commit has
  *  already applied its `BuyAddon` and `Archive` decisions (R689.1), and
