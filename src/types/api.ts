@@ -48,8 +48,10 @@ import type {
   PickIncludedShardRequest as _PickIncludedShardRequest,
   ProfileVisibility as _ProfileVisibility,
   ProvisioningType as _ProvisioningType,
+  ReportAction as _ReportAction,
   ReportStatus as _ReportStatus,
   ReportTargetType as _ReportTargetType,
+  ResolveReportRequest as _ResolveReportRequest,
   SearchItemType as _SearchItemType,
   ShardDecisionRequest as _ShardDecisionRequest,
   ShardDetail as _ShardDetail,
@@ -95,8 +97,10 @@ export type PendingDecisionEntry = _PendingDecisionEntry;
 export type PersonaMode = _PersonaMode;
 export type PickIncludedShardRequest = _PickIncludedShardRequest;
 export type ProvisioningType = _ProvisioningType;
+export type ReportAction = _ReportAction;
 export type ReportStatus = _ReportStatus;
 export type ReportTargetType = _ReportTargetType;
+export type ResolveReportRequest = _ResolveReportRequest;
 export type ShardDecisionRequest = _ShardDecisionRequest;
 export type ShardType = _ShardType;
 export type SubscriptionTier = _SubscriptionTier;
@@ -542,11 +546,6 @@ export interface AdminUserDetail extends AdminUser {
   echoes: AdminEchoSummary[];
 }
 
-export interface ResolveReportRequest {
-  action: 'Quarantine' | 'Warn' | 'Suspend' | 'Dismiss' | 'Restore';
-  notes: string;
-}
-
 export interface ModeratorUserItem {
   user_id: string;
   email: string;
@@ -862,7 +861,11 @@ export interface UserReport {
   priority: number;
   created_at: string;
   resolved_at: string | null;
+  /** The admin's note; `null` on the reporter's own routes (R713.4). */
   resolution: string | null;
+  /** For an `Echo` report, the Echo's status; `null` for an Echo that is
+   *  gone, every other target, and the reporter's own routes (R713.4). */
+  target_echo_status: EchoStatus | null;
 }
 
 // --- Moderation Action ---

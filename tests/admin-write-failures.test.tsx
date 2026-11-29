@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
 import i18n from '../src/i18n.ts';
 import { admin } from '../src/lib/api/endpoints.ts';
+import type { AdminReport } from '../src/types/api.ts';
 import { ApiRequestError } from '../src/lib/api/client.ts';
 import { useToastStore } from '../src/stores/useToastStore.ts';
 import { AdminDashboardPage } from '../src/pages/AdminDashboardPage.tsx';
@@ -61,14 +62,15 @@ beforeEach(() => {
       target_type: 'Echo',
       target_id: 'e1',
       reason: 'Harassment',
-      details: null,
-      status: 'Open',
+      details: 'Details of the report',
+      status: 'Pending',
       priority: 1,
       created_at: '2026-09-30T00:00:00Z',
       resolved_at: null,
       resolution: null,
+      target_echo_status: 'Active',
     },
-  ] as never);
+  ] satisfies AdminReport[]);
   vi.mocked(admin.users).mockResolvedValue([
     {
       user_id: 'u1',

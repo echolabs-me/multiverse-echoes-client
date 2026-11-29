@@ -1759,20 +1759,23 @@ export type EnforcementActionTarget =
  *  Account-level action affecting a specific user. Written by
  *  `csam_incidents::reverse_enforcement` for a false-positive close,
  *  whether or not the user was reactivated; its reason says which. A
- *  failed insert of the row is logged and not retried.
+ *  failed insert of the row is logged and not retried. Also written, as
+ *  a `Warning`, by a report's Warn (`routes/reports.rs`, R713).
  */
 { kind: "user"; user_id: string } | 
 /**
  *  Action scoped to a specific Echo. Written by
- *  `admin::restore_echo` when un-quarantining after a false
- *  positive. `owner_user_id` is the Echo's owner at the time the
+ *  `admin::restore_quarantined_echo` when un-quarantining after a false
+ *  positive (from `POST /admin/echoes/{echo_id}/restore` and a report's
+ *  Restore), and, as a `Quarantine`, by a report's Quarantine when it
+ *  changed the Echo's status (R724.1(d)). `owner_user_id` is the Echo's owner at the time the
  *  action was written; `None` when the historical writer did not
  *  capture it.
  */
 { kind: "echo"; echo_id: string; owner_user_id: string | null } | 
 /**
  *  Action scoped to a specific Shard. Written by
- *  `admin::set_admin_flag` (D.17) when an admin flags or clears a
+ *  `admin::set_shard_admin_flag` (D.17) when an admin flags or clears a
  *  flag on a shard for ME-SDB-001 §9.2 emergent-phenomena
  *  tracking. `owner_user_id` is `None` for Public shards (no
  *  owner) and `Some(uuid)` for personal/private shards. Mirrors
@@ -2996,6 +2999,22 @@ export type RelationshipResponse = {
 
 export type RelationshipStatus = "Active" | "Faded" | "Ended" | "Severed";
 
+/**
+ *  A moderation action an admin applies when resolving a report (R713.1,
+ *  `ME-UXF-001` §10.2).
+ */
+export type ReportAction = 
+// Quarantine the reported Echo.
+"Quarantine" | 
+// Warn the target's user.
+"Warn" | 
+// Suspend the target's user.
+"Suspend" | 
+// Dismiss the report: no breach, nothing done.
+"Dismiss" | 
+// Restore the reported Echo from `Quarantined`: no breach.
+"Restore";
+
 export type ReportResponse = {
 	report_id: string,
 	reporter_user_id: string,
@@ -3007,7 +3026,17 @@ export type ReportResponse = {
 	priority: number,
 	created_at: string,
 	resolved_at: string | null,
+	/**
+	 *  The admin's resolution note. `null` on the reporter's own routes
+	 *  (`POST /reports`, `GET /reports/mine`), which never carry it.
+	 */
 	resolution: string | null,
+	/**
+	 *  For an `Echo` report, the Echo's status when the answer was built;
+	 *  `null` for an Echo that is gone, for every other target, and on the
+	 *  reporter's own routes (R713.4).
+	 */
+	target_echo_status: EchoStatus | null,
 };
 
 export type ReportStatus = "Pending" | "Reviewing" | "Resolved" | "Dismissed";
@@ -3016,6 +3045,19 @@ export type ReportTargetType = "Echo" | "User" | "Content" | "Message";
 
 export type ResolveEscalationRequest = {
 	resolution_notes: string,
+};
+
+/**
+ *  `PATCH /admin/reports/{report_id}`'s body (R713.1): the action, and the
+ *  admin's note, required on every action.
+ */
+export type ResolveReportRequest = {
+	action: ReportAction,
+	/**
+	 *  The admin's resolution note: 1 to 5,000 characters, not blank once
+	 *  trimmed. It is stored on the report; no notification carries it.
+	 */
+	resolution: string,
 };
 
 /**
@@ -3913,12 +3955,6 @@ export type UpdateProfileRequest = {
 	bio: string | null,
 };
 
-export type UpdateReportRequest = {
-	status: ReportStatus | null,
-	priority: number | null,
-	resolution: string | null,
-};
-
 export type UpdateShardRequest = {
 	name: string | null,
 	description: string | null,
@@ -4416,9 +4452,10 @@ origin_shard_id: string } } | { ShardTravelDenied: { echo_id: string; reason: st
  */
 { ContentBlocked: { echo_id: string; tick_id: number; tier: ContentTierEnum; reason: string } } | 
 /**
- *  An Echo was quarantined. Published once by `quarantine_echo`
+ *  An Echo was quarantined. Published once by `withdraw_and_announce`
  *  (`crates/api/src/echo_quarantine.rs`), only when its own status change
- *  landed; CSAM enforcement is its only caller today (R579.2).
+ *  landed (R579.2): from `quarantine_echo` on the CSAM path, and from a
+ *  report's Quarantine (`routes/reports.rs`, R724.1(d)).
  */
 { EchoQuarantined: { echo_id: string; reason: string } } | 
 // Phase 7 — emergent behavior detection.
@@ -4505,7 +4542,8 @@ origin_shard_id: string } } | { ShardTravelDenied: { echo_id: string; reason: st
 /**
  *  A share token was revoked: by an admin via the
  *  `/admin/share/tokens/{token}/revoke` endpoint, by an Echo's
- *  quarantine (`echo_quarantine::quarantine_echo`), by the share route
+ *  quarantine (`echo_quarantine::withdraw_and_announce`, from the CSAM
+ *  path's `quarantine_echo` and a report's Quarantine), by the share route
  *  withdrawing the link it was making (`POST /feeds/{item_id}/share`),
  *  or purged by the daily expiry sweeper. Published once per token, by
  *  the revoke that landed (R591.3). Consumers: the admin dashboard

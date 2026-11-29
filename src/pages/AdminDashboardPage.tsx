@@ -36,9 +36,11 @@ import { formatUsdCents } from '../lib/format.ts';
 import { useToastStore } from '../stores/useToastStore.ts';
 import { useInFlight } from '../hooks/useInFlight.ts';
 import { markers } from '../lib/inFlightMarkers.ts';
+import { isOpenReport, reportActionsFor } from '../lib/reportActions.ts';
 import type {
   SystemHealth,
   AdminReport,
+  ReportAction,
   AdminUser,
   Shard,
   FeedbackEntry,
@@ -247,31 +249,42 @@ function DashboardView() {
 }
 
 // --- Reports View ---
+
 function ReportsView() {
   const { t } = useTranslation();
   const [reports, setReports] = useState<AdminReport[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [resolveId, setResolveId] = useState<string | null>(null);
-  const [resolveAction, setResolveAction] = useState<string>('Dismiss');
+  const [resolveAction, setResolveAction] = useState<ReportAction>('Dismiss');
   const [resolveNotes, setResolveNotes] = useState('');
   const addToast = useToastStore((s) => s.addToast);
   const inFlight = useInFlight();
 
+  const actionLabel = (action: ReportAction): string => {
+    switch (action) {
+      case 'Quarantine':
+        return t('admin.actionQuarantine');
+      case 'Warn':
+        return t('admin.actionWarn');
+      case 'Suspend':
+        return t('admin.actionSuspend');
+      case 'Dismiss':
+        return t('admin.actionDismiss');
+      case 'Restore':
+        return t('admin.actionRestore');
+    }
+  };
+
   useEffect(() => {
     const load = async () => {
       try {
-        const r = await admin.reports();
-        // Sort by priority (T3 first) then by created_at
+        // The queue lists only open reports, so a resolved one stays out of
+        // it after a reload (R713.6).
+        const r = (await admin.reports()).filter(isOpenReport);
+        // The most urgent first (the priority is a number, 0 is P0), then
+        // the newest.
         r.sort((a, b) => {
-          const priorityOrder: Record<string, number> = {
-            P0: 0,
-            P1: 1,
-            P2: 2,
-            P3: 3,
-          };
-          const pa = priorityOrder[a.priority] ?? 99;
-          const pb = priorityOrder[b.priority] ?? 99;
-          if (pa !== pb) return pa - pb;
+          if (a.priority !== b.priority) return a.priority - b.priority;
           return b.created_at.localeCompare(a.created_at);
         });
         setReports(r);
@@ -290,9 +303,8 @@ function ReportsView() {
     await inFlight.run(markers.resolveReport(reportId), async () => {
       try {
         await admin.resolveReport(reportId, {
-          action: resolveAction as
-            'Quarantine' | 'Warn' | 'Suspend' | 'Dismiss' | 'Restore',
-          notes: resolveNotes,
+          action: resolveAction,
+          resolution: resolveNotes,
         });
         setReports((prev) => prev.filter((r) => r.report_id !== reportId));
         setResolveId(null);
@@ -357,17 +369,17 @@ function ReportsView() {
                 <div className="flex flex-col gap-2">
                   <select
                     value={resolveAction}
-                    onChange={(e) => setResolveAction(e.target.value)}
+                    onChange={(e) =>
+                      setResolveAction(e.target.value as ReportAction)
+                    }
                     className="rounded-sm border border-border bg-surface px-2 py-1 text-sm text-text-primary"
                     aria-label={t('admin.selectAction')}
                   >
-                    <option value="Quarantine">
-                      {t('admin.actionQuarantine')}
-                    </option>
-                    <option value="Warn">{t('admin.actionWarn')}</option>
-                    <option value="Suspend">{t('admin.actionSuspend')}</option>
-                    <option value="Dismiss">{t('admin.actionDismiss')}</option>
-                    <option value="Restore">{t('admin.actionRestore')}</option>
+                    {reportActionsFor(report).map((action) => (
+                      <option key={action} value={action}>
+                        {actionLabel(action)}
+                      </option>
+                    ))}
                   </select>
                   <textarea
                     value={resolveNotes}
@@ -401,7 +413,12 @@ function ReportsView() {
               ) : (
                 <Button
                   variant="secondary"
-                  onClick={() => setResolveId(report.report_id)}
+                  onClick={() => {
+                    // Every target allows Dismiss, so the form opens on it.
+                    setResolveAction('Dismiss');
+                    setResolveNotes('');
+                    setResolveId(report.report_id);
+                  }}
                   className="text-xs"
                 >
                   {t('admin.resolve')}
