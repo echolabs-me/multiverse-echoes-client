@@ -4548,7 +4548,7 @@ export type WsEchoEvent = { type: "DiaryEntryCreated"; echo_id: string; diary_id
  *  Locale hint for the just-persisted content. Resolved per-event
  *  via a non-blocking lookup against `ContentTranslationRepository`:
  *  if a translation row already exists for the connected user's
- *  locale (e.g. from startup catchup or backfill), this carries
+ *  locale (e.g. from the catch-up or backfill), this carries
  *  that locale; otherwise `"en"`. Clients still refetch via GET for
  *  the authoritative value. CC TASK 3 Step 4 + audit D1.
  */
