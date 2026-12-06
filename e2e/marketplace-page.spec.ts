@@ -11,10 +11,10 @@
  * Selectors NEVER depend on translated text — only data-testid.
  */
 
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from './fixtures';
 import { setupMockApi, authenticateUser } from './helpers';
 
-async function goToMarketplace(page: import('@playwright/test').Page) {
+async function goToMarketplace(page: Page) {
   await setupMockApi(page);
   await page.goto('/');
   await authenticateUser(page);

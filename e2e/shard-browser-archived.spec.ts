@@ -14,7 +14,7 @@
  * client/src/lib/hibernation.ts::isShardArchived.
  */
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 import { setupMockApi, authenticateUser } from './helpers';
 
 const ACTIVE_SHARD_ID = '00000000-0000-0000-0000-000000000020';

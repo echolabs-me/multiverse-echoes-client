@@ -14,7 +14,7 @@
  * unresolved name, and neither run sends anything off the machine.
  */
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 const PROBE = 'http://e2e-probe.localhost:65534/';
 

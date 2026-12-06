@@ -10,7 +10,7 @@
  * Reference: ME-ACC-001 §§8–9, ME-UXF-001 §12.
  */
 
-import { test, expect, type Locator, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '../fixtures';
 import AxeBuilder from '@axe-core/playwright';
 import {
   setupMockApi,

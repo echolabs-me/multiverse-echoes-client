@@ -12,7 +12,7 @@
  * Lane C Commit 7d.
  */
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 import { setupMockApi, authenticateAdmin } from './helpers';
 
 const USER_ID = '00000000-0000-0000-0000-000000000001';

@@ -14,7 +14,7 @@
  * Lane C Commit 7d. Reference: ME-MIS-001 §5.4.7.3, ME-UXF-001 §14.5.
  */
 
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './fixtures';
 import { setupMockApi, authenticateUser, trackAnswers } from './helpers';
 
 /** Open the app shell, where `AppLayout` mounts the banner and fetches

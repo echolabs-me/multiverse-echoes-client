@@ -9,7 +9,7 @@
  * depend on translated text.
  */
 
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from './fixtures';
 import { setupMockApi, authenticateUser } from './helpers';
 
 const TARGET_PROFILE_ID = '22222222-2222-2222-2222-222222222222';
@@ -45,7 +45,7 @@ function profile(overrides: Partial<ProfileShape> = {}): ProfileShape {
 }
 
 async function stubProfile(
-  page: import('@playwright/test').Page,
+  page: Page,
   overrides: Partial<ProfileShape> = {},
 ) {
   // Document navigations to `/users/{id}` must pass through to the
@@ -60,7 +60,7 @@ async function stubProfile(
 }
 
 async function stubRelationships(
-  page: import('@playwright/test').Page,
+  page: Page,
   state: { following?: boolean; blocked?: boolean; muted?: boolean } = {},
 ) {
   const rel = (kind: 'Follow' | 'Block' | 'Mute') => ({

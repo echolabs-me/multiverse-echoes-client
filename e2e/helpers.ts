@@ -303,6 +303,79 @@ export async function mockReportResolve(
   return bodies;
 }
 
+/** The resource types a page asks the dev server for as files Vite serves,
+ *  beside a document navigation: `setupMockApi`'s unanswered-request route
+ *  lets each fall back to the dev server, and answers every other type (a
+ *  fetch, an XHR, an event source, a beacon) 404 and records it (R767). */
+const SERVED_BY_DEV_SERVER = new Set([
+  'document',
+  'script',
+  'stylesheet',
+  'image',
+  'font',
+  'media',
+  'manifest',
+  'texttrack',
+]);
+
+/** A request no route answered, as `setupMockApi` recorded it. */
+export type UnansweredRequest = { page: Page; method: string; path: string };
+
+/** A request a spec makes on purpose with no route to answer it. */
+type Allowance = { page: Page; method: string; pathPattern: RegExp };
+
+// What the pages the current test set up recorded, and what it named. The
+// fixture in `e2e/fixtures.ts` starts a new log before each test and reads it
+// after (a worker runs one test at a time), and `setupMockApi` holds the log
+// that was current when it ran: every page the test sets up, in any browser
+// context, records into the test's log, and a page left open by an earlier
+// test records into that test's log, which nothing reads again.
+type UnansweredLog = {
+  requests: UnansweredRequest[];
+  allowances: Allowance[];
+};
+let currentLog: UnansweredLog = { requests: [], allowances: [] };
+
+/** Names a request the spec makes on purpose that no route answers: on
+ *  `page`, `method` equal, and `pathPattern` matching the path (the URL's
+ *  pathname, with no query). The fixture in `e2e/fixtures.ts` fails the test
+ *  on every recorded request this does not name (R767.4). */
+export function expectUnanswered(
+  page: Page,
+  method: string,
+  pathPattern: RegExp,
+) {
+  // A global or sticky pattern's test() moves its lastIndex, so a second
+  // request on the same path would not match; the flags are dropped.
+  const stateless = new RegExp(
+    pathPattern.source,
+    pathPattern.flags.replace(/[gy]/g, ''),
+  );
+  currentLog.allowances.push({ page, method, pathPattern: stateless });
+}
+
+/** Starts a new log of requests and allowances, for the fixture before each
+ *  test. */
+export function resetUnanswered() {
+  currentLog = { requests: [], allowances: [] };
+}
+
+/** Every request in the current log that no allowance names: the requests of
+ *  pages set up since the last reset. A page set up before it records into the
+ *  log that was current then, so its requests are not returned. */
+export function unnamedUnanswered(): UnansweredRequest[] {
+  const log = currentLog;
+  return log.requests.filter(
+    (request) =>
+      !log.allowances.some(
+        (allowance) =>
+          allowance.page === request.page &&
+          allowance.method === request.method &&
+          allowance.pathPattern.test(request.path),
+      ),
+  );
+}
+
 export type SetupMockApiOpts = {
   /** Which shard fixtures to fulfill at GET /shards.
    *  - 'active' (default): returns `[MOCK_SHARD]` — preserves the
@@ -342,6 +415,33 @@ export async function setupMockApi(page: Page, opts: SetupMockApiOpts = {}) {
   await page.routeWebSocket(
     (url) => url.host !== devServerHost,
     (ws) => ws.close(),
+  );
+  // A request to the dev server that no route below answers would go on to
+  // Vite, whose page fallback answers it with index.html and status 200, so
+  // the page would show its error or loading state and the spec would still
+  // pass (R767). Registered second, so every mock, every spec's own route and
+  // the bypass at the end are checked before it: a document navigation and a
+  // file Vite serves (a script, stylesheet, image, font, media file, manifest
+  // or text track) fall back to the dev server, and every other request, a
+  // fetch or XHR no route answered, is answered as the server answers an
+  // unknown route (404 with an empty body) and recorded, where
+  // `e2e/fixtures.ts` fails the test that made it unless `expectUnanswered`
+  // names it.
+  const log = currentLog;
+  await page.route(
+    (url) => url.origin === devServerOrigin,
+    (route) => {
+      const request = route.request();
+      if (SERVED_BY_DEV_SERVER.has(request.resourceType())) {
+        return route.fallback();
+      }
+      log.requests.push({
+        page,
+        method: request.method(),
+        path: new URL(request.url()).pathname,
+      });
+      return route.fulfill({ status: 404, body: '' });
+    },
   );
 
   // Auth

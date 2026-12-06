@@ -14,7 +14,7 @@
  * Reference: ME-CDS-001 §7.1, ME-ACC-001 §8–9.
  */
 
-import { test, expect, type Locator, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '../fixtures';
 import AxeBuilder from '@axe-core/playwright';
 import {
   setupMockApi,
@@ -35,7 +35,7 @@ import {
 /** Whether the browser can make a WebGL context: the 3D components fall
  *  back to their static view without one too, so a test that a fallback
  *  shows because of reduced motion first proves WebGL is there. */
-async function webglAvailable(page: import('@playwright/test').Page) {
+async function webglAvailable(page: Page) {
   return page.evaluate(() => {
     const canvas = document.createElement('canvas');
     return Boolean(canvas.getContext('webgl2') ?? canvas.getContext('webgl'));

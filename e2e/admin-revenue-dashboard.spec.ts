@@ -14,7 +14,7 @@
  * 'Phase', 'Apply override').
  */
 
-import { test, expect, type Route } from '@playwright/test';
+import { test, expect, type Route } from './fixtures';
 import type {
   AdminOverrideDunningStateRequest,
   AdminOverrideDunningStateResponse,

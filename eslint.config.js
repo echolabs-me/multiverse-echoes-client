@@ -95,6 +95,13 @@ export default defineConfig([
     files: ['e2e/**/*.{ts,tsx}'],
     rules: {
       'no-console': 'off',
+      // Playwright reads a fixture's dependencies from its first parameter's
+      // object pattern, so a fixture that needs none (the automatic one in
+      // e2e/fixtures.ts) is written `async ({}, use) => …`. The option admits
+      // an empty object pattern written as a function's parameter, in any
+      // file under e2e/; every other empty pattern (an empty array pattern,
+      // or an empty destructuring in a declaration) is still refused.
+      'no-empty-pattern': ['error', { allowObjectPatternsAsParameters: true }],
     },
   },
 ]);
