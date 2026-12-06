@@ -2077,14 +2077,6 @@ export type FeedbackEntry = {
  *  `DateTime<Utc>` fields are kept as-is (not converted to String) so
  *  chrono's serde serialization produces the `Z`-suffix format that
  *  matches the original me-core wire shape byte-for-byte.
- *  Mirror of `me_core::models::feedback::FeedbackEntry` with both
- *  `utoipa::ToSchema` and `specta::Type`. Foreign enum fields are
- *  serialized as their serde representation (PascalCase strings) and
- *  declared as String in the schema — the `#[schema(value_type)]`
- *  approach conflicts with specta's derive, so we accept the less-
- *  precise "string" schema in exchange for correct TypeScript codegen.
- *  `DateTime<Utc>` fields are kept as-is so chrono's serde produces
- *  the `Z`-suffix format matching the original me-core wire shape.
  */
 export type FeedbackEntryView = {
 	feedback_id: string,
