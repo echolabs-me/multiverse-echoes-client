@@ -12,6 +12,7 @@ import {
 import { useOracleStore } from '../stores/useOracleStore.ts';
 import { useAuthStore } from '../stores/useAuthStore.ts';
 import type { OracleMessage } from '../stores/useOracleStore.ts';
+import { scrollToEnd } from '../lib/scrollToEnd.ts';
 
 const RATE_LIMITS: Record<string, number> = {
   Free: 3,
@@ -51,7 +52,7 @@ export function OraclePanel() {
   const user = useAuthStore((s) => s.user);
 
   const [input, setInput] = useState('');
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesListRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const tier = user?.subscription_tier ?? 'Free';
@@ -68,7 +69,7 @@ export function OraclePanel() {
 
   // Scroll to bottom when messages change
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    scrollToEnd(messagesListRef.current, 'smooth');
   }, [messages]);
 
   // Focus input when panel opens
@@ -169,6 +170,7 @@ export function OraclePanel() {
 
           {/* Messages */}
           <div
+            ref={messagesListRef}
             className="flex-1 space-y-4 overflow-y-auto p-4"
             aria-live="polite"
             aria-label={t('oracle.conversation')}
@@ -198,8 +200,6 @@ export function OraclePanel() {
             )}
 
             {error && <p className="text-sm text-danger">{error}</p>}
-
-            <div ref={messagesEndRef} />
           </div>
 
           {/* Persistent feedback buttons */}

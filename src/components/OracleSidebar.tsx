@@ -11,6 +11,7 @@ import {
 import { useOracleStore } from '../stores/useOracleStore.ts';
 import { useAuthStore } from '../stores/useAuthStore.ts';
 import type { OracleMessage } from '../stores/useOracleStore.ts';
+import { scrollToEnd } from '../lib/scrollToEnd.ts';
 
 const RATE_LIMITS: Record<string, number> = {
   Free: 3,
@@ -44,7 +45,7 @@ export function OracleSidebar() {
   const user = useAuthStore((s) => s.user);
 
   const [input, setInput] = useState('');
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesListRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const tier = user?.subscription_tier ?? 'Free';
@@ -61,7 +62,7 @@ export function OracleSidebar() {
 
   // Scroll to bottom when messages change
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    scrollToEnd(messagesListRef.current, 'smooth');
   }, [messages]);
 
   // Auto-focusing the textarea on mount steals initial keyboard focus
@@ -131,6 +132,7 @@ export function OracleSidebar() {
 
       {/* Messages */}
       <div
+        ref={messagesListRef}
         className="flex-1 space-y-3 overflow-y-auto p-3"
         aria-live="polite"
         aria-label={t('oracle.conversation')}
@@ -175,8 +177,6 @@ export function OracleSidebar() {
         )}
 
         {error && <p className="text-xs text-danger">{error}</p>}
-
-        <div ref={messagesEndRef} />
       </div>
 
       {/* Persistent feedback buttons */}

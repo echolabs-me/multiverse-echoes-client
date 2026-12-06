@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -22,7 +22,14 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Tabs, Button, Badge, Spinner, Card } from '../components/index.ts';
+import {
+  Tabs,
+  Button,
+  Badge,
+  Spinner,
+  Card,
+  Modal,
+} from '../components/index.ts';
 import { OverrideDunningPhaseModal } from '../components/admin/billing/OverrideDunningPhaseModal.tsx';
 import { TriggerSnapshotButton } from '../components/admin/billing/TriggerSnapshotButton.tsx';
 import { useAuthStore } from '../stores/index.ts';
@@ -47,6 +54,7 @@ import type {
   FeedbackStatus,
   FeedbackPriority,
   ModeratorUserItem,
+  ReportTargetType,
 } from '../types/api.ts';
 import type {
   AdminRevenueSnapshotItem,
@@ -97,18 +105,34 @@ export function AdminDashboardPage() {
     );
   }
 
+  // Each view is its tab's content, so <Tabs> renders it inside the active
+  // tab's role="tabpanel" (as SettingsPage does) and assistive tech reaches it
+  // from the tab that controls it, rather than finding the panel empty.
+  // Each label is a literal t() call, so check-i18n-keys.js reads it.
   const tabs = [
-    { id: 'dashboard', label: t('admin.tabDashboard') },
-    { id: 'reports', label: t('admin.tabReports') },
-    { id: 'users', label: t('admin.tabUsers') },
-    { id: 'moderators', label: t('admin.tabModerators') },
-    { id: 'shards', label: t('admin.tabShards') },
-    { id: 'controls', label: t('admin.tabControls') },
-    { id: 'analytics', label: t('admin.tabAnalytics') },
-    { id: 'billing', label: t('admin.tabBilling') },
-    { id: 'feedback', label: t('admin.tabFeedback') },
-    { id: 'share-tokens', label: t('admin.tabShareTokens') },
-  ];
+    { id: 'dashboard', label: t('admin.tabDashboard'), View: DashboardView },
+    { id: 'reports', label: t('admin.tabReports'), View: ReportsView },
+    { id: 'users', label: t('admin.tabUsers'), View: UsersView },
+    { id: 'moderators', label: t('admin.tabModerators'), View: ModeratorsView },
+    { id: 'shards', label: t('admin.tabShards'), View: ShardsView },
+    { id: 'controls', label: t('admin.tabControls'), View: ControlsView },
+    { id: 'analytics', label: t('admin.tabAnalytics'), View: AnalyticsView },
+    { id: 'billing', label: t('admin.tabBilling'), View: BillingView },
+    { id: 'feedback', label: t('admin.tabFeedback'), View: FeedbackQueueView },
+    {
+      id: 'share-tokens',
+      label: t('admin.tabShareTokens'),
+      View: ShareTokensView,
+    },
+  ].map(({ id, label, View }) => ({
+    id,
+    label,
+    content: (
+      <div className="mx-auto max-w-6xl py-6">
+        <View />
+      </div>
+    ),
+  }));
 
   return (
     <div className="min-h-screen bg-canvas">
@@ -122,27 +146,13 @@ export function AdminDashboardPage() {
         </div>
       </header>
 
-      {/* Tabs */}
-      <div className="border-be border-border px-6">
+      {/* Tabs, each with its view in its panel */}
+      <div className="px-6">
         <Tabs
           tabs={tabs}
           activeTab={activeTab}
           onTabChange={(id) => setActiveTab(id as AdminTab)}
         />
-      </div>
-
-      {/* Content */}
-      <div className="mx-auto max-w-6xl p-6">
-        {activeTab === 'dashboard' && <DashboardView />}
-        {activeTab === 'reports' && <ReportsView />}
-        {activeTab === 'users' && <UsersView />}
-        {activeTab === 'moderators' && <ModeratorsView />}
-        {activeTab === 'shards' && <ShardsView />}
-        {activeTab === 'controls' && <ControlsView />}
-        {activeTab === 'analytics' && <AnalyticsView />}
-        {activeTab === 'billing' && <BillingView />}
-        {activeTab === 'feedback' && <FeedbackQueueView />}
-        {activeTab === 'share-tokens' && <ShareTokensView />}
       </div>
     </div>
   );
@@ -259,6 +269,46 @@ function ReportsView() {
   const [resolveNotes, setResolveNotes] = useState('');
   const addToast = useToastStore((s) => s.addToast);
   const inFlight = useInFlight();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const actionRef = useRef<HTMLSelectElement>(null);
+  const resolvingRef = useRef<string | null>(null);
+  // Set when a resolve removes the report whose Resolve button held focus
+  // while another report's form was open (R740, read 1).
+  const refocusRef = useRef(false);
+
+  // The Resolve button gives way to its form, so focus moves into the form.
+  // When the form closes, its Cancel or Confirm button leaves the page:
+  // focus goes back to the report's Resolve button, or, when a resolve
+  // removed the report, to the queue's heading, not to the page's body
+  // (ME-ACC-001 §4.2).
+  useEffect(() => {
+    if (resolveId !== null) {
+      resolvingRef.current = resolveId;
+      actionRef.current?.focus();
+      return;
+    }
+    const id = resolvingRef.current;
+    if (id === null) return;
+    resolvingRef.current = null;
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    const again = document.querySelector<HTMLElement>(
+      `[data-resolve-report="${CSS.escape(id)}"]`,
+    );
+    (again ?? headingRef.current)?.focus();
+  }, [resolveId]);
+
+  // A resolve that ends while another report's form is open removes its
+  // report's card, and with it that card's Resolve button. When that button
+  // held focus, focus goes to the queue's heading, not to the page's body
+  // (ME-ACC-001 §4.2).
+  useEffect(() => {
+    if (!refocusRef.current) return;
+    refocusRef.current = false;
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    headingRef.current?.focus();
+  }, [reports]);
 
   const actionLabel = (action: ReportAction): string => {
     switch (action) {
@@ -306,9 +356,21 @@ function ReportsView() {
           action: resolveAction,
           resolution: resolveNotes,
         });
+        const active = document.activeElement;
+        if (
+          resolvingRef.current !== reportId &&
+          active instanceof HTMLElement &&
+          active.dataset.resolveReport === reportId
+        ) {
+          refocusRef.current = true;
+        }
         setReports((prev) => prev.filter((r) => r.report_id !== reportId));
-        setResolveId(null);
-        setResolveNotes('');
+        // Another report's form opened while this resolve ran keeps its
+        // notes; only this report's form closes.
+        if (resolvingRef.current === reportId) {
+          setResolveId(null);
+          setResolveNotes('');
+        }
       } catch (err) {
         addToast(translateCaughtError(err), 'danger', {
           platformLink: isPlatformError(err),
@@ -318,6 +380,13 @@ function ReportsView() {
   };
 
   if (isLoading) return <Spinner />;
+
+  const targetLabel: Record<ReportTargetType, string> = {
+    Echo: t('admin.reportTargetEcho'),
+    User: t('admin.reportTargetUser'),
+    Content: t('admin.reportTargetContent'),
+    Message: t('admin.reportTargetMessage'),
+  };
 
   // The server sends the priority as a number: 0 is P0, the most urgent.
   const priorityColors: Record<
@@ -332,7 +401,11 @@ function ReportsView() {
 
   return (
     <div className="space-y-4">
-      <h3 className="text-sm font-semibold text-text-secondary">
+      <h3
+        ref={headingRef}
+        tabIndex={-1}
+        className="text-sm font-semibold text-text-secondary"
+      >
         {t('admin.reportQueueCount', { number: reports.length })}
       </h3>
       {reports.length === 0 ? (
@@ -349,7 +422,8 @@ function ReportsView() {
                     P{report.priority}
                   </Badge>
                   <span className="text-sm font-medium text-text-primary">
-                    {report.target_type}: {report.target_id.slice(0, 8)}
+                    {targetLabel[report.target_type]}:{' '}
+                    {report.target_id.slice(0, 8)}
                   </span>
                 </div>
                 <p className="mbs-1 text-sm text-text-secondary">
@@ -368,6 +442,7 @@ function ReportsView() {
               {resolveId === report.report_id ? (
                 <div className="flex flex-col gap-2">
                   <select
+                    ref={actionRef}
                     value={resolveAction}
                     onChange={(e) =>
                       setResolveAction(e.target.value as ReportAction)
@@ -404,6 +479,9 @@ function ReportsView() {
                     <Button
                       variant="ghost"
                       onClick={() => setResolveId(null)}
+                      disabled={inFlight.isHeld(
+                        markers.resolveReport(report.report_id),
+                      )}
                       className="text-xs"
                     >
                       {t('common.cancel')}
@@ -413,8 +491,11 @@ function ReportsView() {
               ) : (
                 <Button
                   variant="secondary"
+                  data-resolve-report={report.report_id}
                   onClick={() => {
-                    // Every target allows Dismiss, so the form opens on it.
+                    // Every target allows Dismiss, so the form opens on it,
+                    // and each form starts empty, not with another report's
+                    // draft.
                     setResolveAction('Dismiss');
                     setResolveNotes('');
                     setResolveId(report.report_id);
@@ -815,27 +896,27 @@ function AnalyticsView() {
 
   const metrics = [
     {
-      label: 'DAU (Daily Active Users)',
+      label: t('admin.analyticsDau'),
       value: String(summary.dau),
       icon: <Users size={16} />,
     },
     {
-      label: 'Registrations (7d)',
+      label: t('admin.analyticsRegistrations7d'),
       value: String(summary.registrations_7d),
       icon: <Users size={16} />,
     },
     {
-      label: 'Echo Creations (7d)',
+      label: t('admin.analyticsEchoCreations7d'),
       value: String(summary.echo_creations_7d),
       icon: <Activity size={16} />,
     },
     {
-      label: 'Diary Views (today)',
+      label: t('admin.analyticsDiaryViewsToday'),
       value: String(summary.diary_views_today),
       icon: <Activity size={16} />,
     },
     {
-      label: 'Content Flagged (7d)',
+      label: t('admin.analyticsContentFlagged7d'),
       value: String(summary.safety_flagged_7d),
       icon: <AlertTriangle size={16} />,
       warn: summary.safety_flagged_7d > 0,
@@ -951,23 +1032,75 @@ function BillingView() {
   const [filterProvider, setFilterProvider] = useState<
     CryptoBillingProvider | 'all'
   >('all');
+  // The override dialog stays mounted once opened, with `open` following
+  // `overrideOpen`, so each close goes through the shared Modal's own close,
+  // which returns focus to the Override button that opened it (ME-ACC-001
+  // §4.2). Unmounted while still open, it would leave focus on the page's
+  // body. Each opening is a new `key`, so the dialog starts with an empty
+  // reason, the first target phase and no error.
   const [overrideTarget, setOverrideTarget] = useState<{
     userId: string;
     provider: CryptoBillingProvider;
     currentPhase: DunningPhase;
   } | null>(null);
+  const [overrideOpen, setOverrideOpen] = useState(false);
+  const [overrideSeq, setOverrideSeq] = useState(0);
+  // An override that succeeds reloads the queue, and a row whose new phase
+  // the filter hides leaves with its Override button, which held the focus
+  // the dialog gave back. Once the reloaded rows are drawn, focus goes to
+  // that row's Override button if it is still there, else to the queue's
+  // heading, not to the page's body.
+  // The row is consumed only by the reload its override started, or a later
+  // one: an earlier reload still out when the override succeeded does not
+  // draw the row's new phase.
+  const dunningHeadingRef = useRef<HTMLHeadingElement>(null);
+  const billingHeadingRef = useRef<HTMLHeadingElement>(null);
+  // Set when a newer reload's success replaces the error that held focus,
+  // so focus goes to the view's heading, not the page's body.
+  const focusHeadingAfterErrorRef = useRef(false);
+  const focusAfterOverrideRef = useRef<{ key: string; seq: number } | null>(
+    null,
+  );
+  // Reloads are numbered, and only the newest one's answer is shown, so an
+  // older answer landing last cannot put back rows a later override changed.
+  const refreshSeqRef = useRef(0);
+  const [refreshedSeq, setRefreshedSeq] = useState(0);
+  // The row whose Override button opened the dialog. A reload can remove
+  // that button while the dialog is open (an override that succeeded just
+  // before it was opened again), so on each close, focus the Modal could
+  // not give back goes to the same row's button, or to the queue's heading.
+  // This component's effect runs after the Modal's, which is its child.
+  const overrideOpenedForRef = useRef<string | null>(null);
+  // A reload that fails replaces the page with its error, and the focused
+  // button leaves with the rest; focus goes to the error, not the body.
+  const loadErrorRef = useRef<HTMLParagraphElement>(null);
 
   const refresh = useCallback(() => {
+    refreshSeqRef.current += 1;
+    const seq = refreshSeqRef.current;
     Promise.all([
       adminBilling.listRevenueSnapshots(100, 0),
       adminBilling.listDunningStates(500, 0),
     ])
       .then(([snapsRes, dunningRes]) => {
+        if (seq !== refreshSeqRef.current) return;
         setSnapshots(snapsRes.items);
         setDunning(dunningRes.items);
+        // The newest reload succeeded, so an older one's error no longer
+        // stands in for the view; when the error held focus, the view's
+        // heading takes it (ME-ACC-001 §4.2).
+        if (
+          loadErrorRef.current !== null &&
+          document.activeElement === loadErrorRef.current
+        )
+          focusHeadingAfterErrorRef.current = true;
+        setLoadError(null);
+        setRefreshedSeq(seq);
         setLoading(false);
       })
       .catch((err: unknown) => {
+        if (seq !== refreshSeqRef.current) return;
+        setRefreshedSeq(seq);
         const msg = translateCaughtError(
           err,
           t('admin.billing.error.loadFailed'),
@@ -976,6 +1109,7 @@ function BillingView() {
         setLoading(false);
         addToast(msg, 'danger', { platformLink: isPlatformError(err) });
       });
+    return seq;
   }, [addToast, t]);
 
   useEffect(() => {
@@ -1014,10 +1148,56 @@ function BillingView() {
     [dunning, filterPhase, filterUserId, filterProvider],
   );
 
+  useEffect(() => {
+    const pending = focusAfterOverrideRef.current;
+    // While the row's dialog is open again, the owed focus waits for its
+    // close.
+    if (overrideOpen) return;
+    if (pending === null || pending.seq > refreshedSeq) return;
+    focusAfterOverrideRef.current = null;
+    // Focus still on a button in the page (the row survived) stays there.
+    const active = document.activeElement;
+    if (active && active !== document.body && !active.closest('dialog')) return;
+    const again = document.querySelector<HTMLElement>(
+      `[data-override-key="${CSS.escape(pending.key)}"]`,
+    );
+    (again ?? dunningHeadingRef.current)?.focus();
+  }, [refreshedSeq, overrideOpen]);
+
+  useEffect(() => {
+    if (overrideOpen) return;
+    const key = overrideOpenedForRef.current;
+    if (key === null) return;
+    overrideOpenedForRef.current = null;
+    const active = document.activeElement;
+    if (active && active !== document.body && !active.closest('dialog')) return;
+    const again = document.querySelector<HTMLElement>(
+      `[data-override-key="${CSS.escape(key)}"]`,
+    );
+    (again ?? dunningHeadingRef.current)?.focus();
+  }, [overrideOpen]);
+
+  useEffect(() => {
+    if (loadError === null) {
+      if (!focusHeadingAfterErrorRef.current) return;
+      focusHeadingAfterErrorRef.current = false;
+      billingHeadingRef.current?.focus();
+      return;
+    }
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    loadErrorRef.current?.focus();
+  }, [loadError]);
+
   if (loading) return <Spinner />;
   if (loadError) {
     return (
-      <p className="py-8 text-center text-danger" role="alert">
+      <p
+        ref={loadErrorRef}
+        tabIndex={-1}
+        className="py-8 text-center text-danger"
+        role="alert"
+      >
         {loadError}
       </p>
     );
@@ -1034,7 +1214,11 @@ function BillingView() {
 
   return (
     <div className="space-y-6" data-testid="admin-billing-view-root">
-      <h2 className="text-lg font-semibold text-text-primary">
+      <h2
+        ref={billingHeadingRef}
+        tabIndex={-1}
+        className="text-lg font-semibold text-text-primary"
+      >
         {t('admin.billing.heading')}
       </h2>
 
@@ -1269,7 +1453,11 @@ function BillingView() {
 
       {/* Dunning queue */}
       <Card>
-        <h3 className="mbe-3 text-sm font-semibold text-text-secondary">
+        <h3
+          ref={dunningHeadingRef}
+          tabIndex={-1}
+          className="mbe-3 text-sm font-semibold text-text-secondary"
+        >
           {t('admin.billing.dunning.heading')}
         </h3>
         <div className="mbe-3 flex flex-wrap gap-2">
@@ -1388,13 +1576,24 @@ function BillingView() {
                     <td className="px-3 py-2">
                       <Button
                         variant="secondary"
-                        onClick={() =>
+                        data-override-key={`${d.user_id}-${d.provider}`}
+                        onClick={() => {
+                          // Focus a reload still owes another row is
+                          // dropped; this row's is kept for after the close.
+                          if (
+                            focusAfterOverrideRef.current?.key !==
+                            `${d.user_id}-${d.provider}`
+                          )
+                            focusAfterOverrideRef.current = null;
+                          overrideOpenedForRef.current = `${d.user_id}-${d.provider}`;
                           setOverrideTarget({
                             userId: d.user_id,
                             provider: d.provider,
                             currentPhase: d.phase,
-                          })
-                        }
+                          });
+                          setOverrideSeq((n) => n + 1);
+                          setOverrideOpen(true);
+                        }}
                       >
                         {t('admin.billing.dunning.overrideAction')}
                       </Button>
@@ -1409,12 +1608,18 @@ function BillingView() {
 
       {overrideTarget && (
         <OverrideDunningPhaseModal
-          open={overrideTarget !== null}
+          key={overrideSeq}
+          open={overrideOpen}
           userId={overrideTarget.userId}
           provider={overrideTarget.provider}
           currentPhase={overrideTarget.currentPhase}
-          onClose={() => setOverrideTarget(null)}
-          onSuccess={refresh}
+          onClose={() => setOverrideOpen(false)}
+          onSuccess={() => {
+            focusAfterOverrideRef.current = {
+              key: `${overrideTarget.userId}-${overrideTarget.provider}`,
+              seq: refresh(),
+            };
+          }}
         />
       )}
     </div>
@@ -1446,18 +1651,71 @@ function FeedbackQueueView() {
   const [filterStatus, setFilterStatus] = useState<string>('all');
   const addToast = useToastStore((s) => s.addToast);
   const inFlight = useInFlight();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  // Each entry an action was taken on, with the number of the reload that
+  // action started: that reload can take away the button that had focus
+  // (Acknowledge once it is acknowledged, Resolve once it is resolved,
+  // Create issue once it has one) or, under a status filter, the whole card;
+  // and a priority change disables its own select while it runs, which
+  // takes focus off it.
+  const actedOnRef = useRef(new Map<string, number>());
+  // Reloads are numbered, and only the newest one's answer is shown, so an
+  // older answer landing last cannot put back a list a later action changed.
+  const loadSeqRef = useRef(0);
+  const [loadedSeq, setLoadedSeq] = useState(0);
 
   const load = useCallback(() => {
+    loadSeqRef.current += 1;
+    const seq = loadSeqRef.current;
     void admin
       .feedback()
-      .then(setItems)
-      .catch(() => {})
-      .finally(() => setLoading(false));
+      .then((list) => {
+        if (seq !== loadSeqRef.current) return;
+        setItems(list);
+        setLoadedSeq(seq);
+      })
+      .catch(() => {
+        // A failed reload leaves the list, and each acted-on button, as it
+        // was; its actions are done with all the same.
+        if (seq === loadSeqRef.current) setLoadedSeq(seq);
+      })
+      .finally(() => {
+        // Only the newest load ends the spinner: an older one (StrictMode's
+        // first mount load among them) settling first would show the queue
+        // empty while the newest is still to answer.
+        if (seq === loadSeqRef.current) setLoading(false);
+      });
+    return seq;
   }, []);
 
   useEffect(() => {
     load();
   }, [load]);
+
+  // When a reload's answer is shown, the actions it covers (every one that
+  // started a reload no later than it) are done with. Focus left on the body
+  // goes to the priority select, which every card has, of the entry acted on
+  // last, or to the queue's heading when that card is gone (ME-ACC-001
+  // §4.2). An action whose reload is still to come keeps its entry.
+  useEffect(() => {
+    let last: string | null = null;
+    let lastSeq = 0;
+    for (const [id, seq] of actedOnRef.current) {
+      if (seq > loadedSeq) continue;
+      actedOnRef.current.delete(id);
+      if (seq >= lastSeq) {
+        last = id;
+        lastSeq = seq;
+      }
+    }
+    if (last === null) return;
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    const again = document.querySelector<HTMLElement>(
+      `[data-feedback-priority="${CSS.escape(last)}"]`,
+    );
+    (again ?? headingRef.current)?.focus();
+  }, [loadedSeq]);
 
   const handleStatus = async (
     id: string,
@@ -1467,7 +1725,7 @@ function FeedbackQueueView() {
     await inFlight.run(markers.feedbackStatus(id), async () => {
       try {
         await admin.updateFeedbackStatus(id, status, notes);
-        load();
+        actedOnRef.current.set(id, load());
       } catch (err) {
         addToast(translateCaughtError(err), 'danger', {
           platformLink: isPlatformError(err),
@@ -1480,7 +1738,7 @@ function FeedbackQueueView() {
     await inFlight.run(markers.feedbackPriority(id), async () => {
       try {
         await admin.updateFeedbackPriority(id, priority);
-        load();
+        actedOnRef.current.set(id, load());
       } catch (err) {
         addToast(translateCaughtError(err), 'danger', {
           platformLink: isPlatformError(err),
@@ -1493,7 +1751,7 @@ function FeedbackQueueView() {
     await inFlight.run(markers.feedbackIssue(id), async () => {
       try {
         await admin.createGithubIssue(id);
-        load();
+        actedOnRef.current.set(id, load());
       } catch (err) {
         addToast(translateCaughtError(err), 'danger', {
           platformLink: isPlatformError(err),
@@ -1510,6 +1768,20 @@ function FeedbackQueueView() {
 
   if (loading) return <Spinner />;
 
+  const typeLabel: Record<string, string> = {
+    Bug: t('admin.feedbackTypeBug'),
+    FeatureRequest: t('admin.feedbackTypeFeatureRequest'),
+    Frustration: t('admin.feedbackTypeFrustration'),
+    Praise: t('admin.feedbackTypePraise'),
+    General: t('admin.feedbackTypeGeneral'),
+  };
+  const statusLabel: Record<string, string> = {
+    New: t('admin.feedbackStatusNew'),
+    Acknowledged: t('admin.feedbackStatusAcknowledged'),
+    Resolved: t('admin.feedbackStatusResolved'),
+    Wontfix: t('admin.feedbackStatusWontfix'),
+  };
+
   const typeBadgeColor: Record<
     string,
     'danger' | 'warning' | 'success' | 'default'
@@ -1523,7 +1795,11 @@ function FeedbackQueueView() {
 
   return (
     <div>
-      <h2 className="mbe-4 text-lg font-semibold text-text-primary">
+      <h2
+        ref={headingRef}
+        tabIndex={-1}
+        className="mbe-4 text-lg font-semibold text-text-primary"
+      >
         {t('admin.feedbackQueue')}
       </h2>
 
@@ -1531,6 +1807,7 @@ function FeedbackQueueView() {
         <select
           value={filterType}
           onChange={(e) => setFilterType(e.target.value)}
+          aria-label={t('admin.feedbackFilterType')}
           className="rounded-sm border border-border bg-surface px-2 py-1 text-sm text-text-primary"
         >
           <option value="all">{t('admin.feedbackTypeAll')}</option>
@@ -1547,6 +1824,7 @@ function FeedbackQueueView() {
         <select
           value={filterStatus}
           onChange={(e) => setFilterStatus(e.target.value)}
+          aria-label={t('admin.feedbackFilterStatus')}
           className="rounded-sm border border-border bg-surface px-2 py-1 text-sm text-text-primary"
         >
           <option value="all">{t('admin.feedbackStatusAll')}</option>
@@ -1571,12 +1849,12 @@ function FeedbackQueueView() {
                     <Badge
                       variant={typeBadgeColor[item.feedback_type] ?? 'default'}
                     >
-                      {item.feedback_type}
+                      {typeLabel[item.feedback_type] ?? item.feedback_type}
                     </Badge>
                     <Badge
                       variant={item.status === 'New' ? 'warning' : 'default'}
                     >
-                      {item.status}
+                      {statusLabel[item.status] ?? item.status}
                     </Badge>
                     {item.priority && (
                       <Badge variant="danger">{item.priority}</Badge>
@@ -1661,6 +1939,8 @@ function FeedbackQueueView() {
                   )}
                   <select
                     value={item.priority ?? ''}
+                    data-feedback-priority={item.feedback_id}
+                    aria-label={t('admin.feedbackPriority')}
                     disabled={inFlight.isHeld(
                       markers.feedbackPriority(item.feedback_id),
                     )}
@@ -1886,9 +2166,27 @@ function ShareTokensView() {
     useState<ShareTokenStatusFilter>('any');
   const [revokeTarget, setRevokeTarget] = useState<string | null>(null);
   const [revokeReason, setRevokeReason] = useState('');
+  const [revokeError, setRevokeError] = useState<string | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const focusHeadingOnCloseRef = useRef(false);
+  const openedForRef = useRef<string | null>(null);
+  // The token whose Revoke button had focus when a reload began: the
+  // reload's spinner takes the table, and that button, out of the page.
+  const reloadFocusRef = useRef<string | null>(null);
+  const loadSeqRef = useRef(0);
   const [successToast, setSuccessToast] = useState<string | null>(null);
 
   const load = useCallback(async () => {
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && active.dataset.revokeToken) {
+      reloadFocusRef.current = active.dataset.revokeToken;
+    }
+    // Loads are numbered, and only the newest one's answer is shown: an
+    // older load (the mount's, or an event's reload) landing after an Apply
+    // or a page change cannot show rows for filters the controls no longer
+    // show, and the spinner stays until the newest load ends.
+    loadSeqRef.current += 1;
+    const seq = loadSeqRef.current;
     setIsLoading(true);
     setErrorText(null);
     try {
@@ -1899,12 +2197,14 @@ function ShareTokensView() {
         limit: SHARE_TOKENS_PAGE_SIZE,
         offset,
       });
+      if (seq !== loadSeqRef.current) return;
       setItems(resp.items);
       setTotal(Number(resp.total));
     } catch (err) {
+      if (seq !== loadSeqRef.current) return;
       setErrorText(translateCaughtError(err, t('adminShare.tokens.loadError')));
     } finally {
-      setIsLoading(false);
+      if (seq === loadSeqRef.current) setIsLoading(false);
     }
   }, [appliedCreator, appliedStatus, offset, t]);
 
@@ -1927,6 +2227,22 @@ function ShareTokensView() {
     return () => window.removeEventListener('me:share-token-revoked', handler);
   }, [load]);
 
+  // When the reload ends, focus left on the body (its button went with the
+  // table) goes to the same token's new Revoke button, or to the tab's
+  // heading when the token no longer has one (ME-ACC-001 §4.2).
+  useEffect(() => {
+    if (isLoading) return;
+    const token = reloadFocusRef.current;
+    if (token === null) return;
+    reloadFocusRef.current = null;
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    const again = document.querySelector<HTMLElement>(
+      `[data-revoke-token="${CSS.escape(token)}"]`,
+    );
+    (again ?? headingRef.current)?.focus();
+  }, [isLoading]);
+
   const handleApplyFilters = (e: React.FormEvent) => {
     e.preventDefault();
     setAppliedCreator(creatorInput);
@@ -1937,19 +2253,67 @@ function ShareTokensView() {
     // calling it here would race with the still-pending state batch).
   };
 
+  // Every way the revoke dialog closes (Cancel, Escape, the backdrop, its
+  // close button, a revoke that succeeds) clears the target, and the shared
+  // Modal then returns focus to the Revoke button that opened it
+  // (ME-ACC-001 §4.2). A revoke that succeeds removes that button (its row
+  // now reads "already revoked", and the reload shows a spinner first), so
+  // focus goes to the tab's heading instead, not to the page's body. A
+  // reload while the dialog is open (the `ShareTokenRevoked` event above)
+  // draws the table again, so the button that opened it has left the page:
+  // focus goes to the same token's new Revoke button, or to the heading when
+  // there is none. This component's effect runs after the Modal's, which is
+  // its child, so it comes last.
+  const closeRevoke = () => {
+    setRevokeTarget(null);
+    setRevokeReason('');
+    setRevokeError(null);
+  };
+
+  useEffect(() => {
+    if (revokeTarget !== null) {
+      openedForRef.current = revokeTarget;
+      return;
+    }
+    const token = openedForRef.current;
+    if (token === null) return;
+    openedForRef.current = null;
+    const toHeading = focusHeadingOnCloseRef.current;
+    focusHeadingOnCloseRef.current = false;
+    // Focus the Modal gave back to a button still in the page stays there.
+    // Otherwise it is on the body, or still on the closed dialog's content
+    // until the browser moves it.
+    const active = document.activeElement;
+    if (
+      !toHeading &&
+      active &&
+      active !== document.body &&
+      !active.closest('dialog')
+    )
+      return;
+    const again = toHeading
+      ? null
+      : document.querySelector<HTMLElement>(
+          `[data-revoke-token="${CSS.escape(token)}"]`,
+        );
+    (again ?? headingRef.current)?.focus();
+  }, [revokeTarget]);
+
   const handleRevokeConfirm = async () => {
     if (!revokeTarget || !revokeReason.trim()) return;
     const token = revokeTarget;
     await inFlight.run(markers.revokeShareToken(token), async () => {
       try {
         await adminShare.revokeToken(token, revokeReason.trim());
-        setRevokeTarget(null);
-        setRevokeReason('');
+        focusHeadingOnCloseRef.current = true;
+        closeRevoke();
         setSuccessToast(t('adminShare.tokens.revokeSuccess'));
         window.setTimeout(() => setSuccessToast(null), 3000);
         void load();
       } catch (err) {
-        setErrorText(
+        // Inside the dialog: the modal dialog makes the page behind it
+        // inert, so an alert there is neither announced nor readable.
+        setRevokeError(
           translateCaughtError(err, t('adminShare.tokens.revokeError')),
         );
       }
@@ -1979,7 +2343,11 @@ function ShareTokensView() {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold text-text-primary">
+      <h2
+        ref={headingRef}
+        tabIndex={-1}
+        className="text-lg font-semibold text-text-primary"
+      >
         {t('adminShare.tokens.heading')}
       </h2>
 
@@ -2092,9 +2460,11 @@ function ShareTokensView() {
                       <Button
                         variant="danger"
                         className="text-xs"
+                        data-revoke-token={row.token}
                         onClick={() => {
                           setRevokeTarget(row.token);
                           setRevokeReason('');
+                          setRevokeError(null);
                         }}
                       >
                         {t('adminShare.tokens.revoke')}
@@ -2136,51 +2506,55 @@ function ShareTokensView() {
         </div>
       </div>
 
-      {revokeTarget && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
-          role="dialog"
-          aria-modal="true"
-        >
-          <Card className="w-full max-w-md">
-            <h3 className="text-base font-semibold text-text-primary">
-              {t('adminShare.tokens.revokeModalTitle')}
-            </h3>
-            <p className="mbs-2 text-sm text-text-secondary">
-              {t('adminShare.tokens.revokeModalBody')}
-            </p>
-            <textarea
-              value={revokeReason}
-              onChange={(e) => setRevokeReason(e.target.value)}
-              placeholder={t('adminShare.tokens.revokeReasonPlaceholder')}
-              className="mbs-3 w-full rounded-md border border-border bg-surface px-2 py-1.5 text-sm text-text-primary"
-              rows={3}
-              aria-label={t('adminShare.tokens.revokeReasonLabel')}
-            />
-            <div className="mbs-3 flex justify-end gap-2">
-              <Button
-                variant="ghost"
-                onClick={() => {
-                  setRevokeTarget(null);
-                  setRevokeReason('');
-                }}
-              >
-                {t('common.cancel')}
-              </Button>
-              <Button
-                variant="danger"
-                disabled={
-                  !revokeReason.trim() ||
-                  inFlight.isHeld(markers.revokeShareToken(revokeTarget))
-                }
-                onClick={() => void handleRevokeConfirm()}
-              >
-                {t('adminShare.tokens.revokeConfirm')}
-              </Button>
-            </div>
-          </Card>
+      <Modal
+        open={revokeTarget !== null}
+        onClose={closeRevoke}
+        title={t('adminShare.tokens.revokeModalTitle')}
+        busy={
+          revokeTarget !== null &&
+          inFlight.isHeld(markers.revokeShareToken(revokeTarget))
+        }
+      >
+        <p className="text-sm text-text-secondary">
+          {t('adminShare.tokens.revokeModalBody')}
+        </p>
+        <textarea
+          value={revokeReason}
+          onChange={(e) => setRevokeReason(e.target.value)}
+          placeholder={t('adminShare.tokens.revokeReasonPlaceholder')}
+          className="mbs-3 w-full rounded-md border border-border bg-surface px-2 py-1.5 text-sm text-text-primary"
+          rows={3}
+          aria-label={t('adminShare.tokens.revokeReasonLabel')}
+        />
+        {revokeError && (
+          <p className="mbs-3 text-sm text-danger" role="alert">
+            {revokeError}
+          </p>
+        )}
+        <div className="mbs-3 flex justify-end gap-2">
+          <Button
+            variant="ghost"
+            onClick={closeRevoke}
+            disabled={
+              revokeTarget !== null &&
+              inFlight.isHeld(markers.revokeShareToken(revokeTarget))
+            }
+          >
+            {t('common.cancel')}
+          </Button>
+          <Button
+            variant="danger"
+            disabled={
+              !revokeReason.trim() ||
+              revokeTarget === null ||
+              inFlight.isHeld(markers.revokeShareToken(revokeTarget))
+            }
+            onClick={() => void handleRevokeConfirm()}
+          >
+            {t('adminShare.tokens.revokeConfirm')}
+          </Button>
         </div>
-      )}
+      </Modal>
     </div>
   );
 }

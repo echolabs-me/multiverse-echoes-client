@@ -672,6 +672,10 @@
     "totalShards": "Jumlah Serpihan",
     "alerts": "Amaran",
     "reportQueueCount": "Report Queue ({{number}})",
+    "reportTargetEcho": "Echo",
+    "reportTargetUser": "User",
+    "reportTargetContent": "Content",
+    "reportTargetMessage": "Message",
     "noReports": "Tiada laporan tertunggak. Multisemesta berada dalam keadaan aman.",
     "noAlerts": "Tiada amaran aktif. Semua sistem sihat.",
     "noUsers": "Tiada pengguna yang sepadan dengan carian anda.",
@@ -823,7 +827,14 @@
         "errorPrefix": "Penciptaan snapshot gagal"
       }
     },
-    "tabShareTokens": "Token Kongsi"
+    "tabShareTokens": "Token Kongsi",
+    "analyticsDau": "DAU (Daily Active Users)",
+    "analyticsRegistrations7d": "Registrations (7d)",
+    "analyticsEchoCreations7d": "Echo Creations (7d)",
+    "analyticsDiaryViewsToday": "Diary Views (today)",
+    "analyticsContentFlagged7d": "Content Flagged (7d)",
+    "feedbackFilterType": "Filter by type",
+    "feedbackFilterStatus": "Filter by status"
   },
   "nav": {
     "dashboard": "Papan Pemuka",

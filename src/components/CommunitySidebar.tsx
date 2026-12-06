@@ -33,6 +33,7 @@ import type {
   WsEchoEvent,
   PollData,
 } from '../types/api.ts';
+import { scrollToEnd } from '../lib/scrollToEnd.ts';
 
 const MAX_MESSAGE_LENGTH = 2000;
 
@@ -56,7 +57,7 @@ export function CommunitySidebar() {
   const [pollQuestion, setPollQuestion] = useState('');
   const [pollOptions, setPollOptions] = useState(['', '']);
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesListRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const activeChannelRef = useRef(activeChannel);
   // eslint-disable-next-line react-hooks/refs -- intentional render-time latest-value ref; the community WS handler reads .current synchronously, so moving the write into an effect would stale it
@@ -137,7 +138,7 @@ export function CommunitySidebar() {
 
   // Auto-scroll.
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    scrollToEnd(messagesListRef.current, 'smooth');
   }, [messages]);
 
   // Per-channel WS.
@@ -419,7 +420,7 @@ export function CommunitySidebar() {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-3 py-2">
+      <div ref={messagesListRef} className="flex-1 overflow-y-auto px-3 py-2">
         {isLoadingMessages ? (
           <div className="flex items-center justify-center py-8">
             <Spinner size="sm" />
@@ -537,7 +538,6 @@ export function CommunitySidebar() {
                 </div>
               );
             })}
-            <div ref={messagesEndRef} />
           </div>
         )}
       </div>
@@ -658,6 +658,7 @@ export function CommunitySidebar() {
               onClick={() => void handleSend()}
               disabled={!messageText.trim() || isSending}
               className="px-2! py-1.5!"
+              aria-label={t('community.sendMessage')}
             >
               <Send size={12} />
             </Button>

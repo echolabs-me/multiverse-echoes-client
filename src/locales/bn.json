@@ -672,6 +672,10 @@
     "totalShards": "মোট শার্ডস",
     "alerts": "সতর্কবার্তা",
     "reportQueueCount": "Report Queue ({{number}})",
+    "reportTargetEcho": "Echo",
+    "reportTargetUser": "User",
+    "reportTargetContent": "Content",
+    "reportTargetMessage": "Message",
     "noReports": "কোনো পেন্ডিং রিপোর্ট নেই। মাল্টিভার্স শান্তিপূর্ণ।",
     "noAlerts": "কোনো সক্রিয় সতর্কবার্তা নেই। সব সিস্টেম সুস্থ আছে।",
     "noUsers": "আপনার অনুসন্ধানের সাথে কোনো ব্যবহারকারী মেলেনি।",
@@ -823,7 +827,14 @@
         "errorPrefix": "স্ন্যাপশট ট্রিগার ব্যর্থ"
       }
     },
-    "tabShareTokens": "শেয়ার টোকেন"
+    "tabShareTokens": "শেয়ার টোকেন",
+    "analyticsDau": "DAU (Daily Active Users)",
+    "analyticsRegistrations7d": "Registrations (7d)",
+    "analyticsEchoCreations7d": "Echo Creations (7d)",
+    "analyticsDiaryViewsToday": "Diary Views (today)",
+    "analyticsContentFlagged7d": "Content Flagged (7d)",
+    "feedbackFilterType": "Filter by type",
+    "feedbackFilterStatus": "Filter by status"
   },
   "nav": {
     "dashboard": "ড্যাশবোর্ড",

@@ -23,7 +23,9 @@
     "check-dynamic-keys": "node scripts/check-dynamic-keys.js",
     "check-touch-targets": "node scripts/check-touch-targets.js",
     "check-choose-language-inline": "node scripts/generate-choose-language-inline.js --check",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "e2e:install": "playwright install --with-deps chromium",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

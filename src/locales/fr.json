@@ -672,6 +672,10 @@
     "totalShards": "Fragments au total",
     "alerts": "Alertes",
     "reportQueueCount": "Report Queue ({{number}})",
+    "reportTargetEcho": "Echo",
+    "reportTargetUser": "User",
+    "reportTargetContent": "Content",
+    "reportTargetMessage": "Message",
     "noReports": "Aucun signalement en attente. Le multivers est en paix.",
     "noAlerts": "Aucune alerte active. Tous les systèmes fonctionnent bien.",
     "noUsers": "Aucun utilisateur ne correspond à ta recherche.",
@@ -823,7 +827,14 @@
         "errorPrefix": "Échec de la génération du snapshot"
       }
     },
-    "tabShareTokens": "Tokens de partage"
+    "tabShareTokens": "Tokens de partage",
+    "analyticsDau": "DAU (Daily Active Users)",
+    "analyticsRegistrations7d": "Registrations (7d)",
+    "analyticsEchoCreations7d": "Echo Creations (7d)",
+    "analyticsDiaryViewsToday": "Diary Views (today)",
+    "analyticsContentFlagged7d": "Content Flagged (7d)",
+    "feedbackFilterType": "Filter by type",
+    "feedbackFilterStatus": "Filter by status"
   },
   "nav": {
     "dashboard": "Tableau de bord",

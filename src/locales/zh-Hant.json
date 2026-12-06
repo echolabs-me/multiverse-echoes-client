@@ -672,6 +672,10 @@
     "totalShards": "位面總數",
     "alerts": "警報",
     "reportQueueCount": "Report Queue ({{number}})",
+    "reportTargetEcho": "Echo",
+    "reportTargetUser": "User",
+    "reportTargetContent": "Content",
+    "reportTargetMessage": "Message",
     "noReports": "沒有待處理的舉報。多元宇宙很平靜。",
     "noAlerts": "沒有活動警報。所有系統運行正常。",
     "noUsers": "沒有符合你搜索的用户。",
@@ -823,7 +827,14 @@
         "errorPrefix": "快照生成失敗"
       }
     },
-    "tabShareTokens": "分享令牌"
+    "tabShareTokens": "分享令牌",
+    "analyticsDau": "DAU (Daily Active Users)",
+    "analyticsRegistrations7d": "Registrations (7d)",
+    "analyticsEchoCreations7d": "Echo Creations (7d)",
+    "analyticsDiaryViewsToday": "Diary Views (today)",
+    "analyticsContentFlagged7d": "Content Flagged (7d)",
+    "feedbackFilterType": "Filter by type",
+    "feedbackFilterStatus": "Filter by status"
   },
   "nav": {
     "dashboard": "儀表盤",

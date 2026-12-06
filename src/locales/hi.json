@@ -672,6 +672,10 @@
     "totalShards": "कुल लोक",
     "alerts": "अलर्ट",
     "reportQueueCount": "Report Queue ({{number}})",
+    "reportTargetEcho": "Echo",
+    "reportTargetUser": "User",
+    "reportTargetContent": "Content",
+    "reportTargetMessage": "Message",
     "noReports": "कोई लंबित रिपोर्ट नहीं। मल्टीवर्स शांत है।",
     "noAlerts": "कोई सक्रिय अलर्ट नहीं। सभी सिस्टम स्वस्थ।",
     "noUsers": "तुम्हारी खोज से मेल खाने वाला कोई उपयोगकर्ता नहीं।",
@@ -823,7 +827,14 @@
         "errorPrefix": "स्नैपशॉट ट्रिगर विफल"
       }
     },
-    "tabShareTokens": "शेयर टोकन"
+    "tabShareTokens": "शेयर टोकन",
+    "analyticsDau": "DAU (Daily Active Users)",
+    "analyticsRegistrations7d": "Registrations (7d)",
+    "analyticsEchoCreations7d": "Echo Creations (7d)",
+    "analyticsDiaryViewsToday": "Diary Views (today)",
+    "analyticsContentFlagged7d": "Content Flagged (7d)",
+    "feedbackFilterType": "Filter by type",
+    "feedbackFilterStatus": "Filter by status"
   },
   "nav": {
     "dashboard": "डैशबोर्ड",

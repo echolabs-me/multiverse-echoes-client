@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { Outlet, useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
@@ -223,6 +223,24 @@ export function AppLayout() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [mobileOracleOpen, setMobileOracleOpen] = useState(false);
+  // While AppLayout is mounted, every way the phone Oracle dialog closes
+  // (Escape, its Close button, a widening past the phone breakpoint, a route
+  // change) goes through its native close(), which returns focus to the
+  // button that opened it (ME-ACC-001 §4.2); its close event then clears
+  // this state. A widening hides that button (the phone's bottom bar is
+  // `md:hidden`), so focus goes to the page's main landmark instead. A route outside AppLayout is the exception, signing out
+  // among them (the auth guard below sends the page to /login) and the
+  // back button to a public page: AppLayout unmounts, with the dialog and
+  // this state, and a removed modal dialog leaves nothing inert.
+  const mobileOracleRef = useRef<HTMLDialogElement | null>(null);
+  // The dialog opens once, when it mounts. A stable callback runs only on
+  // mount and unmount: an inline one would run on every render, and a render
+  // between a native close() and its close event would open it again.
+  const mobileOracleMount = useCallback((el: HTMLDialogElement | null) => {
+    mobileOracleRef.current = el;
+    if (el && !el.open) el.showModal();
+  }, []);
+  const widenedFromOracleRef = useRef(false);
   const unreadCount = useNotificationStore((s) => s.unreadCount);
 
   // App shell needs overflow:hidden on body for internal panel scrolling.
@@ -255,10 +273,36 @@ export function AppLayout() {
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)');
-    const handler = (e: MediaQueryListEvent) => setIsMobileViewport(e.matches);
+    const handler = (e: MediaQueryListEvent) => {
+      setIsMobileViewport(e.matches);
+      // The phone Oracle dialog is modal: left open past the breakpoint,
+      // `md:hidden` would hide it while it kept the page behind it inert.
+      if (!e.matches) {
+        if (mobileOracleRef.current?.open) widenedFromOracleRef.current = true;
+        mobileOracleRef.current?.close();
+        setMobileOracleOpen(false);
+      }
+    };
     mq.addEventListener('change', handler);
     return () => mq.removeEventListener('change', handler);
   }, []);
+
+  useEffect(() => {
+    if (isMobileViewport || !widenedFromOracleRef.current) return;
+    widenedFromOracleRef.current = false;
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    document.getElementById('main-content')?.focus();
+  }, [isMobileViewport]);
+
+  // A navigation while the phone Oracle dialog is open (the phone's back
+  // button, or a link inside the dialog) closes it natively: left open, the
+  // modal dialog would cover the new page and keep it inert. It follows the
+  // location's key, not its path, so an Oracle link to the page already
+  // open, or to it with another search or hash, closes the dialog too.
+  useEffect(() => {
+    mobileOracleRef.current?.close();
+  }, [location.key]);
 
   // Track page views on route changes (ME-UXF-001 §16.5)
   useEffect(() => {
@@ -487,7 +531,11 @@ export function AppLayout() {
               </>
             )}
 
-            <main id="main-content" className="flex-1 overflow-y-auto">
+            <main
+              id="main-content"
+              tabIndex={-1}
+              className="flex-1 overflow-y-auto"
+            >
               <Outlet />
             </main>
 
@@ -546,16 +594,13 @@ export function AppLayout() {
         ))}
       </nav>
 
-      {/* Oracle overlay — phone only (tablets use TabletLayout overlay, desktop has pane) */}
+      {/* Oracle overlay — phone only (tablets reach the Oracle through TabletRightSidebar's tab, desktop has pane) */}
       {mobileOracleOpen && (
         <dialog
           className="fixed inset-0 z-50 m-0 flex size-full max-w-none flex-col border-none bg-canvas p-0 shadow-none backdrop:bg-black/50 open:animate-modal-in md:hidden"
-          open
           aria-modal="true"
           aria-label={t('oracle.title')}
-          ref={(el) => {
-            if (el && !el.open) el.showModal();
-          }}
+          ref={mobileOracleMount}
           onClose={() => setMobileOracleOpen(false)}
         >
           <div className="flex items-center justify-between border-be border-border px-4 py-3">
@@ -564,14 +609,14 @@ export function AppLayout() {
               <span className="text-sm font-semibold">{t('oracle.title')}</span>
             </div>
             <button
-              onClick={() => setMobileOracleOpen(false)}
+              onClick={() => mobileOracleRef.current?.close()}
               className="rounded-md p-1.5 text-text-muted hover:text-text-secondary"
               aria-label={t('common.close')}
             >
               <X size={20} />
             </button>
           </div>
-          <div className="flex-1 overflow-hidden">
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
             <OracleSidebar />
           </div>
         </dialog>

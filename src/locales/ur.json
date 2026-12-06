@@ -672,6 +672,10 @@
     "totalShards": "کل ٹکڑے",
     "alerts": "انتباہات",
     "reportQueueCount": "Report Queue ({{number}})",
+    "reportTargetEcho": "Echo",
+    "reportTargetUser": "User",
+    "reportTargetContent": "Content",
+    "reportTargetMessage": "Message",
     "noReports": "کوئی رپورٹ باقی نہیں ہے۔ کائنات پرامن ہے۔",
     "noAlerts": "کوئی فعال الرٹ نہیں ہے۔ تمام سسٹمز درست ہیں۔",
     "noUsers": "آپ کی تلاش سے کوئی صارف مطابقت نہیں رکھتا۔",
@@ -823,7 +827,14 @@
         "errorPrefix": "سنیپ شاٹ شروع کرنا ناکام"
       }
     },
-    "tabShareTokens": "شیئر ٹوکن"
+    "tabShareTokens": "شیئر ٹوکن",
+    "analyticsDau": "DAU (Daily Active Users)",
+    "analyticsRegistrations7d": "Registrations (7d)",
+    "analyticsEchoCreations7d": "Echo Creations (7d)",
+    "analyticsDiaryViewsToday": "Diary Views (today)",
+    "analyticsContentFlagged7d": "Content Flagged (7d)",
+    "feedbackFilterType": "Filter by type",
+    "feedbackFilterStatus": "Filter by status"
   },
   "nav": {
     "dashboard": "ڈیش بورڈ",

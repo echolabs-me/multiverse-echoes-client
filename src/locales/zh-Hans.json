@@ -672,6 +672,10 @@
     "totalShards": "位面总数",
     "alerts": "警报",
     "reportQueueCount": "Report Queue ({{number}})",
+    "reportTargetEcho": "Echo",
+    "reportTargetUser": "User",
+    "reportTargetContent": "Content",
+    "reportTargetMessage": "Message",
     "noReports": "没有待处理的举报。多元宇宙很平静。",
     "noAlerts": "没有活动警报。所有系统运行正常。",
     "noUsers": "没有符合你搜索的用户。",
@@ -823,7 +827,14 @@
         "errorPrefix": "快照生成失败"
       }
     },
-    "tabShareTokens": "分享令牌"
+    "tabShareTokens": "分享令牌",
+    "analyticsDau": "DAU (Daily Active Users)",
+    "analyticsRegistrations7d": "Registrations (7d)",
+    "analyticsEchoCreations7d": "Echo Creations (7d)",
+    "analyticsDiaryViewsToday": "Diary Views (today)",
+    "analyticsContentFlagged7d": "Content Flagged (7d)",
+    "feedbackFilterType": "Filter by type",
+    "feedbackFilterStatus": "Filter by status"
   },
   "nav": {
     "dashboard": "仪表盘",

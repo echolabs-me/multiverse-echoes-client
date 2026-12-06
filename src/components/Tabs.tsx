@@ -96,8 +96,9 @@ export function Tabs({
           aria-controls={`panel-${tab.id}`}, so without a matching panel
           element axe-core's aria-valid-attr-value rule fails on every
           tab whose IDREF dangles (verified Phase 2F-diag-6 §6-F on the
-          Admin Dashboard tabs — that page renders content separately
-          based on activeTab state and never passes `content` here).
+          Admin Dashboard tabs, which then rendered their views outside
+          the panels; they now pass each view as `content`, as every
+          consumer in the tree does).
           The active tab still gets the actual content; inactive tabs
           render an empty hidden panel that satisfies the IDREF without
           affecting layout. Backwards-compat: existing consumers that DO

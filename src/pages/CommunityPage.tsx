@@ -33,6 +33,7 @@ import { formatTime } from '../lib/formatDate.ts';
 import { sameMessageAuthor } from '../lib/messageGrouping.ts';
 import { insertOnce, newestChannelMessages } from '../lib/channelMessages.ts';
 import type { Channel, ChannelMessage, WsEchoEvent } from '../types/api.ts';
+import { scrollToEnd } from '../lib/scrollToEnd.ts';
 
 const MAX_MESSAGE_LENGTH = 2000;
 
@@ -70,7 +71,7 @@ export function CommunityPage() {
   const [editText, setEditText] = useState('');
   const [menuOpenId, setMenuOpenId] = useState<string | null>(null);
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesListRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [expandedImage, setExpandedImage] = useState<string | null>(null);
   const [showPollForm, setShowPollForm] = useState(false);
@@ -231,7 +232,7 @@ export function CommunityPage() {
 
   // Auto-scroll to bottom
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    scrollToEnd(messagesListRef.current, 'smooth');
   }, [messages]);
 
   const handleSend = async () => {
@@ -521,6 +522,7 @@ export function CommunityPage() {
 
               {/* Messages */}
               <div
+                ref={messagesListRef}
                 className="flex-1 overflow-y-auto px-4 py-3"
                 role="log"
                 aria-live="polite"
@@ -752,7 +754,6 @@ export function CommunityPage() {
                         </div>
                       );
                     })}
-                    <div ref={messagesEndRef} />
                   </div>
                 )}
               </div>

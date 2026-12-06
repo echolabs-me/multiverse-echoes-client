@@ -672,6 +672,10 @@
     "totalShards": "Toplam Parça",
     "alerts": "Uyarılar",
     "reportQueueCount": "Report Queue ({{number}})",
+    "reportTargetEcho": "Echo",
+    "reportTargetUser": "User",
+    "reportTargetContent": "Content",
+    "reportTargetMessage": "Message",
     "noReports": "Bekleyen rapor yok. Çoklu evren huzurlu.",
     "noAlerts": "Aktif uyarı yok. Tüm sistemler sağlıklı.",
     "noUsers": "Aramanızla eşleşen kullanıcı bulunamadı.",
@@ -823,7 +827,14 @@
         "errorPrefix": "Anlık görüntü oluşturma başarısız oldu"
       }
     },
-    "tabShareTokens": "Paylaşım Tokenleri"
+    "tabShareTokens": "Paylaşım Tokenleri",
+    "analyticsDau": "DAU (Daily Active Users)",
+    "analyticsRegistrations7d": "Registrations (7d)",
+    "analyticsEchoCreations7d": "Echo Creations (7d)",
+    "analyticsDiaryViewsToday": "Diary Views (today)",
+    "analyticsContentFlagged7d": "Content Flagged (7d)",
+    "feedbackFilterType": "Filter by type",
+    "feedbackFilterStatus": "Filter by status"
   },
   "nav": {
     "dashboard": "Kontrol Paneli",

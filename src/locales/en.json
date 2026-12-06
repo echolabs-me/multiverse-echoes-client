@@ -682,6 +682,10 @@
     "totalShards": "Total Shards",
     "alerts": "Alerts",
     "reportQueueCount": "Report Queue ({{number}})",
+    "reportTargetEcho": "Echo",
+    "reportTargetUser": "User",
+    "reportTargetContent": "Content",
+    "reportTargetMessage": "Message",
     "noReports": "No pending reports. The multiverse is peaceful.",
     "noAlerts": "No active alerts. All systems healthy.",
     "noUsers": "No users match your search.",
@@ -823,7 +827,14 @@
       "error": {
         "loadFailed": "Failed to load billing data."
       }
-    }
+    },
+    "analyticsDau": "DAU (Daily Active Users)",
+    "analyticsRegistrations7d": "Registrations (7d)",
+    "analyticsEchoCreations7d": "Echo Creations (7d)",
+    "analyticsDiaryViewsToday": "Diary Views (today)",
+    "analyticsContentFlagged7d": "Content Flagged (7d)",
+    "feedbackFilterType": "Filter by type",
+    "feedbackFilterStatus": "Filter by status"
   },
   "adminShare": {
     "tokens": {

@@ -9,6 +9,11 @@ import { CommunitySidebar } from '../src/components/CommunitySidebar.tsx';
 import { useToastStore } from '../src/stores/useToastStore.ts';
 import { account, channels } from '../src/lib/api/endpoints.ts';
 import type { Channel, ChannelMessage, WsEchoEvent } from '../src/types/api.ts';
+import {
+  spyOnScrolling,
+  listHolding,
+  expectScrolledToEnd,
+} from './scroll-spies.ts';
 
 // R594: the server answers a channel's messages newest first; both views
 // hold and draw them oldest first, mark the newest as last seen, and show a
@@ -140,7 +145,42 @@ beforeEach(() => {
         next_cursor: null,
       } as unknown as Page),
   );
-  Element.prototype.scrollIntoView = vi.fn();
+});
+
+describe.each(views)(
+  '%s scrolls its list to the end (R766.5(a))',
+  (_, view) => {
+    it('on mount and after a live message, with no scrollIntoView', async () => {
+      const spies = spyOnScrolling();
+      try {
+        await mount(view());
+        const list = listHolding(screen.getByText('third and newest'));
+        const atMount = expectScrolledToEnd(spies, list);
+        const heightAtMount = list.scrollHeight;
+        newestFirst = [message('m4', 'live and newer', 4), ...newestFirst];
+        await act(async () => {
+          ws.handlers.get('/ws/channels/c1/stream')?.({
+            type: 'CommunityMessagePosted',
+            channel_id: 'c1',
+          } as unknown as WsEchoEvent);
+        });
+        expect(screen.getByText('live and newer')).toBeInTheDocument();
+        expect(list.scrollHeight).toBeGreaterThan(heightAtMount);
+        expect(expectScrolledToEnd(spies, list)).toBeGreaterThan(atMount);
+      } finally {
+        spies.restore();
+      }
+    });
+  },
+);
+
+describe.each(views)('%s names its Send button', (_, view) => {
+  it('the icon-only Send button has the accessible name "Send message"', async () => {
+    await mount(view());
+    expect(
+      screen.getByRole('button', { name: t('community.sendMessage') }),
+    ).toBeInTheDocument();
+  });
 });
 
 describe.each(views)('%s shows a channel oldest first (R594)', (_, view) => {

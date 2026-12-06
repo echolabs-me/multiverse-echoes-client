@@ -4,17 +4,20 @@ name: CI
 #
 # Paths here are from this repository's root (the private monorepo's client/).
 #
-# e2e/ (Playwright) is run by no workflow, here or in the private
-# monorepo's CI (.github/workflows/ there runs no `playwright test`). Its specs
-# are for contributors to run locally with `npx playwright test`, which starts
-# `npm run dev` (playwright.config.ts):
+# e2e/ (Playwright) is run by no workflow here. In the private monorepo, CI
+# (Client)'s job "Client e2e" runs the mocked specs on a push and on a pull
+# request's long-checks label. Contributors run them locally with
+# `npx playwright test`, which starts `npm run dev` (playwright.config.ts):
 # - Every spec in e2e/ and e2e/accessibility/ runs on its own
-#   with no VITE_ variable set: each mocks the engine API with setupMockApi
-#   (e2e/helpers.ts), which also aborts every other HTTP request to
-#   another origin and closes every WebSocket to another host. With
-#   .env.example's VITE_TURNSTILE_SITE_KEY set, the registration page waits
-#   for a token from Cloudflare's Turnstile script, which that abort stops, so
-#   a spec that submits that form cannot pass.
+#   with no VITE_ variable set, and Chromium resolves no host but localhost
+#   (the resolver rule in playwright.config.ts's launchOptions). Each spec
+#   but e2e/no-outside-host.spec.ts, which proves that rule and needs no
+#   engine API, mocks the engine API with setupMockApi (e2e/helpers.ts),
+#   which also aborts every other HTTP request to another origin and closes
+#   every WebSocket to another host. With
+#   .env.example's VITE_TURNSTILE_SITE_KEY set, the registration and login
+#   pages wait for a token from Cloudflare's Turnstile script, which that
+#   abort stops, so a spec that submits either form cannot pass.
 # - e2e/live/ needs a running engine: it is excluded from the default
 #   config and runs through playwright.live.config.ts against a real deployment.
 # See https://developers.echolabsme.com/getting-started for engine access via

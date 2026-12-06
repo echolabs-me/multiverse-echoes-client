@@ -29,6 +29,15 @@ export function LoginPage() {
       setError(t('common.fieldRequired'));
       return;
     }
+    // Require a Turnstile token when the widget is configured, as
+    // RegisterPage and ContactPage do: the server refuses a login without
+    // one only after its rate limiter has counted the attempt, so a
+    // tokenless submit (before the widget's first answer, or after a spent
+    // or expired token is forgotten) is held here instead.
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      setError(t('auth.captchaRequired'));
+      return;
+    }
     setError('');
     setIsSubmitting(true);
 
@@ -41,7 +50,10 @@ export function LoginPage() {
       setError(translateCaughtError(err, t('auth.loginFailed')));
     } finally {
       setIsSubmitting(false);
+      // A submit spends its token: forget it until the widget gives a
+      // new one (ContactPage does the same).
       turnstileRef.current?.reset();
+      setTurnstileToken('');
     }
   }
 
@@ -95,6 +107,8 @@ export function LoginPage() {
               ref={turnstileRef}
               siteKey={TURNSTILE_SITE_KEY}
               onSuccess={setTurnstileToken}
+              onExpire={() => setTurnstileToken('')}
+              onError={() => setTurnstileToken('')}
               options={{ size: 'flexible', theme: 'dark' }}
             />
           )}
@@ -115,7 +129,10 @@ export function LoginPage() {
 
         <p className="mbs-6 text-center text-sm text-text-secondary">
           {t('auth.noAccount')}{' '}
-          <Link to="/register" className="text-accent hover:text-accent-hover">
+          <Link
+            to="/register"
+            className="text-accent underline hover:text-accent-hover"
+          >
             {t('auth.createOne')}
           </Link>
         </p>

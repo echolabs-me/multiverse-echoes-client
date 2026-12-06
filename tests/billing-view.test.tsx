@@ -34,6 +34,8 @@ vi.mock('../src/stores/index.ts', () => ({
 
 const mockListRevenueSnapshots = vi.fn();
 const mockListDunningStates = vi.fn();
+const mockTriggerRevenueSnapshot = vi.fn();
+const mockOverrideDunningState = vi.fn();
 const mockSystemHealth = vi.fn();
 
 vi.mock('../src/lib/api/endpoints.ts', () => ({
@@ -49,6 +51,9 @@ vi.mock('../src/lib/api/endpoints.ts', () => ({
   adminBilling: {
     listRevenueSnapshots: (...a: unknown[]) => mockListRevenueSnapshots(...a),
     listDunningStates: (...a: unknown[]) => mockListDunningStates(...a),
+    triggerRevenueSnapshot: (...a: unknown[]) =>
+      mockTriggerRevenueSnapshot(...a),
+    overrideDunningState: (...a: unknown[]) => mockOverrideDunningState(...a),
   },
 }));
 
@@ -413,6 +418,62 @@ describe('BillingView', () => {
     expect(screen.getByText('Creator: 40')).toBeInTheDocument();
     // Both snapshots have five.
     expect(screen.getAllByText('God Mode: 5')).toHaveLength(2);
+  });
+
+  it("a newer reload that succeeds replaces an older reload's error with the view", async () => {
+    // A snapshot trigger still waiting on its POST while an override's
+    // reload fails: the trigger's own reload, once it answers, is the
+    // newest, and its data replaces the error.
+    let answerTrigger!: (v: { outcome: string; period_start: string }) => void;
+    mockTriggerRevenueSnapshot.mockReturnValueOnce(
+      new Promise((resolve) => {
+        answerTrigger = resolve;
+      }),
+    );
+    mockOverrideDunningState.mockResolvedValueOnce({});
+    const { container } = renderPage();
+    await selectBillingTab();
+    const trigger = await screen.findByTestId(
+      'admin-billing-trigger-snapshot-button',
+    );
+    await act(async () => {
+      fireEvent.click(trigger);
+    });
+    const override = container.querySelector<HTMLElement>(
+      '[data-override-key="bbb-lapsed-user-ABC-xaman"]',
+    );
+    expect(override).not.toBeNull();
+    await act(async () => {
+      fireEvent.click(override!);
+    });
+    fireEvent.change(screen.getByTestId('override-reason-textarea'), {
+      target: { value: 'manual check' },
+    });
+    mockListRevenueSnapshots.mockRejectedValueOnce(new Error('boom'));
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('override-submit-button'));
+    });
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent(
+        'Failed to load billing data.',
+      );
+    });
+    // The failed reload's error took focus.
+    expect(document.activeElement).toBe(screen.getByRole('alert'));
+    await act(async () => {
+      answerTrigger({
+        outcome: 'inserted',
+        period_start: '2026-04-09T00:00:00Z',
+      });
+    });
+    await waitFor(() => {
+      expect(screen.getByTestId('admin-billing-view-root')).toBeInTheDocument();
+    });
+    expect(screen.queryByText('Failed to load billing data.')).toBeNull();
+    // The error held focus, so the view's heading takes it, not the body.
+    expect(document.activeElement).toBe(
+      screen.getByRole('heading', { name: 'Billing Health' }),
+    );
   });
 
   it('renders the load-failed error when the snapshots endpoint rejects', async () => {

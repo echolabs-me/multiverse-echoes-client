@@ -672,6 +672,10 @@
     "totalShards": "合計シャード数",
     "alerts": "アラート",
     "reportQueueCount": "Report Queue ({{number}})",
+    "reportTargetEcho": "Echo",
+    "reportTargetUser": "User",
+    "reportTargetContent": "Content",
+    "reportTargetMessage": "Message",
     "noReports": "保留中の報告はありません。マルチバースは平和です。",
     "noAlerts": "有効なアラートはありません。すべてのシステムは正常です。",
     "noUsers": "検索条件に一致するユーザーは見つかりませんでした。",
@@ -823,7 +827,14 @@
         "errorPrefix": "スナップショット生成失敗"
       }
     },
-    "tabShareTokens": "共有トークン"
+    "tabShareTokens": "共有トークン",
+    "analyticsDau": "DAU (Daily Active Users)",
+    "analyticsRegistrations7d": "Registrations (7d)",
+    "analyticsEchoCreations7d": "Echo Creations (7d)",
+    "analyticsDiaryViewsToday": "Diary Views (today)",
+    "analyticsContentFlagged7d": "Content Flagged (7d)",
+    "feedbackFilterType": "Filter by type",
+    "feedbackFilterStatus": "Filter by status"
   },
   "nav": {
     "dashboard": "ダッシュボード",

@@ -672,6 +672,10 @@
     "totalShards": "총 파편 수",
     "alerts": "알림",
     "reportQueueCount": "Report Queue ({{number}})",
+    "reportTargetEcho": "Echo",
+    "reportTargetUser": "User",
+    "reportTargetContent": "Content",
+    "reportTargetMessage": "Message",
     "noReports": "보류 중인 보고서 없음. 멀티버스는 평화롭다.",
     "noAlerts": "활성 알림 없음. 모든 시스템 정상.",
     "noUsers": "검색 결과와 일치하는 사용자가 없습니다.",
@@ -823,7 +827,14 @@
         "errorPrefix": "스냅샷 생성 실패"
       }
     },
-    "tabShareTokens": "공유 토큰"
+    "tabShareTokens": "공유 토큰",
+    "analyticsDau": "DAU (Daily Active Users)",
+    "analyticsRegistrations7d": "Registrations (7d)",
+    "analyticsEchoCreations7d": "Echo Creations (7d)",
+    "analyticsDiaryViewsToday": "Diary Views (today)",
+    "analyticsContentFlagged7d": "Content Flagged (7d)",
+    "feedbackFilterType": "Filter by type",
+    "feedbackFilterStatus": "Filter by status"
   },
   "nav": {
     "dashboard": "대시보드",

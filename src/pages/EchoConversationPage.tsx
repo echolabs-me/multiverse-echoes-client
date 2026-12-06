@@ -10,6 +10,7 @@ import { trackEvent } from '../lib/analytics.ts';
 import { formatTime } from '../lib/formatDate.ts';
 import { getMoodLabel } from '../lib/moodLabel.ts';
 import type { ConversationMessage, ConversationQueued } from '../types/api.ts';
+import { scrollToEnd } from '../lib/scrollToEnd.ts';
 
 interface TierLimits {
   available: boolean;
@@ -43,7 +44,7 @@ export function EchoConversationPage() {
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesListRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const tier = user?.subscription_tier ?? 'Free';
@@ -90,7 +91,7 @@ export function EchoConversationPage() {
 
   // Scroll to bottom on new messages
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    scrollToEnd(messagesListRef.current, 'smooth');
   }, [messages]);
 
   // Focus input after loading
@@ -108,7 +109,7 @@ export function EchoConversationPage() {
     if (
       messages.filter((m) => m.role === 'user').length >= limits.maxMessages
     ) {
-      setError('conversation.messageLimitReached');
+      setError(t('conversation.messageLimitReached'));
       return;
     }
 
@@ -284,6 +285,7 @@ export function EchoConversationPage() {
 
       {/* Messages area */}
       <div
+        ref={messagesListRef}
         className="flex-1 space-y-4 overflow-y-auto px-4 py-6"
         aria-live="polite"
         aria-label={t('conversation.messages')}
@@ -342,8 +344,6 @@ export function EchoConversationPage() {
         )}
 
         {error && <p className="text-center text-sm text-danger">{error}</p>}
-
-        <div ref={messagesEndRef} />
       </div>
 
       {/* Input */}

@@ -111,7 +111,10 @@ export function RegisterPage() {
       }
     } finally {
       setIsSubmitting(false);
+      // A submit spends its token: forget it until the widget gives a
+      // new one (ContactPage does the same).
       turnstileRef.current?.reset();
+      setTurnstileToken('');
     }
   }
 
@@ -281,6 +284,8 @@ export function RegisterPage() {
               ref={turnstileRef}
               siteKey={TURNSTILE_SITE_KEY}
               onSuccess={setTurnstileToken}
+              onExpire={() => setTurnstileToken('')}
+              onError={() => setTurnstileToken('')}
               options={{ size: 'flexible', theme: 'dark' }}
             />
           )}
@@ -292,7 +297,10 @@ export function RegisterPage() {
 
         <p className="mbs-6 text-center text-sm text-text-secondary">
           {t('auth.alreadyHaveAccount')}{' '}
-          <Link to="/login" className="text-accent hover:text-accent-hover">
+          <Link
+            to="/login"
+            className="text-accent underline hover:text-accent-hover"
+          >
             {t('auth.logIn')}
           </Link>
         </p>

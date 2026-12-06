@@ -672,6 +672,10 @@
     "totalShards": "Total Pecahan",
     "alerts": "Peringatan",
     "reportQueueCount": "Report Queue ({{number}})",
+    "reportTargetEcho": "Echo",
+    "reportTargetUser": "User",
+    "reportTargetContent": "Content",
+    "reportTargetMessage": "Message",
     "noReports": "Tidak ada laporan tertunda. Multisemesta sedang damai.",
     "noAlerts": "Tidak ada peringatan aktif. Semua sistem sehat.",
     "noUsers": "Tidak ada pengguna yang cocok dengan pencarian Anda.",
@@ -823,7 +827,14 @@
         "errorPrefix": "Pembuatan snapshot gagal"
       }
     },
-    "tabShareTokens": "Token Berbagi"
+    "tabShareTokens": "Token Berbagi",
+    "analyticsDau": "DAU (Daily Active Users)",
+    "analyticsRegistrations7d": "Registrations (7d)",
+    "analyticsEchoCreations7d": "Echo Creations (7d)",
+    "analyticsDiaryViewsToday": "Diary Views (today)",
+    "analyticsContentFlagged7d": "Content Flagged (7d)",
+    "feedbackFilterType": "Filter by type",
+    "feedbackFilterStatus": "Filter by status"
   },
   "nav": {
     "dashboard": "Dasbor",

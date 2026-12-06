@@ -9,7 +9,8 @@ import { initReactI18next } from 'react-i18next';
  * Closes the coverage gap noted in community-pulse.test.tsx:17-19 and
  * opened by commit 2cdf3d6, which deleted dashboard-feed.test.tsx. The
  * `t('communityFeed.title')` heading is rendered at three sites in
- * AppLayout.tsx (lines 294, 309, 492); none were covered after the
+ * AppLayout.tsx (the tablet left pane, the ≥1920px aside and
+ * DesktopPulseSection); none were covered after the
  * dashboard-feed deletion. This file asserts that contract directly.
  *
  * Scope is intentionally narrow: the heading text is the contract, not
@@ -19,7 +20,7 @@ import { initReactI18next } from 'react-i18next';
  */
 
 // ─── Store mocks ────────────────────────────────────────────────────────
-// AppLayout.tsx:148 reads isAuthenticated via selector. If this is false,
+// AppLayout reads isAuthenticated via selector. If this is false,
 // the layout renders `<Navigate to="/login" />` and no heading ever
 // mounts, so the auth guard MUST be satisfied for these assertions.
 const mockLogout = vi.hoisted(() => vi.fn());
@@ -36,8 +37,8 @@ vi.mock('../src/stores/useAuthStore.ts', () => ({
   ),
 }));
 
-// AppLayout.tsx:151 (selector for unreadCount badge) +
-// AppLayout.tsx:196/199 (getState().fetchNotifications in mount effect +
+// AppLayout's selector for the unreadCount badge +
+// its getState().fetchNotifications (in the mount effect and the
 // 60s polling). Both entry points need to be mocked.
 vi.mock('../src/stores/useNotificationStore.ts', () => ({
   useNotificationStore: Object.assign(
@@ -51,7 +52,7 @@ vi.mock('../src/stores/useNotificationStore.ts', () => ({
   ),
 }));
 
-// MoodAtmosphereWrapper (AppLayout.tsx:116) reads palette via selector.
+// MoodAtmosphereWrapper (in AppLayout.tsx) reads palette via selector.
 // null palette skips the gradient + particle layer — exactly what the
 // heading-contract test wants.
 vi.mock('../src/stores/useMoodPaletteStore.ts', () => ({
@@ -143,7 +144,7 @@ describe('AppLayout communityFeed.title heading', () => {
   const originalMatchMedia = window.matchMedia;
 
   beforeEach(() => {
-    // jsdom does not implement matchMedia. AppLayout.tsx:169-173 reads it
+    // jsdom does not implement matchMedia. AppLayout's viewport state reads it
     // synchronously during useState init, so it must exist before render.
     // Default returns `matches:false` (non-mobile viewport) — individual
     // tests do not need to override this.
@@ -164,9 +165,9 @@ describe('AppLayout communityFeed.title heading', () => {
     window.matchMedia = originalMatchMedia;
   });
 
-  it('renders the heading in the tablet left pane (AppLayout.tsx:294)', async () => {
+  it('renders the heading in the tablet left pane', async () => {
     // Tablet branch guard: !isMobileViewport && isTablet && showEchoPanes.
-    // /dashboard satisfies showEchoPanes (AppLayout.tsx:205).
+    // /dashboard satisfies showEchoPanes (AppLayout.tsx).
     mockIsTablet = true;
     await act(async () => {
       renderAt('/dashboard');
@@ -177,9 +178,9 @@ describe('AppLayout communityFeed.title heading', () => {
     expect(headings).toHaveLength(1);
   });
 
-  it('renders the heading twice on desktop: the ≥1920px aside (AppLayout.tsx:309) and DesktopPulseSection (AppLayout.tsx:492)', async () => {
+  it('renders the heading twice on desktop: the ≥1920px aside and DesktopPulseSection', async () => {
     // Desktop branch guard: !isMobileViewport && !isTablet && showEchoPanes.
-    // Both heading sites (line 309 aside, line 492 DesktopPulseSection)
+    // Both heading sites (the aside and DesktopPulseSection)
     // render into the DOM in this branch. CSS (`hidden min-[1920px]:flex`
     // on the aside, `min-[1920px]:hidden` on the section) picks which is
     // visible — but both are present in the tree, which is what the
@@ -295,5 +296,63 @@ describe('AppLayout logout (R265)', () => {
     });
     expect(mockLogout).not.toHaveBeenCalled();
     expect(screen.queryByTestId('login-page')).toBeNull();
+  });
+});
+
+describe('AppLayout phone Oracle dialog', () => {
+  beforeEach(() => {
+    // A phone viewport, so the bottom bar's Oracle button opens the dialog.
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: query === '(max-width: 767px)',
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      onchange: null,
+      dispatchEvent: vi.fn(),
+    }));
+    mockIsTablet = false;
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  // A native close() clears `open` at once, and the close event that clears
+  // AppLayout's state comes after it. A render in that window must not open
+  // the dialog again, or the event unmounts it while open and focus is left
+  // on the page's body instead of the button that opened it.
+  it('a render between a native close and its close event does not open the dialog again', async () => {
+    const showModal = vi.spyOn(HTMLDialogElement.prototype, 'showModal');
+    let view: ReturnType<typeof renderAt> | undefined;
+    await act(async () => {
+      view = renderAt('/dashboard');
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'oracle' }));
+    const dialog = document.querySelector('dialog');
+    expect(dialog).not.toBeNull();
+    expect(showModal).toHaveBeenCalledTimes(1);
+    // The window between close() and its event: `open` is gone, the dialog
+    // is still mounted.
+    dialog!.removeAttribute('open');
+    await act(async () => {
+      view!.rerender(
+        <I18nextProvider i18n={testI18n}>
+          <MemoryRouter initialEntries={['/dashboard']}>
+            <Routes>
+              <Route element={<AppLayout />}>
+                <Route
+                  path="/dashboard"
+                  element={<div data-testid="dashboard-outlet" />}
+                />
+              </Route>
+            </Routes>
+          </MemoryRouter>
+        </I18nextProvider>,
+      );
+    });
+    expect(showModal).toHaveBeenCalledTimes(1);
+    expect(dialog!.open).toBe(false);
   });
 });

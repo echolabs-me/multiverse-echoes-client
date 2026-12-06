@@ -672,6 +672,10 @@
     "totalShards": "Kabuuan ng mga Shard",
     "alerts": "Mga Alerto",
     "reportQueueCount": "Report Queue ({{number}})",
+    "reportTargetEcho": "Echo",
+    "reportTargetUser": "User",
+    "reportTargetContent": "Content",
+    "reportTargetMessage": "Message",
     "noReports": "Walang nakabinbing ulat. Mapayapa ang multiverse.",
     "noAlerts": "Walang aktibong alerto. Maayos ang lahat ng sistema.",
     "noUsers": "Walang mga user na tumugma sa iyong paghahanap.",
@@ -823,7 +827,14 @@
         "errorPrefix": "Nabigong mag-trigger ng snapshot"
       }
     },
-    "tabShareTokens": "Share Tokens"
+    "tabShareTokens": "Share Tokens",
+    "analyticsDau": "DAU (Daily Active Users)",
+    "analyticsRegistrations7d": "Registrations (7d)",
+    "analyticsEchoCreations7d": "Echo Creations (7d)",
+    "analyticsDiaryViewsToday": "Diary Views (today)",
+    "analyticsContentFlagged7d": "Content Flagged (7d)",
+    "feedbackFilterType": "Filter by type",
+    "feedbackFilterStatus": "Filter by status"
   },
   "nav": {
     "dashboard": "Dashboard",
