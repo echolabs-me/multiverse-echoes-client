@@ -42,6 +42,14 @@ const cyberpunkTheme: ThemeOverride = {
     'accent-hover': '#ff44ff',
     'accent-subtle': '#1a0033',
     'border': '#3300aa',
+    // A Badge's text sits on a tint of its own colour, so every theme that
+    // moves a base colour or a surface sets the matching -on-tint token
+    // (see "Badge text and the on-tint tokens" below).
+    'accent-on-tint': '#ff7bff',
+    'success-on-tint': '#7de0a0',
+    'warning-on-tint': '#ffd166',
+    'danger-on-tint': '#ff8fa3',
+    'info-on-tint': '#7fd4ff',
   },
 };
 
@@ -62,16 +70,25 @@ All tokens from `src/styles/tokens.css` can be overridden:
 | `border` | Borders and dividers | `#2e4052` |
 | `text-primary` | Primary text | `#e8e0d8` |
 | `text-secondary` | Secondary text | `#9ba8b4` |
-| `text-muted` | Muted/hint text | `#5e6f7e` |
+| `text-muted` | Muted/hint text | `#8898a8` |
 | `accent` | Primary accent colour | `#d4915c` |
 | `accent-hover` | Accent hover state | `#e0a574` |
 | `accent-subtle` | Accent background tint | `#2a1f17` |
 | `success` | Success indicators | `#6baf7a` |
 | `warning` | Warning indicators | `#d4a84c` |
-| `danger` | Error/danger indicators | `#c45b5b` |
+| `danger` | Error/danger indicators | `#e06b6b` |
 | `info` | Info indicators | `#5b9ec4` |
+| `accent-on-tint` | Accent Badge text on its tint | `var(--accent)` |
+| `success-on-tint` | Success Badge text on its tint | `#82bc8f` |
+| `warning-on-tint` | Warning Badge text on its tint | `#d5aa50` |
+| `danger-on-tint` | Danger Badge text on its tint | `#e89191` |
+| `info-on-tint` | Info Badge text on its tint | `#81b4d1` |
 
 Shard-specific accents (`accent-cyber-tokyo`, `accent-nomad-australia`, `accent-renaissance-florence`) can also be overridden.
+
+#### Badge text and the on-tint tokens
+
+A Badge's text uses its `<colour>-on-tint` token, not the base colour, over its own background (the base colour at 15% over the surface under it, or `accent-subtle` for the accent Badge). So a theme that changes any of `accent`, `success`, `warning`, `danger`, `info`, `accent-subtle`, `canvas`, `surface` or `surface-raised` sets the matching `-on-tint` tokens too, keeping each at least 4.5:1 on its Badge's background over `canvas`, `surface` and `surface-raised`. The `default` Badge is the one with no `-on-tint` token: its text is `text-secondary` on `surface-raised`, so a theme that changes `text-secondary` or `surface-raised` keeps that pair at 4.5:1 by choosing those two values. `client/tests/badge-contrast.test.ts` measures every pair for the built-in themes only, from `tokens.css`; it does not read an overriding theme, whose author measures its own values the same way.
 
 ### Theme Lifecycle
 

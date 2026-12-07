@@ -8,23 +8,35 @@
   --border: #2e4052;
   --text-primary: #e8e0d8;
   --text-secondary: #9ba8b4;
-  /* WCAG AA fix (Lane E Commit 7-2): #5e6f7e on --surface (#1a2633)
-     measured 2.95:1 by axe-core; raised to #8898a8 which measures
-     ~5.2:1, giving headroom over the 4.5:1 floor. text-text-muted
-     is used in 39 client files; the token-level fix sweeps all of
-     them in one edit. */
+  /* WCAG AA fix (Lane E Commit 7-2): #5e6f7e on --surface (#1a2633) */
+  /* measured 2.95:1 by axe-core; raised to #8898a8 which measures */
+  /* ~5.2:1, giving headroom over the 4.5:1 floor. text-text-muted */
+  /* is used in 39 client files; the token-level fix sweeps all of */
+  /* them in one edit. */
   --text-muted: #8898a8;
   --accent: #d4915c;
   --accent-hover: #e0a574;
   --accent-subtle: #2a1f17;
   --success: #6baf7a;
   --warning: #d4a84c;
-  /* WCAG AA fix (Lane MOCK_SHARD-cleanup): #c45b5b on --canvas (#0f1923)
-     measured 4.21:1 by axe-core (axe-audit "Echo Conversation" verbatim
-     output, Phase 2F-diag-6 §6-F); raised to #e06b6b which gives
-     comfortable headroom over the 4.5:1 floor for normal-weight text. */
+  /* WCAG AA fix (Lane MOCK_SHARD-cleanup): #c45b5b on --canvas (#0f1923) */
+  /* measured 4.21:1 by axe-core (axe-audit "Echo Conversation" verbatim */
+  /* output, Phase 2F-diag-6 §6-F); raised to #e06b6b which gives */
+  /* comfortable headroom over the 4.5:1 floor for normal-weight text. */
   --danger: #e06b6b;
   --info: #5b9ec4;
+  /* Badge text on its own tint (R783): each variant's text colour over its */
+  /* background (the base colour at 15% over the canvas, a card or a raised */
+  /* surface; --accent-subtle for accent) measures at least 4.5:1 (WCAG 2.1 */
+  /* AA) over all three surfaces. Each keeps its base colour's HSL hue and */
+  /* saturation, its lightness moved in 1% steps to the step nearest the */
+  /* base that passes. The tints and every other use of a base colour are */
+  /* unchanged. client/tests/badge-contrast.test.ts measures them. */
+  --success-on-tint: #82bc8f;
+  --warning-on-tint: #d5aa50;
+  --danger-on-tint: #e89191;
+  --info-on-tint: #81b4d1;
+  --accent-on-tint: var(--accent);
 
   /* Typography scale — CDS-001 §4.2 */
   --text-xs: 0.75rem;
@@ -48,11 +60,11 @@
   --space-12: 48px;
   --space-16: 64px;
 
-  /* Accessibility — ME-ACC-001 §4.3 v1.1 (touch target minimum). Apply
-     `min-block-size: var(--ui-touch-target-min); min-inline-size: var(--ui-touch-target-min);`
-     (or Tailwind logical-property equivalents) on any interactive
-     element whose visible hit area would otherwise fall below this
-     threshold. Reviewer checklist enforces on PRs adding interactive UI. */
+  /* Accessibility — ME-ACC-001 §4.3 v1.1 (touch target minimum). Apply */
+  /* `min-block-size: var(--ui-touch-target-min); min-inline-size: var(--ui-touch-target-min);` */
+  /* (or Tailwind logical-property equivalents) on any interactive */
+  /* element whose visible hit area would otherwise fall below this */
+  /* threshold. Reviewer checklist enforces on PRs adding interactive UI. */
   --ui-touch-target-min: 44px;
 
   /* Border radius — CDS-001 §6 */
@@ -90,9 +102,9 @@
   --border: #d8cfc4;
   --text-primary: #1a1814;
   --text-secondary: #6b6158;
-  /* WCAG AA fix (Lane E Commit 7-2): #a09586 on light --surface
-     (#ffffff) measured ~2.94:1; lowered to #7a6f63 which measures
-     ~4.9:1 with headroom. */
+  /* WCAG AA fix (Lane E Commit 7-2): #a09586 on light */
+  /* --surface (#ffffff) measured ~2.94:1; lowered to #7a6f63 which */
+  /* measures ~4.9:1 with headroom. */
   --text-muted: #7a6f63;
   --accent: #b87333;
   --accent-hover: #a06328;
@@ -101,6 +113,12 @@
   --warning: #b8922a;
   --danger: #a84444;
   --info: #4a87a8;
+  /* Badge text on its own tint (R783); see the dark theme's note. */
+  --success-on-tint: #376a43;
+  --warning-on-tint: #765d1b;
+  --danger-on-tint: #993e3e;
+  --info-on-tint: #37657e;
+  --accent-on-tint: #945d29;
 
   --shadow-sm: 0 1px 4px rgba(26, 24, 20, 0.08);
   --shadow-md: 0 2px 8px rgba(26, 24, 20, 0.12);

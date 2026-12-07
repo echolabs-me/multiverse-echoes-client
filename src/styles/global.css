@@ -562,6 +562,11 @@ pre {
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-info: var(--info);
+  --color-success-on-tint: var(--success-on-tint);
+  --color-warning-on-tint: var(--warning-on-tint);
+  --color-danger-on-tint: var(--danger-on-tint);
+  --color-info-on-tint: var(--info-on-tint);
+  --color-accent-on-tint: var(--accent-on-tint);
 
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;

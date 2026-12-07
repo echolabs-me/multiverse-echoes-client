@@ -254,7 +254,7 @@ test("the Analytics and Feedback tabs' labels come from the locale files", async
   }
 });
 
-test('the Feedback tab has no serious or critical axe violations but colour contrast', async ({
+test('the Feedback tab has no serious or critical axe violations, colour contrast included', async ({
   page,
 }) => {
   await setupMockApi(page);
@@ -262,14 +262,12 @@ test('the Feedback tab has no serious or critical axe violations but colour cont
   const feedback = await openAdminTab(page, 'Feedback');
   await expect(feedback.getByText('The diary did not load.')).toBeVisible();
   await settleAnimations(page);
-  // Colour contrast is left out: the danger Badge's text measures 3.92:1 on
-  // a card ("Bug" here), a design-token defect recorded in debt.md ("the
-  // danger Badge's text is below AA contrast on a card"), not one this tab
-  // makes.
+  // Colour contrast is checked too: every Badge variant's text measures at
+  // least 4.5:1 on its own background over a card (R783), the danger "Bug"
+  // badge here among them.
   const results = await new AxeBuilder({ page })
     .include('[role="tabpanel"]')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .disableRules(['color-contrast'])
     .analyze();
   const blocking = results.violations
     .filter((v) => v.impact === 'serious' || v.impact === 'critical')

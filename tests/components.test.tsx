@@ -109,7 +109,7 @@ describe('Badge', () => {
 
   it('applies variant classes', () => {
     const { container } = render(<Badge variant="success">Done</Badge>);
-    expect(container.firstChild).toHaveClass('text-success');
+    expect(container.firstChild).toHaveClass('text-success-on-tint');
   });
 });
 
