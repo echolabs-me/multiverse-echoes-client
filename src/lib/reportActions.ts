@@ -7,14 +7,21 @@ import type { AdminReport, ReportAction } from '../types/api.ts';
  *  left a share link live (503 `SHARE_LINKS_NOT_WITHDRAWN`) can be retried
  *  (R724.3); Restore only to an Echo in `Quarantined`; Warn and Suspend to an
  *  Echo's owner, a user or a message's author; and Dismiss to every report.
- *  A Content report reaches only Dismiss. */
+ *  A Content report reaches only Dismiss, and so does an Echo report whose
+ *  Echo is gone (`target_echo_status` null: no row, or `Deleted`), since the
+ *  server refuses Warn and Suspend on it with 409 `REPORT_TARGET_UNAVAILABLE`
+ *  (R738, R784). */
 export function reportActionsFor(report: AdminReport): ReportAction[] {
   switch (report.target_type) {
     case 'Echo': {
       const status = report.target_echo_status;
-      const actions: ReportAction[] = [];
-      if (status !== null) actions.push('Quarantine');
-      actions.push('Warn', 'Suspend', 'Dismiss');
+      if (status === null) return ['Dismiss'];
+      const actions: ReportAction[] = [
+        'Quarantine',
+        'Warn',
+        'Suspend',
+        'Dismiss',
+      ];
       if (status === 'Quarantined') actions.push('Restore');
       return actions;
     }

@@ -273,12 +273,27 @@ function ReportsView() {
   const actionRef = useRef<HTMLSelectElement>(null);
   const resolvingRef = useRef<string | null>(null);
   // Set when a resolve removes the report whose Resolve button held focus
-  // while another report's form was open (R740, read 1).
+  // while another report's form was open (R740, read 1), or when a re-read
+  // drops a card whose Resolve button holds focus, form open or not (R784).
   const refocusRef = useRef(false);
+  // Loads are numbered, and only the newest one's answer sets the queue: an
+  // older load landing after a newer one cannot put back reports, or Echo
+  // states, the newer one changed (R784).
+  const loadSeqRef = useRef(0);
+  // The open form's report and chosen action, as last drawn, for a re-read
+  // that lands while the form is open (R784).
+  const formRef = useRef<{ id: string | null; action: ReportAction }>({
+    id: null,
+    action: 'Dismiss',
+  });
+  useEffect(() => {
+    formRef.current = { id: resolveId, action: resolveAction };
+  }, [resolveId, resolveAction]);
 
   // The Resolve button gives way to its form, so focus moves into the form.
-  // When the form closes, its Cancel or Confirm button leaves the page:
-  // focus goes back to the report's Resolve button, or, when a resolve
+  // When the form closes (its Cancel or Confirm button, or a re-read that no
+  // longer lists its report, R784), the form leaves the page: focus goes
+  // back to the report's Resolve button, or, when a resolve or a re-read
   // removed the report, to the queue's heading, not to the page's body
   // (ME-ACC-001 §4.2).
   useEffect(() => {
@@ -299,9 +314,9 @@ function ReportsView() {
   }, [resolveId]);
 
   // A resolve that ends while another report's form is open removes its
-  // report's card, and with it that card's Resolve button. When that button
-  // held focus, focus goes to the queue's heading, not to the page's body
-  // (ME-ACC-001 §4.2).
+  // report's card, and with it that card's Resolve button, and a re-read can
+  // remove any card (R784). When that button held focus, focus goes to the
+  // queue's heading, not to the page's body (ME-ACC-001 §4.2).
   useEffect(() => {
     if (!refocusRef.current) return;
     refocusRef.current = false;
@@ -325,27 +340,68 @@ function ReportsView() {
     }
   };
 
-  useEffect(() => {
-    const load = async () => {
+  // Reads the queue: on mount, and again after every resolve that succeeds,
+  // so every other report about the same Echo offers what the Echo's new
+  // state allows (R784). A re-read shows no spinner.
+  const load = useCallback(
+    async (reread: boolean) => {
+      loadSeqRef.current += 1;
+      const seq = loadSeqRef.current;
       try {
         // The queue lists only open reports, so a resolved one stays out of
         // it after a reload (R713.6).
         const r = (await admin.reports()).filter(isOpenReport);
+        if (seq !== loadSeqRef.current) return;
         // The most urgent first (the priority is a number, 0 is P0), then
         // the newest.
         r.sort((a, b) => {
           if (a.priority !== b.priority) return a.priority - b.priority;
           return b.created_at.localeCompare(a.created_at);
         });
+        // A card the re-read drops takes its Resolve button with it: when
+        // that button holds focus, focus goes to the queue's heading.
+        const active = document.activeElement;
+        if (
+          active instanceof HTMLElement &&
+          active.dataset.resolveReport !== undefined &&
+          !r.some((x) => x.report_id === active.dataset.resolveReport)
+        ) {
+          refocusRef.current = true;
+        }
         setReports(r);
-      } catch {
-        // Will show empty state
+        const form = formRef.current;
+        if (form.id === null) return;
+        const listed = r.find((x) => x.report_id === form.id);
+        if (listed === undefined) {
+          // The open form's report has left the queue: its form closes as a
+          // resolve of it closes it, and the close effect moves focus.
+          setResolveId(null);
+          setResolveNotes('');
+        } else if (!reportActionsFor(listed).includes(form.action)) {
+          // Every report offers Dismiss.
+          setResolveAction('Dismiss');
+        }
+      } catch (err) {
+        if (seq !== loadSeqRef.current) return;
+        // The mount's failure shows the empty queue; a re-read's leaves the
+        // queue as the resolve left it, with the error's toast.
+        if (reread) {
+          addToast(translateCaughtError(err), 'danger', {
+            platformLink: isPlatformError(err),
+          });
+        }
       } finally {
-        setIsLoading(false);
+        if (seq === loadSeqRef.current) setIsLoading(false);
       }
-    };
-    void load();
-  }, []);
+    },
+    [addToast],
+  );
+
+  useEffect(() => {
+    void (async () => {
+      await load(false);
+    })();
+  }, [load]);
 
   const handleResolve = async () => {
     if (!resolveId || !resolveNotes.trim()) return;
@@ -371,6 +427,9 @@ function ReportsView() {
           setResolveId(null);
           setResolveNotes('');
         }
+        // The resolve may have changed the Echo every other report about it
+        // names, so the queue is read again (R784).
+        void load(true);
       } catch (err) {
         addToast(translateCaughtError(err), 'danger', {
           platformLink: isPlatformError(err),

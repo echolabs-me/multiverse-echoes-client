@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { StrictMode } from 'react';
 import { render, screen, fireEvent, act, within } from '@testing-library/react';
 import { I18nextProvider } from 'react-i18next';
 import i18n from 'i18next';
@@ -217,7 +218,10 @@ describe('AdminDashboardPage reports', () => {
       'Dismiss',
       'Restore',
     ]);
-    expect(echo(null)).toEqual(['Warn', 'Suspend', 'Dismiss']);
+    // R784: an Echo report whose Echo is gone (no row, or `Deleted`) offers
+    // only Dismiss, since the server refuses Warn and Suspend on it with 409
+    // `REPORT_TARGET_UNAVAILABLE` (R738).
+    expect(echo(null)).toEqual(['Dismiss']);
     for (const target of ['User', 'Message'] as const) {
       expect(
         reportActionsFor(
@@ -286,6 +290,13 @@ describe('AdminDashboardPage reports', () => {
     vi.mocked(admin.resolveReport).mockResolvedValue(
       report({ status: 'Resolved', resolution: 'Spam account.' }),
     );
+    // The re-read after the resolve answers as the server would: the report
+    // is resolved, no longer open (R784).
+    vi.mocked(admin.reports)
+      .mockResolvedValueOnce([report()])
+      .mockResolvedValue([
+        report({ status: 'Resolved', resolution: 'Spam account.' }),
+      ]);
     await renderReports();
     await openForm();
     fireEvent.change(screen.getByLabelText('Select action'), {
@@ -308,6 +319,7 @@ describe('AdminDashboardPage reports', () => {
       resolution: 'Spam account.',
     });
     expect(screen.queryByText('Harassment')).not.toBeInTheDocument();
+    expect(admin.reports).toHaveBeenCalledTimes(2);
   });
 
   it("keeps the row and its form when the server refuses, showing the code's text", async () => {
@@ -352,5 +364,420 @@ describe('AdminDashboardPage reports', () => {
       appI18n.t('errors.SHARE_LINKS_NOT_WITHDRAWN'),
     );
     expect(toasts[0].message).not.toBe('errors.SHARE_LINKS_NOT_WITHDRAWN');
+  });
+});
+
+// A promise the test settles when it chooses.
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((r) => {
+    resolve = r;
+  });
+  return { promise, resolve };
+}
+
+const ECHO = '0197a000-0000-7000-8000-0000000000e1';
+const FIRST = 'report-first';
+const SECOND = 'report-second';
+
+// Two open reports about one Echo, the first the more urgent, so it is drawn
+// first.
+function twoAbout(status: EchoStatus | null): AdminReport[] {
+  return [
+    report({
+      report_id: FIRST,
+      target_id: ECHO,
+      priority: 0,
+      reason: 'First report',
+      target_echo_status: status,
+    }),
+    report({
+      report_id: SECOND,
+      target_id: ECHO,
+      priority: 1,
+      reason: 'Second report',
+      target_echo_status: status,
+    }),
+  ];
+}
+
+// The Resolve button on the card that shows `reason`.
+function resolveButtonOf(reason: string): HTMLElement {
+  const buttons = screen.getAllByRole('button', { name: 'Resolve' });
+  const button = buttons.find((b) =>
+    b.closest('div.flex.items-start')?.textContent?.includes(reason),
+  );
+  if (!button) throw new Error(`no Resolve button on the card "${reason}"`);
+  return button;
+}
+
+async function resolveWith(action: string, notes: string) {
+  fireEvent.change(screen.getByLabelText('Select action'), {
+    target: { value: action },
+  });
+  fireEvent.change(screen.getByLabelText('Resolution notes'), {
+    target: { value: notes },
+  });
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+  });
+}
+
+describe('AdminDashboardPage reports: a resolve reads the queue again (R784)', () => {
+  it('offers only Dismiss in the form of an Echo report whose Echo is gone', async () => {
+    vi.mocked(admin.reports).mockResolvedValue([
+      report({ target_echo_status: null }),
+    ]);
+    await renderReports();
+    await openForm();
+    expect(optionValues()).toEqual(['Dismiss']);
+  });
+
+  it('a Quarantine of one report leaves another report about the same Echo offering Restore', async () => {
+    vi.mocked(admin.reports)
+      .mockResolvedValueOnce(twoAbout('Active'))
+      .mockResolvedValue([
+        { ...twoAbout('Quarantined')[0], status: 'Resolved' },
+        twoAbout('Quarantined')[1],
+      ]);
+    vi.mocked(admin.resolveReport).mockResolvedValue(
+      report({ report_id: FIRST, status: 'Resolved' }),
+    );
+    await renderReports();
+    await act(async () => {
+      fireEvent.click(resolveButtonOf('First report'));
+    });
+    await resolveWith('Quarantine', 'Quarantined it.');
+
+    expect(admin.reports).toHaveBeenCalledTimes(2);
+    expect(screen.queryByText('First report')).not.toBeInTheDocument();
+    await openForm();
+    expect(optionValues()).toEqual([
+      'Quarantine',
+      'Warn',
+      'Suspend',
+      'Dismiss',
+      'Restore',
+    ]);
+  });
+
+  it("keeps the newest re-read's queue when an older one lands after it", async () => {
+    const third = report({
+      report_id: 'report-third',
+      priority: 2,
+      reason: 'Third report',
+    });
+    const older = deferred<AdminReport[]>();
+    const newer = deferred<AdminReport[]>();
+    vi.mocked(admin.reports)
+      .mockResolvedValueOnce([...twoAbout('Active'), third])
+      .mockReturnValueOnce(older.promise)
+      .mockReturnValueOnce(newer.promise);
+    vi.mocked(admin.resolveReport).mockResolvedValue(
+      report({ status: 'Resolved' }),
+    );
+    await renderReports();
+
+    // The first resolve's re-read is held; the second's starts after it.
+    await act(async () => {
+      fireEvent.click(resolveButtonOf('First report'));
+    });
+    await resolveWith('Dismiss', 'Not abuse.');
+    await act(async () => {
+      fireEvent.click(resolveButtonOf('Second report'));
+    });
+    await resolveWith('Dismiss', 'Not abuse either.');
+    expect(admin.reports).toHaveBeenCalledTimes(3);
+
+    // The newer re-read lands first, then the older one, which still lists
+    // the second report as open.
+    await act(async () => {
+      newer.resolve([third]);
+    });
+    await act(async () => {
+      older.resolve([...twoAbout('Active').slice(1), third]);
+    });
+
+    expect(screen.getByText('Third report')).toBeInTheDocument();
+    expect(screen.queryByText('Second report')).not.toBeInTheDocument();
+    expect(screen.getByText('Reports waiting: 1')).toBeInTheDocument();
+  });
+
+  it("resets an open form's Restore to Dismiss when a resolve of another report restores the Echo", async () => {
+    const held = deferred<AdminReport>();
+    vi.mocked(admin.reports)
+      .mockResolvedValueOnce(twoAbout('Quarantined'))
+      .mockResolvedValue([
+        { ...twoAbout('Active')[0], status: 'Dismissed' },
+        twoAbout('Active')[1],
+      ]);
+    vi.mocked(admin.resolveReport).mockReturnValue(held.promise);
+    await renderReports();
+
+    // The first report's Restore is sent and held; the second report's form
+    // opens meanwhile with Restore chosen.
+    await act(async () => {
+      fireEvent.click(resolveButtonOf('First report'));
+    });
+    await resolveWith('Restore', 'Restored it.');
+    await act(async () => {
+      fireEvent.click(resolveButtonOf('Second report'));
+    });
+    fireEvent.change(screen.getByLabelText('Select action'), {
+      target: { value: 'Restore' },
+    });
+    expect(
+      (screen.getByLabelText('Select action') as HTMLSelectElement).value,
+    ).toBe('Restore');
+
+    await act(async () => {
+      held.resolve(report({ report_id: FIRST, status: 'Dismissed' }));
+    });
+
+    expect(admin.reports).toHaveBeenCalledTimes(2);
+    expect(optionValues()).toEqual([
+      'Quarantine',
+      'Warn',
+      'Suspend',
+      'Dismiss',
+    ]);
+    expect(
+      (screen.getByLabelText('Select action') as HTMLSelectElement).value,
+    ).toBe('Dismiss');
+  });
+
+  it("keeps an open form's chosen action and notes when the re-read still lists its report and still offers the action", async () => {
+    const held = deferred<AdminReport>();
+    vi.mocked(admin.reports)
+      .mockResolvedValueOnce(twoAbout('Active'))
+      .mockResolvedValue([
+        { ...twoAbout('Active')[0], status: 'Dismissed' },
+        twoAbout('Active')[1],
+      ]);
+    vi.mocked(admin.resolveReport).mockReturnValue(held.promise);
+    await renderReports();
+
+    await act(async () => {
+      fireEvent.click(resolveButtonOf('First report'));
+    });
+    await resolveWith('Dismiss', 'Not abuse.');
+    await act(async () => {
+      fireEvent.click(resolveButtonOf('Second report'));
+    });
+    fireEvent.change(screen.getByLabelText('Select action'), {
+      target: { value: 'Warn' },
+    });
+    fireEvent.change(screen.getByLabelText('Resolution notes'), {
+      target: { value: 'A draft.' },
+    });
+
+    await act(async () => {
+      held.resolve(report({ report_id: FIRST, status: 'Dismissed' }));
+    });
+
+    expect(admin.reports).toHaveBeenCalledTimes(2);
+    expect(
+      (screen.getByLabelText('Select action') as HTMLSelectElement).value,
+    ).toBe('Warn');
+    expect(screen.getByLabelText('Resolution notes')).toHaveValue('A draft.');
+  });
+
+  it("closes an open form whose report the re-read no longer lists, with focus off the page's body", async () => {
+    const held = deferred<AdminReport>();
+    vi.mocked(admin.reports)
+      .mockResolvedValueOnce(twoAbout('Active'))
+      // Both are resolved by the time the re-read answers: the second by
+      // another moderator.
+      .mockResolvedValue(
+        twoAbout('Active').map((r) => ({ ...r, status: 'Resolved' as const })),
+      );
+    vi.mocked(admin.resolveReport).mockReturnValue(held.promise);
+    await renderReports();
+
+    await act(async () => {
+      fireEvent.click(resolveButtonOf('First report'));
+    });
+    await resolveWith('Warn', 'Warned them.');
+    await act(async () => {
+      fireEvent.click(resolveButtonOf('Second report'));
+    });
+    fireEvent.change(screen.getByLabelText('Resolution notes'), {
+      target: { value: 'A draft.' },
+    });
+    expect(document.activeElement).toBe(screen.getByLabelText('Select action'));
+
+    await act(async () => {
+      held.resolve(report({ report_id: FIRST, status: 'Resolved' }));
+    });
+
+    expect(screen.queryByLabelText('Select action')).not.toBeInTheDocument();
+    expect(screen.getByText('Reports waiting: 0')).toBeInTheDocument();
+    expect(document.activeElement).not.toBe(document.body);
+    expect(document.activeElement).toBe(screen.getByText('Reports waiting: 0'));
+  });
+
+  // As every admin write's catch shows it (admin-write-failures.test.tsx,
+  // R286): a refusal the server explains, with no link, and a failure with
+  // no text of its own, with the platform link.
+  const rereadFailures: [string, () => Error, string, boolean][] = [
+    [
+      'a refusal the server explains',
+      () => new ApiRequestError(403, 'FORBIDDEN', 'The server says no.'),
+      'errors.FORBIDDEN',
+      false,
+    ],
+    [
+      'a failure with no text of its own',
+      () => new TypeError('Failed to fetch'),
+      'errors.INTERNAL_ERROR',
+      true,
+    ],
+  ];
+  for (const [kind, error, key, platformLink] of rereadFailures) {
+    it(`leaves the queue as the resolve left it and shows the error's toast when a re-read fails: ${kind}`, async () => {
+      vi.mocked(admin.reports)
+        .mockResolvedValueOnce(twoAbout('Active'))
+        .mockRejectedValue(error());
+      vi.mocked(admin.resolveReport).mockResolvedValue(
+        report({ report_id: FIRST, status: 'Resolved' }),
+      );
+      await renderReports();
+      await act(async () => {
+        fireEvent.click(resolveButtonOf('First report'));
+      });
+      await resolveWith('Dismiss', 'Not abuse.');
+
+      expect(admin.reports).toHaveBeenCalledTimes(2);
+      expect(screen.queryByText('First report')).not.toBeInTheDocument();
+      expect(screen.getByText('Second report')).toBeInTheDocument();
+      expect(useToastStore.getState().toasts).toEqual([
+        expect.objectContaining({
+          message: appI18n.t(key),
+          severity: 'danger',
+          platformLink,
+        }),
+      ]);
+    });
+  }
+
+  it("moves focus to the queue's heading when a re-read drops the card whose Resolve button holds it", async () => {
+    const reread = deferred<AdminReport[]>();
+    const third = report({
+      report_id: 'report-third',
+      priority: 2,
+      reason: 'Third report',
+    });
+    vi.mocked(admin.reports)
+      .mockResolvedValueOnce([...twoAbout('Active'), third])
+      .mockReturnValueOnce(reread.promise);
+    vi.mocked(admin.resolveReport).mockResolvedValue(
+      report({ report_id: FIRST, status: 'Dismissed' }),
+    );
+    await renderReports();
+
+    // The first report's resolve ends and its form closes; its re-read is
+    // held while focus moves to the second report's Resolve button, with no
+    // form open.
+    await act(async () => {
+      fireEvent.click(resolveButtonOf('First report'));
+    });
+    await resolveWith('Dismiss', 'Not abuse.');
+    expect(screen.queryByLabelText('Select action')).not.toBeInTheDocument();
+    act(() => {
+      resolveButtonOf('Second report').focus();
+    });
+    expect(document.activeElement).toBe(resolveButtonOf('Second report'));
+
+    // The second report was resolved by another moderator meanwhile.
+    await act(async () => {
+      reread.resolve([third]);
+    });
+
+    expect(admin.reports).toHaveBeenCalledTimes(2);
+    expect(screen.queryByText('Second report')).not.toBeInTheDocument();
+    expect(document.activeElement).not.toBe(document.body);
+    expect(document.activeElement).toBe(screen.getByText('Reports waiting: 1'));
+  });
+
+  it('shows no toast for an older re-read that fails after a newer one landed', async () => {
+    const older = deferred<AdminReport[]>();
+    const third = report({
+      report_id: 'report-third',
+      priority: 2,
+      reason: 'Third report',
+    });
+    vi.mocked(admin.reports)
+      .mockResolvedValueOnce([...twoAbout('Active'), third])
+      .mockReturnValueOnce(
+        older.promise.then(() => {
+          throw new ApiRequestError(500, 'INTERNAL_ERROR', 'late failure');
+        }),
+      )
+      .mockResolvedValueOnce([third]);
+    vi.mocked(admin.resolveReport).mockResolvedValue(
+      report({ status: 'Resolved' }),
+    );
+    await renderReports();
+
+    await act(async () => {
+      fireEvent.click(resolveButtonOf('First report'));
+    });
+    await resolveWith('Dismiss', 'Not abuse.');
+    await act(async () => {
+      fireEvent.click(resolveButtonOf('Second report'));
+    });
+    await resolveWith('Dismiss', 'Not abuse either.');
+    expect(admin.reports).toHaveBeenCalledTimes(3);
+    expect(screen.getByText('Reports waiting: 1')).toBeInTheDocument();
+
+    await act(async () => {
+      older.resolve([]);
+    });
+
+    expect(useToastStore.getState().toasts).toHaveLength(0);
+    expect(screen.getByText('Third report')).toBeInTheDocument();
+  });
+
+  it('shows the empty queue and no toast when the first load fails', async () => {
+    vi.mocked(admin.reports).mockRejectedValue(
+      new ApiRequestError(500, 'INTERNAL_ERROR', 'database unavailable'),
+    );
+    await renderReports();
+
+    expect(screen.getByText('Reports waiting: 0')).toBeInTheDocument();
+    expect(useToastStore.getState().toasts).toHaveLength(0);
+  });
+
+  it('keeps its spinner until the newest load answers, when an older one settles first', async () => {
+    // Under StrictMode the tab mounts twice, so it starts two loads. The
+    // first answers at once with an empty queue, which is dropped; the
+    // second is held.
+    const newest = deferred<AdminReport[]>();
+    vi.mocked(admin.reports)
+      .mockResolvedValueOnce([])
+      .mockReturnValueOnce(newest.promise);
+    await act(async () => {
+      render(
+        <StrictMode>
+          <MemoryRouter initialEntries={['/admin']}>
+            <I18nextProvider i18n={testI18n}>
+              <AdminDashboardPage />
+            </I18nextProvider>
+          </MemoryRouter>
+        </StrictMode>,
+      );
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByText('Reports'));
+    });
+
+    expect(admin.reports).toHaveBeenCalledTimes(2);
+    expect(screen.queryByText(/^Reports waiting/)).not.toBeInTheDocument();
+
+    await act(async () => {
+      newest.resolve([report()]);
+    });
+    expect(screen.getByText('Reports waiting: 1')).toBeInTheDocument();
+    expect(screen.getByText('Harassment')).toBeInTheDocument();
   });
 });
