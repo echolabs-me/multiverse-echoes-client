@@ -336,8 +336,10 @@ export type AdminShareTokenListResponse = {
 
 /**
  *  Wire-side projection of `me_core::models::share::ShareToken`. Mirrors
- *  the field set 1:1 — the model is already wire-stable (Specta-derived
- *  for the client) but utoipa needs a `ToSchema` derive that lives on
+ *  its fields 1:1 but `page_deleted_at`, the share token sweeper's own
+ *  bookkeeping, which the admin list and get leave out (R792.2). The model
+ *  is already wire-stable (Specta-derived for the client) but utoipa needs
+ *  a `ToSchema` derive that lives on
  *  the api crate (me-core can't depend on utoipa, same architectural
  *  invariant as Lane F's `AdminEnforcementActionSummary`).
  */
