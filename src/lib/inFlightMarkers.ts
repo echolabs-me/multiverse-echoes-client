@@ -33,7 +33,6 @@ const parts = {
   revokeSession: (sessionId: string) => [sessionId],
   notificationPref: (key: string) => [key],
   // Community.
-  vote: (messageId: string) => [messageId],
   editMessage: (messageId: string) => [messageId],
   deleteMessage: (messageId: string) => [messageId],
   upload: (control: UploadControl, channelId: string) => [control, channelId],

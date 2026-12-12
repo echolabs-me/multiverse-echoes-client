@@ -27,12 +27,7 @@ import {
 } from '../lib/api/endpoints.ts';
 import { useEchoWebSocket } from '../hooks/useEchoWebSocket.ts';
 import { useChannelMessages } from '../hooks/useChannelMessages.ts';
-import type {
-  Channel,
-  ChannelMessage,
-  WsEchoEvent,
-  PollData,
-} from '../types/api.ts';
+import type { Channel, WsEchoEvent, PollData } from '../types/api.ts';
 import { scrollToEnd } from '../lib/scrollToEnd.ts';
 
 const MAX_MESSAGE_LENGTH = 2000;
@@ -256,31 +251,6 @@ export function CommunitySidebar() {
     });
   };
 
-  const handlePollVote = async (msg: ChannelMessage, answerId: number) => {
-    if (!activeChannel || !msg.poll_data) return;
-    const channelId = activeChannel.channel_id;
-    const pollData = msg.poll_data;
-    // Answered or failed in a later visit, the vote shows nothing (R483.1).
-    const shown = isShownChannel(channelId);
-    await inFlight.run(markers.vote(msg.message_id), async () => {
-      try {
-        const poll: PollData = JSON.parse(pollData);
-        await channelApi.pollVote(channelId, {
-          discord_message_id: poll.discord_message_id,
-          discord_channel_id: poll.discord_channel_id,
-          answer_id: answerId,
-        });
-        if (!shown()) return;
-        addToast(t('community.voteRecorded'), 'success');
-      } catch (err) {
-        if (!shown()) return;
-        addToast(translateCaughtError(err, t('common.error')), 'danger', {
-          platformLink: isPlatformError(err),
-        });
-      }
-    });
-  };
-
   const handleCreatePoll = async () => {
     if (!activeChannel) return;
     const validOptions = pollOptions.filter((o) => o.trim());
@@ -298,7 +268,7 @@ export function CommunitySidebar() {
       if (!shown()) return;
       closePollForm();
       // Not awaited: a later read supersedes this one, which then never
-      // settles (whenCurrent), and the poll's own live event starts one.
+      // settles (whenCurrent).
       void loadMessages();
       addToast(t('community.pollCreated'), 'success');
     } catch (err) {
@@ -510,25 +480,19 @@ export function CommunitySidebar() {
                             <p className="mbe-1 text-xs font-semibold text-text-primary">
                               {poll.question}
                             </p>
-                            <div className="flex flex-col gap-1">
+                            <ul className="flex flex-col gap-1">
                               {poll.options.map((opt) => (
-                                <button
+                                <li
                                   key={opt.id}
-                                  disabled={inFlight.isHeld(
-                                    markers.vote(msg.message_id),
-                                  )}
-                                  onClick={() =>
-                                    void handlePollVote(msg, opt.id)
-                                  }
-                                  className="flex items-center justify-between rounded-sm border border-border bg-surface px-2 py-1 text-xs text-text-primary transition-colors hover:border-accent"
+                                  className="flex items-center justify-between rounded-sm border border-border bg-surface px-2 py-1 text-xs text-text-primary"
                                 >
                                   <span>{opt.text}</span>
                                   <span className="text-text-muted">
                                     {opt.votes}
                                   </span>
-                                </button>
+                                </li>
                               ))}
-                            </div>
+                            </ul>
                           </div>
                         );
                       } catch {

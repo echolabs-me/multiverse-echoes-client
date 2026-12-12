@@ -42,7 +42,6 @@ vi.mock('../src/lib/api/endpoints.ts', () => ({
     sendMessage: vi.fn(),
     editMessage: vi.fn(),
     deleteMessage: vi.fn(),
-    pollVote: vi.fn(),
     uploadImage: vi.fn(),
     createPoll: vi.fn(),
   },

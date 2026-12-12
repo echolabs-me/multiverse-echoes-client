@@ -351,30 +351,6 @@ export function CommunityPage() {
     });
   };
 
-  const handlePollVote = async (msg: ChannelMessage, answerId: number) => {
-    if (!activeChannel || !msg.poll_data) return;
-    const channelId = activeChannel.channel_id;
-    const pollData = msg.poll_data;
-    const shown = isShownChannel(channelId);
-    await inFlight.run(markers.vote(msg.message_id), async () => {
-      try {
-        const poll: import('../types/api.ts').PollData = JSON.parse(pollData);
-        await channelApi.pollVote(channelId, {
-          discord_message_id: poll.discord_message_id,
-          discord_channel_id: poll.discord_channel_id,
-          answer_id: answerId,
-        });
-        if (!shown()) return;
-        addToast(t('community.voteRecorded'), 'success');
-      } catch (err) {
-        if (!shown()) return;
-        addToast(translateCaughtError(err, t('common.error')), 'danger', {
-          platformLink: isPlatformError(err),
-        });
-      }
-    });
-  };
-
   const handleCreatePoll = async () => {
     if (!activeChannel || !pollQuestion.trim()) return;
     const validOptions = pollOptions.filter((o) => o.trim());
@@ -670,26 +646,21 @@ export function CommunityPage() {
                                         <p className="mbe-2 text-sm font-semibold text-text-primary">
                                           {poll.question}
                                         </p>
-                                        <div className="flex flex-col gap-1.5">
+                                        <ul className="flex flex-col gap-1.5">
                                           {poll.options.map((opt) => (
-                                            <button
+                                            <li
                                               key={opt.id}
-                                              disabled={inFlight.isHeld(
-                                                markers.vote(msg.message_id),
-                                              )}
-                                              onClick={() =>
-                                                void handlePollVote(msg, opt.id)
-                                              }
-                                              className="flex items-center justify-between rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-text-primary transition-colors hover:border-accent hover:bg-accent/10"
+                                              className="flex items-center justify-between rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-text-primary"
                                             >
                                               <span>{opt.text}</span>
                                               <span className="ms-2 text-xs text-text-muted">
-                                                {opt.votes}{' '}
-                                                {t('community.votes')}
+                                                {t('community.voteCount', {
+                                                  count: opt.votes,
+                                                })}
                                               </span>
-                                            </button>
+                                            </li>
                                           ))}
-                                        </div>
+                                        </ul>
                                         <p className="mbs-1.5 text-xs text-text-muted">
                                           {t('community.totalVotes', {
                                             count: totalVotes,

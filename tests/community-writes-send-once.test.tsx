@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, act, fireEvent, within } from '@testing-library/react';
+import { render, screen, act, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
 import i18n from '../src/i18n.ts';
@@ -50,7 +50,6 @@ vi.mock('../src/lib/api/endpoints.ts', () => ({
     sendMessage: vi.fn(),
     editMessage: vi.fn(),
     deleteMessage: vi.fn(),
-    pollVote: vi.fn(),
     uploadImage: vi.fn(),
     createPoll: vi.fn(),
   },
@@ -95,16 +94,6 @@ function message(id: string, extra: Partial<ChannelMessage>): ChannelMessage {
   };
 }
 
-const POLL = JSON.stringify({
-  question: 'Which shard?',
-  options: [
-    { id: 1, text: 'Tokyo', votes: 0 },
-    { id: 2, text: 'Florence', votes: 0 },
-  ],
-  discord_message_id: 'd1',
-  discord_channel_id: 'dc1',
-});
-
 beforeEach(() => {
   auth.tier = 'Starter';
   for (const fn of Object.values(channels)) vi.mocked(fn).mockReset();
@@ -112,7 +101,7 @@ beforeEach(() => {
   vi.mocked(channels.messages).mockResolvedValue({
     // Newest first, as the server answers (R594).
     data: [
-      message('m2', { poll_data: POLL, created_at: '2026-09-30T01:00:00Z' }),
+      message('m2', { created_at: '2026-09-30T01:00:00Z' }),
       message('m1', { can_edit: true, can_delete: true }),
     ],
   } as unknown as Awaited<ReturnType<typeof channels.messages>>);
@@ -122,12 +111,7 @@ beforeEach(() => {
     discord_username: 'tester',
     sync_display_name: false,
   });
-  for (const name of [
-    'editMessage',
-    'deleteMessage',
-    'pollVote',
-    'uploadImage',
-  ] as const) {
+  for (const name of ['editMessage', 'deleteMessage', 'uploadImage'] as const) {
     vi.mocked(channels[name]).mockReturnValue(never());
   }
 });
@@ -225,15 +209,6 @@ describe('CommunityPage writes send once (R265)', () => {
     ).toBeDisabled();
   });
 
-  it('voting in a poll', async () => {
-    await mount(<CommunityPage />);
-    const option = screen.getByRole('button', { name: /Tokyo/ });
-    await doubleClick(option);
-    expect(channels.pollVote).toHaveBeenCalledTimes(1);
-    expect(option).toBeDisabled();
-    expect(screen.getByRole('button', { name: /Florence/ })).toBeDisabled();
-  });
-
   it('uploading an image', async () => {
     const container = await mount(<CommunityPage />);
     await doubleUpload(container);
@@ -248,14 +223,6 @@ describe('CommunityPage writes send once (R265)', () => {
 });
 
 describe('CommunitySidebar writes send once (R265)', () => {
-  it('voting in a poll', async () => {
-    await mount(<CommunitySidebar />);
-    const option = screen.getByRole('button', { name: /Tokyo/ });
-    await doubleClick(option);
-    expect(channels.pollVote).toHaveBeenCalledTimes(1);
-    expect(option).toBeDisabled();
-  });
-
   it('uploading an image', async () => {
     const container = await mount(<CommunitySidebar />);
     await doubleUpload(container);
@@ -269,55 +236,12 @@ describe('CommunitySidebar writes send once (R265)', () => {
   });
 });
 
-describe('the page and the sidebar mounted together hold one store (R288)', () => {
-  it("a vote in flight from the page disables the sidebar's option, and one request is sent", async () => {
-    const { page, sidebar } = await mountBoth();
-    await act(async () => {
-      fireEvent.click(within(page).getByRole('button', { name: /Tokyo/ }));
-    });
-    const option = within(sidebar).getByRole('button', { name: /Tokyo/ });
-    expect(option).toBeDisabled();
-    await act(async () => {
-      fireEvent.click(option);
-    });
-    expect(channels.pollVote).toHaveBeenCalledTimes(1);
-  });
-
+describe("the page's and the sidebar's upload markers stay apart when both are mounted (R288.6)", () => {
   it("the page's upload in flight leaves the sidebar's upload to that channel free", async () => {
     const { page, sidebar } = await mountBoth();
     await upload(page);
     await upload(sidebar);
     expect(channels.uploadImage).toHaveBeenCalledTimes(2);
-  });
-
-  it('a vote held when its view unmounts holds the option in a view mounted after it, until the request settles', async () => {
-    let settle!: () => void;
-    vi.mocked(channels.pollVote).mockReturnValue(
-      new Promise<void>((resolve) => {
-        settle = resolve;
-      }) as never,
-    );
-    let unmount!: () => void;
-    await act(async () => {
-      ({ unmount } = render(
-        <I18nextProvider i18n={i18n}>
-          <MemoryRouter initialEntries={['/community']}>
-            <CommunityPage />
-          </MemoryRouter>
-        </I18nextProvider>,
-      ));
-    });
-    await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: /Tokyo/ }));
-    });
-    unmount();
-    await mount(<CommunitySidebar />);
-    const option = screen.getByRole('button', { name: /Tokyo/ });
-    expect(option).toBeDisabled();
-    await act(async () => {
-      settle();
-    });
-    expect(option).toBeEnabled();
   });
 });
 
@@ -344,6 +268,28 @@ describe('a control is disabled by its own marker (R294.2)', () => {
     expect(
       screen.getByRole('button', { name: t('community.uploadImage') }),
     ).toBeDisabled();
+  });
+
+  it("an upload held when its page unmounts keeps the next page's upload button disabled until the request settles (R288.2)", async () => {
+    let settle!: () => void;
+    vi.mocked(channels.uploadImage).mockReturnValue(
+      new Promise<void>((resolve) => {
+        settle = resolve;
+      }) as never,
+    );
+    const first = await mountToLeave(<CommunityPage />);
+    await upload(first.container);
+    first.unmount();
+    await mount(<CommunityPage />);
+    const button = screen.getByRole('button', {
+      name: t('community.uploadImage'),
+    });
+    expect(button).toBeDisabled();
+    await act(async () => {
+      settle();
+    });
+    expect(held(markers.upload('page', 'c1'))).toBe(false);
+    expect(button).toBeEnabled();
   });
 
   it('a sidebar mounted while its upload is held shows the upload button disabled', async () => {

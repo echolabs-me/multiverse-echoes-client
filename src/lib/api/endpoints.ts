@@ -416,19 +416,6 @@ export const channels = {
     return resp.json() as Promise<ChannelMessage>;
   },
 
-  pollVote: (
-    channelId: string,
-    data: {
-      discord_message_id: string;
-      discord_channel_id: string;
-      answer_id: number;
-    },
-  ) =>
-    request<{ voted: boolean }>(`/channels/${channelId}/poll-vote`, {
-      method: 'POST',
-      body: JSON.stringify(data),
-    }),
-
   createPoll: (
     channelId: string,
     data: { question: string; options: string[] },

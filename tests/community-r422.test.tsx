@@ -44,7 +44,6 @@ vi.mock('../src/lib/api/endpoints.ts', () => ({
     sendMessage: vi.fn(),
     editMessage: vi.fn(),
     deleteMessage: vi.fn(),
-    pollVote: vi.fn(),
     uploadImage: vi.fn(),
     createPoll: vi.fn(),
   },
@@ -716,17 +715,7 @@ describe('CommunityPage: a load kept from an earlier channel is no load (R390.3a
   });
 });
 
-const POLL_DATA = JSON.stringify({
-  question: 'Which shard?',
-  options: [
-    { id: 1, text: 'Tokyo', votes: 0 },
-    { id: 2, text: 'Florence', votes: 0 },
-  ],
-  discord_message_id: 'd1',
-  discord_channel_id: 'dc1',
-});
-
-type Action = 'send' | 'edit' | 'delete' | 'upload' | 'vote' | 'poll';
+type Action = 'send' | 'edit' | 'delete' | 'upload' | 'poll';
 
 /** Starts `action` in general, held on `answer`. */
 async function begin(
@@ -767,14 +756,6 @@ async function begin(
         });
       });
       return;
-    case 'vote':
-      vi.mocked(channels.pollVote).mockReturnValue(
-        answer as ReturnType<typeof channels.pollVote>,
-      );
-      await act(async () => {
-        fireEvent.click(screen.getByRole('button', { name: /Tokyo/ }));
-      });
-      return;
     case 'poll':
       vi.mocked(channels.createPoll).mockReturnValue(
         answer as ReturnType<typeof channels.createPoll>,
@@ -809,35 +790,23 @@ async function setUpThirdVisit(action: Action) {
 
 function answerOf(action: Action, id: string): unknown {
   if (action === 'delete') return { deleted: true };
-  if (action === 'vote') return undefined;
   if (action === 'poll') return { created: true };
   return mine(id, 'c1', 'the answer');
 }
 
 describe('CommunityPage: an action keeps the visit it began in (R483.1)', () => {
-  const cases = (
-    ['send', 'edit', 'delete', 'upload', 'vote', 'poll'] as const
-  ).flatMap((action) =>
-    (['succeeds', 'fails'] as const).map(
-      (outcome) => [action, outcome] as const,
-    ),
+  const cases = (['send', 'edit', 'delete', 'upload', 'poll'] as const).flatMap(
+    (action) =>
+      (['succeeds', 'fails'] as const).map(
+        (outcome) => [action, outcome] as const,
+      ),
   );
 
   it.each(cases)(
     'a %s begun in the first visit to a channel that %s in a third writes nothing there and starts no read',
     async (action, outcome) => {
       messagesBy((id) =>
-        Promise.resolve(
-          // Newest first, as the server answers (R594).
-          page(
-            {
-              ...message(`p-${id}`, id, ''),
-              poll_data: POLL_DATA,
-              created_at: '2026-09-30T01:00:00Z',
-            },
-            mine(`m-${id}`, id, `content ${id}`),
-          ),
-        ),
+        Promise.resolve(page(mine(`m-${id}`, id, `content ${id}`))),
       );
       const answer = held<unknown>();
       const view = await mount();

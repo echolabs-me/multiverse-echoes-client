@@ -78,8 +78,8 @@ export function useCurrentKey<K>(key: K): (started: K) => () => boolean {
  * `isCurrent`, or writes it and then starts a full read in the same
  * synchronous run, whose `start` is that second call. An equip, whose
  * response the page does not write but reads after, only starts that
- * read; a vote or a cancel, which the page neither writes nor reads after,
- * starts nothing. Either way a load that started before the response
+ * read; a cancel, which the page neither writes nor reads after, starts
+ * nothing. Either way a load that started before the response
  * arrived writes nothing after it.
  *
  * A superseded read writes nothing of the state its `useLatestLoad`

@@ -48,7 +48,6 @@ vi.mock('../src/lib/api/endpoints.ts', () => ({
     sendMessage: vi.fn(),
     editMessage: vi.fn(),
     deleteMessage: vi.fn(),
-    pollVote: vi.fn(),
     uploadImage: vi.fn(),
     createPoll: vi.fn(),
   },
@@ -578,19 +577,6 @@ describe('CommunitySidebar after a failed send and a created poll (R594)', () =>
 // writes captures its visit when it starts and, answered or failed in a
 // later visit, shows nothing; the poll form belongs to its channel.
 describe('CommunitySidebar keeps each action to its visit (R633)', () => {
-  const poll: ChannelMessage = {
-    ...message('p1', 'a poll', 4),
-    poll_data: JSON.stringify({
-      question: 'Which one?',
-      options: [
-        { id: 1, text: 'This one', votes: 0 },
-        { id: 2, text: 'That one', votes: 0 },
-      ],
-      discord_message_id: 'dm1',
-      discord_channel_id: 'dc1',
-    }),
-  };
-
   async function fillPollForm() {
     await act(async () => {
       fireEvent.click(screen.getByTitle(t('community.createPoll')));
@@ -610,30 +596,6 @@ describe('CommunitySidebar keeps each action to its visit (R633)', () => {
       );
     });
   }
-
-  it.each([
-    ['answered', true],
-    ['failed', false],
-  ])(
-    'a vote %s after a switch to another channel says nothing',
-    async (_, succeeds) => {
-      vi.mocked(channels.list).mockResolvedValue([channel, other]);
-      newestFirst = [poll, ...newestFirst];
-      await mount(<CommunitySidebar />);
-      const answer = deferred<Awaited<ReturnType<typeof channels.pollVote>>>();
-      vi.mocked(channels.pollVote).mockImplementation(() => answer.promise);
-      await act(async () => {
-        fireEvent.click(screen.getByText('This one'));
-      });
-      expect(channels.pollVote).toHaveBeenCalledTimes(1);
-      await openChannel('random');
-      await act(async () => {
-        if (succeeds) answer.resolve(undefined as never);
-        else answer.reject(new Error('vote failed'));
-      });
-      expect(useToastStore.getState().toasts).toHaveLength(0);
-    },
-  );
 
   it.each([
     ['answered', true],

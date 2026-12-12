@@ -1143,8 +1143,16 @@ export type CreateGroupRequest = {
 	name: string,
 };
 
+/**
+ *  A poll's text within Discord's limits: 300 characters for the question
+ *  and 55 for each answer (`developers/resources/poll.mdx` in
+ *  `discord/discord-api-docs`), so a poll Discord would refuse is refused
+ *  before the bot's token is sent (R781.12).
+ */
 export type CreatePollRequest = {
+	// 1 to 300 characters.
 	question: string,
+	// 2 to 4 options (`INVALID_OPTIONS`), each 1 to 55 characters.
 	options: string[],
 };
 
@@ -2831,12 +2839,6 @@ export type PersonaMode = "Quick" | "Detailed";
 export type PickIncludedShardRequest = {
 	session_id: string,
 	shard_id: string,
-};
-
-export type PollVoteRequest = {
-	discord_message_id: string,
-	discord_channel_id: string,
-	answer_id: number,
 };
 
 export type PostMessageRequest = {
