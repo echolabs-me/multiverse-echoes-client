@@ -271,19 +271,31 @@ describe('AdminDashboardPage reports', () => {
     ).toBe('Dismiss');
   });
 
-  it('keeps Confirm disabled while the note is blank', async () => {
+  it('keeps Confirm marked while the note is blank, and a press sends nothing (R797.1)', async () => {
     await renderReports();
     await openForm();
     const confirm = screen.getByRole('button', { name: 'Confirm' });
-    expect(confirm).toBeDisabled();
+    // Marked, never disabled, so the button keeps focus; its handler refuses
+    // the press.
+    expect(confirm).toHaveAttribute('aria-disabled', 'true');
+    expect(confirm).not.toBeDisabled();
+    await act(async () => {
+      fireEvent.click(confirm);
+    });
     fireEvent.change(screen.getByLabelText('Resolution notes'), {
       target: { value: '   ' },
     });
-    expect(confirm).toBeDisabled();
+    expect(confirm).toHaveAttribute('aria-disabled', 'true');
+    expect(confirm).not.toBeDisabled();
+    await act(async () => {
+      fireEvent.click(confirm);
+    });
+    expect(admin.resolveReport).not.toHaveBeenCalled();
     fireEvent.change(screen.getByLabelText('Resolution notes'), {
       target: { value: 'Checked.' },
     });
     expect(confirm).toBeEnabled();
+    expect(confirm).not.toHaveAttribute('aria-disabled');
   });
 
   it('sends exactly { action, resolution } and drops the resolved row', async () => {

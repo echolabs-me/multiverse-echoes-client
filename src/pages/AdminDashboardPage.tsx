@@ -48,6 +48,7 @@ import type {
   SystemHealth,
   AdminReport,
   ReportAction,
+  AccountStatus,
   AdminUser,
   Shard,
   FeedbackEntry,
@@ -527,9 +528,12 @@ function ReportsView() {
                     <Button
                       variant="primary"
                       onClick={() => void handleResolve()}
-                      disabled={
+                      aria-disabled={
                         !resolveNotes.trim() ||
-                        inFlight.isHeld(markers.resolveReport(report.report_id))
+                        inFlight.isHeld(
+                          markers.resolveReport(report.report_id),
+                        ) ||
+                        undefined
                       }
                       className="text-xs"
                     >
@@ -537,10 +541,23 @@ function ReportsView() {
                     </Button>
                     <Button
                       variant="ghost"
-                      onClick={() => setResolveId(null)}
-                      disabled={inFlight.isHeld(
-                        markers.resolveReport(report.report_id),
-                      )}
+                      onClick={() => {
+                        // While the resolve is held the form stays open, as
+                        // the button is marked (R797.1).
+                        if (
+                          inFlight.isHeld(
+                            markers.resolveReport(report.report_id),
+                          )
+                        ) {
+                          return;
+                        }
+                        setResolveId(null);
+                      }}
+                      aria-disabled={
+                        inFlight.isHeld(
+                          markers.resolveReport(report.report_id),
+                        ) || undefined
+                      }
                       className="text-xs"
                     >
                       {t('common.cancel')}
@@ -573,6 +590,15 @@ function ReportsView() {
 }
 
 // --- Users View ---
+
+// The status a suspend or a lift answers (`UserStatusResponse.status`,
+// `crates/api/src/routes/admin.rs`), as the row's account status.
+const ANSWERED_STATUS: Partial<Record<string, AccountStatus>> = {
+  active: 'Active',
+  pending_deletion: 'PendingDeletion',
+  suspended: 'Suspended',
+};
+
 function UsersView() {
   const { t } = useTranslation();
   const [users, setUsers] = useState<AdminUser[]>([]);
@@ -580,18 +606,82 @@ function UsersView() {
   const [searchQuery, setSearchQuery] = useState('');
   const addToast = useToastStore((s) => s.addToast);
   const inFlight = useInFlight();
+  // Loads are numbered, and only the newest one's answer sets the rows and
+  // ends the spinner: an older search or reload landing after a newer one
+  // cannot put back the rows it replaced (R797.4). A re-read after a write
+  // shows no spinner, as the Reports tab's does (R784), so the table, and
+  // the button that holds focus, stays drawn.
+  const loadSeqRef = useRef(0);
 
-  const loadUsers = useCallback(async (q?: string) => {
-    setIsLoading(true);
-    try {
-      const u = await admin.users(q ? { q } : undefined);
-      setUsers(u);
-    } catch {
-      // Will show empty
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const refocusRef = useRef(false);
+  // The query the drawn rows were read for, set only when a read lands: a
+  // re-read after a write reads it while rows are drawn, never the text
+  // typed since nor a search that failed, as the share-token list re-reads
+  // by its applied filter.
+  const appliedQueryRef = useRef<string | undefined>(undefined);
+  // The query of the newest load sent: a re-read sent while a search's
+  // spinner shows reads it instead, since no rows are drawn.
+  const sentQueryRef = useRef<string | undefined>(undefined);
+  // Whether the spinner shows. A re-read sent while it shows is a full load:
+  // no rows are drawn for it to leave as the write left them (R797.4).
+  const spinningRef = useRef(true);
+  useEffect(() => {
+    if (!refocusRef.current) return;
+    refocusRef.current = false;
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    searchRef.current?.focus();
+  }, [users]);
+
+  const loadUsers = useCallback(
+    async (q?: string, reread = false) => {
+      const seq = ++loadSeqRef.current;
+      const full = !reread || spinningRef.current;
+      // A re-read sent while a search's spinner shows reads that search's
+      // query, so the search the person sent is not lost (R797.4).
+      if (reread && full) q = sentQueryRef.current;
+      sentQueryRef.current = q;
+      if (full) {
+        spinningRef.current = true;
+        setIsLoading(true);
+      }
+      try {
+        const u = await admin.users(q ? { q } : undefined);
+        if (seq !== loadSeqRef.current) return;
+        // A row the read drops takes its Suspend button with it: when that
+        // button holds focus, focus goes to the search field, the tab's first
+        // control, not to the page's body (ME-ACC-001 §4.2).
+        const active = document.activeElement;
+        if (
+          active instanceof HTMLElement &&
+          active.dataset.suspendUser !== undefined &&
+          !u.some((x) => x.user_id === active.dataset.suspendUser)
+        ) {
+          refocusRef.current = true;
+        }
+        appliedQueryRef.current = q;
+        setUsers(u);
+      } catch (err) {
+        if (seq !== loadSeqRef.current) return;
+        // A full load's failure sets no rows: the mount's leaves the list
+        // empty, and a search's keeps the rows drawn for the query before
+        // it. A re-read's leaves the list as the write left it, with the
+        // error's toast, as the Reports tab's does (R784).
+        if (!full) {
+          addToast(translateCaughtError(err), 'danger', {
+            platformLink: isPlatformError(err),
+          });
+        }
+      } finally {
+        if (seq === loadSeqRef.current) {
+          spinningRef.current = false;
+          setIsLoading(false);
+        }
+      }
+    },
+    [addToast],
+  );
 
   useEffect(() => {
     void (async () => {
@@ -607,12 +697,24 @@ function UsersView() {
   const handleSuspendToggle = async (userId: string, currentStatus: string) => {
     await inFlight.run(markers.suspend(userId), async () => {
       try {
-        if (currentStatus === 'Suspended') {
-          await admin.unsuspendUser(userId);
-        } else {
-          await admin.suspendUser(userId);
+        const answer =
+          currentStatus === 'Suspended'
+            ? await admin.unsuspendUser(userId)
+            : await admin.suspendUser(userId);
+        // The row takes the status the write answers at once, as the
+        // Reports tab takes a resolve's, so its button never offers the
+        // write just made while the re-read is out (R784). A lift answers
+        // what the suspension interrupted, `pending_deletion` among them;
+        // a status the map does not name is left to the re-read.
+        const status = ANSWERED_STATUS[answer.status];
+        if (status !== undefined) {
+          setUsers((prev) =>
+            prev.map((u) =>
+              u.user_id === userId ? { ...u, account_status: status } : u,
+            ),
+          );
         }
-        void loadUsers(searchQuery || undefined);
+        void loadUsers(appliedQueryRef.current, true);
       } catch (err) {
         addToast(translateCaughtError(err), 'danger', {
           platformLink: isPlatformError(err),
@@ -630,6 +732,7 @@ function UsersView() {
             className="absolute inset-s-3 inset-bs-1/2 -translate-y-1/2 text-text-muted"
           />
           <input
+            ref={searchRef}
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -688,7 +791,10 @@ function UsersView() {
                         u.account_status === 'Suspended' ? 'primary' : 'danger'
                       }
                       className="text-xs"
-                      disabled={inFlight.isHeld(markers.suspend(u.user_id))}
+                      data-suspend-user={u.user_id}
+                      aria-disabled={
+                        inFlight.isHeld(markers.suspend(u.user_id)) || undefined
+                      }
                       onClick={() =>
                         void handleSuspendToggle(u.user_id, u.account_status)
                       }
@@ -872,7 +978,7 @@ function ControlsView() {
           </Badge>
           <Button
             variant={paused ? 'primary' : 'secondary'}
-            disabled={inFlight.isHeld(markers.tickState())}
+            aria-disabled={inFlight.isHeld(markers.tickState()) || undefined}
             onClick={() => void handleToggle()}
           >
             {paused ? t('admin.resumeTick') : t('admin.pauseTick')}
@@ -893,7 +999,7 @@ function ControlsView() {
         </p>
         <Button
           variant="secondary"
-          disabled={inFlight.isHeld(markers.tickTrigger())}
+          aria-disabled={inFlight.isHeld(markers.tickTrigger()) || undefined}
           onClick={() => void handleTriggerTick()}
         >
           {t('admin.triggerTick')}
@@ -1714,9 +1820,8 @@ function FeedbackQueueView() {
   // Each entry an action was taken on, with the number of the reload that
   // action started: that reload can take away the button that had focus
   // (Acknowledge once it is acknowledged, Resolve once it is resolved,
-  // Create issue once it has one) or, under a status filter, the whole card;
-  // and a priority change disables its own select while it runs, which
-  // takes focus off it.
+  // Create issue once it has one) or, under a status filter, the whole card,
+  // a priority change's among them.
   const actedOnRef = useRef(new Map<string, number>());
   // Reloads are numbered, and only the newest one's answer is shown, so an
   // older answer landing last cannot put back a list a later action changed.
@@ -1965,9 +2070,11 @@ function FeedbackQueueView() {
                   {item.status === 'New' && (
                     <Button
                       variant="secondary"
-                      disabled={inFlight.isHeld(
-                        markers.feedbackStatus(item.feedback_id),
-                      )}
+                      aria-disabled={
+                        inFlight.isHeld(
+                          markers.feedbackStatus(item.feedback_id),
+                        ) || undefined
+                      }
                       onClick={() =>
                         void handleStatus(item.feedback_id, 'Acknowledged')
                       }
@@ -1978,10 +2085,20 @@ function FeedbackQueueView() {
                   {item.status !== 'Resolved' && item.status !== 'Wontfix' && (
                     <Button
                       variant="secondary"
-                      disabled={inFlight.isHeld(
-                        markers.feedbackStatus(item.feedback_id),
-                      )}
+                      aria-disabled={
+                        inFlight.isHeld(
+                          markers.feedbackStatus(item.feedback_id),
+                        ) || undefined
+                      }
                       onClick={() => {
+                        // A held status write asks for no notes (R797.1).
+                        if (
+                          inFlight.isHeld(
+                            markers.feedbackStatus(item.feedback_id),
+                          )
+                        ) {
+                          return;
+                        }
                         const notes = prompt(
                           t('admin.feedbackResolutionNotes'),
                         );
@@ -2000,17 +2117,28 @@ function FeedbackQueueView() {
                     value={item.priority ?? ''}
                     data-feedback-priority={item.feedback_id}
                     aria-label={t('admin.feedbackPriority')}
-                    disabled={inFlight.isHeld(
-                      markers.feedbackPriority(item.feedback_id),
-                    )}
+                    aria-disabled={
+                      inFlight.isHeld(
+                        markers.feedbackPriority(item.feedback_id),
+                      ) || undefined
+                    }
                     onChange={(e) => {
+                      // While the priority write is held the select keeps
+                      // its value: the change is refused (R797.1).
+                      if (
+                        inFlight.isHeld(
+                          markers.feedbackPriority(item.feedback_id),
+                        )
+                      ) {
+                        return;
+                      }
                       if (e.target.value)
                         void handlePriority(
                           item.feedback_id,
                           e.target.value as FeedbackPriority,
                         );
                     }}
-                    className="rounded-sm border border-border bg-surface px-2 py-1 text-xs text-text-primary"
+                    className="rounded-sm border border-border bg-surface px-2 py-1 text-xs text-text-primary aria-disabled:opacity-40"
                   >
                     <option value="">{t('admin.feedbackPriorityLabel')}</option>
                     <option value="P0">P0</option>
@@ -2025,9 +2153,11 @@ function FeedbackQueueView() {
                     !item.github_issue_url && (
                       <Button
                         variant="secondary"
-                        disabled={inFlight.isHeld(
-                          markers.feedbackIssue(item.feedback_id),
-                        )}
+                        aria-disabled={
+                          inFlight.isHeld(
+                            markers.feedbackIssue(item.feedback_id),
+                          ) || undefined
+                        }
                         onClick={() => void handleCreateIssue(item.feedback_id)}
                       >
                         {t('admin.feedbackCreateIssue')}
@@ -2052,19 +2182,103 @@ function ModeratorsView() {
   const [confirmDemoteId, setConfirmDemoteId] = useState<string | null>(null);
   const addToast = useToastStore((s) => s.addToast);
   const inFlight = useInFlight();
+  const confirmDemoteRef = useRef<HTMLButtonElement>(null);
+  const demotingRef = useRef<string | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  // Set when a row leaves while its Demote holds focus: a demote that ends
+  // after its pair was cancelled, or a re-read that no longer lists the row.
+  // Focus then goes to the heading (R797.3).
+  const refocusRef = useRef(false);
+  // Whether the spinner shows. A re-read sent while it shows is a full load:
+  // no rows are drawn for it to leave as the write left them (R797.4).
+  const spinningRef = useRef(true);
+  // Loads are numbered, and only the newest one's answer sets the rows and
+  // ends the spinner: an older reload landing after a newer one cannot put
+  // back the rows it replaced (R797.4). A re-read after a write shows no
+  // spinner, as the Reports tab's does (R784).
+  const loadSeqRef = useRef(0);
 
-  const loadModerators = useCallback(async () => {
-    setIsLoading(true);
-    try {
-      const m = await admin.listModerators();
-      m.sort((a, b) => a.display_name.localeCompare(b.display_name));
-      setModerators(m);
-    } catch {
-      // Will show empty
-    } finally {
-      setIsLoading(false);
+  const loadModerators = useCallback(
+    async (reread = false) => {
+      const seq = ++loadSeqRef.current;
+      const full = !reread || spinningRef.current;
+      if (full) {
+        spinningRef.current = true;
+        setIsLoading(true);
+      }
+      try {
+        const m = await admin.listModerators();
+        if (seq !== loadSeqRef.current) return;
+        m.sort((a, b) => a.display_name.localeCompare(b.display_name));
+        // A row the read drops takes its Demote button, or its open pair, with
+        // it: focus then goes to the list's heading, as the Reports tab's
+        // re-read does (R784, ME-ACC-001 §4.2).
+        const active = document.activeElement;
+        if (
+          active instanceof HTMLElement &&
+          active.dataset.demoteUser !== undefined &&
+          !m.some((x) => x.user_id === active.dataset.demoteUser)
+        ) {
+          refocusRef.current = true;
+        }
+        setModerators(m);
+        const open = demotingRef.current;
+        if (open !== null && !m.some((x) => x.user_id === open)) {
+          // The open pair's row has left the list: the pair closes, and its
+          // close effect moves focus to the heading.
+          setConfirmDemoteId((now) => (now === open ? null : now));
+        }
+      } catch (err) {
+        if (seq !== loadSeqRef.current) return;
+        // A full load's failure shows the empty list; a re-read's leaves the
+        // list as the write left it, with the error's toast (R784).
+        if (!full) {
+          addToast(translateCaughtError(err), 'danger', {
+            platformLink: isPlatformError(err),
+          });
+        }
+      } finally {
+        if (seq === loadSeqRef.current) {
+          spinningRef.current = false;
+          setIsLoading(false);
+        }
+      }
+    },
+    [addToast],
+  );
+
+  // Demote gives way to its Confirm and Cancel pair, so focus moves to the
+  // Confirm it draws; when the pair closes, Demote is drawn back and focus
+  // returns to it, or, when a demote that succeeded took the row away, to
+  // the list's heading, not to the page's body (R797.3, ME-ACC-001 §4.2), as
+  // the Reports tab's Resolve form moves focus.
+  useEffect(() => {
+    if (confirmDemoteId !== null) {
+      demotingRef.current = confirmDemoteId;
+      confirmDemoteRef.current?.focus();
+      return;
     }
-  }, []);
+    const id = demotingRef.current;
+    if (id === null) return;
+    demotingRef.current = null;
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    const again = document.querySelector<HTMLElement>(
+      `[data-demote-user="${CSS.escape(id)}"]`,
+    );
+    (again ?? headingRef.current)?.focus();
+  }, [confirmDemoteId]);
+
+  // A demote that ends after its pair was cancelled, or a re-read, removes
+  // the row whose Demote holds focus. Focus then goes to the list's heading,
+  // not to the page's body (ME-ACC-001 §4.2), as the Reports tab's cards do.
+  useEffect(() => {
+    if (!refocusRef.current) return;
+    refocusRef.current = false;
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    headingRef.current?.focus();
+  }, [moderators]);
 
   useEffect(() => {
     void (async () => {
@@ -2079,8 +2293,9 @@ function ModeratorsView() {
     await inFlight.run(markers.promote(trimmed), async () => {
       try {
         await admin.promoteModerator(trimmed);
-        setPromoteUserId('');
-        void loadModerators();
+        // Only the id this promote sent is cleared, never one typed since.
+        setPromoteUserId((now) => (now.trim() === trimmed ? '' : now));
+        void loadModerators(true);
       } catch (err) {
         addToast(translateCaughtError(err), 'danger', {
           platformLink: isPlatformError(err),
@@ -2093,8 +2308,21 @@ function ModeratorsView() {
     await inFlight.run(markers.demote(userId), async () => {
       try {
         await admin.demoteModerator(userId);
-        setConfirmDemoteId(null);
-        void loadModerators();
+        const active = document.activeElement;
+        if (
+          demotingRef.current !== userId &&
+          active instanceof HTMLElement &&
+          active.dataset.demoteUser === userId
+        ) {
+          refocusRef.current = true;
+        }
+        // The row leaves at once, as a resolved report's card does, so the
+        // pair's focus effect finds no Demote and moves to the heading; and
+        // only this row's pair closes, never another row's opened while
+        // this demote ran (R784).
+        setModerators((prev) => prev.filter((m) => m.user_id !== userId));
+        setConfirmDemoteId((open) => (open === userId ? null : open));
+        void loadModerators(true);
       } catch (err) {
         addToast(translateCaughtError(err), 'danger', {
           platformLink: isPlatformError(err),
@@ -2122,16 +2350,21 @@ function ModeratorsView() {
         </div>
         <Button
           type="submit"
-          disabled={
+          aria-disabled={
             !promoteUserId.trim() ||
-            inFlight.isHeld(markers.promote(promoteUserId.trim()))
+            inFlight.isHeld(markers.promote(promoteUserId.trim())) ||
+            undefined
           }
         >
           {t('admin.moderators.promote')}
         </Button>
       </form>
 
-      <h3 className="text-sm font-semibold text-text-secondary">
+      <h3
+        ref={headingRef}
+        tabIndex={-1}
+        className="text-sm font-semibold text-text-secondary"
+      >
         {t('admin.moderators.headingCount', { number: moderators.length })}
       </h3>
 
@@ -2162,9 +2395,13 @@ function ModeratorsView() {
                     {confirmDemoteId === m.user_id ? (
                       <div className="flex gap-1">
                         <Button
+                          ref={confirmDemoteRef}
                           variant="danger"
                           className="text-xs"
-                          disabled={inFlight.isHeld(markers.demote(m.user_id))}
+                          aria-disabled={
+                            inFlight.isHeld(markers.demote(m.user_id)) ||
+                            undefined
+                          }
                           onClick={() => void handleDemote(m.user_id)}
                         >
                           {t('common.confirm')}
@@ -2181,6 +2418,7 @@ function ModeratorsView() {
                       <Button
                         variant="danger"
                         className="text-xs"
+                        data-demote-user={m.user_id}
                         onClick={() => setConfirmDemoteId(m.user_id)}
                       >
                         {t('admin.moderators.demote')}
@@ -2548,17 +2786,25 @@ function ShareTokensView() {
         <div className="flex gap-1">
           <Button
             variant="ghost"
-            disabled={!hasPrev}
-            onClick={() =>
-              setOffset(Math.max(0, offset - SHARE_TOKENS_PAGE_SIZE))
-            }
+            aria-disabled={!hasPrev || undefined}
+            onClick={() => {
+              // On the first page the press is refused and focus stays on
+              // the button (R797.1).
+              if (!hasPrev) return;
+              setOffset(Math.max(0, offset - SHARE_TOKENS_PAGE_SIZE));
+            }}
           >
             {t('common.previous')}
           </Button>
           <Button
             variant="ghost"
-            disabled={!hasNext}
-            onClick={() => setOffset(offset + SHARE_TOKENS_PAGE_SIZE)}
+            aria-disabled={!hasNext || undefined}
+            onClick={() => {
+              // On the last page the press is refused and focus stays on
+              // the button (R797.1).
+              if (!hasNext) return;
+              setOffset(offset + SHARE_TOKENS_PAGE_SIZE);
+            }}
           >
             {t('common.next')}
           </Button>
@@ -2593,20 +2839,32 @@ function ShareTokensView() {
         <div className="mbs-3 flex justify-end gap-2">
           <Button
             variant="ghost"
-            onClick={closeRevoke}
-            disabled={
-              revokeTarget !== null &&
-              inFlight.isHeld(markers.revokeShareToken(revokeTarget))
+            onClick={() => {
+              // While the revoke is held the form stays open, as the button
+              // is marked (R797.1).
+              if (
+                revokeTarget !== null &&
+                inFlight.isHeld(markers.revokeShareToken(revokeTarget))
+              ) {
+                return;
+              }
+              closeRevoke();
+            }}
+            aria-disabled={
+              (revokeTarget !== null &&
+                inFlight.isHeld(markers.revokeShareToken(revokeTarget))) ||
+              undefined
             }
           >
             {t('common.cancel')}
           </Button>
           <Button
             variant="danger"
-            disabled={
+            aria-disabled={
               !revokeReason.trim() ||
               revokeTarget === null ||
-              inFlight.isHeld(markers.revokeShareToken(revokeTarget))
+              inFlight.isHeld(markers.revokeShareToken(revokeTarget)) ||
+              undefined
             }
             onClick={() => void handleRevokeConfirm()}
           >

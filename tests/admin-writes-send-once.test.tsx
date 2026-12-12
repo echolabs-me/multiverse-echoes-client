@@ -9,9 +9,11 @@ import { AdminDashboardPage } from '../src/pages/AdminDashboardPage.tsx';
 
 /**
  * R265: every admin control that sends a write sends it once. A double
- * click in one tick sends one request, the control is disabled until the
- * request settles, and a held row does not block another row. Each write
- * is stood in for by a request that never settles.
+ * click in one tick sends one request, the control is marked
+ * `aria-disabled="true"` until the request settles, and keeps no `disabled`
+ * so it keeps a keyboard user's focus (R797.1), and a held row does not
+ * block another row. Each write is stood in for by a request that never
+ * settles.
  */
 
 vi.mock('../src/stores/index.ts', () => ({
@@ -93,6 +95,13 @@ async function openTab(tabKey: string) {
   });
 }
 
+// R797.1: a control that cannot act is marked, never disabled, so it keeps
+// focus; its handler is what refuses the press.
+function expectMarked(el: HTMLElement) {
+  expect(el).toHaveAttribute('aria-disabled', 'true');
+  expect(el).not.toBeDisabled();
+}
+
 async function doubleClick(el: HTMLElement) {
   await act(async () => {
     fireEvent.click(el);
@@ -169,7 +178,7 @@ describe('admin writes send once (R265)', () => {
     const confirm = screen.getByRole('button', { name: t('common.confirm') });
     await doubleClick(confirm);
     expect(admin.resolveReport).toHaveBeenCalledTimes(1);
-    expect(confirm).toBeDisabled();
+    expectMarked(confirm);
   });
 
   it('suspending a user, and a held row does not block another row', async () => {
@@ -184,8 +193,9 @@ describe('admin writes send once (R265)', () => {
     });
     await doubleClick(first);
     expect(admin.suspendUser).toHaveBeenCalledTimes(1);
-    expect(first).toBeDisabled();
+    expectMarked(first);
     expect(second).toBeEnabled();
+    expect(second).not.toHaveAttribute('aria-disabled');
     await act(async () => {
       fireEvent.click(second);
     });
@@ -200,7 +210,7 @@ describe('admin writes send once (R265)', () => {
     await doubleClick(pause);
     expect(admin.tickPause).toHaveBeenCalledTimes(1);
     expect(admin.tickResume).not.toHaveBeenCalled();
-    expect(pause).toBeDisabled();
+    expectMarked(pause);
   });
 
   it('triggering a tick', async () => {
@@ -212,7 +222,7 @@ describe('admin writes send once (R265)', () => {
     });
     await doubleClick(trigger);
     expect(admin.triggerTick).toHaveBeenCalledTimes(1);
-    expect(trigger).toBeDisabled();
+    expectMarked(trigger);
   });
 
   it('acknowledging feedback', async () => {
@@ -226,7 +236,7 @@ describe('admin writes send once (R265)', () => {
     });
     await doubleClick(ack);
     expect(admin.updateFeedbackStatus).toHaveBeenCalledTimes(1);
-    expect(ack).toBeDisabled();
+    expectMarked(ack);
   });
 
   it("setting a feedback item's priority", async () => {
@@ -241,7 +251,7 @@ describe('admin writes send once (R265)', () => {
       fireEvent.change(select, { target: { value: 'P2' } });
     });
     expect(admin.updateFeedbackPriority).toHaveBeenCalledTimes(1);
-    expect(select).toBeDisabled();
+    expectMarked(select);
   });
 
   it('creating a GitHub issue', async () => {
@@ -255,6 +265,6 @@ describe('admin writes send once (R265)', () => {
     });
     await doubleClick(create);
     expect(admin.createGithubIssue).toHaveBeenCalledTimes(1);
-    expect(create).toBeDisabled();
+    expectMarked(create);
   });
 });

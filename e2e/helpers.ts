@@ -979,8 +979,9 @@ export async function setupMockApi(page: Page, opts: SetupMockApiOpts = {}) {
   // string before matching, so `**/marketplace/items` only matches the
   // bare path. The endpoints helper appends `?category=...` for
   // category-filtered requests, so we register a companion glob that
-  // captures the query-string variant (`?` is a single-char wildcard
-  // in playwright glob; `**` after it captures the rest).
+  // captures the query-string variant: in Playwright's glob `?` matches
+  // itself, a literal question mark, and the `**` after it takes the
+  // query string (docs/src/network.md in microsoft/playwright).
   const respondMarketplaceItems = (route: import('@playwright/test').Route) => {
     if (route.request().method() !== 'GET') return route.fallback();
     const url = new URL(route.request().url());
@@ -1430,9 +1431,15 @@ export async function expectTabOrderForward(page: Page, steps: number) {
       const el = document.activeElement;
       if (!el || el === document.body)
         return `step ${index}: focus is on the body`;
+      // The previous element is read before the new one is marked: a press
+      // that leaves focus in place would otherwise overwrite its mark and
+      // read as the previous element leaving the page.
+      const before =
+        index === 0
+          ? null
+          : document.querySelector(`[data-tab-step="${index - 1}"]`);
       el.setAttribute('data-tab-step', String(index));
       if (index === 0) return null;
-      const before = document.querySelector(`[data-tab-step="${index - 1}"]`);
       if (!before) return `step ${index}: the previous element left the page`;
       if (before === el) return `step ${index}: focus did not move`;
       return before.compareDocumentPosition(el) &

@@ -45,7 +45,8 @@ useAuthStore.subscribe(followSignIn);
  * trigger until the request settles. The store is read and written in the
  * same call, so a second trigger in the same tick finds the marker held,
  * from this component or any other. `isHeld` re-renders on every change, so
- * each control showing a held write is disabled.
+ * each control showing a held write is disabled, or marked `aria-disabled`
+ * with a handler that returns, as the admin dashboard's are (R797).
  *
  * A held write belongs to the session that sent it (R296.1). `run` reads the
  * session when the write is triggered and releases that same pair when the

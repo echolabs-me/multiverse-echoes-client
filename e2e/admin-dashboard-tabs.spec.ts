@@ -382,7 +382,16 @@ test('while a revoke is in flight the dialog cannot be cancelled', async ({
     .getByRole('textbox', { name: 'Revocation reason' })
     .fill('Leaked link');
   await dialog.getByRole('button', { name: 'Confirm revoke' }).click();
-  await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeDisabled();
+  // Marked, never disabled, so it keeps focus; a press is refused (R797.1).
+  // Playwright counts `aria-disabled` as disabled, so the attribute is read
+  // and the press is a key.
+  const cancel = dialog.getByRole('button', { name: 'Cancel' });
+  await expect(cancel).toHaveAttribute('aria-disabled', 'true');
+  await expect(cancel).not.toHaveAttribute('disabled');
+  await cancel.focus();
+  await page.keyboard.press('Enter');
+  await expect(dialog).toBeVisible();
+  await expect(cancel).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeVisible();
   release();
@@ -589,7 +598,7 @@ test('an action that takes its button off a feedback card moves focus to the car
   expect(bodies).toEqual([{ status: 'Acknowledged' }]);
 });
 
-test('a priority change, whose select is disabled while it runs, leaves focus on that select, not the page body', async ({
+test('a priority change, whose select is marked while it runs, leaves focus on that select, not the page body', async ({
   page,
 }) => {
   await setupMockApi(page);
@@ -618,7 +627,7 @@ test('a priority change, whose select is disabled while it runs, leaves focus on
   await page.route('**/admin/feedback', (route) =>
     route.fulfill({ status: 200, json: [entry()] }),
   );
-  // The priority route answers only once the select has been seen disabled,
+  // The priority route answers only once the select has been seen marked,
   // as the server does, the priority the request sends, and keeps each body.
   let release = () => {};
   const held = new Promise<void>((resolve) => {
@@ -641,10 +650,14 @@ test('a priority change, whose select is disabled while it runs, leaves focus on
   });
   await select.focus();
   await select.selectOption('P1');
-  await expect(select).toBeDisabled();
+  // Marked, never disabled, so it keeps focus (R797.1). Playwright counts
+  // `aria-disabled` as disabled, so the attribute is read.
+  await expect(select).toHaveAttribute('aria-disabled', 'true');
+  await expect(select).not.toHaveAttribute('disabled');
+  await expect(select).toBeFocused();
   release();
   await expect(select).toHaveValue('P1');
-  await expect(select).toBeEnabled();
+  await expect(select).not.toHaveAttribute('aria-disabled');
   await expect(select).toBeFocused();
   expect(bodies).toEqual([{ priority: 'P1' }]);
 });
@@ -667,9 +680,18 @@ test('while a report’s resolve is in flight its form cannot be cancelled', asy
     .getByRole('textbox', { name: 'Resolution notes (required)' })
     .fill('Spam removed');
   await reports.getByRole('button', { name: 'Confirm', exact: true }).click();
+  // Marked, never disabled, so it keeps focus; a press is refused and the
+  // form stays open (R797.1).
+  // Playwright counts `aria-disabled` as disabled, so the attribute is read
+  // and the press is a key.
+  const cancel = reports.getByRole('button', { name: 'Cancel', exact: true });
+  await expect(cancel).toHaveAttribute('aria-disabled', 'true');
+  await expect(cancel).not.toHaveAttribute('disabled');
+  await cancel.focus();
+  await page.keyboard.press('Enter');
   await expect(
-    reports.getByRole('button', { name: 'Cancel', exact: true }),
-  ).toBeDisabled();
+    reports.getByRole('textbox', { name: 'Resolution notes (required)' }),
+  ).toHaveValue('Spam removed');
   release();
   const heading = reports.getByRole('heading', { name: 'Report Queue (1)' });
   await expect(heading).toBeVisible();

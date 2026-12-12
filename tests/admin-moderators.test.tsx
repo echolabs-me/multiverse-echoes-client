@@ -241,7 +241,9 @@ describe('AdminDashboardPage — Moderators tab', () => {
       fireEvent.click(button);
     });
     expect(mockPromoteModerator).toHaveBeenCalledTimes(1);
-    expect(button).toBeDisabled();
+    // Marked, never disabled, so the button keeps focus (R797.1).
+    expect(button).toHaveAttribute('aria-disabled', 'true');
+    expect(button).not.toBeDisabled();
   });
 
   it('sends one demote on a double click, and holds the button until it settles (R265)', async () => {
@@ -259,7 +261,9 @@ describe('AdminDashboardPage — Moderators tab', () => {
       fireEvent.click(confirm);
     });
     expect(mockDemoteModerator).toHaveBeenCalledTimes(1);
-    expect(confirm).toBeDisabled();
+    // Marked, never disabled, so the button keeps focus (R797.1).
+    expect(confirm).toHaveAttribute('aria-disabled', 'true');
+    expect(confirm).not.toBeDisabled();
   });
 
   it('demote Cancel button closes the confirmation without calling the API', async () => {

@@ -337,10 +337,12 @@ describe('AdminDashboardPage — Share Tokens tab', () => {
       fireEvent.click(confirm);
     });
     expect(mockRevokeToken).toHaveBeenCalledTimes(1);
-    expect(confirm).toBeDisabled();
+    // Marked, never disabled, so the button keeps focus (R797.1).
+    expect(confirm).toHaveAttribute('aria-disabled', 'true');
+    expect(confirm).not.toBeDisabled();
   });
 
-  it('revoke confirm is disabled when reason is empty', async () => {
+  it('revoke confirm is marked when reason is empty, and a press sends nothing (R797.1)', async () => {
     mockListTokens.mockResolvedValue({
       items: [SHARE_ROW_ACTIVE],
       total: 1,
@@ -355,8 +357,20 @@ describe('AdminDashboardPage — Share Tokens tab', () => {
     });
     const confirmBtn = screen.getByRole('button', {
       name: 'Confirm revoke',
-    }) as HTMLButtonElement;
-    expect(confirmBtn.disabled).toBe(true);
+    });
+    expect(confirmBtn).toHaveAttribute('aria-disabled', 'true');
+    expect(confirmBtn).not.toBeDisabled();
+    await act(async () => {
+      fireEvent.click(confirmBtn);
+    });
+    // A reason of spaces alone is empty too.
+    fireEvent.change(screen.getByLabelText('Revocation reason'), {
+      target: { value: '   ' },
+    });
+    expect(confirmBtn).toHaveAttribute('aria-disabled', 'true');
+    await act(async () => {
+      fireEvent.click(confirmBtn);
+    });
     // The endpoint must NOT have been called.
     expect(mockRevokeToken).not.toHaveBeenCalled();
   });
