@@ -20,7 +20,6 @@ import { useToastStore } from '../stores/useToastStore.ts';
 import { useInFlight } from '../hooks/useInFlight.ts';
 import { markers } from '../lib/inFlightMarkers.ts';
 import { insertOnce } from '../lib/channelMessages.ts';
-import { useAuthStore } from '../stores/useAuthStore.ts';
 import {
   channels as channelApi,
   account as accountApi,
@@ -35,7 +34,6 @@ const MAX_MESSAGE_LENGTH = 2000;
 export function CommunitySidebar() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const user = useAuthStore((s) => s.user);
   const addToast = useToastStore((s) => s.addToast);
 
   const [discordLinked, setDiscordLinked] = useState<boolean | null>(null);
@@ -57,8 +55,6 @@ export function CommunitySidebar() {
   const activeChannelRef = useRef(activeChannel);
   // eslint-disable-next-line react-hooks/refs -- intentional render-time latest-value ref; the community WS handler reads .current synchronously, so moving the write into an effect would stale it
   activeChannelRef.current = activeChannel;
-
-  const isFreeUser = user?.subscription_tier === 'Free';
 
   // Restore last active channel from localStorage.
   const savedChannelId = localStorage.getItem('community_sidebar_channel');
@@ -132,9 +128,11 @@ export function CommunitySidebar() {
   }, [activeChannel]);
 
   // Auto-scroll.
+  // It also waits for `discordLinked`: the list is drawn only once that is
+  // known, so a channel read that lands first scrolls nothing (R811.5).
   useEffect(() => {
     scrollToEnd(messagesListRef.current, 'smooth');
-  }, [messages]);
+  }, [messages, discordLinked]);
 
   // Per-channel WS.
   const wsPath = activeChannel
@@ -507,7 +505,7 @@ export function CommunitySidebar() {
       </div>
 
       {/* Composer */}
-      {activeChannel && !activeChannel.is_read_only && !isFreeUser && (
+      {activeChannel?.can_post && (
         <div className="border-bs border-border px-3 py-2">
           {showPollForm && (
             <div className="mbe-2 space-y-1.5 rounded-lg border border-border bg-surface p-2">
@@ -629,10 +627,15 @@ export function CommunitySidebar() {
           </div>
         </div>
       )}
-      {activeChannel?.is_read_only && (
+      {/* Where the caller may not post, why not, Locked first (R811.3). */}
+      {activeChannel && !activeChannel.can_post && (
         <div className="border-bs border-border px-3 py-2">
           <p className="text-center text-[10px] text-text-secondary">
-            {t('community.announcementsOnly')}
+            {activeChannel.status === 'Locked'
+              ? t('community.channelLocked')
+              : activeChannel.is_read_only
+                ? t('community.announcementsOnly')
+                : t('community.upgradeToPost')}
           </p>
         </div>
       )}

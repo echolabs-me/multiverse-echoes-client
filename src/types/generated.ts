@@ -870,6 +870,13 @@ export type ChannelResponse = {
 	is_read_only: boolean,
 	slow_mode_seconds: number,
 	created_at: string,
+	/**
+	 *  Whether the caller may post here, by the channel's two rules: it is
+	 *  not Locked, and [`can_user_post`] admits the caller's tier ([`post_refusal`]
+	 *  answers neither). A caller's mute or ban is not in it: the post's
+	 *  answer says so (R811.1).
+	 */
+	can_post: boolean,
 };
 
 export type ChannelStatus = "Active" | "Archived" | "Locked";

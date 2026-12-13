@@ -405,6 +405,9 @@ export interface Channel {
   is_read_only: boolean;
   slow_mode_seconds: number;
   created_at: string;
+  /** Whether the caller may post here: the channel is not Locked and the
+   * caller's tier may post in it (R811.1). A mute or ban is not in it. */
+  can_post: boolean;
 }
 
 export interface ChannelMessage {

@@ -18,15 +18,14 @@ import { markers } from '../src/lib/inFlightMarkers.ts';
  */
 
 // The mock applies the selector and answers `getState` and `subscribe`, as
-// the store does, and its user is on a tier that has the image composer
-// unless a test says otherwise (R285.5, R296.1).
-const auth = vi.hoisted(() => ({ tier: 'Starter' }));
+// the store does (R285.5, R296.1). The views no longer read the tier: the
+// channel's `can_post` decides the composer (R811.3).
 vi.mock('../src/stores/useAuthStore.ts', () => {
   const state = () => ({
     user: {
       user_id: 'u1',
       display_name: 'Test',
-      subscription_tier: auth.tier,
+      subscription_tier: 'Starter',
     },
   });
   return {
@@ -70,6 +69,7 @@ const channel: Channel = {
   is_read_only: false,
   slow_mode_seconds: 0,
   created_at: '2026-09-30T00:00:00Z',
+  can_post: true,
 };
 
 function message(id: string, extra: Partial<ChannelMessage>): ChannelMessage {
@@ -95,7 +95,6 @@ function message(id: string, extra: Partial<ChannelMessage>): ChannelMessage {
 }
 
 beforeEach(() => {
-  auth.tier = 'Starter';
   for (const fn of Object.values(channels)) vi.mocked(fn).mockReset();
   vi.mocked(channels.list).mockResolvedValue([channel]);
   vi.mocked(channels.messages).mockResolvedValue({
@@ -313,17 +312,22 @@ describe('a control is disabled by its own marker (R294.2)', () => {
   });
 });
 
-describe("the auth mock is the store's contract (R285.5)", () => {
-  it('a Free user on the community page has no image composer', async () => {
-    auth.tier = 'Free';
+describe('a channel the caller may not post in (R811.3)', () => {
+  it('has no image composer on the community page', async () => {
+    vi.mocked(channels.list).mockResolvedValue([
+      { ...channel, can_post: false },
+    ]);
     const container = await mount(<CommunityPage />);
     expect(container.querySelector('input[type="file"]')).toBeNull();
-    expect(screen.getByText(t('community.readOnly'))).toBeInTheDocument();
+    expect(screen.getByText(t('community.upgradeToPost'))).toBeInTheDocument();
   });
 
-  it('a Free user in the sidebar has no image composer', async () => {
-    auth.tier = 'Free';
+  it('has no image composer in the sidebar', async () => {
+    vi.mocked(channels.list).mockResolvedValue([
+      { ...channel, can_post: false },
+    ]);
     const container = await mount(<CommunitySidebar />);
     expect(container.querySelector('input[type="file"]')).toBeNull();
+    expect(screen.getByText(t('community.upgradeToPost'))).toBeInTheDocument();
   });
 });

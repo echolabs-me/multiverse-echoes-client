@@ -77,7 +77,6 @@ void testI18n.use(initReactI18next).init({
         'community.noMessagesYet': 'No messages yet',
         'community.messagePlaceholder': 'Type a message...',
         'community.charCount': '{{count}}/{{max}}',
-        'community.readOnly': 'Read only',
         'community.messageEdited': 'Edited',
         'community.messageDeleted': 'Deleted',
         'community.reportSent': 'Report sent',
@@ -121,6 +120,8 @@ const channel: Channel = {
   is_read_only: false,
   slow_mode_seconds: 0,
   created_at: '2026-09-30T00:00:00Z',
+  // A Free caller in `general`: the server answers that it may not post.
+  can_post: false,
 };
 
 function message(

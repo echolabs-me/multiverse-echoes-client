@@ -21,7 +21,6 @@ import { Button, Spinner, EmptyState } from '../components/index.ts';
 import { useToastStore } from '../stores/useToastStore.ts';
 import { useInFlight } from '../hooks/useInFlight.ts';
 import { markers } from '../lib/inFlightMarkers.ts';
-import { useAuthStore } from '../stores/useAuthStore.ts';
 import {
   channels as channelApi,
   account as accountApi,
@@ -40,7 +39,6 @@ const MAX_MESSAGE_LENGTH = 2000;
 export function CommunityPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const user = useAuthStore((s) => s.user);
   const addToast = useToastStore((s) => s.addToast);
 
   const [discordLinked, setDiscordLinked] = useState<boolean | null>(null);
@@ -77,8 +75,6 @@ export function CommunityPage() {
   const [showPollForm, setShowPollForm] = useState(false);
   const [pollQuestion, setPollQuestion] = useState('');
   const [pollOptions, setPollOptions] = useState(['', '']);
-
-  const isFreeUser = user?.subscription_tier === 'Free';
 
   // Unread tracking — localStorage-backed per-channel last-seen message ID.
   const [unreadChannels, setUnreadChannels] = useState<Set<string>>(new Set());
@@ -673,53 +669,63 @@ export function CommunityPage() {
                                   }
                                 })()}
 
-                              {/* Message actions */}
-                              <div className="absolute inset-e-2 inset-bs-2 hidden group-hover:flex">
-                                <button
-                                  onClick={() =>
-                                    setMenuOpenId(
+                              {/* Message actions, drawn only where the caller
+                                  may edit or delete the message (R811.4) */}
+                              {(canEditMessage(msg) ||
+                                canDeleteMessage(msg)) && (
+                                <div className="absolute inset-e-2 inset-bs-2 flex opacity-0 group-focus-within/msg:opacity-100 group-hover/msg:opacity-100 pointer-coarse:opacity-100">
+                                  <button
+                                    onClick={() =>
+                                      setMenuOpenId(
+                                        menuOpenId === msg.message_id
+                                          ? null
+                                          : msg.message_id,
+                                      )
+                                    }
+                                    className="rounded-sm p-1 text-text-muted hover:bg-surface hover:text-text-primary"
+                                    aria-label={t('common.messageActions')}
+                                    aria-expanded={
                                       menuOpenId === msg.message_id
-                                        ? null
-                                        : msg.message_id,
-                                    )
-                                  }
-                                  className="rounded-sm p-1 text-text-muted hover:bg-surface hover:text-text-primary"
-                                  aria-label={t('common.messageActions')}
-                                >
-                                  <MoreVertical size={14} />
-                                </button>
-                                {menuOpenId === msg.message_id && (
-                                  <div className="absolute inset-e-0 inset-bs-7 z-10 min-w-35 rounded-lg border border-border bg-surface py-1 shadow-lg">
-                                    {canEditMessage(msg) && (
-                                      <button
-                                        onClick={() => {
-                                          setEditingMessageId(msg.message_id);
-                                          setEditText(msg.content);
-                                          setMenuOpenId(null);
-                                        }}
-                                        className="flex w-full items-center gap-2 px-3 py-1.5 text-start text-sm text-text-secondary hover:bg-surface-raised"
-                                      >
-                                        <Pencil size={12} /> {t('common.edit')}
-                                      </button>
-                                    )}
-                                    {canDeleteMessage(msg) && (
-                                      <button
-                                        disabled={inFlight.isHeld(
-                                          markers.deleteMessage(msg.message_id),
-                                        )}
-                                        onClick={() => {
-                                          void handleDelete(msg.message_id);
-                                          setMenuOpenId(null);
-                                        }}
-                                        className="flex w-full items-center gap-2 px-3 py-1.5 text-start text-sm text-danger hover:bg-surface-raised"
-                                      >
-                                        <Trash2 size={12} />{' '}
-                                        {t('common.delete')}
-                                      </button>
-                                    )}
-                                  </div>
-                                )}
-                              </div>
+                                    }
+                                  >
+                                    <MoreVertical size={14} />
+                                  </button>
+                                  {menuOpenId === msg.message_id && (
+                                    <div className="absolute inset-e-0 inset-bs-7 z-10 min-w-35 rounded-lg border border-border bg-surface py-1 shadow-lg">
+                                      {canEditMessage(msg) && (
+                                        <button
+                                          onClick={() => {
+                                            setEditingMessageId(msg.message_id);
+                                            setEditText(msg.content);
+                                            setMenuOpenId(null);
+                                          }}
+                                          className="flex w-full items-center gap-2 px-3 py-1.5 text-start text-sm text-text-secondary hover:bg-surface-raised"
+                                        >
+                                          <Pencil size={12} />{' '}
+                                          {t('common.edit')}
+                                        </button>
+                                      )}
+                                      {canDeleteMessage(msg) && (
+                                        <button
+                                          disabled={inFlight.isHeld(
+                                            markers.deleteMessage(
+                                              msg.message_id,
+                                            ),
+                                          )}
+                                          onClick={() => {
+                                            void handleDelete(msg.message_id);
+                                            setMenuOpenId(null);
+                                          }}
+                                          className="flex w-full items-center gap-2 px-3 py-1.5 text-start text-sm text-danger hover:bg-surface-raised"
+                                        >
+                                          <Trash2 size={12} />{' '}
+                                          {t('common.delete')}
+                                        </button>
+                                      )}
+                                    </div>
+                                  )}
+                                </div>
+                              )}
                             </>
                           )}
                         </div>
@@ -730,7 +736,7 @@ export function CommunityPage() {
               </div>
 
               {/* Poll creation form */}
-              {showPollForm && !activeChannel.is_read_only && (
+              {showPollForm && activeChannel.can_post && (
                 <div className="border-bs border-border px-4 py-3">
                   <div className="rounded-lg border border-accent/30 bg-accent/5 p-3">
                     <p className="mbe-2 text-xs font-semibold tracking-wider text-accent uppercase">
@@ -790,14 +796,22 @@ export function CommunityPage() {
 
               {/* Composer */}
               <div className="border-bs border-border px-4 py-3">
-                {activeChannel.is_read_only ? (
+                {/* The composer shows only where the server says the caller
+                    may post; otherwise why not, Locked first (R811.3). */}
+                {!activeChannel.can_post &&
+                activeChannel.status === 'Locked' ? (
+                  <div className="flex items-center gap-2 text-sm text-text-muted">
+                    <Lock size={14} aria-hidden="true" />
+                    {t('community.channelLocked')}
+                  </div>
+                ) : !activeChannel.can_post && activeChannel.is_read_only ? (
                   <p className="py-1 text-center text-xs text-text-muted">
                     {t('community.announcementsOnly')}
                   </p>
-                ) : isFreeUser ? (
+                ) : !activeChannel.can_post ? (
                   <div className="flex items-center gap-2 text-sm text-text-muted">
                     <Lock size={14} aria-hidden="true" />
-                    {t('community.readOnly')}
+                    {t('community.upgradeToPost')}
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">

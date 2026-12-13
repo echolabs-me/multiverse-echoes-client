@@ -864,6 +864,7 @@ export async function setupMockApi(page: Page, opts: SetupMockApiOpts = {}) {
           is_read_only: false,
           slow_mode_seconds: 0,
           created_at: '2026-01-15T00:00:00Z',
+          can_post: true,
         },
         {
           channel_id: 'ch-002',
@@ -875,6 +876,7 @@ export async function setupMockApi(page: Page, opts: SetupMockApiOpts = {}) {
           is_read_only: false,
           slow_mode_seconds: 0,
           created_at: '2026-01-15T00:00:00Z',
+          can_post: true,
         },
       ] satisfies ChannelResponse[],
     }),

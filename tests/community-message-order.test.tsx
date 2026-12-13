@@ -67,6 +67,7 @@ const channel: Channel = {
   is_read_only: false,
   slow_mode_seconds: 0,
   created_at: '2026-09-30T00:00:00Z',
+  can_post: true,
 };
 
 function message(id: string, content: string, minute: number): ChannelMessage {
