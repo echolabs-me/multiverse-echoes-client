@@ -234,7 +234,7 @@ export function HomePage() {
             <div className="w-full overflow-hidden rounded-xl border border-(--border) shadow-lg md:w-1/2">
               <img
                 src="/screenshots/Echo_DIary_with_Avatar.jpeg"
-                alt="Echo diary with AI portrait"
+                alt={t('website.features.diaryPortraitAlt')}
                 className="w-full object-cover"
                 loading="lazy"
               />
@@ -262,7 +262,7 @@ export function HomePage() {
             <div className="w-full overflow-hidden rounded-xl border border-(--border) shadow-lg md:w-1/2">
               <img
                 src="/screenshots/App_Page_Full_Capture.jpeg"
-                alt="AI-generated diary scene"
+                alt={t('website.features.diarySceneAlt')}
                 className="w-full object-cover"
                 loading="lazy"
               />
@@ -274,7 +274,7 @@ export function HomePage() {
             <div className="w-full overflow-hidden rounded-xl border border-(--border) shadow-lg md:w-1/2">
               <img
                 src="/screenshots/Nudge_Echo.jpeg"
-                alt="Nudge your Echo"
+                alt={t('website.features.nudgeAlt')}
                 className="w-full object-cover"
                 loading="lazy"
               />

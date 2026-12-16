@@ -707,8 +707,13 @@ describe('a write or a re-read that lands later acts only on what it named (R797
     await openTab('admin.tabUsers');
     await press(screen.getByRole('button', { name: t('admin.unsuspend') }));
     expect(admin.unsuspendUser).toHaveBeenCalledWith('u1');
-    expect(screen.getByText('PendingDeletion')).toBeInTheDocument();
-    expect(screen.queryByText('Active')).not.toBeInTheDocument();
+    // The row draws the status through its key (R812.2).
+    expect(
+      screen.getByText(t('admin.accountStatusPendingDeletion')),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(t('admin.accountStatusActive')),
+    ).not.toBeInTheDocument();
   });
 
   it("a Suspend that lands while a search's spinner shows re-reads that search's query", async () => {
@@ -746,7 +751,9 @@ describe('a write or a re-read that lands later acts only on what it named (R797
     await press(screen.getByRole('button', { name: t('admin.unsuspend') }));
     expect(admin.unsuspendUser).toHaveBeenCalledWith('u1');
     expect(admin.users).toHaveBeenCalledTimes(2);
-    expect(screen.getByText('Suspended')).toBeInTheDocument();
+    expect(
+      screen.getByText(t('admin.accountStatusSuspended')),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: t('admin.unsuspend') }),
     ).toBeInTheDocument();

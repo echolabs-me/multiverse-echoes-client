@@ -5,7 +5,6 @@ import type { ReactElement } from 'react';
 import { I18nextProvider } from 'react-i18next';
 import i18n from '../src/i18n.ts';
 import { scrollToEnd } from '../src/lib/scrollToEnd.ts';
-import { OraclePanel } from '../src/components/OraclePanel.tsx';
 import { OracleSidebar } from '../src/components/OracleSidebar.tsx';
 import { EchoConversationPanel } from '../src/components/EchoConversationPanel.tsx';
 import { EchoConversationPage } from '../src/pages/EchoConversationPage.tsx';
@@ -82,7 +81,6 @@ function oracleMessage(id: string, text: string): OracleMessage {
 }
 
 const oracleViews: Array<[string, () => ReactElement]> = [
-  ['OraclePanel', () => <OraclePanel />],
   ['OracleSidebar', () => <OracleSidebar />],
 ];
 
@@ -91,7 +89,6 @@ describe.each(oracleViews)(
   (_, view) => {
     it('on mount and after one more message, with no scrollIntoView', async () => {
       useOracleStore.setState({
-        isOpen: true,
         messages: [oracleMessage('1', 'first answer')],
         isLoading: false,
         error: null,

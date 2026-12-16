@@ -16,7 +16,13 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 // Canonical tier values — must match SubscriptionTier type in generated.ts.
-const SUBSCRIPTION_TIERS = ['Free', 'Starter', 'Core', 'Creator', 'GodMode'] as const;
+const SUBSCRIPTION_TIERS = [
+  'Free',
+  'Starter',
+  'Core',
+  'Creator',
+  'GodMode',
+] as const;
 
 /**
  * Extract top-level Record keys from a source file for a given variable name.
@@ -104,9 +110,7 @@ describe('Tier-keyed lookup consistency', () => {
     const filePath = path.join(srcDir, 'pages/EchoConversationPage.tsx');
     const keys = extractRecordKeys(filePath, 'TIER_LIMITS');
     for (const tier of SUBSCRIPTION_TIERS) {
-      expect(keys, `Missing tier key '${tier}' in TIER_LIMITS`).toContain(
-        tier,
-      );
+      expect(keys, `Missing tier key '${tier}' in TIER_LIMITS`).toContain(tier);
     }
     // No extra keys allowed.
     for (const key of keys) {
@@ -117,29 +121,11 @@ describe('Tier-keyed lookup consistency', () => {
     }
   });
 
-  it('RATE_LIMITS in OraclePanel has all tier keys', () => {
-    const filePath = path.join(srcDir, 'components/OraclePanel.tsx');
-    const keys = extractRecordKeys(filePath, 'RATE_LIMITS');
-    for (const tier of SUBSCRIPTION_TIERS) {
-      expect(keys, `Missing tier key '${tier}' in RATE_LIMITS`).toContain(
-        tier,
-      );
-    }
-    for (const key of keys) {
-      expect(
-        (SUBSCRIPTION_TIERS as readonly string[]).includes(key),
-        `Unknown tier key '${key}' in RATE_LIMITS`,
-      ).toBe(true);
-    }
-  });
-
   it('RATE_LIMITS in OracleSidebar has all tier keys', () => {
     const filePath = path.join(srcDir, 'components/OracleSidebar.tsx');
     const keys = extractRecordKeys(filePath, 'RATE_LIMITS');
     for (const tier of SUBSCRIPTION_TIERS) {
-      expect(keys, `Missing tier key '${tier}' in RATE_LIMITS`).toContain(
-        tier,
-      );
+      expect(keys, `Missing tier key '${tier}' in RATE_LIMITS`).toContain(tier);
     }
     for (const key of keys) {
       expect(

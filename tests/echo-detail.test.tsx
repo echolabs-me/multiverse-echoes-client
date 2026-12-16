@@ -180,6 +180,8 @@ void testI18n.use(initReactI18next).init({
           'This Echo is hibernated and will be deleted on {{date}} unless you upgrade back or free up a slot to wake it.',
         'tiers.deletion.echoDeletesOn': 'Deletes {{date}}',
         'diary.watch': 'Watch',
+        // Worded apart from the literal it replaced (R812.4).
+        'echoDetail.sceneImageAlt': '«diary scene»',
         // R284.5: the label and its value are one key each.
         'dashboard.moodValue': 'Mood: {{mood}}',
         'echoDetail.dayEntryCount': '[{{number}}]',
@@ -941,5 +943,55 @@ describe('EchoDetailPage — the mood line (R284.5)', () => {
         ),
       ),
     ).toBeInTheDocument();
+  });
+});
+
+describe("EchoDetailPage — a diary entry's scene image (R812.4)", () => {
+  beforeEach(() => {
+    mockActiveEcho = {
+      echo_id: 'e1',
+      name: 'Test Echo',
+      persona_text: 'A short persona.',
+      what_if_prompt: 'What if...',
+      status: 'Active',
+      current_mood: 'neutral',
+      current_tick: 42,
+      current_shard_id: 'shard-1',
+      birth_hash: 'abcdef',
+      created_at: '2026-04-17T00:00:00Z',
+      avatar_url: null,
+      physical_description: null,
+    };
+    vi.mocked(echoes.diary).mockResolvedValue({
+      data: [
+        {
+          diary_id: 'd1',
+          echo_id: 'e1',
+          tick_id: 1,
+          simulated_date: '2026-04-17',
+          content: 'A day in the life.',
+          content_locale: 'en',
+          mood: 'neutral',
+          location_name: 'Home',
+          shard_id: 'shard-1',
+          nudge_source: null,
+          image_url: '/scene.png',
+          created_at: '2026-04-17T00:00:00Z',
+        },
+      ],
+      next_cursor: null,
+    });
+  });
+
+  afterEach(() => {
+    mockActiveEcho = null;
+    vi.mocked(echoes.diary).mockResolvedValue({ data: [], next_cursor: null });
+  });
+
+  it('takes its alt text from echoDetail.sceneImageAlt', async () => {
+    await act(async () => {
+      renderPage();
+    });
+    expect(await screen.findByAltText('«diary scene»')).toBeInTheDocument();
   });
 });

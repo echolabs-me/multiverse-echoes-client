@@ -56,6 +56,8 @@ import type {
   FeedbackPriority,
   ModeratorUserItem,
   ReportTargetType,
+  ShardType,
+  SubscriptionTier,
 } from '../types/api.ts';
 import type {
   AdminRevenueSnapshotItem,
@@ -63,6 +65,7 @@ import type {
   BillingHealthDunningState,
   CryptoBillingProvider,
   DunningPhase,
+  ShardStatus,
 } from '../types/generated.ts';
 
 type AdminTab =
@@ -482,8 +485,10 @@ function ReportsView() {
                     P{report.priority}
                   </Badge>
                   <span className="text-sm font-medium text-text-primary">
-                    {targetLabel[report.target_type]}:{' '}
-                    {report.target_id.slice(0, 8)}
+                    {t('admin.reportTargetValue', {
+                      label: targetLabel[report.target_type],
+                      id: report.target_id.slice(0, 8),
+                    })}
                   </span>
                 </div>
                 <p className="mbs-1 text-sm text-text-secondary">
@@ -601,6 +606,31 @@ const ANSWERED_STATUS: Partial<Record<string, AccountStatus>> = {
 
 function UsersView() {
   const { t } = useTranslation();
+  // One key per value of each generated type, as `targetLabel` maps a
+  // report's target, so the type check fails when the server adds a value.
+  const tierLabel: Record<SubscriptionTier, string> = {
+    Free: t('tiers.free'),
+    Starter: t('tiers.starter'),
+    Core: t('tiers.core'),
+    Creator: t('tiers.creator'),
+    GodMode: t('tiers.godMode'),
+  };
+  const accountStatusLabel: Record<AccountStatus, string> = {
+    Active: t('admin.accountStatusActive'),
+    Suspended: t('admin.accountStatusSuspended'),
+    PendingDeletion: t('admin.accountStatusPendingDeletion'),
+    Deleted: t('admin.accountStatusDeleted'),
+    Purging: t('admin.accountStatusPurging'),
+  };
+  // `AdminUserSummary` carries both as strings (`format!("{:?}")` of the
+  // enum, `crates/api/src/routes/admin.rs`), so each is read through a
+  // widened view of its map, with the raw value only for a value the map
+  // lacks, as the Shards tab below and the Feedback tab's
+  // `statusLabel[item.status] ?? item.status` do.
+  const tierText = (value: string) =>
+    (tierLabel as Partial<Record<string, string>>)[value] ?? value;
+  const accountStatusText = (value: string) =>
+    (accountStatusLabel as Partial<Record<string, string>>)[value] ?? value;
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -767,7 +797,9 @@ function UsersView() {
                   </td>
                   <td className="px-3 py-2 text-text-secondary">{u.email}</td>
                   <td className="px-3 py-2">
-                    <Badge variant="default">{u.subscription_tier}</Badge>
+                    <Badge variant="default">
+                      {tierText(u.subscription_tier)}
+                    </Badge>
                   </td>
                   <td className="px-3 py-2">
                     <Badge
@@ -779,7 +811,7 @@ function UsersView() {
                             : 'warning'
                       }
                     >
-                      {u.account_status}
+                      {accountStatusText(u.account_status)}
                     </Badge>
                   </td>
                   <td className="px-3 py-2 text-text-secondary">
@@ -822,6 +854,27 @@ function UsersView() {
 // --- Shards View ---
 function ShardsView() {
   const { t } = useTranslation();
+  // One key per value of each generated type, as `targetLabel` maps a
+  // report's target, so the type check fails when the server adds a value.
+  const shardTypeLabel: Record<ShardType, string> = {
+    Public: t('shardView.typePublic'),
+    Private: t('shardView.typePrivate'),
+    Personal: t('shardView.typePersonal'),
+  };
+  const shardStatusLabel: Record<ShardStatus, string> = {
+    Active: t('shardView.statusActive'),
+    Paused: t('shardView.statusPaused'),
+    Archived: t('shardView.statusArchived'),
+    PendingDeletion: t('shardView.statusPendingDeletion'),
+  };
+  // `ShardSummary` carries both as strings (`format!("{:?}")` of the enum,
+  // `crates/api/src/routes/shards.rs`), so each is read through a widened
+  // view of its map, with the raw value only for a value the map lacks, as
+  // the Feedback tab's `statusLabel[item.status] ?? item.status` does.
+  const shardTypeText = (value: string) =>
+    (shardTypeLabel as Partial<Record<string, string>>)[value] ?? value;
+  const shardStatusText = (value: string) =>
+    (shardStatusLabel as Partial<Record<string, string>>)[value] ?? value;
   const [shards, setShards] = useState<Shard[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -862,13 +915,13 @@ function ShardsView() {
                 <tr key={s.shard_id} className="border-be border-border">
                   <td className="px-3 py-2 text-text-primary">{s.name}</td>
                   <td className="px-3 py-2 text-text-secondary">
-                    {s.shard_type}
+                    {shardTypeText(s.shard_type)}
                   </td>
                   <td className="px-3 py-2">
                     <Badge
                       variant={s.status === 'Active' ? 'success' : 'default'}
                     >
-                      {s.status}
+                      {shardStatusText(s.status)}
                     </Badge>
                   </td>
                   <td className="px-3 py-2">

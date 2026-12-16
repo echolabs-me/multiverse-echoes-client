@@ -1719,7 +1719,7 @@ function DiaryCard({
         {entry.image_url && (
           <img
             src={entry.image_url}
-            alt="Scene from diary entry"
+            alt={t('echoDetail.sceneImageAlt')}
             loading="eager"
             className="mbe-3 aspect-video w-full animate-fade-in rounded-lg object-cover"
           />

@@ -966,10 +966,13 @@ test("the Reports tab's target type comes from the locale files", async ({
   await setupMockApi(page);
   await markAdminKeys(page);
   const reports = await openAdminTab(page, 'Reports');
-  // Both mocked reports are about an Echo.
-  await expect(
-    reports.getByText(new RegExp(`^${marked('reportTargetEcho')}: `)),
-  ).toHaveCount(2);
+  // Both mocked reports are about an Echo. The card draws the target as
+  // `admin.reportTargetValue`, so the text before its id is read from it.
+  const beforeId = EN.admin.reportTargetValue
+    .split('{{id}}')[0]
+    .replace('{{label}}', marked('reportTargetEcho'))
+    .replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  await expect(reports.getByText(new RegExp(`^${beforeId}`))).toHaveCount(2);
 });
 
 test('a Quarantine leaves the Echo quarantined on every report about it, so after a reload the other report offers Restore', async ({
