@@ -15,6 +15,7 @@ import * as THREE from 'three';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useGpuAvailable } from '@/hooks/useGpuAvailable';
 import { getMoodLabel } from '@/lib/moodLabel';
+import { firstGrapheme } from '../lib/firstGrapheme.ts';
 
 // --- Mood colour mapping (mirrors Rust me-core::portrait::mood_to_colour) ---
 
@@ -215,7 +216,7 @@ function StaticFallback({
       aria-label={t('echo.portraitLabel', { name, mood: getMoodLabel(mood) })}
     >
       <span className={`me-theme-fg ${textSize} font-bold`}>
-        {name[0] ?? '?'}
+        {firstGrapheme(name) ?? '?'}
       </span>
     </div>
   );

@@ -222,12 +222,12 @@ export function ShareModal({
         )}
 
         {/* Error state — surfaces a hook-captured failure inline using the
-            error/danger token pattern from SubscriptionExpiryBanner.tsx. */}
+            danger pair the Badge measures (Badge.tsx). */}
         {error && (
           <div
             role="alert"
             data-testid="share-modal-error"
-            className="border-error/30 bg-error/10 text-error mbe-2 rounded-lg border px-4 py-3 text-sm"
+            className="mbe-2 rounded-lg border border-danger/30 bg-danger/15 px-4 py-3 text-sm text-danger-on-tint"
           >
             {translateCaughtError(error, t('share.errorCreating'))}
           </div>

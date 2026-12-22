@@ -179,6 +179,7 @@
     "destinationTitle": "Choose a starting Shard",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "Your Echo is being born…",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "Your Echo is alive.",
     "limitTitle": "Echo limit reached",
     "viewPlans": "View Plans",
@@ -1246,6 +1247,7 @@
     "Inactive": "Inactive",
     "Broken": "Broken",
     "unknownEcho": "Unknown Echo",
+    "ownedBy": "by {{name}}",
     "Faded": "Faded",
     "Ended": "Ended",
     "Severed": "Severed"

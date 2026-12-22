@@ -71,7 +71,7 @@ export function ReacceptanceBanner() {
 
   return (
     <div
-      className="flex shrink-0 flex-wrap items-center gap-3 border-be border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning"
+      className="flex shrink-0 flex-wrap items-center gap-3 border-be border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning-on-tint"
       role="alert"
       data-testid="reacceptance-banner-root"
     >

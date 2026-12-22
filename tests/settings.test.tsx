@@ -149,6 +149,12 @@ void testI18n.use(initReactI18next).init({
         'settings.newPassword': 'New password',
         'settings.confirmNewPassword': 'Confirm new password',
         'settings.passwordMismatchChange': 'Passwords do not match',
+        'settings.passwordChanged': 'Password changed',
+        'tiers.free': 'Free tier',
+        'tiers.starter': 'Starter tier',
+        'tiers.core': 'Core tier',
+        'tiers.creator': 'Creator tier',
+        'tiers.godMode': 'God Mode tier',
         'settings.sessions': 'Sessions',
         'settings.currentSession': 'Current',
         'settings.sessionRevoked': 'Revoked',
@@ -616,7 +622,10 @@ describe('SettingsPage', () => {
     const doNotSell = () => screen.getByLabelText('settings.doNotSellLabel');
 
     /** Sets the auth store as the app does, one change at a time. */
-    async function auth(state: { user?: User | null; isAuthenticated?: boolean }) {
+    async function auth(state: {
+      user?: User | null;
+      isAuthenticated?: boolean;
+    }) {
       await act(async () => {
         useAuthStore.setState(state);
       });
@@ -729,6 +738,72 @@ describe('SettingsPage', () => {
       expect(account.updatePrivacy).toHaveBeenCalledTimes(2);
     });
   });
+
+  it('clears all three password fields after a password change, with no mismatch shown (TN push 4 read 1)', async () => {
+    vi.mocked(account.changePassword).mockResolvedValueOnce(undefined as never);
+    await act(async () => {
+      renderPage('/settings?tab=account');
+    });
+    const field = (label: string) =>
+      screen.getByLabelText(label) as HTMLInputElement;
+    fireEvent.change(field('Current password'), {
+      target: { value: 'old-password-123' },
+    });
+    fireEvent.change(field('New password'), {
+      target: { value: 'new-password-456' },
+    });
+    fireEvent.change(field('Confirm new password'), {
+      target: { value: 'new-password-456' },
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Change Password' }));
+    });
+    expect(account.changePassword).toHaveBeenCalledTimes(1);
+    expect(field('Current password').value).toBe('');
+    expect(field('New password').value).toBe('');
+    expect(field('Confirm new password').value).toBe('');
+    expect(
+      screen.queryByText('Passwords do not match'),
+    ).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['Free', 'Free tier'],
+    ['Starter', 'Starter tier'],
+    ['Core', 'Core tier'],
+    ['Creator', 'Creator tier'],
+    ['GodMode', 'God Mode tier'],
+  ] as const)(
+    "draws the %s tier's name from its key (TN push 4 read 1)",
+    async (tier, text) => {
+      useAuthStore.setState({
+        user: { ...signedIn('u1'), subscription_tier: tier },
+        isAuthenticated: true,
+      });
+      await act(async () => {
+        renderPage('/settings?tab=account');
+      });
+      expect(screen.getByText(text)).toBeInTheDocument();
+      expect(screen.queryByText(tier)).not.toBeInTheDocument();
+    },
+  );
+
+  it.each(['Patron', 'constructor', 'toString', '__proto__'])(
+    'draws a tier this build has no key for, %s, as the server sent it (TN push 4 reads 2 and 3)',
+    async (tier) => {
+      useAuthStore.setState({
+        user: {
+          ...signedIn('u1'),
+          subscription_tier: tier as unknown as User['subscription_tier'],
+        },
+        isAuthenticated: true,
+      });
+      await act(async () => {
+        renderPage('/settings?tab=account');
+      });
+      expect(screen.getByText(tier)).toBeInTheDocument();
+    },
+  );
 
   it('renders without crash', async () => {
     await act(async () => {

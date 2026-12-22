@@ -17,7 +17,13 @@
 //   - Close + reopen mints a new token (per-share-token contract).
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, act, fireEvent, waitFor } from '@testing-library/react';
+import {
+  render,
+  screen,
+  act,
+  fireEvent,
+  waitFor,
+} from '@testing-library/react';
 import { I18nextProvider, initReactI18next } from 'react-i18next';
 import i18n from 'i18next';
 import { ShareModal } from '../src/components/ShareModal.tsx';
@@ -152,7 +158,9 @@ describe('ShareModal — server-issued token wiring (Lane H Commit 4)', () => {
     await act(async () => {
       renderModal(true);
     });
-    expect(screen.getByTestId('share-modal-error')).toBeInTheDocument();
+    const banner = screen.getByTestId('share-modal-error');
+    // The danger pair the Badge measures; `error` names no colour token.
+    expect(banner).toHaveClass('bg-danger/15', 'text-danger-on-tint');
     expect(screen.getByTestId('share-modal-copy')).toBeDisabled();
     expect(screen.getByTestId('share-modal-download')).toBeDisabled();
   });

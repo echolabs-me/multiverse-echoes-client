@@ -179,6 +179,7 @@
     "destinationTitle": "Wähle einen Start-Splitter",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "Dein Echo wird gerade geboren…",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "Dein Echo lebt.",
     "limitTitle": "Echo-Limit erreicht",
     "viewPlans": "Pläne ansehen",
@@ -1215,6 +1216,7 @@
     "Inactive": "Inaktiv",
     "Broken": "Kaputt",
     "unknownEcho": "Unbekanntes Echo",
+    "ownedBy": "by {{name}}",
     "Faded": "Verblasst",
     "Ended": "Beendet",
     "Severed": "Abgebrochen"

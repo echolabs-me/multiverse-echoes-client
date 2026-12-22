@@ -22,9 +22,11 @@ import {
   Suspense,
 } from 'react';
 import * as THREE from 'three';
+import { useTranslation } from 'react-i18next';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useGpuAvailable } from '@/hooks/useGpuAvailable';
 import { seededRandom } from '@/lib/shardTheme';
+import { firstGrapheme } from '../lib/firstGrapheme.ts';
 
 // --- Constants ---
 
@@ -189,6 +191,7 @@ function ReducedMotionFallback({
   echoName: string;
   onComplete: () => void;
 }) {
+  const { t } = useTranslation();
   const [phase, setPhase] = useState<'creating' | 'alive'>('creating');
 
   useEffect(() => {
@@ -201,13 +204,15 @@ function ReducedMotionFallback({
 
   return (
     <div className="flex flex-col items-center justify-center gap-6">
-      <div className="flex size-32 items-center justify-center rounded-full bg-accent/10">
-        <span className="text-5xl font-bold text-accent">
-          {echoName[0] ?? '?'}
+      <div className="flex size-32 items-center justify-center rounded-full bg-accent-subtle text-accent-on-tint">
+        <span className="text-5xl font-bold">
+          {firstGrapheme(echoName) ?? '?'}
         </span>
       </div>
       <p className="text-lg font-medium text-text-primary">
-        {phase === 'creating' ? 'Creating your Echo…' : 'Your Echo is alive.'}
+        {phase === 'creating'
+          ? t('echo.birthCreating')
+          : t('echo.birthComplete')}
       </p>
     </div>
   );

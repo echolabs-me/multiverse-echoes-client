@@ -87,8 +87,8 @@ export function TipPage() {
                   }}
                   className={`rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
                     !useCustom && amount === cents
-                      ? 'border-accent bg-accent/10 text-accent'
-                      : 'hover:bg-surface-hover border-border bg-surface text-text-primary'
+                      ? 'border-accent bg-accent-subtle text-accent-on-tint'
+                      : 'border-border bg-surface text-text-primary hover:bg-surface-raised'
                   }`}
                 >
                   {formatUsdCents(cents, i18n.language, 0)}
@@ -101,8 +101,8 @@ export function TipPage() {
                 onClick={() => setUseCustom(true)}
                 className={`rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
                   useCustom
-                    ? 'border-accent bg-accent/10 text-accent'
-                    : 'hover:bg-surface-hover border-border bg-surface text-text-primary'
+                    ? 'border-accent bg-accent-subtle text-accent-on-tint'
+                    : 'border-border bg-surface text-text-primary hover:bg-surface-raised'
                 }`}
               >
                 {t('payment.tipCustom')}
@@ -156,7 +156,7 @@ export function TipPage() {
               <button
                 onClick={() => handleTip('xaman')}
                 disabled={loading !== null || effectiveAmount < 100}
-                className="hover:bg-surface-hover flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-text-primary disabled:opacity-50"
+                className="flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-text-primary hover:bg-surface-raised disabled:opacity-50"
               >
                 <Wallet size={16} />
                 {loading === 'xaman'

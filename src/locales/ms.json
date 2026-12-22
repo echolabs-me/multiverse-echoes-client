@@ -179,6 +179,7 @@
     "destinationTitle": "Pilih Serpihan permulaan",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "Echo anda sedang dilahirkan…",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "Echo anda hidup.",
     "limitTitle": "Had gema dicapai",
     "viewPlans": "Lihat Pelan",
@@ -1215,6 +1216,7 @@
     "Inactive": "Tidak aktif",
     "Broken": "Rosak",
     "unknownEcho": "Gema Tidak Diketahui",
+    "ownedBy": "by {{name}}",
     "Faded": "Pudar",
     "Ended": "Tamat",
     "Severed": "Terputus"

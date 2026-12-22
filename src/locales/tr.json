@@ -179,6 +179,7 @@
     "destinationTitle": "Bir başlangıç Parçası seçin",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "Echo'nuz doğuyor…",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "Echo'nuz hayatta.",
     "limitTitle": "Yankı sınırına ulaşıldı",
     "viewPlans": "Planları Görüntüle",
@@ -1215,6 +1216,7 @@
     "Inactive": "Pasif",
     "Broken": "Kırık",
     "unknownEcho": "Bilinmeyen Yankı",
+    "ownedBy": "by {{name}}",
     "Faded": "Solmuş",
     "Ended": "Sona erdi",
     "Severed": "Kopmuş"

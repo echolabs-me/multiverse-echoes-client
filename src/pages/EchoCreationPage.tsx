@@ -371,8 +371,8 @@ export function EchoCreationPage() {
               <Spinner />
             </div>
           ) : shardsFailed ? (
-            <div className="mbe-4 flex flex-col items-center gap-3 rounded-lg bg-danger/10 px-4 py-3">
-              <p className="text-sm text-danger">{t('echo.shardListFailed')}</p>
+            <div className="mbe-4 flex flex-col items-center gap-3 rounded-lg bg-danger/10 px-4 py-3 text-danger-on-tint">
+              <p className="text-sm">{t('echo.shardListFailed')}</p>
               <Button
                 variant="secondary"
                 onClick={() => {
@@ -432,12 +432,10 @@ export function EchoCreationPage() {
           )}
 
           {createError && (
-            <div className="mbe-4 rounded-lg bg-danger/10 px-4 py-3">
+            <div className="mbe-4 rounded-lg bg-danger/10 px-4 py-3 text-danger-on-tint">
               {createError === 'limit' ? (
                 <div className="flex flex-col gap-2">
-                  <p className="text-sm font-medium text-danger">
-                    {t('echo.limitTitle')}
-                  </p>
+                  <p className="text-sm font-medium">{t('echo.limitTitle')}</p>
                   <p className="text-sm text-text-secondary">
                     {t('errors.ECHO_LIMIT_REACHED')}
                   </p>
@@ -457,7 +455,7 @@ export function EchoCreationPage() {
                   </div>
                 </div>
               ) : (
-                <p className="text-sm text-danger">{createError}</p>
+                <p className="text-sm">{createError}</p>
               )}
             </div>
           )}

@@ -179,6 +179,7 @@
     "destinationTitle": "เลือก Shard เริ่มต้น",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "Echo ของคุณกำลังถือกำเนิด...",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "Echo ของคุณมีชีวิตแล้ว",
     "limitTitle": "ถึงขีดจำกัดของการทวนคำแล้ว",
     "viewPlans": "ดูแผนบริการ",
@@ -1215,6 +1216,7 @@
     "Inactive": "ไม่ใช้งาน",
     "Broken": "เสีย",
     "unknownEcho": "เสียงสะท้อนที่ไม่รู้จัก",
+    "ownedBy": "by {{name}}",
     "Faded": "จางลง",
     "Ended": "สิ้นสุด",
     "Severed": "ขาดสะบั้น"

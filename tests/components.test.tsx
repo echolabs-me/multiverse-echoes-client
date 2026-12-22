@@ -38,7 +38,9 @@ function Wrapper({ children }: { children: React.ReactNode }) {
 describe('Button', () => {
   it('renders with text', () => {
     render(<Button>Click me</Button>);
-    expect(screen.getByRole('button', { name: 'Click me' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Click me' }),
+    ).toBeInTheDocument();
   });
 
   it('applies variant classes', () => {
@@ -128,6 +130,37 @@ describe('Avatar', () => {
     render(<Avatar alt="Alice" />);
     expect(screen.getByLabelText('Alice')).toHaveTextContent('A');
   });
+
+  it.each([
+    ['  jo   doe ', 'JD'],
+    ['🌸 Sakura', '🌸S'],
+    ['', '?'],
+    ['   ', '?'],
+    ['\u200b', '?'],
+    ['\u200b Jo Doe', 'JD'],
+  ])('draws %j as %s', (alt, initials) => {
+    const { container } = render(<Avatar alt={alt} />);
+    expect(container.firstElementChild?.textContent).toBe(initials);
+  });
+
+  it.each([undefined, null])(
+    'draws ? when alt is %s at runtime (TN push 3 read 2)',
+    (alt) => {
+      const { container } = render(<Avatar alt={alt as unknown as string} />);
+      expect(container.firstElementChild?.textContent).toBe('?');
+    },
+  );
+
+  it('takes no className, so its on-tint pair is never overridden (R813.4, TN push 2 read 3)', () => {
+    const { container } = render(
+      // @ts-expect-error className is not an Avatar prop.
+      <Avatar alt="Ann Lee" className="bg-info text-danger" />,
+    );
+    const initials = container.firstElementChild;
+    expect(initials?.className).toContain('text-accent-on-tint');
+    expect(initials?.className).not.toContain('text-danger');
+    expect(initials?.className).not.toContain('bg-info');
+  });
 });
 
 describe('Spinner', () => {
@@ -140,17 +173,13 @@ describe('Spinner', () => {
 
 describe('EmptyState', () => {
   it('renders title and description', () => {
-    render(
-      <EmptyState title="No items" description="Nothing here yet" />,
-    );
+    render(<EmptyState title="No items" description="Nothing here yet" />);
     expect(screen.getByText('No items')).toBeInTheDocument();
     expect(screen.getByText('Nothing here yet')).toBeInTheDocument();
   });
 
   it('renders action when provided', () => {
-    render(
-      <EmptyState title="Empty" action={<button>Add</button>} />,
-    );
+    render(<EmptyState title="Empty" action={<button>Add</button>} />);
     expect(screen.getByRole('button', { name: 'Add' })).toBeInTheDocument();
   });
 });

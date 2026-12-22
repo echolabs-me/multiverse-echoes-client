@@ -179,6 +179,7 @@
     "destinationTitle": "開始するシャードを選択してください",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "あなたのEchoが誕生しています…",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "あなたのEchoは生きています。",
     "limitTitle": "エコー制限に達しました",
     "viewPlans": "プランを見る",
@@ -1215,6 +1216,7 @@
     "Inactive": "非アクティブ",
     "Broken": "壊れた",
     "unknownEcho": "未知のエコー",
+    "ownedBy": "by {{name}}",
     "Faded": "薄れた",
     "Ended": "終了",
     "Severed": "断絶"

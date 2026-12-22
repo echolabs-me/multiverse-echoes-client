@@ -1,9 +1,10 @@
+import { firstGrapheme } from '../lib/firstGrapheme.ts';
+
 interface AvatarProps {
   src?: string;
   alt: string;
   fallback?: string;
   size?: 'sm' | 'md' | 'lg';
-  className?: string;
 }
 
 const sizeClasses = {
@@ -13,22 +14,18 @@ const sizeClasses = {
 };
 
 function getInitials(name: string): string {
+  // `alt` is typed a string, but an untyped response can leave it absent.
   if (!name) return '?';
-  return name
+  const initials = name
     .split(/\s+/)
+    .map((word) => firstGrapheme(word))
+    .filter((initial): initial is string => initial !== undefined)
     .slice(0, 2)
-    .map((word) => word[0])
-    .join('')
-    .toUpperCase();
+    .join('');
+  return initials === '' ? '?' : initials.toUpperCase();
 }
 
-export function Avatar({
-  src,
-  alt,
-  fallback,
-  size = 'md',
-  className = '',
-}: AvatarProps) {
+export function Avatar({ src, alt, fallback, size = 'md' }: AvatarProps) {
   const initials = fallback ?? getInitials(alt);
 
   if (src) {
@@ -36,14 +33,14 @@ export function Avatar({
       <img
         src={src}
         alt={alt}
-        className={`rounded-full object-cover ${sizeClasses[size]} ${className}`}
+        className={`rounded-full object-cover ${sizeClasses[size]}`}
       />
     );
   }
 
   return (
     <div
-      className={`flex items-center justify-center rounded-full bg-accent-subtle font-medium text-accent ${sizeClasses[size]} ${className}`}
+      className={`flex items-center justify-center rounded-full bg-accent-subtle font-medium text-accent-on-tint ${sizeClasses[size]}`}
       role="img"
       aria-label={alt}
     >

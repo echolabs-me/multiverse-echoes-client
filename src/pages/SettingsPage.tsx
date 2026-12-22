@@ -55,7 +55,9 @@ import type {
   FeedbackEntry,
   EchoResponse,
   Shard,
+  SubscriptionTier,
 } from '../types/api.ts';
+import { firstGrapheme } from '../lib/firstGrapheme.ts';
 
 export function SettingsPage() {
   const navigate = useNavigate();
@@ -309,6 +311,25 @@ function AccountSection() {
     void load();
   }, []);
 
+  // One key per tier, so the type check fails when the server adds one, as
+  // the admin dashboard's Users tab maps the same value.
+  const tierLabel: Record<SubscriptionTier, string> = {
+    Free: t('tiers.free'),
+    Starter: t('tiers.starter'),
+    Core: t('tiers.core'),
+    Creator: t('tiers.creator'),
+    GodMode: t('tiers.godMode'),
+  };
+
+  // The tier arrives from the server, so a value this build does not know
+  // (a cached bundle after the server adds one) is drawn raw rather than as
+  // an empty Badge. Only the map's own keys are read, so a value naming an
+  // inherited property (`constructor`, `__proto__`) is drawn raw too.
+  const tierText = (value: string) =>
+    Object.hasOwn(tierLabel, value)
+      ? tierLabel[value as SubscriptionTier]
+      : value;
+
   const passwordsMismatch =
     newPassword !== confirmPassword && confirmPassword.length > 0;
 
@@ -325,6 +346,7 @@ function AccountSection() {
       addToast(t('settings.passwordChanged'), 'success');
       setCurrentPassword('');
       setNewPassword('');
+      setConfirmPassword('');
     } catch (err) {
       addToast(translateCaughtError(err, t('common.error')), 'danger', {
         platformLink: isPlatformError(err),
@@ -357,7 +379,9 @@ function AccountSection() {
         </h3>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Badge variant="default">{user?.subscription_tier ?? 'Free'}</Badge>
+            <Badge variant="default">
+              {tierText(user?.subscription_tier ?? 'Free')}
+            </Badge>
           </div>
           <Link
             to="/plans"
@@ -936,7 +960,7 @@ function AppearanceSection() {
 
 // --- Language Settings Card ---
 // Live locale switcher: PATCH /account/me/profile → localStorage → i18n.changeLanguage.
-// Dropdown shows every locale by its native name. Matches the 6 locales in
+// Dropdown shows every locale by its native name. Matches the locales in
 // client/src/i18n.ts SUPPORTED_LOCALES and LanguageSelectionPage.
 // Reference: docs/claude/i18n-multilingual-tasks.md CC TASK 4 Part G Step 8.
 function LanguageSettingsCard() {
@@ -1136,7 +1160,7 @@ function DiscordLinkSection() {
           <div className="flex items-center gap-3">
             <div className="flex size-8 items-center justify-center rounded-full bg-[#5865F2]">
               <span className="text-sm font-bold text-white">
-                {(username ?? '?')[0].toUpperCase()}
+                {firstGrapheme(username)?.toUpperCase() ?? '?'}
               </span>
             </div>
             <div>
@@ -1151,7 +1175,7 @@ function DiscordLinkSection() {
           <button
             disabled={inFlight.isHeld(markers.discordUnlink())}
             onClick={() => void handleUnlink()}
-            className="hover:bg-surface-hover rounded-md border border-border px-3 py-1.5 text-xs text-text-secondary transition-colors"
+            className="rounded-md border border-border px-3 py-1.5 text-xs text-text-secondary transition-colors hover:bg-surface-raised"
           >
             {t('settings.unlinkDiscord')}
           </button>
@@ -1293,8 +1317,8 @@ function DangerZoneSection() {
 
         {isPendingDeletion && deletionScheduledAt ? (
           <div className="mbe-4">
-            <div className="mbe-3 rounded-md border border-danger/30 bg-danger/10 p-3">
-              <p className="text-sm font-medium text-danger">
+            <div className="mbe-3 rounded-md border border-danger/30 bg-danger/10 p-3 text-danger-on-tint">
+              <p className="text-sm font-medium">
                 {t('settings.deletionScheduled', {
                   date: formatDate(deletionScheduledAt),
                 })}
@@ -1453,7 +1477,7 @@ function PendingDeletionsCard() {
           {state.entries.map((entry) => (
             <li
               key={`${entry.kind}-${entry.id}`}
-              className="flex items-center justify-between rounded-md border border-warning/30 bg-warning/10 px-3 py-2"
+              className="flex items-center justify-between rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-warning-on-tint"
             >
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium text-text-primary">
@@ -1465,7 +1489,7 @@ function PendingDeletionsCard() {
                     : t('tiers.deletion.pendingList.shardLabel')}
                 </p>
               </div>
-              <p className="shrink-0 text-xs font-medium text-warning">
+              <p className="shrink-0 text-xs font-medium">
                 {t('tiers.deletion.pendingList.deletesOn', {
                   date: formatDeletionDate(entry.deletionDate),
                 })}

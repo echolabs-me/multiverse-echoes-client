@@ -55,7 +55,7 @@ const TABLE_OPEN = /^const variantClasses: Record<BadgeVariant, string> = \{$/;
 const TABLE_CLOSE = /^\};$/;
 /** The span's className line, the table's one use, matched whole: the
  *  layout classes, which set no colour or opacity, then the variant's
- *  classes, then the caller's. */
+ *  classes, and nothing a caller passes (R813.4). */
 const LAYOUT_CLASSES = [
   'inline-flex',
   'items-center',
@@ -66,7 +66,7 @@ const LAYOUT_CLASSES = [
   'font-medium',
 ];
 const TABLE_USE = new RegExp(
-  `^ {6}className=\\{\`${LAYOUT_CLASSES.join(' ').replace(/\./g, '\\.')} \\$\\{variantClasses\\[variant\\]\\} \\$\\{className\\}\`\\}$`,
+  `^ {6}className=\\{\`${LAYOUT_CLASSES.join(' ').replace(/\./g, '\\.')} \\$\\{variantClasses\\[variant\\]\\}\`\\}$`,
 );
 /** A utility a stylesheet defines, matched whole: a static name only. A
  *  functional utility (`@utility text-* {`) could set any Badge's colour
@@ -1319,7 +1319,7 @@ describe('the forms the contrast test reads (SR57): block lines, references and 
 
 describe('the measurement from given texts', () => {
   const USE =
-    '      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${variantClasses[variant]} ${className}`}';
+    '      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${variantClasses[variant]}`}';
   const badge = (entries: string[]) =>
     [
       'const variantClasses: Record<BadgeVariant, string> = {',
@@ -1611,7 +1611,7 @@ describe('the measurement from given texts', () => {
 
 describe('what the contrast test reads is what CSS and the Badge use (SR57)', () => {
   const USE =
-    '      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${variantClasses[variant]} ${className}`}';
+    '      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${variantClasses[variant]}`}';
   const table = [
     'const variantClasses: Record<BadgeVariant, string> = {',
     "  danger: 'bg-danger/15 text-danger-on-tint',",
@@ -1862,11 +1862,15 @@ describe('the strings, imports and use the contrast test reads past (SR57)', () 
     ],
     [
       'a second colour class beside the table',
-      '      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium text-danger ${variantClasses[variant]} ${className}`}',
+      '      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium text-danger ${variantClasses[variant]}`}',
+    ],
+    [
+      "a caller's className after the table, as before R813.4",
+      '      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${variantClasses[variant]} ${className}`}',
     ],
     [
       'an opacity class beside the table',
-      '      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium opacity-50 ${variantClasses[variant]} ${className}`}',
+      '      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium opacity-50 ${variantClasses[variant]}`}',
     ],
   ])('refuses Badge.tsx with %s', (_label, use) => {
     const text = [
@@ -1888,7 +1892,7 @@ describe('no stylesheet names a Badge class (SR57)', () => {
       'const variantClasses: Record<BadgeVariant, string> = {',
       "  danger: 'bg-danger/15 text-danger-on-tint',",
       '};',
-      '      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${variantClasses[variant]} ${className}`}',
+      '      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${variantClasses[variant]}`}',
       '',
     ].join('\n'),
     others: {},

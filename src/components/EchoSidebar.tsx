@@ -100,7 +100,7 @@ function EchoCard({
       ref={setMoodVars}
       className={`me-echo-card-mood-edge flex w-full items-start gap-0 rounded-lg transition-all ${
         isActive
-          ? 'border border-accent/30 bg-accent-subtle'
+          ? 'border border-accent/30 bg-accent-subtle text-accent-on-tint'
           : 'border border-transparent hover:bg-surface-raised'
       }`}
     >
@@ -144,7 +144,7 @@ function EchoCard({
             />
           )}
           <span
-            className={`truncate text-sm font-medium ${isActive ? 'text-accent' : 'text-text-primary'}`}
+            className={`truncate text-sm font-medium ${isActive ? '' : 'text-text-primary'}`}
           >
             {echo.name}
           </span>
@@ -166,7 +166,9 @@ function EchoCard({
             })}
           </p>
         ) : showTravelIndicator ? (
-          <p className="ps-4.5 text-xs/snug text-accent italic">
+          <p
+            className={`ps-4.5 text-xs/snug italic ${isActive ? '' : 'text-accent'}`}
+          >
             {t('echoSidebar.arrivingAt', { shard: shardName })}
           </p>
         ) : latestDiary ? (
@@ -393,7 +395,7 @@ export function EchoSidebar({ forceVisible }: { forceVisible?: boolean } = {}) {
       <div className="border-bs border-border/50 px-3 pbs-2 pbe-3">
         <button
           onClick={() => navigate('/onboarding/create-echo')}
-          className="flex w-full items-center justify-center gap-2 rounded-lg border border-accent/30 bg-accent/15 py-2.5 text-sm font-medium text-accent transition-colors hover:bg-accent/25"
+          className="flex w-full items-center justify-center gap-2 rounded-lg border border-accent/30 bg-accent-subtle py-2.5 text-sm font-medium text-accent-on-tint transition-colors hover:bg-accent-subtle"
         >
           <span className="text-base leading-none">+</span>
           {t('echoSidebar.createEcho')}
@@ -492,7 +494,7 @@ export function MobileEchoSwitcher() {
                       }}
                       className={`flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-start transition-colors ${
                         echo.echo_id === echoId
-                          ? 'bg-accent-subtle text-accent'
+                          ? 'bg-accent-subtle text-accent-on-tint'
                           : 'text-text-secondary hover:bg-surface-raised hover:text-text-primary'
                       }`}
                     >

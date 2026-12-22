@@ -179,6 +179,7 @@
     "destinationTitle": "Escolha um Fragmento inicial",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "Seu Echo está nascendo…",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "Seu Echo está vivo.",
     "limitTitle": "Limite de eco atingido",
     "viewPlans": "Ver Planos",
@@ -1215,6 +1216,7 @@
     "Inactive": "Inativo",
     "Broken": "Quebrado",
     "unknownEcho": "Eco Desconhecido",
+    "ownedBy": "by {{name}}",
     "Faded": "Enfraquecido",
     "Ended": "Encerrado",
     "Severed": "Rompido"

@@ -179,6 +179,7 @@
     "destinationTitle": "शुरुआती लोक चुनो",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "तुम्हारी गूँज जन्म ले रही है…",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "तुम्हारी गूँज जीवित है।",
     "limitTitle": "गूँज सीमा पूरी",
     "viewPlans": "प्लान देखें",
@@ -1215,6 +1216,7 @@
     "Inactive": "निष्क्रिय",
     "Broken": "टूटा",
     "unknownEcho": "अज्ञात गूँज",
+    "ownedBy": "by {{name}}",
     "Faded": "धूमिल",
     "Ended": "समाप्त",
     "Severed": "टूटा"

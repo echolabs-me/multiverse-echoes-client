@@ -20,6 +20,7 @@ import { useInFlight } from '../hooks/useInFlight.ts';
 import { markers } from '../lib/inFlightMarkers.ts';
 import { VoiceAudioBridge } from '../lib/voiceAudio.ts';
 import type { VoicePipelineState } from '../lib/voiceAudio.ts';
+import { firstGrapheme } from '../lib/firstGrapheme.ts';
 
 type SessionState =
   'idle' | 'connecting' | 'listening' | 'thinking' | 'speaking' | 'error';
@@ -296,8 +297,8 @@ export function VoiceSessionModal({
   }[state];
 
   const stateColor = {
-    idle: 'border-border-default',
-    connecting: 'border-border-default',
+    idle: 'border-border',
+    connecting: 'border-border',
     listening: 'border-green-500 shadow-lg shadow-green-500/30',
     thinking: 'border-yellow-500 shadow-md shadow-yellow-500/20 animate-pulse',
     speaking: 'border-accent shadow-lg shadow-accent/40 scale-105',
@@ -305,7 +306,7 @@ export function VoiceSessionModal({
   }[state];
 
   return (
-    <div className="bg-surface-base/95 pb-safe pt-safe fixed inset-0 z-50 flex touch-manipulation flex-col items-center justify-center backdrop-blur-sm">
+    <div className="pb-safe pt-safe fixed inset-0 z-50 flex touch-manipulation flex-col items-center justify-center bg-canvas/95 backdrop-blur-sm">
       {/* Hidden audio element for WebRTC remote audio playback */}
       {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
       <audio ref={remoteAudioRef} autoPlay playsInline className="hidden" />
@@ -338,7 +339,7 @@ export function VoiceSessionModal({
         state !== 'idle' &&
         state !== 'error' &&
         !showDurationWarning && (
-          <div className="text-text-tertiary absolute inset-s-4 inset-bs-4 flex items-center gap-2 text-sm">
+          <div className="absolute inset-s-4 inset-bs-4 flex items-center gap-2 text-sm">
             <Clock size={14} />
             {formatTime(remainingSeconds)}
           </div>
@@ -368,7 +369,7 @@ export function VoiceSessionModal({
           />
         ) : (
           <div className="flex size-full items-center justify-center bg-surface-raised text-4xl font-bold text-text-secondary">
-            {echoName[0]}
+            {firstGrapheme(echoName) ?? '?'}
           </div>
         )}
 
@@ -414,9 +415,7 @@ export function VoiceSessionModal({
                 <p
                   key={i}
                   className={
-                    line.startsWith('[You]')
-                      ? 'text-text-tertiary'
-                      : 'text-accent'
+                    line.startsWith('[You]') ? undefined : 'text-accent'
                   }
                 >
                   {line}
@@ -460,7 +459,7 @@ export function VoiceSessionModal({
             {state === 'listening' && (
               <button
                 onClick={sendEndOfUtterance}
-                className="rounded-full bg-accent/20 p-4 text-accent hover:bg-accent/30"
+                className="rounded-full bg-accent-subtle p-4 text-accent-on-tint hover:bg-accent-subtle"
                 aria-label={t('voice.send', 'Send')}
               >
                 <Send size={24} />

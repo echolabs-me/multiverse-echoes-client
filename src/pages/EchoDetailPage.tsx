@@ -723,7 +723,7 @@ export function EchoDetailPage() {
               if (!isEchoHibernated(activeEcho) || !deletionDate) return null;
               return (
                 <div
-                  className="mbe-4 flex items-start gap-3 rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning"
+                  className="mbe-4 flex items-start gap-3 rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning-on-tint"
                   role="status"
                   aria-live="polite"
                 >
@@ -841,14 +841,14 @@ export function EchoDetailPage() {
               {/* Voice Call */}
               <button
                 onClick={() => setShowVoiceModal(true)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-accent/20 bg-accent/5 px-4 py-2.5 text-sm font-medium text-accent transition-colors hover:bg-accent/10"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-accent/20 bg-accent-subtle px-4 py-2.5 text-sm font-medium text-accent-on-tint transition-colors hover:bg-accent-subtle"
               >
                 <Phone size={16} />
                 {t('echoDetail.voiceCall')}
               </button>
               {/* Nudge confirmation banner */}
               {nudgeConfirmed && (
-                <div className="flex animate-slide-in items-center gap-1.5 rounded-lg border border-success/30 bg-success/10 px-3 py-1.5 text-xs font-medium text-success">
+                <div className="flex animate-slide-in items-center gap-1.5 rounded-lg border border-success/30 bg-success/10 px-3 py-1.5 text-xs font-medium text-success-on-tint">
                   <Zap size={12} /> {t('echoDetail.influenceUsed')}
                 </div>
               )}
@@ -1230,7 +1230,9 @@ export function EchoDetailPage() {
                             </p>
                             {rel.other_echo_owner_name && (
                               <p className="text-xs text-text-muted">
-                                by {rel.other_echo_owner_name}
+                                {t('relationships.ownedBy', {
+                                  name: rel.other_echo_owner_name,
+                                })}
                               </p>
                             )}
                             <p className="text-xs text-accent">
@@ -1755,7 +1757,7 @@ function DiaryCard({
         <button
           onClick={handleWatchNarration}
           disabled={videoState === 'generating'}
-          className="mbs-3 flex w-full items-center justify-center gap-2 rounded-lg border border-accent/20 bg-accent/5 px-4 py-2.5 text-sm font-medium text-accent transition-colors hover:bg-accent/10 disabled:opacity-50"
+          className="mbs-3 flex w-full items-center justify-center gap-2 rounded-lg border border-accent/20 bg-accent-subtle px-4 py-2.5 text-sm font-medium text-accent-on-tint transition-colors hover:bg-accent-subtle disabled:opacity-50"
         >
           {videoState === 'generating' ? (
             <>

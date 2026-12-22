@@ -140,9 +140,10 @@ test('billing banner renders grace_period variant with error severity', async ({
   await expect(
     page.getByTestId('billing-banner-variant-grace-period'),
   ).toBeVisible();
-  // An `error` severity draws the banner in the error colours, not the
-  // warning ones (BillingBanner.tsx).
-  await expect(banner).toHaveClass(/(^|\s)bg-error\/10(\s|$)/);
+  // An `error` severity draws the banner in the danger pair, not the
+  // warning one (BillingBanner.tsx).
+  await expect(banner).toHaveClass(/(^|\s)bg-danger\/15(\s|$)/);
+  await expect(banner).toHaveClass(/(^|\s)text-danger-on-tint(\s|$)/);
   await expect(banner).not.toHaveClass(/(^|\s)bg-warning\/10(\s|$)/);
 });
 

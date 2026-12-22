@@ -299,6 +299,37 @@ describe('EchoDetailPage — feed sections (loaded state)', () => {
     ).toBeInTheDocument();
   });
 
+  it("names the other Echo's owner through relationships.ownedBy (SR52, TN push 4 read 4)", async () => {
+    vi.mocked(echoes.relationships).mockResolvedValueOnce([
+      {
+        relationship_id: 'r1',
+        echo_a_id: 'e1',
+        echo_b_id: 'e2',
+        other_echo_name: 'Other Echo',
+        other_echo_owner_name: 'Ada',
+        relationship_type: 'Friend',
+        status: 'Active',
+        formed_at_tick: 1,
+        last_interaction_tick: 2,
+        sentiment: 700,
+        is_cross_user: true,
+        created_at: '2026-04-17T00:00:00Z',
+        updated_at: '2026-04-17T00:00:00Z',
+      },
+    ]);
+    testI18n.addResource(
+      'en',
+      'translation',
+      'relationships.ownedBy',
+      'kept by {{name}}',
+    );
+    await act(async () => {
+      renderPage();
+    });
+    expect(await screen.findByText('kept by Ada')).toBeInTheDocument();
+    expect(screen.queryByText('by Ada')).not.toBeInTheDocument();
+  });
+
   it('shows Relationships empty state when the fetch returns no rows', async () => {
     // endpoints.ts mock returns echoes.relationships: []
     // EchoDetailPage.tsx:922-927 renders EmptyState with

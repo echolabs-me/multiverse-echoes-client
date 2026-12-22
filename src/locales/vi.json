@@ -179,6 +179,7 @@
     "destinationTitle": "Chọn một Mảnh khởi đầu",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "Echo của bạn đang được khởi tạo…",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "Echo của bạn đang hoạt động.",
     "limitTitle": "Đã đạt đến giới hạn phản hồi",
     "viewPlans": "Xem các gói dịch vụ",
@@ -1215,6 +1216,7 @@
     "Inactive": "Không hoạt động",
     "Broken": "Bị hỏng",
     "unknownEcho": "Tiếng Vang Vô Danh",
+    "ownedBy": "by {{name}}",
     "Faded": "Phai nhạt",
     "Ended": "Đã kết thúc",
     "Severed": "Đứt gãy"

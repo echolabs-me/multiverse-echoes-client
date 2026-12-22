@@ -179,6 +179,7 @@
     "destinationTitle": "Выберите начальный Осколок",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "Ваш Echo рождается…",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "Ваш Echo жив.",
     "limitTitle": "Лимит эха исчерпан",
     "viewPlans": "Посмотреть тарифы",
@@ -1215,6 +1216,7 @@
     "Inactive": "Неактивен",
     "Broken": "Сломанный",
     "unknownEcho": "Неизвестное эхо",
+    "ownedBy": "by {{name}}",
     "Faded": "Угасшие",
     "Ended": "Завершено",
     "Severed": "Разорвано"

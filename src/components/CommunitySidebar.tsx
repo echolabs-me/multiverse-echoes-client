@@ -28,6 +28,7 @@ import { useEchoWebSocket } from '../hooks/useEchoWebSocket.ts';
 import { useChannelMessages } from '../hooks/useChannelMessages.ts';
 import type { Channel, WsEchoEvent, PollData } from '../types/api.ts';
 import { scrollToEnd } from '../lib/scrollToEnd.ts';
+import { firstGrapheme } from '../lib/firstGrapheme.ts';
 
 const MAX_MESSAGE_LENGTH = 2000;
 
@@ -370,7 +371,7 @@ export function CommunitySidebar() {
                   }}
                   className={`flex w-full items-center justify-between px-3 py-1.5 text-start text-sm transition-colors ${
                     activeChannel?.channel_id === ch.channel_id
-                      ? 'bg-accent/10 text-accent'
+                      ? 'bg-accent-subtle text-accent-on-tint'
                       : 'text-text-primary hover:bg-surface-raised'
                   }`}
                 >
@@ -413,7 +414,7 @@ export function CommunitySidebar() {
               const displayName = msg.author_removed
                 ? t('community.formerMember')
                 : msg.author_display_name || t('community.unknownUser');
-              const initial = displayName[0]?.toUpperCase() ?? '?';
+              const initial = firstGrapheme(displayName)?.toUpperCase() ?? '?';
               const timeStr = formatTime(msg.created_at);
 
               return (
@@ -423,7 +424,7 @@ export function CommunitySidebar() {
                 >
                   {showHeader ? (
                     <div className="flex items-start gap-2">
-                      <div className="mbs-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent/20 text-[10px] font-bold text-accent">
+                      <div className="mbs-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-subtle text-[10px] font-bold text-accent-on-tint">
                         {initial}
                       </div>
                       <div className="min-w-0 flex-1">

@@ -179,6 +179,7 @@
     "destinationTitle": "Choisis un Fragment de départ",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "Ton Écho est en train de naître…",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "Ton Écho est vivant.",
     "limitTitle": "Limite d'Échos atteinte",
     "viewPlans": "Voir les plans",
@@ -1215,6 +1216,7 @@
     "Inactive": "Inactif",
     "Broken": "Brisé",
     "unknownEcho": "Écho inconnu",
+    "ownedBy": "by {{name}}",
     "Faded": "Estompé",
     "Ended": "Terminé",
     "Severed": "Rompu"

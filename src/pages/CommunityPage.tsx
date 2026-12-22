@@ -33,6 +33,7 @@ import { sameMessageAuthor } from '../lib/messageGrouping.ts';
 import { insertOnce, newestChannelMessages } from '../lib/channelMessages.ts';
 import type { Channel, ChannelMessage, WsEchoEvent } from '../types/api.ts';
 import { scrollToEnd } from '../lib/scrollToEnd.ts';
+import { firstGrapheme } from '../lib/firstGrapheme.ts';
 
 const MAX_MESSAGE_LENGTH = 2000;
 
@@ -437,7 +438,7 @@ export function CommunityPage() {
                   onClick={() => openChannel(ch)}
                   className={`rounded-lg border px-3 py-2.5 text-start transition-colors ${
                     activeChannel?.channel_id === ch.channel_id
-                      ? 'border-accent/50 bg-accent/10 ring-2 ring-accent/25'
+                      ? 'border-accent/50 bg-accent-subtle text-accent-on-tint ring-2 ring-accent/25'
                       : 'border-accent/20 bg-accent/5 hover:border-accent/40 hover:bg-accent/10'
                   }`}
                   aria-current={
@@ -449,7 +450,7 @@ export function CommunityPage() {
                   <span
                     className={`flex items-center gap-2 text-sm font-medium ${
                       activeChannel?.channel_id === ch.channel_id
-                        ? 'text-accent'
+                        ? ''
                         : 'text-text-primary'
                     }`}
                   >
@@ -524,7 +525,8 @@ export function CommunityPage() {
                       const displayName = msg.author_removed
                         ? t('community.formerMember')
                         : msg.author_display_name || t('community.unknownUser');
-                      const initial = displayName[0]?.toUpperCase() ?? '?';
+                      const initial =
+                        firstGrapheme(displayName)?.toUpperCase() ?? '?';
                       const timeStr = formatTime(msg.created_at);
 
                       return (
@@ -573,7 +575,7 @@ export function CommunityPage() {
                             <>
                               {showHeader ? (
                                 <div className="flex items-start gap-3">
-                                  <div className="mbs-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-accent/20 text-xs font-bold text-accent">
+                                  <div className="mbs-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-subtle text-xs font-bold text-accent-on-tint">
                                     {initial}
                                   </div>
                                   <div className="min-w-0 flex-1">
@@ -738,8 +740,8 @@ export function CommunityPage() {
               {/* Poll creation form */}
               {showPollForm && activeChannel.can_post && (
                 <div className="border-bs border-border px-4 py-3">
-                  <div className="rounded-lg border border-accent/30 bg-accent/5 p-3">
-                    <p className="mbe-2 text-xs font-semibold tracking-wider text-accent uppercase">
+                  <div className="rounded-lg border border-accent/30 bg-accent-subtle p-3 text-accent-on-tint">
+                    <p className="mbe-2 text-xs font-semibold tracking-wider uppercase">
                       {t('community.createPoll')}
                     </p>
                     <input
@@ -769,7 +771,7 @@ export function CommunityPage() {
                       {pollOptions.length < 4 && (
                         <button
                           onClick={() => setPollOptions([...pollOptions, ''])}
-                          className="flex items-center gap-1 text-xs text-accent hover:underline"
+                          className="flex items-center gap-1 text-xs hover:underline"
                         >
                           <Plus size={12} /> {t('community.addOption')}
                         </button>
@@ -845,7 +847,7 @@ export function CommunityPage() {
                       disabled={isSending}
                       className={`rounded-lg p-2 transition-colors ${
                         showPollForm
-                          ? 'bg-accent/20 text-accent'
+                          ? 'bg-accent-subtle text-accent-on-tint'
                           : 'text-emerald-500 hover:bg-emerald-500/10'
                       }`}
                       aria-label={t('community.createPoll')}

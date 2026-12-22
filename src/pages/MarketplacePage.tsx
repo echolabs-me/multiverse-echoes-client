@@ -234,7 +234,7 @@ function ItemCard({
             data-testid="marketplace-item-buy"
             disabled={busy}
             onClick={() => onBuy(item.item_id)}
-            className="rounded-sm border border-accent px-3 py-1 text-sm text-accent hover:bg-accent-subtle"
+            className="rounded-sm border border-accent px-3 py-1 text-sm text-accent-on-tint hover:bg-accent-subtle"
           >
             {t('marketplace.buy')}
           </button>

@@ -179,6 +179,7 @@
     "destinationTitle": "Pumili ng panimulang Shard",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "Isinisilang na ang iyong Echo…",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "Buhay ang iyong Echo.",
     "limitTitle": "Naabot na ang limitasyon ng echo",
     "viewPlans": "Tingnan ang mga Plano",
@@ -1215,6 +1216,7 @@
     "Inactive": "Hindi aktibo",
     "Broken": "Sira",
     "unknownEcho": "Hindi Kilalang Alingawngaw",
+    "ownedBy": "by {{name}}",
     "Faded": "Kumupas",
     "Ended": "Natapos",
     "Severed": "Naputol"

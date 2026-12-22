@@ -79,8 +79,8 @@ export function BillingBanner() {
 
   const styles =
     variant.severity === 'error'
-      ? 'border-error/30 bg-error/10 text-error'
-      : 'border-warning/30 bg-warning/10 text-warning';
+      ? 'border-danger/30 bg-danger/15 text-danger-on-tint'
+      : 'border-warning/30 bg-warning/10 text-warning-on-tint';
 
   return (
     <div

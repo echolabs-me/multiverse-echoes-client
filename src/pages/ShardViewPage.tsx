@@ -30,6 +30,7 @@ import { isShardArchived, shardDeletionDate } from '../lib/hibernation.ts';
 import { getMoodLabel } from '../lib/moodLabel.ts';
 import type { FeedItem } from '../types/api.ts';
 import type { ShardEchoSummary } from '../types/generated.ts';
+import { firstGrapheme } from '../lib/firstGrapheme.ts';
 
 export function ShardViewPage() {
   const { shardId } = useParams<{ shardId: string }>();
@@ -205,7 +206,7 @@ export function ShardViewPage() {
             if (!isShardArchived(activeShard) || !archiveDeletion) return null;
             return (
               <div
-                className="mbe-4 flex items-start gap-3 rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning"
+                className="mbe-4 flex items-start gap-3 rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning-on-tint"
                 role="status"
                 aria-live="polite"
               >
@@ -232,7 +233,7 @@ export function ShardViewPage() {
             </div>
           )}
           {travelConfirmed && (
-            <div className="mbe-6 flex animate-slide-in items-center gap-2 rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm font-medium text-success">
+            <div className="mbe-6 flex animate-slide-in items-center gap-2 rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm font-medium text-success-on-tint">
               <MapPin size={16} /> {t('shardView.travelInitiated')}
             </div>
           )}
@@ -257,7 +258,7 @@ export function ShardViewPage() {
                   >
                     <div className="flex items-center gap-3">
                       <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-raised text-sm font-medium">
-                        {echo.name[0]}
+                        {firstGrapheme(echo.name) ?? '?'}
                       </div>
                       <div>
                         <p className="text-sm font-medium text-text-primary">

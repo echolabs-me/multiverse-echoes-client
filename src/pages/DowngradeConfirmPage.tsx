@@ -254,7 +254,7 @@ export function DowngradeConfirmPage() {
             </Card>
 
             {/* Consent checkbox */}
-            <label className="mbs-6 flex cursor-pointer items-start gap-3 rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning">
+            <label className="mbs-6 flex cursor-pointer items-start gap-3 rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning-on-tint">
               <input
                 type="checkbox"
                 checked={consented}

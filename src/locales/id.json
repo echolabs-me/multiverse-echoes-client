@@ -179,6 +179,7 @@
     "destinationTitle": "Pilih Shard awal",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "Echo Anda sedang dilahirkan…",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "Echo Anda hidup.",
     "limitTitle": "Batas gema tercapai",
     "viewPlans": "Lihat Paket",
@@ -1215,6 +1216,7 @@
     "Inactive": "Tidak aktif",
     "Broken": "Rusak",
     "unknownEcho": "Gema Tak Dikenal",
+    "ownedBy": "by {{name}}",
     "Faded": "Memudar",
     "Ended": "Berakhir",
     "Severed": "Terputus"

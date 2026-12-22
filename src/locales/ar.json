@@ -179,6 +179,7 @@
     "destinationTitle": "اختر عالم البداية",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "صداك يُولَد…",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "صداك حيّ.",
     "limitTitle": "تم بلوغ حد الأصداء",
     "viewPlans": "عرض الخطط",
@@ -1215,6 +1216,7 @@
     "Inactive": "غير نشط",
     "Broken": "مكسور",
     "unknownEcho": "صدى مجهول",
+    "ownedBy": "by {{name}}",
     "Faded": "تلاشت",
     "Ended": "انتهت",
     "Severed": "انقطعت"

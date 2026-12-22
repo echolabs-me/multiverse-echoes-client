@@ -179,6 +179,7 @@
     "destinationTitle": "شروعاتی شارڈ کا انتخاب کریں",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "آپ کا ایکو (Echo) جنم لے رہا ہے...",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "آپ کا ایکو زندہ ہے۔",
     "limitTitle": "ایکو کی حد ختم ہوگئی ہے",
     "viewPlans": "پلانز دیکھیں",
@@ -1215,6 +1216,7 @@
     "Inactive": "غیر فعال",
     "Broken": "ٹوٹا ہوا",
     "unknownEcho": "نامعلوم گونج",
+    "ownedBy": "by {{name}}",
     "Faded": "دھندلا",
     "Ended": "ختم",
     "Severed": "ٹوٹا"

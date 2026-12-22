@@ -179,6 +179,7 @@
     "destinationTitle": "选择起始位面",
     "shardListFailed": "Couldn't load the Shards. Please try again.",
     "birthTitle": "你的回声正在诞生…",
+    "birthCreating": "Creating your Echo…",
     "birthComplete": "你的回声已经活起来了。",
     "limitTitle": "已达回声上限",
     "viewPlans": "查看方案",
@@ -1215,6 +1216,7 @@
     "Inactive": "不活跃",
     "Broken": "破裂",
     "unknownEcho": "未知回声",
+    "ownedBy": "by {{name}}",
     "Faded": "渐淡",
     "Ended": "已结束",
     "Severed": "断绝"

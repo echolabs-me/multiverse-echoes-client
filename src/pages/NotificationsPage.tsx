@@ -191,7 +191,7 @@ export function NotificationsPage() {
                 className={`w-full rounded-lg border text-start transition-colors ${
                   notification.read
                     ? 'border-border bg-surface'
-                    : 'border-accent/30 bg-accent-subtle'
+                    : 'border-accent/30 bg-accent-subtle text-accent-on-tint'
                 } p-4 hover:border-accent`}
               >
                 <div className="flex items-start gap-3">
@@ -201,7 +201,7 @@ export function NotificationsPage() {
                   <div className="flex-1">
                     <p
                       className={`text-sm font-medium ${
-                        notification.read ? 'text-text-primary' : 'text-accent'
+                        notification.read ? 'text-text-primary' : ''
                       }`}
                     >
                       {notification.title}

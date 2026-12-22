@@ -152,7 +152,7 @@ export function OracleSidebar() {
                   key={key}
                   onClick={() => handleSuggestedQuestion(key)}
                   disabled={isLoading}
-                  className="rounded-full border border-accent/30 px-3 py-1.5 text-start text-[11px] text-text-secondary transition-colors hover:border-accent hover:bg-accent/5 hover:text-accent disabled:opacity-50"
+                  className="rounded-full border border-accent/30 px-3 py-1.5 text-start text-[11px] text-text-secondary transition-colors hover:border-accent hover:bg-accent-subtle hover:text-accent-on-tint disabled:opacity-50"
                 >
                   {t(key)}
                 </button>
