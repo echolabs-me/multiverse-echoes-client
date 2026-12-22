@@ -55,6 +55,25 @@ beforeEach(() => {
 });
 
 describe('translateCaughtError', () => {
+  /**
+   * The server sends one text for `ACCOUNT_FENCED` whichever state the
+   * account is in and whoever it belongs to, the caller included
+   * (`error_messages::ACCOUNT_FENCED`), so the client's text names both
+   * states and does not say the account is someone else's.
+   */
+  it('says of ACCOUNT_FENCED what the server says, for the caller too', () => {
+    const shown = translateCaughtError(
+      new ApiRequestError(
+        409,
+        'ACCOUNT_FENCED',
+        'Account suspended or pending deletion',
+      ),
+    );
+    expect(shown).toBe(text('errors.ACCOUNT_FENCED'));
+    expect(shown).toMatch(/suspended or pending deletion/);
+    expect(shown).not.toMatch(/that account|being deleted/i);
+  });
+
   it("shows a code's text first, then the server's message, then the fallback", () => {
     expect(
       translateCaughtError(

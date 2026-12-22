@@ -1020,7 +1020,7 @@
     "INFLUENCE_LIMIT": "You've used all your Influence Points for today. They reset at midnight UTC.",
     "NUDGE_LIMIT": "You've used all your nudges for today. They reset at midnight UTC.",
     "INVALID_SUGGESTION": "Your suggestion is too long or empty.",
-    "ACCOUNT_FENCED": "That account is being deleted, so this can't be done.",
+    "ACCOUNT_FENCED": "This account is suspended or pending deletion, so this can't be done.",
     "ACCOUNT_SUSPENDED": "This account is suspended. Contact support if you think this is a mistake.",
     "ACTION_NOT_FOR_TARGET": "That action doesn't apply to what was reported. Choose another.",
     "ADMIN_CANNOT_ESCALATE": "Admins can't escalate a report. Take the action directly instead.",

@@ -313,9 +313,11 @@ export type AdminRevokeShareTokenResponse = {
 	// When the token was revoked: now, or by an earlier revoke (R591.3).
 	revoked_at: string,
 	/**
-	 *  Who revoked it (an admin, a quarantine's actor, or the item's owner
-	 *  for the share route's withdrawal). `null` once that user's account
-	 *  has been deleted.
+	 *  Who revoked it (an admin, for a suspension too; a quarantine's actor;
+	 *  the item's owner for the share route's withdrawal; the account's own
+	 *  user for its deletion request or consent withdrawal; or the creator
+	 *  for the expiry sweeper's account step). `null` once that user's
+	 *  account has been deleted.
 	 */
 	revoked_by_user_id: string | null,
 	// Why it was revoked, as the revoke that landed stored it.
@@ -1856,7 +1858,10 @@ export type EnforcementActionType = "MessageDeleted" | "UserMuted" | "UserChanne
  *  deleted, so neither reads as "the user had none" (R352.2).
  *  `share_link_failures` counts the share-link reads, revocations and KV
  *  deletes the quarantine could not do (R579.2); applying the enforcement
- *  again tries them again.
+ *  again tries them again. Once the suspension is written, every share link
+ *  of the account is withdrawn too (R756.3(g)); a failure there is logged,
+ *  is not counted in `share_link_failures`, and the share-token sweeper's
+ *  account step and pages pass finish it.
  */
 export type EnforcementSummary = {
 	user_suspended: boolean,
@@ -3601,9 +3606,12 @@ export type ShareToken = {
 	 */
 	revoked_at: string | null,
 	/**
-	 *  The user whose revoke landed: the admin for the admin surface, the
-	 *  quarantine's actor for an Echo's quarantine, or the item's owner
-	 *  when the share route withdraws the link it was making. Written once,
+	 *  The user whose revoke landed: the admin for the admin surface and
+	 *  for a suspension's withdrawal, the quarantine's actor for an Echo's
+	 *  quarantine, the item's owner when the share route withdraws the link
+	 *  it was making, the account's own user for its deletion request or
+	 *  consent withdrawal, or the creator for the expiry sweeper's account
+	 *  step. Written once,
 	 *  by the first revoke (R591.3). `None` for never-revoked tokens, and
 	 *  once that user's account has been deleted.
 	 *  `#[serde(default)]` so any token row written before this field
@@ -3614,7 +3622,8 @@ export type ShareToken = {
 	 *  Free-text rationale captured by the revoke that landed. Required by
 	 *  ME-CSS-001 §6.3 revocation policy when the actor is an admin
 	 *  (the admin endpoint enforces non-empty); a quarantine stores its
-	 *  reason and the share route's withdrawal a fixed one. `None` for
+	 *  reason, and the share route's withdrawal, an account's withdrawals
+	 *  and the sweeper's account step a fixed one. `None` for
 	 *  never-revoked tokens. `#[serde(default)]` for legacy rows.
 	 */
 	revocation_reason?: string | null,
@@ -4548,22 +4557,30 @@ origin_shard_id: string } } | { ShardTravelDenied: { echo_id: string; reason: st
  *  quarantine (`echo_quarantine::withdraw_and_announce`, from the CSAM
  *  path's `quarantine_echo` and a report's Quarantine), by the share route
  *  withdrawing the link it was making (`POST /feeds/{item_id}/share`),
- *  or purged by the daily expiry sweeper. Published once per token, by
+ *  by an account's link withdrawal (a suspension, a deletion request, a
+ *  consent withdrawal: `account_visibility::withdraw_account_links`), by
+ *  the expiry sweeper's account step for a creator whose account is not
+ *  active, or purged by the daily expiry sweeper. Published once per token, by
  *  the revoke that landed (R591.3). Consumers: the admin dashboard
  *  `share-tokens` tab (re-fetches the active page on receipt).
  *  Reference: ME-CSS-001 §6.3 (revocation policy, Lane H Commit 7).
  */
 { ShareTokenRevoked: { token: string; 
 /**
- *  The actor: the admin, the quarantine's actor, or the item's
- *  owner for the share route's withdrawal; `None` for the
- *  sweeper's expiry purge.
+ *  The actor: the admin (for a suspension too), the quarantine's
+ *  actor, the item's owner for the share route's withdrawal, the
+ *  account's own user for its deletion request or consent
+ *  withdrawal, or the token's creator for the sweeper's account
+ *  step; `None` for the sweeper's expiry purge.
  */
 revoked_by_user_id: string | null; 
 /**
  *  Free-text reason: admin-supplied for the admin route, the
  *  quarantine's reason for a quarantine, a fixed reason for the
- *  share route's withdrawal, and `"expired"` for the sweeper.
+ *  share route's withdrawal, `"account suspended"`, `"account
+ *  pending deletion"` or `"account not active"` for an account's
+ *  withdrawals and the sweeper's account step, and `"expired"` for
+ *  the sweeper's expiry purge.
  */
 reason: string; revoked_at: string } };
 
@@ -4610,15 +4627,20 @@ content_locale: string } | { type: "MoodChanged"; echo_id: string; mood: string;
  *  A share token was revoked: by an admin via the
  *  `/admin/share/tokens/{token}/revoke` endpoint, by an Echo's
  *  quarantine, by the share route withdrawing the link it was making,
- *  or by the daily expiry sweeper. Forwarded to the admin dashboard
+ *  by an account's link withdrawal (a suspension, a deletion request, a
+ *  consent withdrawal), by the expiry sweeper's account step for a
+ *  creator whose account is not active, or by its expiry step for a
+ *  token past its expiry. Forwarded to the admin dashboard
  *  stream only; per-Echo and per-Shard streams drop these silently.
  *  Lane H Commit 7 / ME-CSS-001 §6.3, R591.3.
  */
 { type: "ShareTokenRevoked"; token: string; 
 /**
- *  Lowercase string form of the actor's user id (the admin, the
- *  quarantine's actor, or the item's owner for the share route's
- *  withdrawal), or `None` for the sweeper's expiry purge.
+ *  Lowercase string form of the actor's user id (the admin, for a
+ *  suspension too; the quarantine's actor; the item's owner for the
+ *  share route's withdrawal; the account's own user for its deletion
+ *  request or consent withdrawal; or the token's creator for the
+ *  sweeper's account step), or `None` for the sweeper's expiry purge.
  */
 revoked_by_user_id: string | null; reason: string } | { type: "Connected"; echo_id: string; message: string } | { type: "Error"; message: string } | 
 /**
