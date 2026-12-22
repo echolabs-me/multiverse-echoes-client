@@ -1027,7 +1027,8 @@ export type CreateApiKeyRequest = {
 	 *  route is plural). Verb is `read` for GET, `write` for
 	 *  POST/PUT/PATCH, `delete` for DELETE.
 	 * 
-	 *  Active scope set as of Lane S Block F: `analytics:write`,
+	 *  Active scope set as of Lane S Block F: `account:delete`
+	 *  (withdrawing a family invite), `analytics:write`,
 	 *  `billing:read`, `channels:read|write|delete`,
 	 *  `conversations:read|write|delete`, `echoes:read|write|delete`,
 	 *  `feeds:read`, `marketplace:read|write`, `moderation:write`,
@@ -1035,12 +1036,12 @@ export type CreateApiKeyRequest = {
 	 *  `shards:read|write|delete`, `subscription:read|write`,
 	 *  `system:read`, `users:read`, `voice:read|write`. Account-self
 	 *  routes (`/account/me/*`, including this `/api-keys` endpoint)
-	 *  require NO scope — the key holder IS the account, so
+	 *  otherwise require NO scope — the key holder IS the account, so
 	 *  scope-gating self-management would be circular.
 	 * 
 	 *  Empty `[]` means "no scope-restricted access" — every
-	 *  scope-gated handler will reject; only account-self routes
-	 *  remain reachable.
+	 *  scope-gated handler will reject; only the account-self
+	 *  routes that require none remain reachable.
 	 * 
 	 *  ME-API-001 §3.3's spec catalog uses singular forms (`echo:*`,
 	 *  `feed:*`, etc.); the enforced names use plural matching the
@@ -1987,6 +1988,10 @@ export type FamilyMember = {
 export type FamilyMemberResponse = {
 	member_id: string,
 	group_id: string,
+	/**
+	 *  The member's account, or null while the invite has not been accepted,
+	 *  so no answer says whether the address has an account.
+	 */
 	user_id: string | null,
 	invite_email: string,
 	status: FamilyMemberStatus,
