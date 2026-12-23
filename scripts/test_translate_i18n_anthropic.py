@@ -689,6 +689,54 @@ def test_an_answer_that_is_not_the_list_asked_for_is_asked_for_again_as_two_halv
     assert rc == 0
 
 
+def test_a_value_whose_quotes_break_its_list_is_asked_for_as_plain_text(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # What the model answered for zh-Hans, twice: plain double quotes round a
+    # button's name, inside a value of its JSON list.
+    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"a": "One", "b": 'Open "Settings"'})
+    client = _StandInClaude('["Uno", "Abre "Ajustes""]', json.dumps(["Uno"]), '["Abre "Ajustes""]', 'Abre "Ajustes"')
+
+    rc = _adapter_translate(client)
+
+    assert json.loads(es_path.read_text(encoding="utf-8")) == {"a": "Uno", "b": 'Abre "Ajustes"'}
+    assert rc == 0
+    assert client.prompts[3].endswith('\n\nOpen "Settings"')
+    assert "Keep quotation\nmarks that are in the string, and add none around it." in client.prompts[3]
+
+
+def test_a_plain_text_answer_that_fails_fails_its_locale(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"a": 'Open "Settings"'})
+    client = _StandInClaude('["Abre "Ajustes""]', ("refusal", ""))
+
+    rc = _adapter_translate(client)
+
+    assert rc == 1
+    assert "  es: 1 pending, RuntimeError: the model stopped with stop_reason 'refusal'\n" in capsys.readouterr().err
+    assert json.loads(es_path.read_text(encoding="utf-8")) == {"a": 'Open "Settings"'}
+    assert client.calls == 2
+
+
+def test_a_value_never_answered_with_a_text_keeps_its_english(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # The list, the plain text, and the three checked retries.
+    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"a": "One"})
+    client = _StandInClaude("", "", "", "", "")
+
+    rc = _adapter_translate(client)
+
+    assert json.loads(es_path.read_text(encoding="utf-8")) == {"a": "One"}
+    assert rc == 2
+    assert client.calls == 5
+
+
 @pytest.mark.parametrize(
     ("reply", "error"),
     [

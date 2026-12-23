@@ -41,7 +41,9 @@ Backend differences
     - At most `BATCH_SIZE` pending strings a call, each batch one
       JSON-array round-trip (R841.1). An answer cut at the output limit,
       or one that is not the list asked for, is asked for again as two
-      halves, down to one value. Any other failed call fails its locale
+      halves, down to one value; one whose list still does not parse is
+      asked for as plain text, which no quote in the answer can break. A
+      cut answer to one value, or any other failed call, fails its locale
       whole, and the locale's file is written once, after its last batch,
       so a failure leaves it as it was
     - A value the model answers with its English text ("OK", a brand
@@ -286,7 +288,7 @@ def build_user_prompt_batch(strings: list[str]) -> str:
 
     Returns a prompt asking the model to emit ONLY a JSON array of N
     translated strings, in the same order as the input. The caller
-    parses the response with `_parse_json_array_response`.
+    parses the response with `parse_json_array_response`.
     """
     indexed = "\n".join(f"  {i}: {s!r}" for i, s in enumerate(strings))
     n = len(strings)
@@ -303,16 +305,17 @@ def build_user_prompt_batch(strings: list[str]) -> str:
 
 
 def build_user_prompt_single(text: str) -> str:
-    """Compose the user prompt for a single-string retry round-trip.
+    """Compose the user prompt for one string alone.
 
-    Used when a batch translation fails placeholder-multiset parity on
-    one entry — a tighter, single-string prompt usually recovers the
-    placeholder. Mirrors the `translate_single` retry path in
-    translate-i18n.py.
+    Used for `--test`, for a value whose list does not parse, and when a
+    translation fails a check: a tighter, single-string prompt usually
+    recovers the placeholder, as in translate-i18n.py's `translate_single`.
+    The answer is the text itself.
     """
     return (
         f"Translate this single English UI string. Return ONLY the\n"
-        f"translated string — no quotes, no markdown, no commentary.\n\n"
+        f"translated string: no markdown, no commentary. Keep quotation\n"
+        f"marks that are in the string, and add none around it.\n\n"
         f"{text}"
     )
 
@@ -405,7 +408,10 @@ def translate_batch_anthropic(
     do_not_translate: list[str] | None,
 ) -> list[str]:
     """Translate `items` in one call, or in two halves when the answer is
-    cut or is not the list asked for, down to one value (R841.1).
+    cut or is not the list asked for, down to one value (R841.1). When
+    the list of one value is not one either, the value is asked for as
+    plain text: the model can write an unescaped quote inside a list, and
+    writes it again when asked for the same list.
 
     Returns the translations in the order of `items`, one for each. Raises
     when a call fails, when an answer stops for any other reason, and when
@@ -415,9 +421,12 @@ def translate_batch_anthropic(
     try:
         raw = _ask(client, system, build_user_prompt_batch(items))
         return parse_json_array_response(raw, expected_n=len(items))
-    except ValueError:  # cut (TruncatedAnswer), or not a list of len(items) strings
+    except TruncatedAnswer:
         if len(items) == 1:
             raise
+    except ValueError:  # not a list of len(items) strings
+        if len(items) == 1:
+            return [translate_single_anthropic(client, items[0], target_locale, tone_entry, do_not_translate)]
     middle = len(items) // 2
     return [
         translated
@@ -435,7 +444,7 @@ def translate_single_anthropic(
     tone_entry: dict[str, str],
     do_not_translate: list[str] | None,
 ) -> str:
-    """Single-string Anthropic round-trip. Used for `--test` and for retries."""
+    """Single-string Anthropic round-trip. Used for `--test`, for retries, and for a value whose list does not parse."""
     system = build_system_prompt(target_locale, tone_entry, do_not_translate)
     return _ask(client, system, build_user_prompt_single(text)).strip()
 
