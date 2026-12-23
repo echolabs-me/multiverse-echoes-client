@@ -567,6 +567,16 @@ pre {
   --color-danger-on-tint: var(--danger-on-tint);
   --color-info-on-tint: var(--info-on-tint);
   --color-accent-on-tint: var(--accent-on-tint);
+  /* What `text-<name>` draws, `bg-<name>` and `border-<name>` left alone. */
+  /* Four of the five base colours fail WCAG AA as text on the light canvas */
+  /* (danger passes), so all text in one takes its on-tint value (R840.1). The on-tint */
+  /* colours are also the fills that hold text (`text-canvas` on them). */
+  --text-color-success: var(--success-on-tint);
+  --text-color-warning: var(--warning-on-tint);
+  --text-color-danger: var(--danger-on-tint);
+  --text-color-info: var(--info-on-tint);
+  --text-color-accent: var(--accent-on-tint);
+  --text-color-accent-hover: var(--text-primary);
 
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -1234,9 +1244,9 @@ pre {
   transform: translate(-50%, -50%);
 }
 
-/* Dynamic avatar tint — --me-avatar-bg falls back to --accent. */
+/* Dynamic avatar tint — --me-avatar-bg falls back to --accent-on-tint. */
 .me-avatar-tint {
-  background-color: var(--me-avatar-bg, var(--accent));
+  background-color: var(--me-avatar-bg, var(--accent-on-tint));
 }
 
 /* 3D overlay translate that reads --me-translate-x / --me-translate-y (px).
@@ -1285,12 +1295,12 @@ pre {
 
 .me-btn-primary {
   color: var(--canvas);
-  background: var(--accent);
+  background: var(--accent-on-tint);
   letter-spacing: 0.06em;
   transition: all 0.3s ease;
 }
 .me-btn-primary:hover {
-  background: #e0a06a;
+  background: var(--accent-hover);
   box-shadow: 0 0 30px rgba(212, 145, 92, 0.15);
   transform: translateY(-1px);
 }

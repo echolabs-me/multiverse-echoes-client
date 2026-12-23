@@ -301,7 +301,7 @@ function LanguageTile({
       onMouseLeave={onMouseLeave}
       data-expanded={expanded}
       data-reduced={reduced}
-      className={`me-lang-tile group flex flex-col items-center gap-1.5 rounded-xl bg-(--accent)/6 text-center outline-none focus-visible:ring-2 focus-visible:ring-(--accent) focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
+      className={`me-lang-tile group flex flex-col items-center gap-1.5 rounded-xl bg-accent/5 text-center outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
         isCircle ? 'px-3 py-2.5' : 'px-2 py-3'
       }`}
     >

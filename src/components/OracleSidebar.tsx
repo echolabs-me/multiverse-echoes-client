@@ -185,7 +185,7 @@ export function OracleSidebar() {
         <button
           onClick={() => startFeedback('Bug')}
           disabled={isLoading}
-          className="flex-1 rounded-md border-2 border-red-500 bg-red-500/10 px-2 py-1.5 text-[11px] font-bold text-red-400 transition-colors hover:bg-red-500/20 disabled:opacity-50"
+          className="flex-1 rounded-md border-2 border-danger bg-danger/10 px-2 py-1.5 text-[11px] font-bold text-danger transition-colors hover:bg-danger/15 disabled:opacity-50"
         >
           <span className="inline-flex items-center justify-center gap-1">
             <MessageCircle size={10} />
@@ -195,7 +195,7 @@ export function OracleSidebar() {
         <button
           onClick={() => startFeedback('FeatureRequest')}
           disabled={isLoading}
-          className="flex-1 rounded-md border-2 border-red-500 bg-red-500/10 px-2 py-1.5 text-[11px] font-bold text-red-400 transition-colors hover:bg-red-500/20 disabled:opacity-50"
+          className="flex-1 rounded-md border-2 border-danger bg-danger/10 px-2 py-1.5 text-[11px] font-bold text-danger transition-colors hover:bg-danger/15 disabled:opacity-50"
         >
           <span className="inline-flex items-center justify-center gap-1">
             <MessageCircle size={10} />
@@ -229,7 +229,7 @@ export function OracleSidebar() {
           <button
             type="submit"
             disabled={!input.trim() || isLoading}
-            className="flex items-center justify-center rounded-md bg-accent px-3 py-2 text-canvas transition-colors hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40"
+            className="flex items-center justify-center rounded-md bg-accent-on-tint px-3 py-2 text-canvas transition-colors hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40"
             aria-label={t('oracle.send')}
           >
             <Send size={14} />
@@ -256,7 +256,9 @@ function MessageBubble({
     <div className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}>
       <div
         className={`max-w-[90%] rounded-lg px-3 py-2 text-xs ${
-          isUser ? 'bg-accent text-canvas' : 'bg-surface text-text-primary'
+          isUser
+            ? 'bg-accent-on-tint text-canvas'
+            : 'bg-surface text-text-primary'
         }`}
       >
         <p className="whitespace-pre-wrap">{message.text}</p>
@@ -266,7 +268,7 @@ function MessageBubble({
               <button
                 key={link.path}
                 onClick={() => onDeepLink(link.path)}
-                className="inline-flex items-center gap-1 text-[10px] underline opacity-80 transition-opacity hover:opacity-100"
+                className="inline-flex items-center gap-1 text-[10px] underline hover:no-underline"
               >
                 <ExternalLink size={10} />
                 {link.label}

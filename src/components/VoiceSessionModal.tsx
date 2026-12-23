@@ -299,14 +299,14 @@ export function VoiceSessionModal({
   const stateColor = {
     idle: 'border-border',
     connecting: 'border-border',
-    listening: 'border-green-500 shadow-lg shadow-green-500/30',
-    thinking: 'border-yellow-500 shadow-md shadow-yellow-500/20 animate-pulse',
+    listening: 'border-success shadow-lg shadow-success/30',
+    thinking: 'border-warning shadow-md shadow-warning/20 animate-pulse',
     speaking: 'border-accent shadow-lg shadow-accent/40 scale-105',
-    error: 'border-red-500',
+    error: 'border-danger',
   }[state];
 
   return (
-    <div className="pb-safe pt-safe fixed inset-0 z-50 flex touch-manipulation flex-col items-center justify-center bg-canvas/95 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex touch-manipulation flex-col items-center justify-center bg-canvas/95 backdrop-blur-sm">
       {/* Hidden audio element for WebRTC remote audio playback */}
       {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
       <audio ref={remoteAudioRef} autoPlay playsInline className="hidden" />
@@ -326,7 +326,7 @@ export function VoiceSessionModal({
       {showDurationWarning &&
         remainingSeconds !== null &&
         remainingSeconds > 0 && (
-          <div className="absolute inset-s-4 inset-bs-4 flex items-center gap-2 rounded-lg bg-yellow-500/20 px-3 py-2 text-sm text-yellow-400">
+          <div className="absolute inset-s-4 inset-bs-4 flex items-center gap-2 rounded-lg bg-warning/15 px-3 py-2 text-sm text-warning">
             <Clock size={16} />
             {t('voice.durationWarning', 'Call ends in {{time}}', {
               time: formatTime(remainingSeconds),
@@ -394,7 +394,7 @@ export function VoiceSessionModal({
 
       {/* State label */}
       <p
-        className={`mbe-4 text-sm ${state === 'error' ? 'text-red-400' : 'text-text-secondary'}`}
+        className={`mbe-4 text-sm ${state === 'error' ? 'text-danger' : 'text-text-secondary'}`}
       >
         {stateLabel}
       </p>
@@ -429,7 +429,7 @@ export function VoiceSessionModal({
         {state === 'idle' || state === 'error' ? (
           <Button
             onClick={() => void startSession()}
-            className="flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-white"
+            className="flex items-center gap-2 rounded-full bg-accent-on-tint px-6 py-3 text-canvas"
           >
             <Mic size={20} />
             {t('voice.startCall')}
@@ -448,7 +448,7 @@ export function VoiceSessionModal({
               onClick={toggleMute}
               className={`rounded-full p-4 ${
                 isMuted
-                  ? 'bg-red-500/20 text-red-400'
+                  ? 'bg-danger/15 text-danger'
                   : 'bg-surface-raised text-text-primary'
               }`}
               aria-label={isMuted ? t('voice.unmute') : t('voice.mute')}
@@ -459,7 +459,7 @@ export function VoiceSessionModal({
             {state === 'listening' && (
               <button
                 onClick={sendEndOfUtterance}
-                className="rounded-full bg-accent-subtle p-4 text-accent-on-tint hover:bg-accent-subtle"
+                className="rounded-full bg-accent-subtle p-4 text-accent-on-tint hover:ring-1 hover:ring-accent"
                 aria-label={t('voice.send', 'Send')}
               >
                 <Send size={24} />
@@ -468,7 +468,7 @@ export function VoiceSessionModal({
             <button
               disabled={inFlight.isHeld(markers.endVoiceSession(echoId))}
               onClick={() => void endSession()}
-              className="rounded-full bg-red-500 p-4 text-white"
+              className="rounded-full bg-danger-on-tint p-4 text-canvas"
               aria-label={t('voice.endCall')}
             >
               <PhoneOff size={24} />

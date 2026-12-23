@@ -527,7 +527,7 @@ export function StoryExportModal({
                 <button
                   onClick={handleDownload}
                   disabled={isDownloading}
-                  className="flex items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-canvas transition-colors hover:bg-accent-hover disabled:opacity-70"
+                  className="flex items-center justify-center gap-2 rounded-md bg-accent-on-tint px-4 py-2.5 text-sm font-medium text-canvas transition-colors hover:bg-accent-hover disabled:opacity-70"
                 >
                   {isDownloading ? (
                     <Loader size={16} className="animate-spin" />

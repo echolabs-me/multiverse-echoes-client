@@ -795,7 +795,7 @@ export function EchoDetailPage() {
               {personaIsLong && (
                 <button
                   onClick={() => setShowAllPersona(!showAllPersona)}
-                  className="mbs-1 flex items-center gap-1 text-xs text-accent hover:text-accent/80"
+                  className="mbs-1 flex items-center gap-1 text-xs text-accent hover:text-accent-hover"
                 >
                   {showAllPersona ? (
                     <ChevronUp size={12} />
@@ -824,8 +824,8 @@ export function EchoDetailPage() {
                   disabled={activeEcho.status === 'Hibernated'}
                   className={`action-btn-primary flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-40 ${
                     showConversation
-                      ? 'bg-accent text-canvas shadow-md shadow-accent/20'
-                      : 'bg-accent text-canvas shadow-md shadow-accent/20 hover:bg-accent-hover hover:shadow-lg hover:shadow-accent/30'
+                      ? 'bg-accent-on-tint text-canvas shadow-md shadow-accent/20'
+                      : 'bg-accent-on-tint text-canvas shadow-md shadow-accent/20 hover:bg-accent-hover hover:shadow-lg hover:shadow-accent/30'
                   }`}
                 >
                   <MessageCircle size={18} /> {t('echoDetail.talkToEcho')}
@@ -835,14 +835,14 @@ export function EchoDetailPage() {
                   <button
                     onClick={() => setInfluenceModal(true)}
                     disabled={activeEcho.status === 'Hibernated'}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm font-semibold text-amber-400 transition-all hover:border-amber-500/50 hover:bg-amber-500/15 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-warning/30 bg-warning/10 px-4 py-3 text-sm font-semibold text-warning transition-all hover:border-warning/50 hover:bg-warning/15 disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    <Zap size={18} className="text-amber-400" />{' '}
+                    <Zap size={18} className="text-warning" />{' '}
                     {t('echoDetail.useInfluence')}
                     {influence &&
                       influence.daily_limit !== null &&
                       influence.remaining !== null && (
-                        <span className="ms-1 rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                        <span className="ms-1 rounded-full bg-warning-on-tint px-2 py-0.5 text-[10px] font-bold text-canvas">
                           {influence.remaining}
                         </span>
                       )}
@@ -858,7 +858,7 @@ export function EchoDetailPage() {
               {/* Voice Call */}
               <button
                 onClick={() => setShowVoiceModal(true)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-accent/20 bg-accent-subtle px-4 py-2.5 text-sm font-medium text-accent-on-tint transition-colors hover:bg-accent-subtle"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-accent/20 bg-accent-subtle px-4 py-2.5 text-sm font-medium text-accent-on-tint transition-colors hover:ring-1 hover:ring-accent"
               >
                 <Phone size={16} />
                 {t('echoDetail.voiceCall')}
@@ -895,9 +895,9 @@ export function EchoDetailPage() {
                         className="flex w-full items-center gap-2 px-3 py-2 text-xs text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary"
                       >
                         {activeEcho.status === 'Active' ? (
-                          <Moon size={14} className="text-blue-400" />
+                          <Moon size={14} className="text-info" />
                         ) : (
-                          <Sun size={14} className="text-amber-400" />
+                          <Sun size={14} className="text-warning" />
                         )}
                         {activeEcho.status === 'Active'
                           ? t('echoDetail.hibernate')
@@ -910,7 +910,7 @@ export function EchoDetailPage() {
                         }}
                         className="flex w-full items-center gap-2 px-3 py-2 text-xs text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary"
                       >
-                        <Download size={14} className="text-sky-400" />{' '}
+                        <Download size={14} className="text-info" />{' '}
                         {t('echoDetail.exportStory')}
                       </button>
                       <div
@@ -923,7 +923,7 @@ export function EchoDetailPage() {
                           setDeleteModal(true);
                           setShowMoreMenu(false);
                         }}
-                        className="flex w-full items-center gap-2 px-3 py-2 text-xs text-red-500 transition-colors hover:bg-red-500/10"
+                        className="flex w-full items-center gap-2 px-3 py-2 text-xs text-danger transition-colors hover:bg-danger/10"
                       >
                         <Trash2 size={14} /> {t('echoDetail.delete')}
                       </button>
@@ -1209,10 +1209,10 @@ export function EchoDetailPage() {
                     );
                     const sentimentColor =
                       sentimentPct >= 60
-                        ? 'text-emerald-400'
+                        ? 'text-success'
                         : sentimentPct >= 30
-                          ? 'text-amber-400'
-                          : 'text-red-400';
+                          ? 'text-warning'
+                          : 'text-danger';
 
                     // Sentiment glow: emerald (warm), amber (neutral), red (cold)
                     const glowRgb =
@@ -1284,7 +1284,7 @@ export function EchoDetailPage() {
                                     `${Math.min(100, Math.max(0, sentimentPct))}%`,
                                   );
                               }}
-                              className={`me-progress-bar h-1.5 rounded-full ${sentimentPct >= 60 ? 'bg-emerald-500' : sentimentPct >= 30 ? 'bg-amber-500' : 'bg-red-500'}`}
+                              className={`me-progress-bar h-1.5 rounded-full ${sentimentPct >= 60 ? 'bg-success' : sentimentPct >= 30 ? 'bg-warning' : 'bg-danger'}`}
                             />
                           </div>
                         </div>
@@ -1369,7 +1369,7 @@ export function EchoDetailPage() {
             {t('echoDetail.deleteConfirmBody')}
           </p>
           {deleteError && (
-            <p className="mbe-3 text-sm text-red-500" role="alert">
+            <p className="mbe-3 text-sm text-danger" role="alert">
               {deleteError}
             </p>
           )}
@@ -1777,7 +1777,7 @@ function DiaryCard({
         <button
           onClick={handleWatchNarration}
           disabled={videoState === 'generating'}
-          className="mbs-3 flex w-full items-center justify-center gap-2 rounded-lg border border-accent/20 bg-accent-subtle px-4 py-2.5 text-sm font-medium text-accent-on-tint transition-colors hover:bg-accent-subtle disabled:opacity-50"
+          className="mbs-3 flex w-full items-center justify-center gap-2 rounded-lg border border-accent/20 bg-accent-subtle px-4 py-2.5 text-sm font-medium text-accent-on-tint transition-colors hover:ring-1 hover:ring-accent disabled:opacity-50"
         >
           {videoState === 'generating' ? (
             <>

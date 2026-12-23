@@ -690,7 +690,7 @@ function PrivacySection() {
           href="/privacy-policy"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1 text-sm text-accent hover:text-accent/80"
+          className="flex items-center gap-1 text-sm text-accent hover:text-accent-hover"
         >
           <ExternalLink size={14} />
           {t('settings.privacyPolicy')}
@@ -1312,7 +1312,7 @@ function DangerZoneSection() {
                   date: formatDate(deletionScheduledAt),
                 })}
               </p>
-              <p className="mbs-1 text-xs text-text-secondary">
+              <p className="mbs-1 text-xs text-text-primary">
                 {t('settings.deletionScheduledDesc')}
               </p>
             </div>
@@ -1472,7 +1472,7 @@ function PendingDeletionsCard() {
                 <p className="truncate text-sm font-medium text-text-primary">
                   {entry.name}
                 </p>
-                <p className="text-[11px] text-text-muted">
+                <p className="text-[11px] text-text-primary">
                   {entry.kind === 'echo'
                     ? t('tiers.deletion.pendingList.echoLabel')
                     : t('tiers.deletion.pendingList.shardLabel')}

@@ -88,7 +88,7 @@ export function ReacceptanceBanner() {
           void onAccept();
         }}
         disabled={submitting}
-        className="shrink-0 rounded-md bg-accent px-3 py-1 text-xs font-medium text-canvas hover:bg-accent/90 disabled:opacity-60"
+        className="shrink-0 rounded-md bg-accent-on-tint px-3 py-1 text-xs font-medium text-canvas hover:bg-accent-hover disabled:opacity-60"
         data-testid="reacceptance-banner-accept-button"
       >
         {submitting

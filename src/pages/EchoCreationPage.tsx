@@ -245,7 +245,7 @@ export function EchoCreationPage() {
               </p>
               <label
                 aria-label={t('echo.personaDeclaration')}
-                className={`flex cursor-pointer items-start gap-2 rounded-md border px-3 py-2 text-sm transition-colors ${personaDeclaration === 'inspired' ? 'border-accent/50 bg-accent/10 text-text-primary' : 'border-border bg-transparent text-text-muted'}`}
+                className={`flex cursor-pointer items-start gap-2 rounded-md border px-3 py-2 text-sm transition-colors ${personaDeclaration === 'inspired' ? 'border-accent/50 bg-accent/10 text-text-primary' : 'border-border bg-transparent text-text-secondary'}`}
               >
                 <input
                   type="radio"
@@ -267,7 +267,7 @@ export function EchoCreationPage() {
               </label>
               <label
                 aria-label={t('echo.personaFictional')}
-                className={`flex cursor-pointer items-start gap-2 rounded-md border px-3 py-2 text-sm transition-colors ${personaDeclaration === 'fictional' ? 'border-accent/50 bg-accent/10 text-text-primary' : 'border-border bg-transparent text-text-muted'}`}
+                className={`flex cursor-pointer items-start gap-2 rounded-md border px-3 py-2 text-sm transition-colors ${personaDeclaration === 'fictional' ? 'border-accent/50 bg-accent/10 text-text-primary' : 'border-border bg-transparent text-text-secondary'}`}
               >
                 <input
                   type="radio"
@@ -396,7 +396,7 @@ export function EchoCreationPage() {
                   className={`cursor-pointer transition-all duration-200 ${
                     selectedShardId === shard.shard_id
                       ? 'me-selected-shadow scale-[1.02] border-accent bg-accent/10! ring-2 ring-accent/25'
-                      : 'scale-100 border-border opacity-60 hover:border-text-muted hover:opacity-85'
+                      : 'scale-100 border-border hover:border-text-muted'
                   }`}
                   onClick={() => setSelectedShardId(shard.shard_id)}
                 >
@@ -417,7 +417,7 @@ export function EchoCreationPage() {
                     <h3 className="font-semibold text-text-primary">
                       {shard.name}
                     </h3>
-                    <span className="text-xs text-text-muted">
+                    <span className="text-xs text-text-secondary">
                       {shard.shard_type === 'Private'
                         ? t('shardBrowser.typePrivate')
                         : t('shardBrowser.typePublic')}
@@ -436,7 +436,7 @@ export function EchoCreationPage() {
               {createError === 'limit' ? (
                 <div className="flex flex-col gap-2">
                   <p className="text-sm font-medium">{t('echo.limitTitle')}</p>
-                  <p className="text-sm text-text-secondary">
+                  <p className="text-sm text-text-primary">
                     {t('errors.ECHO_LIMIT_REACHED')}
                   </p>
                   <div className="flex gap-2">
@@ -497,7 +497,7 @@ export function EchoCreationPage() {
         </>
       ) : (
         <>
-          <div className="mbe-6 flex size-24 items-center justify-center rounded-full bg-accent/10 shadow-[0_0_40px_rgba(212,145,92,0.3)]">
+          <div className="mbe-6 flex size-24 items-center justify-center rounded-full bg-accent-subtle shadow-[0_0_40px_rgba(212,145,92,0.3)]">
             <svg
               width="48"
               height="64"

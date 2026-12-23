@@ -89,11 +89,8 @@ export function CommunityPulseCard() {
               ? Navigation
               : TrendingUp;
 
-        const iconColor = isLifeEvent
-          ? 'text-accent'
-          : isRelationship
-            ? 'text-pink-400'
-            : 'text-text-muted';
+        const iconColor =
+          isLifeEvent || isRelationship ? 'text-accent' : 'text-text-muted';
 
         const mr = parseInt(moodColor.slice(1, 3), 16);
         const mg = parseInt(moodColor.slice(3, 5), 16);

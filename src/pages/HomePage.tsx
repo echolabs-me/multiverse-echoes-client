@@ -141,7 +141,7 @@ export function HomePage() {
             {t('website.hero.headline')}
           </h1>
           <p
-            className="me-fade-up mx-auto mbe-10 max-w-lg text-lg/relaxed font-light text-(--accent) italic"
+            className="me-fade-up mx-auto mbe-10 max-w-lg text-lg/relaxed font-light text-accent italic"
             data-delay="300"
           >
             {t('website.hero.subheadline')}
@@ -159,7 +159,7 @@ export function HomePage() {
               href="https://x.com/EchoLabsME"
               target="_blank"
               rel="noopener noreferrer"
-              className="me-x-link inline-flex items-center gap-2 rounded-md border border-(--text-muted) px-5 py-2 text-sm tracking-wider text-(--text-primary) transition-all hover:border-(--accent) hover:text-(--accent) hover:shadow-[0_0_20px_rgba(212,145,92,0.08)]"
+              className="me-x-link inline-flex items-center gap-2 rounded-md border border-(--text-muted) px-5 py-2 text-sm tracking-wider text-(--text-primary) transition-all hover:border-accent hover:text-accent hover:shadow-[0_0_20px_rgba(212,145,92,0.08)]"
             >
               <svg viewBox="0 0 24 24" className="size-4 fill-current">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -203,7 +203,7 @@ export function HomePage() {
           <div className="mx-auto flex max-w-xl flex-col gap-10">
             {([1, 2, 3, 4] as const).map((n) => (
               <div key={n} className="section-reveal flex gap-5">
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-full border border-(--accent) font-serif text-base leading-none text-(--accent)">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-full border border-accent font-serif text-base leading-none text-accent">
                   {n}
                 </div>
                 <div>
@@ -381,7 +381,7 @@ export function HomePage() {
       {/* ═══ Section 5: Social Proof ═══ */}
       <section className="section-reveal px-6 py-24">
         <div className="mx-auto max-w-xl text-center">
-          <p className="mbe-6 font-serif text-5xl font-light text-(--accent) italic">
+          <p className="mbe-6 font-serif text-5xl font-light text-accent italic">
             {t('website.home.socialProofQuote')}
           </p>
           <SectionDivider />
@@ -413,12 +413,12 @@ export function HomePage() {
       {/* ═══ Section 7: The Founder (brief) ═══ */}
       <section className="section-reveal px-6 py-24">
         <div className="mx-auto max-w-xl text-center">
-          <p className="mbe-8 font-serif text-xl/relaxed font-light text-(--accent) italic">
+          <p className="mbe-8 font-serif text-xl/relaxed font-light text-accent italic">
             {t('website.founder.brief')}
           </p>
           <Link
             to="/about"
-            className="text-sm tracking-wider text-(--text-secondary) underline decoration-(--border) underline-offset-4 transition-colors hover:text-(--accent) hover:decoration-(--accent)"
+            className="text-sm tracking-wider text-(--text-secondary) underline decoration-(--border) underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
           >
             {t('website.founder.readMore')} →
           </Link>

@@ -42,10 +42,9 @@ const cyberpunkTheme: ThemeOverride = {
     'accent-hover': '#ff44ff',
     'accent-subtle': '#1a0033',
     'border': '#3300aa',
-    // Text of a colour on a tint of it (a Badge, a banner, a selected row)
-    // takes the -on-tint token, so every theme that moves a base colour or
-    // a surface sets the matching -on-tint token (see "Text on a tint and
-    // the on-tint tokens" below).
+    // All text of a colour, on a tint or not, draws its -on-tint token, so
+    // every theme that moves a base colour or a surface sets the matching
+    // -on-tint token (see "Text colours, tints and fills" below).
     'accent-on-tint': '#ff7bff',
     'success-on-tint': '#7de0a0',
     'warning-on-tint': '#ffd166',
@@ -71,7 +70,7 @@ All tokens from `src/styles/tokens.css` can be overridden:
 | `border` | Borders and dividers | `#2e4052` |
 | `text-primary` | Primary text | `#e8e0d8` |
 | `text-secondary` | Secondary text | `#9ba8b4` |
-| `text-muted` | Muted/hint text | `#8898a8` |
+| `text-muted` | Muted/hint text | `#8b9baa` |
 | `accent` | Primary accent colour | `#d4915c` |
 | `accent-hover` | Accent hover state | `#e0a574` |
 | `accent-subtle` | Accent background tint | `#2a1f17` |
@@ -79,17 +78,28 @@ All tokens from `src/styles/tokens.css` can be overridden:
 | `warning` | Warning indicators | `#d4a84c` |
 | `danger` | Error/danger indicators | `#e06b6b` |
 | `info` | Info indicators | `#5b9ec4` |
-| `accent-on-tint` | Accent text on a tint of accent | `var(--accent)` |
-| `success-on-tint` | Success text on a tint of success | `#82bc8f` |
-| `warning-on-tint` | Warning text on a tint of warning | `#d5aa50` |
-| `danger-on-tint` | Danger text on a tint of danger | `#e89191` |
-| `info-on-tint` | Info text on a tint of info | `#81b4d1` |
+| `accent-on-tint` | Accent text, and an accent fill that holds text | `var(--accent)` |
+| `success-on-tint` | Success text, and a success fill that holds text | `#82bc8f` |
+| `warning-on-tint` | Warning text, and a warning fill that holds text | `#d5aa50` |
+| `danger-on-tint` | Danger text, and an avatar's fill | `#e89191` |
+| `info-on-tint` | Info text, and an info fill that holds text | `#81b4d1` |
 
 Shard-specific accents (`accent-cyber-tokyo`, `accent-nomad-australia`, `accent-renaissance-florence`) can also be overridden.
 
-#### Text on a tint and the on-tint tokens
+#### Text colours, tints and fills
 
-A Badge's text uses its `<colour>-on-tint` token, not the base colour, over its own background (the base colour at 15% over the surface under it, or `accent-subtle` for the accent Badge). The client's other text on a tint of its own colour takes the same token (R813): banners, selected rows, cards and buttons, on the base colour at 5% to 15% or on `accent-subtle`, and a few on the bare surface, such as a hover that starts from it. So a theme that changes any of `accent`, `success`, `warning`, `danger`, `info`, `accent-subtle`, `canvas`, `surface` or `surface-raised` sets the matching `-on-tint` tokens too, keeping each at least 4.5:1 on its Badge's background over `canvas`, `surface` and `surface-raised`. The `default` Badge is the one with no `-on-tint` token: its text is `text-secondary` on `surface-raised`, so a theme that changes `text-secondary` or `surface-raised` keeps that pair at 4.5:1 by choosing those two values. `client/tests/badge-contrast.test.ts` measures every Badge pair for the built-in themes only, from `tokens.css`; it does not read an overriding theme, whose author measures its own values the same way, over the lower tints and the bare surfaces too.
+All text in `accent`, `success`, `warning`, `danger` or `info` draws that colour's `-on-tint` token, on a tint or not: `text-accent` and `text-accent-on-tint` are one colour. The base colour is for borders, dots, bars and tints, and `danger` also fills the danger button and the count badges. So a theme that sets any of the five sets its `-on-tint` token too. These are the pairs the client uses, each of which has to measure at least 4.5:1 (WCAG 2.1 AA) over `canvas`, `surface` and `surface-raised`:
+
+| Text | Stands on |
+| --- | --- |
+| `success-on-tint`, `warning-on-tint`, `danger-on-tint`, `info-on-tint` | The bare surface, `accent-subtle`, a tint of its own colour up to 15%, and a tint of another colour up to 10% |
+| `accent-on-tint` | The bare surface and `accent-subtle` |
+| `text-primary` | The bare surface, `accent-subtle` and any tint up to 30%. It is also what `text-accent-hover` draws |
+| `text-secondary` | The bare surface, `accent-subtle`, tints of `accent`, `success` and `info` up to 10%, and of `warning` and `danger` up to 5% |
+| `text-muted` | The bare surface and `accent-subtle` |
+| `canvas` | A solid fill of an `-on-tint` token, of `accent-hover` or of `danger` (the danger button and the count badges), and of `text-secondary` (an avatar) |
+
+The `default` Badge is `text-secondary` on `surface-raised`. `client/tests/tint-text.test.ts` holds the client's classes to these pairs, and `client/tests/badge-contrast.test.ts` measures every Badge pair for the built-in themes, from `tokens.css`. Neither reads an overriding theme, whose author measures its own values the same way. The public website's pages always use the dark theme.
 
 ### Theme Lifecycle
 

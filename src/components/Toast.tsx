@@ -48,7 +48,7 @@ function ToastEntry({ toast }: { toast: ToastItem }) {
               href="https://status.echolabsme.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-text-muted underline underline-offset-2 hover:text-text-primary"
+              className="text-text-primary underline underline-offset-2 hover:decoration-2"
             >
               {t('common.checkStatusLinkShort')}
             </a>
@@ -57,7 +57,7 @@ function ToastEntry({ toast }: { toast: ToastItem }) {
       </div>
       <button
         onClick={() => removeToast(toast.id)}
-        className="transition-color-opacity shrink-0 text-text-muted hover:text-text-primary"
+        className="transition-color-opacity shrink-0 text-text-primary hover:opacity-70"
         aria-label={t('common.dismiss')}
       >
         <X size={16} />

@@ -288,7 +288,7 @@ const ADD_ONS: AddOn[] = [
 const ICON_MAP = { check: '✓', x: '✗', star: '★', addon: '✓' };
 const COLOR_MAP = {
   check: 'text-[#4CAF7D]',
-  x: 'text-(--text-muted) opacity-50',
+  x: 'text-(--text-muted)',
   star: 'text-[#C9A84C]',
   addon: 'text-[#4CAF7D]',
 };
@@ -303,7 +303,7 @@ export function PricingSection() {
       <div className="mx-auto max-w-340">
         {/* Header */}
         <div className="mbe-14 text-center">
-          <p className="mbe-6 font-serif text-xs tracking-[4px] text-(--accent) uppercase">
+          <p className="mbe-6 font-serif text-xs tracking-[4px] text-accent uppercase">
             {t('website.pricing.eyebrow')}
           </p>
           <h2 className="mbe-4 font-serif text-4xl font-semibold text-(--text-primary)">
@@ -321,14 +321,14 @@ export function PricingSection() {
               key={tier.nameKey}
               className={`relative flex flex-col rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(0,0,0,0.3)] ${
                 tier.popular
-                  ? 'border-(--accent) bg-[#1A2330] shadow-[0_0_40px_rgba(212,145,92,0.15)]'
+                  ? 'border-accent bg-[#1A2330] shadow-[0_0_40px_rgba(212,145,92,0.15)]'
                   : tier.god
                     ? 'border-[#C9A84C] bg-[#111920] shadow-[0_0_30px_rgba(201,168,76,0.1)]'
                     : 'border-[#1E2A36] bg-[#111920]'
               }`}
             >
               {tier.popular && (
-                <span className="absolute inset-s-1/2 -inset-bs-3 -translate-x-1/2 rounded-full bg-(--accent) px-4 py-1 text-[11px] font-bold tracking-[1.5px] whitespace-nowrap text-[#0A0F14] uppercase">
+                <span className="absolute inset-s-1/2 -inset-bs-3 -translate-x-1/2 rounded-full bg-accent-on-tint px-4 py-1 text-[11px] font-bold tracking-[1.5px] whitespace-nowrap text-canvas uppercase">
                   {t('tiers.mostPopular')}
                 </span>
               )}
@@ -368,7 +368,7 @@ export function PricingSection() {
                   {t(tier.period)}
                 </p>
                 {tier.note && (
-                  <p className="mbs-1 text-xs font-medium text-(--accent)">
+                  <p className="mbs-1 text-xs font-medium text-accent">
                     {t(tier.note)}
                   </p>
                 )}
@@ -398,7 +398,7 @@ export function PricingSection() {
                       <span>
                         {t(f.text)}
                         {f.type === 'addon' && (
-                          <span className="ms-1.5 rounded-sm bg-[rgba(212,145,92,0.08)] px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-(--accent)">
+                          <span className="ms-1.5 rounded-sm bg-accent-subtle px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-accent">
                             {t('tiers.addonLabel')}
                           </span>
                         )}
@@ -436,7 +436,7 @@ export function PricingSection() {
                 to={isAuthenticated ? '/settings' : '/register'}
                 className={`mbs-auto block rounded-[10px] py-3 text-center text-sm font-semibold tracking-wider transition-all duration-200 ${
                   tier.btnStyle === 'primary'
-                    ? 'bg-(--accent) text-[#0A0F14] hover:bg-[#e0a06a] hover:shadow-[0_4px_20px_rgba(212,145,92,0.15)]'
+                    ? 'bg-accent-on-tint text-canvas hover:bg-accent-hover hover:shadow-[0_4px_20px_rgba(212,145,92,0.15)]'
                     : tier.btnStyle === 'gold'
                       ? 'bg-linear-to-r from-[#C9A84C] to-[#E0C060] text-[#0A0F14] hover:shadow-[0_4px_20px_rgba(201,168,76,0.2)]'
                       : 'border border-[#1E2A36] text-(--text-secondary) hover:border-(--text-secondary) hover:text-(--text-primary)'
@@ -505,7 +505,7 @@ export function PricingSection() {
                   <h4 className="mbe-1 text-[15px] font-semibold text-(--text-primary)">
                     {t(addon.nameKey)}
                   </h4>
-                  <p className="mbe-2 text-lg font-bold text-(--accent)">
+                  <p className="mbe-2 text-lg font-bold text-accent">
                     {addon.price}
                     {addon.recurring ? t('payment.perMonth') : ''}
                   </p>

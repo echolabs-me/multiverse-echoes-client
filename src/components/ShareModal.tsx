@@ -170,12 +170,12 @@ export function ShareModal({
     }
 
     // Footer disclaimer
-    ctx.fillStyle = getComputedTokenColor('--text-muted') || '#8898a8';
+    ctx.fillStyle = getComputedTokenColor('--text-muted') || '#8b9baa';
     ctx.font = `12px ${CANVAS_FONT_STACK}`;
     ctx.fillText(t('share.imageDisclaimer'), 40, 390);
 
     // Brand
-    ctx.fillStyle = getComputedTokenColor('--accent') || '#d4915c';
+    ctx.fillStyle = getComputedTokenColor('--accent-on-tint') || '#d4915c';
     ctx.font = `bold 14px ${CANVAS_FONT_STACK}`;
     ctx.fillText('Multiverse Echoes', 600, 390);
 

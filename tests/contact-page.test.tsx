@@ -62,3 +62,21 @@ describe('ContactPage shows its own string when the Worker refuses (R284.1)', ()
     expect(screen.queryByText('The Worker says no.')).not.toBeInTheDocument();
   });
 });
+
+describe('ContactPage and WCAG 1.4.1', () => {
+  it('underlines the two links beside a sentence, so colour is not all that tells them', () => {
+    render(
+      <HelmetProvider>
+        <I18nextProvider i18n={i18n}>
+          <MemoryRouter initialEntries={['/contact']}>
+            <ContactPage />
+          </MemoryRouter>
+        </I18nextProvider>
+      </HelmetProvider>,
+    );
+    for (const key of ['website.nav.about', 'auth.joinWaitlist'])
+      expect(screen.getByRole('link', { name: text(key) })).toHaveClass(
+        'underline',
+      );
+  });
+});

@@ -396,7 +396,7 @@ export function EchoSidebar({ forceVisible }: { forceVisible?: boolean } = {}) {
       <div className="border-bs border-border/50 px-3 pbs-2 pbe-3">
         <button
           onClick={() => navigate('/onboarding/create-echo')}
-          className="flex w-full items-center justify-center gap-2 rounded-lg border border-accent/30 bg-accent-subtle py-2.5 text-sm font-medium text-accent-on-tint transition-colors hover:bg-accent-subtle"
+          className="flex w-full items-center justify-center gap-2 rounded-lg border border-accent/30 bg-accent-subtle py-2.5 text-sm font-medium text-accent-on-tint transition-colors hover:ring-1 hover:ring-accent"
         >
           <span aria-hidden="true" className="text-base leading-none">
             +

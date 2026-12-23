@@ -315,7 +315,7 @@ export function UserProfilePage() {
           {profile.is_founding_echo && showFullProfile && (
             <span
               data-testid="profile-founding-echo-badge"
-              className="mbs-1 inline-block rounded-sm bg-amber-200/30 px-2 py-0.5 text-xs text-amber-200"
+              className="mbs-1 inline-block rounded-sm bg-warning/15 px-2 py-0.5 text-xs text-warning"
               aria-label={t('userProfile.foundingEcho')}
             >
               {t('userProfile.foundingEcho')}

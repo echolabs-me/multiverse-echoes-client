@@ -306,15 +306,13 @@ export function EchoConversationPanel({
             <div
               className={`max-w-[80%] rounded-2xl px-3 py-2 text-xs ${
                 msg.role === 'user'
-                  ? 'rounded-ee-sm bg-accent text-canvas'
+                  ? 'rounded-ee-sm bg-accent-on-tint text-canvas'
                   : 'rounded-es-sm bg-surface text-text-primary'
               }`}
             >
               <p className="whitespace-pre-wrap">{msg.content}</p>
               <div className="mbs-0.5 flex items-center justify-end gap-1">
-                <time className="text-[9px] opacity-60">
-                  {formatTime(msg.created_at)}
-                </time>
+                <time className="text-[9px]">{formatTime(msg.created_at)}</time>
               </div>
             </div>
           </div>
@@ -370,7 +368,7 @@ export function EchoConversationPanel({
         <button
           type="submit"
           disabled={!input.trim() || isSending || atLimit || !conversationId}
-          className="flex items-center justify-center rounded-full bg-accent p-2 text-canvas transition-colors hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40"
+          className="flex items-center justify-center rounded-full bg-accent-on-tint p-2 text-canvas transition-colors hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40"
           aria-label={t('conversation.send')}
         >
           <Send size={16} />

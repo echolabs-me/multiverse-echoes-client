@@ -53,6 +53,22 @@ describe('PrivacyPolicyPage', () => {
 });
 
 describe('TermsPage', () => {
+  // WCAG 1.4.1: a link inside a sentence is told by more than its colour.
+  it('underlines every link its body text holds', () => {
+    render(
+      <I18nextProvider i18n={testI18n}>
+        <MemoryRouter>
+          <TermsPage />
+        </MemoryRouter>
+      </I18nextProvider>,
+    );
+    const links = screen
+      .getAllByRole('link')
+      .filter((a) => a.closest('p, li') !== null);
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) expect(link).toHaveClass('underline');
+  });
+
   it('renders terms of service content', async () => {
     await act(async () => {
       render(
@@ -91,9 +107,7 @@ describe('TermsPage', () => {
         </HelmetProvider>,
       );
     });
-    await waitFor(() =>
-      expect(document.title).toBe('Terms of Service | ME'),
-    );
+    await waitFor(() => expect(document.title).toBe('Terms of Service | ME'));
   });
 });
 

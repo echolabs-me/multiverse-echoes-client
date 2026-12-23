@@ -142,7 +142,7 @@ export function WaitlistPage() {
 
           {/* Count banner — big number, same treatment as About › The Numbers */}
           <div className="mbe-10 rounded-xl border border-(--border) bg-(--surface) p-6 text-center">
-            <p className="text-4xl font-light text-(--accent)">
+            <p className="text-4xl font-light text-accent">
               {totalCount !== null ? totalCount.toLocaleString() : '—'}
             </p>
             <p className="mbs-1 text-sm text-(--text-muted)">
@@ -175,7 +175,7 @@ export function WaitlistPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="rounded-md bg-(--accent) px-6 py-3 text-sm font-semibold text-(--canvas) transition-all hover:bg-(--accent-hover) hover:shadow-[0_0_30px_rgba(212,145,92,0.2)] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-md bg-accent-on-tint px-6 py-3 text-sm font-semibold text-canvas transition-all hover:bg-accent-hover hover:shadow-[0_0_30px_rgba(212,145,92,0.2)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isSubmitting
                     ? t('common.loading')
@@ -183,14 +183,14 @@ export function WaitlistPage() {
                 </button>
               </div>
               {error && (
-                <p className="text-sm text-(--danger,#dc2626)" role="alert">
+                <p className="text-sm text-danger" role="alert">
                   {error}
                 </p>
               )}
             </form>
           ) : (
             <div
-              className="mbe-16 rounded-xl border border-(--accent)/30 bg-(--accent)/5 p-6 text-center"
+              className="mbe-16 rounded-xl border border-accent/30 bg-accent/5 p-6 text-center"
               role="status"
             >
               <h2 className="mbe-2 text-xl font-medium text-(--text-primary)">
@@ -209,19 +209,19 @@ export function WaitlistPage() {
             </h2>
             <ol className="flex flex-col gap-4 text-(--text-secondary)">
               <li className="flex gap-4 leading-relaxed">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-(--accent)/15 text-sm font-medium text-(--accent)">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-subtle text-sm font-medium text-accent">
                   1
                 </span>
                 <span>{t('waitlist.expectStep1')}</span>
               </li>
               <li className="flex gap-4 leading-relaxed">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-(--accent)/15 text-sm font-medium text-(--accent)">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-subtle text-sm font-medium text-accent">
                   2
                 </span>
                 <span>{t('waitlist.expectStep2')}</span>
               </li>
               <li className="flex gap-4 leading-relaxed">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-(--accent)/15 text-sm font-medium text-(--accent)">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-subtle text-sm font-medium text-accent">
                   3
                 </span>
                 <span>{t('waitlist.expectStep3')}</span>
@@ -239,7 +239,7 @@ export function WaitlistPage() {
                 colour, which axe-core's link-in-text-block rule
                 correctly flags. Always-on `underline` keeps the link
                 identifiable for users who can't perceive colour. */}
-            <Link to="/register" className="text-(--accent) underline">
+            <Link to="/register" className="text-accent underline">
               {t('waitlist.registerHere')}
             </Link>
             .

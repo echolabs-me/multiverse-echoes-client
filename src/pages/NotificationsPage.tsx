@@ -166,7 +166,7 @@ export function NotificationsPage() {
         {/* Link to preferences */}
         <button
           onClick={() => navigate('/settings')}
-          className="mbe-6 flex items-center gap-1 text-sm text-accent hover:text-accent/80"
+          className="mbe-6 flex items-center gap-1 text-sm text-accent hover:text-accent-hover"
         >
           <Settings size={14} />
           {t('notifications.preferencesLink')}

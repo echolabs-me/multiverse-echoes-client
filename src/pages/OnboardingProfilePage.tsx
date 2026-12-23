@@ -5,14 +5,17 @@ import { Button, Input } from '../components/index.ts';
 import { getComputedTokenColor } from '../lib/tokenColor.ts';
 import { trackEvent } from '../lib/analytics.ts';
 
-/** Avatar colours reference CSS design tokens so they update with the active theme. */
+/** Avatar colours reference CSS design tokens so they update with the active
+ *  theme. Each holds the avatar's number in `text-canvas`, so each is a token
+ *  that passes contrast under it in both themes
+ *  (`badge-contrast.test.ts` measures them). */
 const AVATAR_TOKENS = [
-  { id: 'avatar-1', token: '--accent' },
-  { id: 'avatar-2', token: '--success' },
-  { id: 'avatar-3', token: '--info' },
-  { id: 'avatar-4', token: '--warning' },
-  { id: 'avatar-5', token: '--danger' },
-  { id: 'avatar-6', token: '--accent-renaissance-florence' },
+  { id: 'avatar-1', token: '--accent-on-tint' },
+  { id: 'avatar-2', token: '--success-on-tint' },
+  { id: 'avatar-3', token: '--info-on-tint' },
+  { id: 'avatar-4', token: '--warning-on-tint' },
+  { id: 'avatar-5', token: '--danger-on-tint' },
+  { id: 'avatar-6', token: '--text-secondary' },
 ] as const;
 
 function getAvatarColors() {
@@ -115,7 +118,7 @@ export function OnboardingProfilePage() {
               maxLength={500}
               className="min-h-25 border-accent/20 bg-canvas!"
             />
-            <p className="mbs-1 text-end text-xs text-text-muted">
+            <p className="mbs-1 text-end text-xs text-text-secondary">
               {bio.length}/500
             </p>
             <div className="mbs-2 flex items-start gap-2 rounded-md bg-accent/10 px-3 py-2">

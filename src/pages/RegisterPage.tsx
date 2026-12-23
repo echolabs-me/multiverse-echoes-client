@@ -139,7 +139,7 @@ export function RegisterPage() {
           </p>
           <Link
             to="/waitlist"
-            className="inline-block rounded-md bg-accent px-5 py-2 text-sm font-semibold text-canvas transition-colors hover:bg-accent-hover"
+            className="inline-block rounded-md bg-accent-on-tint px-5 py-2 text-sm font-semibold text-canvas transition-colors hover:bg-accent-hover"
           >
             {t('auth.joinWaitlist')}
           </Link>

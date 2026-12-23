@@ -17,7 +17,9 @@ export interface ThemeOverride {
   name: string;
   /** Which base palette this override extends */
   base: 'dark' | 'light';
-  /** CSS custom property overrides (without the leading `--`). */
+  /** CSS custom property overrides (without the leading `--`). A theme that
+   *  sets a colour sets its on-tint token too: the client draws that colour's
+   *  text, and a fill that holds text, in the on-tint one. */
   tokens: Record<string, string>;
 }
 

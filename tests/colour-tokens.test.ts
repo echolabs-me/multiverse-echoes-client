@@ -22,6 +22,13 @@
  * token, but a governed token followed at once by a full stop and a digit
  * (`bg-canvas/100.5`, a decimal alpha Tailwind reads whole) fails, naming
  * its file and line (R821.2).
+ *
+ * Two more tokens are refused (R840), each because no theme line reaches
+ * it. A Tailwind palette class: a colour utility, a palette name and a
+ * number of two or three digits (`bg-red-500`), the same in both themes. An
+ * arbitrary form of one of the five colours: `(--accent)`, `[var(--accent)]`
+ * or either with a further name (`-hover`), wherever it stands on a line
+ * after a `-` or a `[`.
  */
 import { describe, it, expect } from 'vitest';
 import * as fs from 'fs';
@@ -81,6 +88,43 @@ const DECIMAL_TAIL = /^\.[0-9]/;
 /** A token the check governs. */
 const GOVERNED = new RegExp(`(?:^|[:!])(?:${UTILITIES})-(?:${FAMILIES})`);
 
+/** Tailwind's palette names. */
+const PALETTE = [
+  'slate',
+  'gray',
+  'zinc',
+  'neutral',
+  'stone',
+  'mauve',
+  'olive',
+  'mist',
+  'taupe',
+  'red',
+  'orange',
+  'amber',
+  'yellow',
+  'lime',
+  'green',
+  'emerald',
+  'teal',
+  'cyan',
+  'sky',
+  'blue',
+  'indigo',
+  'violet',
+  'purple',
+  'fuchsia',
+  'pink',
+  'rose',
+].join('|');
+/** A palette class, any variant prefixes and alpha included. */
+const PALETTE_CLASS = new RegExp(
+  `(?:^|[:!])(?:${UTILITIES})-(?:${PALETTE})-[0-9]{2,3}(?![0-9A-Za-z-])`,
+);
+/** One of the five colours in an arbitrary form, a fallback included. */
+const ARBITRARY =
+  /(?:-\(|\[(?:[a-z-]+:)?var\()--(?:accent|success|warning|danger|info)(?:-[a-z-]+)?[,)]/g;
+
 /** A CSS comment, to the star and slash that close it or, unclosed, to
  *  the text's end. */
 const COMMENT = /\/\*[\s\S]*?(?:\*\/|$)/g;
@@ -121,6 +165,10 @@ export function checkText(file: string, text: string, form: RegExp): string[] {
   text.split('\n').forEach((line, i) => {
     for (const match of line.matchAll(TOKEN)) {
       const token = match[0];
+      if (PALETTE_CLASS.test(token))
+        errors.push(
+          `${file}:${i + 1}: ${token} is a palette colour, which no theme changes`,
+        );
       if (!GOVERNED.test(token)) continue;
       if (DECIMAL_TAIL.test(line.slice(match.index + token.length)))
         errors.push(
@@ -129,6 +177,10 @@ export function checkText(file: string, text: string, form: RegExp): string[] {
       else if (!form.test(token))
         errors.push(`${file}:${i + 1}: ${token} names no theme colour`);
     }
+    for (const [found] of line.matchAll(ARBITRARY))
+      errors.push(
+        `${file}:${i + 1}: ${found} is an arbitrary form of a theme colour; use its named class`,
+      );
   });
   return errors;
 }
@@ -293,5 +345,55 @@ describe('the form the colour check reads (SR57)', () => {
         '@theme {\n  --color-canvas: var(--canvas);\n  --colour-x: 1;\n  --color-a-b: red;\n}',
       ),
     ).toEqual(['canvas', 'a-b']);
+  });
+});
+
+describe('the colours no theme line reaches are refused (R840)', () => {
+  const check = (line: string) =>
+    checkText('fixture.tsx', `x\n${line}`, colourForm(['accent', 'danger']));
+
+  it.each([
+    'bg-red-500',
+    'hover:text-blue-400/80',
+    'border-s-amber-50',
+    'group-hover/msg:ring-pink-950!',
+    'from-emerald-300',
+  ])('refuses %s', (token) => {
+    expect(check(`className="${token}"`)).toEqual([
+      `fixture.tsx:2: ${token} is a palette colour, which no theme changes`,
+    ]);
+  });
+
+  it.each([
+    'bg-red',
+    'bg-redder-500',
+    'bg-red-5',
+    'bg-red-5000',
+    'bg-red-500-soft',
+    'mood-red-500',
+    'bg-black',
+  ])('leaves %s out', (token) => {
+    expect(check(`className="${token}"`)).toEqual([]);
+  });
+
+  it.each([
+    ['text-(--accent)', '-(--accent)'],
+    ['hover:bg-(--accent-hover)', '-(--accent-hover)'],
+    ['text-(--danger,#dc2626)', '-(--danger,'],
+    ['border-[var(--info)]', '[var(--info)'],
+    ['text-[color:var(--success)]', '[color:var(--success)'],
+  ])('refuses %s', (token, found) => {
+    expect(check(`className="${token}"`)).toEqual([
+      `fixture.tsx:2: ${found} is an arbitrary form of a theme colour; use its named class`,
+    ]);
+  });
+
+  it.each([
+    'bg-(--mood-calm)',
+    "getComputedTokenColor('--accent')",
+    'w-(--accented)',
+    'bg-[url(--accent)]',
+  ])('leaves %s out', (text) => {
+    expect(check(text)).toEqual([]);
   });
 });

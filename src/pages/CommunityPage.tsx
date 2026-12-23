@@ -457,7 +457,7 @@ export function CommunityPage() {
                     {ch.name}
                     {unreadChannels.has(ch.channel_id) &&
                       activeChannel?.channel_id !== ch.channel_id && (
-                        <span className="rounded-full bg-accent px-1.5 py-0.5 text-[9px] leading-none font-bold text-canvas uppercase">
+                        <span className="rounded-full bg-accent-on-tint px-1.5 py-0.5 text-[9px] leading-none font-bold text-canvas uppercase">
                           {t('community.new')}
                         </span>
                       )}
@@ -660,7 +660,7 @@ export function CommunityPage() {
                                             </li>
                                           ))}
                                         </ul>
-                                        <p className="mbs-1.5 text-xs text-text-muted">
+                                        <p className="mbs-1.5 text-xs text-text-secondary">
                                           {t('community.totalVotes', {
                                             count: totalVotes,
                                           })}
@@ -849,7 +849,7 @@ export function CommunityPage() {
                       className={`rounded-lg p-2 transition-colors ${
                         showPollForm
                           ? 'bg-accent-subtle text-accent-on-tint'
-                          : 'text-emerald-500 hover:bg-emerald-500/10'
+                          : 'text-success hover:bg-success/10'
                       }`}
                       aria-label={t('community.createPoll')}
                       title={t('community.createPoll')}

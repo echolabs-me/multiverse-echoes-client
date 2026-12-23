@@ -127,7 +127,7 @@ export function PaymentSuccessPage() {
         <div className="mbs-6 flex flex-col gap-3">
           <button
             onClick={() => navigate('/dashboard')}
-            className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent/90"
+            className="rounded-lg bg-accent-on-tint px-4 py-2 text-sm font-medium text-canvas hover:bg-accent-hover"
           >
             {t('payment.backToDashboard')}
           </button>

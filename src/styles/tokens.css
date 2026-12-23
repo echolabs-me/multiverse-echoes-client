@@ -8,12 +8,10 @@
   --border: #2e4052;
   --text-primary: #e8e0d8;
   --text-secondary: #9ba8b4;
-  /* WCAG AA fix (Lane E Commit 7-2): #5e6f7e on --surface (#1a2633) */
-  /* measured 2.95:1 by axe-core; raised to #8898a8 which measures */
-  /* ~5.2:1, giving headroom over the 4.5:1 floor. text-text-muted */
-  /* is used in 39 client files; the token-level fix sweeps all of */
-  /* them in one edit. */
-  --text-muted: #8898a8;
+  /* The nearest value that measures 4.5:1 (WCAG 2.1 AA) on every bare */
+  /* surface: 6.22, 5.38 and 4.54 on --canvas, --surface and --surface-raised, and */
+  /* 5.63 on --accent-subtle, the only tint it may stand on (R840.6). */
+  --text-muted: #8b9baa;
   --accent: #d4915c;
   --accent-hover: #e0a574;
   --accent-subtle: #2a1f17;
@@ -31,9 +29,8 @@
   /* AA) over all three surfaces. Each keeps its base colour's HSL hue and */
   /* saturation, its lightness moved in 1% steps to the step nearest the */
   /* base that passes. client/tests/badge-contrast.test.ts measures them. */
-  /* Text of a colour on a tint of it takes the same token (R813), on the */
-  /* base colour at 5% to 15% or on --accent-subtle; R813 measured those, */
-  /* and client/tests/tint-text.test.ts checks each line that holds both. */
+  /* All text of a colour draws the same token, on a tint or not (R840.1), */
+  /* and client/tests/tint-text.test.ts holds which tints it stands on. */
   --success-on-tint: #82bc8f;
   --warning-on-tint: #d5aa50;
   --danger-on-tint: #e89191;
@@ -104,10 +101,9 @@
   --border: #d8cfc4;
   --text-primary: #1a1814;
   --text-secondary: #6b6158;
-  /* WCAG AA fix (Lane E Commit 7-2): #a09586 on light */
-  /* --surface (#ffffff) measured ~2.94:1; lowered to #7a6f63 which */
-  /* measures ~4.9:1 with headroom. */
-  --text-muted: #7a6f63;
+  /* As in the dark theme: 5.12, 5.51 and 4.64 on --canvas, --surface and */
+  /* --surface-raised, and 4.68 on --accent-subtle (R840.6). */
+  --text-muted: #72675c;
   --accent: #b87333;
   --accent-hover: #a06328;
   --accent-subtle: #f5ebe0;

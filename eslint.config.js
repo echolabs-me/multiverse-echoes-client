@@ -41,6 +41,9 @@ export default defineConfig([
         // aliases (`h-[100vh]` -> `h-screen`), matching the gap we hit
         // against IntelliSense's suggestCanonicalClasses.
         rootFontSize: 16,
+        // Reads the classes global.css defines outside `@utility`
+        // (`.me-btn-primary`), so `no-unknown-classes` knows them.
+        detectComponentClasses: true,
       },
     },
     languageOptions: {
@@ -57,7 +60,8 @@ export default defineConfig([
       // ── Tailwind canonical-form enforcement ─────────────────────
       'better-tailwindcss/enforce-canonical-classes': TAILWIND_LEVEL,
       'better-tailwindcss/enforce-consistent-class-order': TAILWIND_LEVEL,
-      'better-tailwindcss/enforce-consistent-important-position': TAILWIND_LEVEL,
+      'better-tailwindcss/enforce-consistent-important-position':
+        TAILWIND_LEVEL,
       'better-tailwindcss/enforce-consistent-variable-syntax': TAILWIND_LEVEL,
       'better-tailwindcss/enforce-consistent-variant-order': TAILWIND_LEVEL,
       'better-tailwindcss/enforce-logical-properties': TAILWIND_LEVEL,
@@ -66,13 +70,23 @@ export default defineConfig([
       'better-tailwindcss/no-deprecated-classes': TAILWIND_LEVEL,
       'better-tailwindcss/no-duplicate-classes': TAILWIND_LEVEL,
       'better-tailwindcss/no-unnecessary-whitespace': TAILWIND_LEVEL,
-      // `no-unknown-classes` is deliberately OFF — the project ships
-      // custom helper classes in src/styles/global.css (see the
-      // `no-restricted-syntax: style` comment below for context) that
-      // the plugin's class-registry walk cannot see without a full
-      // Tailwind compile. Turning it on today produces false positives
-      // on every helper class. Revisit after a global.css audit.
-      'better-tailwindcss/no-unknown-classes': 'off',
+      // A class that does not exist draws nothing, silently (R840.10).
+      // The project's own names are listed because some are hooks a test
+      // or a script finds an element by, which no stylesheet defines. Each
+      // entry is a regular expression the plugin tests unanchored, so each
+      // is anchored here.
+      'better-tailwindcss/no-unknown-classes': [
+        TAILWIND_LEVEL,
+        {
+          ignore: [
+            '^me-',
+            '^tick-',
+            '^action-btn',
+            '^section-reveal$',
+            '^transition-color-opacity$',
+          ],
+        },
+      ],
 
       // Inline `style={...}` attributes are forbidden: they (a) bake into
       // pre-rendered HTML and violate strict CSP `style-src` (no

@@ -2129,7 +2129,7 @@ function FeedbackQueueView() {
                         href={item.github_issue_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-accent underline hover:text-accent/80"
+                        className="text-accent underline hover:text-accent-hover"
                       >
                         {t('admin.feedbackGithubIssue')}
                       </a>

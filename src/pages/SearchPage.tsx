@@ -384,7 +384,7 @@ export function SearchPage() {
                 onClick={() => setFilter({ type })}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                   activeType === type
-                    ? 'bg-accent text-canvas'
+                    ? 'bg-accent-on-tint text-canvas'
                     : 'bg-surface text-text-secondary hover:bg-surface-raised'
                 }`}
               >

@@ -8,6 +8,9 @@
  * regular expression whole, or the test fails naming the file and line.
  * The Tailwind mapping in `src/styles/global.css` is read the same way, so a
  * class with no `--color-<name>` entry fails too.
+ *
+ * It measures one more pair the same way: an onboarding avatar's number, in
+ * `--canvas`, on each fill `OnboardingProfilePage.tsx` names (R840).
  */
 import { describe, it, expect } from 'vitest';
 import * as fs from 'fs';
@@ -83,8 +86,13 @@ const IMPORTS = [/^@import 'tailwindcss';$/, /^@import '\.\/tokens\.css';$/];
  *  configuration, a plugin, or another stylesheet by reference. */
 const UNREAD_AT_RULES = ['@config', '@plugin', '@reference'];
 /** The theme keys Tailwind reads before `--color-<name>` for a Badge's
- *  classes (`text-<name>`, `bg-<name>`) and for its tint's alpha (`/15`). */
-const PRECEDING_KEYS = ['--text-color-', '--background-color-', '--opacity-'];
+ *  background (`bg-<name>`) and for its tint's alpha (`/15`): refused. */
+const PRECEDING_KEYS = ['--background-color-', '--opacity-'];
+/** The key Tailwind reads before `--color-<name>` for `text-<name>`. It
+ *  stands on R840.1's six lines alone, each inside the @theme block. */
+const TEXT_KEY = '--text-color-';
+const TEXT_MAPPING =
+  /^ {2}--text-color-(?<name>accent|success|warning|danger|info|accent-hover): var\(--(?<ref>[a-z][a-z0-9-]*)\);$/;
 /** A Tailwind colour mapping in global.css's @theme block. */
 const MAPPING =
   /^ {2}--color-(?<name>[a-z][a-z0-9-]*): var\(--(?<ref>[a-z][a-z0-9-]*)\);$/;
@@ -431,6 +439,36 @@ export function readMappings(file: string, text: string): Map<string, string> {
   return out;
 }
 
+/** global.css's `--text-color-<name>: var(--<ref>);` lines, by name: what
+ *  `text-<name>` draws in place of `--color-<name>`. Any other line that
+ *  holds the key fails, a comment included. */
+export function readTextMappings(
+  file: string,
+  text: string,
+): Map<string, string> {
+  const out = new Map<string, string>();
+  const all = lines(text);
+  const [start, end] = blockRange(file, all, THEME_OPEN, '@theme');
+  all.forEach((line, i) => {
+    if (!line.includes(TEXT_KEY)) return;
+    if (i <= start || i >= end)
+      throw new FormError(
+        `${where(file, i)}: a text colour outside the @theme block: ${line}`,
+      );
+    const m = TEXT_MAPPING.exec(line);
+    if (!m?.groups)
+      throw new FormError(
+        `${where(file, i)}: not a text colour in the accepted form: ${line}`,
+      );
+    if (out.has(m.groups.name))
+      throw new FormError(
+        `${where(file, i)}: ${TEXT_KEY}${m.groups.name} set twice`,
+      );
+    out.set(m.groups.name, m.groups.ref);
+  });
+  return out;
+}
+
 // ── WCAG 2.1 relative luminance ──────────────────────────────────────
 type Rgb = [number, number, number];
 
@@ -529,6 +567,9 @@ export function measure(
   badgeTableIsLive(BADGE, src.badge);
   const table = readBadgeTable(BADGE, src.badge);
   const mappings = readMappings(GLOBAL, src.global);
+  const textMappings = readTextMappings(GLOBAL, src.global);
+  /** The token `text-<name>` draws. */
+  const drawn = (name: string) => textMappings.get(name) ?? name;
   const classNames = [...new Set(table.flatMap((e) => [e.bg, e.text]))];
   for (const name of classNames) {
     if (mappings.get(name) !== name) {
@@ -538,7 +579,11 @@ export function measure(
     }
   }
   const tokens = readTokens(TOKENS, src.tokens, [
-    ...new Set([...classNames, ...SURFACES]),
+    ...new Set([
+      ...classNames,
+      ...table.map((e) => drawn(e.text)),
+      ...SURFACES,
+    ]),
   ]);
   // The light theme's block sits on the root element beside :root, so a
   // name it does not declare keeps the dark value; a var() resolves in the
@@ -561,7 +606,7 @@ export function measure(
   const out: Measured[] = [];
   for (const theme of THEMES) {
     for (const e of table) {
-      const text = resolve(theme, e.text);
+      const text = resolve(theme, drawn(e.text));
       for (const surface of SURFACES) {
         const under = resolve(theme, surface);
         const bg =
@@ -685,7 +730,7 @@ export function measure(
     ...Object.entries(src.others),
   ]) {
     lines(text).forEach((line, i) => {
-      if (line.includes('--color-')) {
+      if (line.includes('--color-') || line.includes(TEXT_KEY)) {
         throw new FormError(
           `${where(file, i)}: a colour mapping outside ${GLOBAL}'s @theme block: ${line}`,
         );
@@ -706,6 +751,61 @@ describe('Badge text contrast (R783)', () => {
     process.stdout.write(`${measured.map(line).join('\n')}\n`);
     const below = measured.filter((m) => m.ratio < AA).map(line);
     expect(below, 'variants below 4.5:1').toEqual([]);
+  });
+});
+
+/** One avatar of OnboardingProfilePage's table, matched whole. */
+const AVATAR = /^ {2}\{ id: 'avatar-[1-9]', token: '--(?<name>[a-z-]+)' \},$/;
+
+/** The fills of the avatars, by token; a line that says `token: '` in no
+ *  accepted form fails. */
+export function readAvatarFills(file: string, text: string): string[] {
+  return lines(text).flatMap((line, i) => {
+    if (!line.includes("token: '")) return [];
+    const m = AVATAR.exec(line);
+    if (!m?.groups)
+      throw new FormError(
+        `${where(file, i)}: not an avatar in an accepted form: ${line}`,
+      );
+    return [m.groups.name];
+  });
+}
+
+describe("an onboarding avatar's number (R840)", () => {
+  const PAGE = 'src/pages/OnboardingProfilePage.tsx';
+
+  it('measures at least 4.5:1 on every fill in both themes', () => {
+    const fills = readAvatarFills(PAGE, read(PAGE));
+    expect(fills).toHaveLength(6);
+    // A fill may refer to a base colour (`--accent-on-tint` does).
+    const tokens = readTokens(TOKENS, read(TOKENS), [
+      ...new Set(['canvas', 'accent', ...fills]),
+    ]);
+    const hex = (theme: Theme, name: string): Rgb => {
+      const raw = tokens[theme].get(name) ?? tokens.dark.get(name) ?? '';
+      const ref = /^var\(--(.+)\)$/.exec(raw);
+      return ref ? hex(theme, ref[1]) : hexToRgb(raw);
+    };
+    const below = THEMES.flatMap((theme) =>
+      fills
+        .map((fill) => ({
+          fill,
+          ratio: contrast(hex(theme, 'canvas'), hex(theme, fill)),
+        }))
+        .filter(({ ratio }) => !(ratio >= AA))
+        .map(({ fill, ratio }) => `${theme} ${fill}: ${ratio.toFixed(2)}:1`),
+    );
+    expect(below).toEqual([]);
+  });
+
+  it.each([
+    "  { id: 'avatar-1', token: '#d4915c' },",
+    "  { id: 'avatar-1', token: '--accent', x: 1 },",
+    "  { token: '--accent' },",
+  ])('refuses %s', (line) => {
+    expect(() => readAvatarFills('fixture.tsx', line)).toThrow(
+      'not an avatar in an accepted form',
+    );
   });
 });
 
@@ -1477,6 +1577,23 @@ describe('the measurement from given texts', () => {
     ).toThrow(
       /src\/styles\/extra\.css:2: a colour mapping outside src\/styles\/global\.css's @theme block/,
     );
+    expect(() =>
+      measure({
+        ...good,
+        others: {
+          'src/styles/extra.css': '.x {\n  --text-color-danger: #ffffff;\n}\n',
+        },
+      }),
+    ).toThrow(/src\/styles\/extra\.css:2: a colour mapping outside/);
+    expect(() =>
+      measure({
+        ...good,
+        tokens: good.tokens.replace(
+          ':root {\n',
+          ':root {\n  --text-color-danger: #ffffff;\n',
+        ),
+      }),
+    ).toThrow(/src\/styles\/tokens\.css:\d+: a colour mapping outside/);
     expect(
       measure({
         ...good,
@@ -1704,11 +1821,6 @@ describe('what the contrast test reads is what CSS and the Badge use (SR57)', ()
       'an inline theme block',
       '@theme inline {\n}\n',
       'an @theme line not in the accepted form',
-    ],
-    [
-      'a text colour key',
-      '.x {\n  --text-color-danger-on-tint: #e06b6b;\n}\n',
-      '--text-color-<name> is read by Tailwind',
     ],
     [
       'a background colour key',
@@ -1995,5 +2107,67 @@ describe('no stylesheet names a Badge class (SR57)', () => {
     expect(
       measure({ ...sources, others: { 'src/x.css': extra } }),
     ).toHaveLength(6);
+  });
+});
+
+describe("a text colour's own theme line (R840.1)", () => {
+  const theme = (line: string) => `@theme {\n${line}\n}\n`;
+
+  it('reads the line, and measures a Badge by the token it names', () => {
+    const line = '  --text-color-danger: var(--danger-on-tint);';
+    expect(readTextMappings('g.css', theme(line))).toEqual(
+      new Map([['danger', 'danger-on-tint']]),
+    );
+    const danger = (src: Sources) =>
+      measure(src)
+        .filter((m) => m.variant === 'danger')
+        .map((m) => m.ratio);
+    const own = {
+      badge: read(BADGE),
+      global: read(GLOBAL),
+      tokens: read(TOKENS),
+      others: {},
+    };
+    expect(own.global).toContain(`${line}\n`);
+    const base = {
+      ...own,
+      badge: own.badge.replace('text-danger-on-tint', 'text-danger'),
+    };
+    expect(base.badge).not.toBe(own.badge);
+    expect(danger(base)).toEqual(danger(own));
+    const without = { ...base, global: base.global.replace(`${line}\n`, '') };
+    expect(Math.min(...danger(without))).toBeLessThan(4.5);
+  });
+
+  it.each([
+    [
+      'a line outside the theme',
+      `${theme('')}.x {\n  --text-color-danger: var(--danger-on-tint);\n}\n`,
+      'g.css:5: a text colour outside the @theme block',
+    ],
+    [
+      'a literal colour',
+      theme('  --text-color-danger: #e06b6b;'),
+      'g.css:2: not a text colour in the accepted form',
+    ],
+    [
+      'a name R840.1 does not give',
+      theme('  --text-color-danger-on-tint: var(--danger);'),
+      'g.css:2: not a text colour in the accepted form',
+    ],
+    [
+      'a comment that holds the key',
+      theme('  /* --text-color-danger: var(--danger); */'),
+      'g.css:2: not a text colour in the accepted form',
+    ],
+    [
+      'a name set twice',
+      theme(
+        '  --text-color-info: var(--info);\n  --text-color-info: var(--info);',
+      ),
+      'g.css:3: --text-color-info set twice',
+    ],
+  ])('refuses %s', (_label, text, message) => {
+    expect(() => readTextMappings('g.css', text)).toThrow(message);
   });
 });

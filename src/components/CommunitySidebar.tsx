@@ -377,7 +377,7 @@ export function CommunitySidebar() {
                 >
                   <span className="truncate">{ch.name}</span>
                   {unreadChannels.has(ch.channel_id) && (
-                    <span className="ms-1 rounded-full bg-accent px-1.5 py-0.5 text-[8px] leading-none font-bold text-canvas uppercase">
+                    <span className="ms-1 rounded-full bg-accent-on-tint px-1.5 py-0.5 text-[8px] leading-none font-bold text-canvas uppercase">
                       {t('community.new')}
                     </span>
                   )}
@@ -563,7 +563,7 @@ export function CommunitySidebar() {
                     !pollQuestion.trim() ||
                     pollOptions.filter((o) => o.trim()).length < 2
                   }
-                  className="rounded-sm bg-emerald-600 px-2 py-0.5 text-[10px] font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
+                  className="rounded-sm bg-success-on-tint px-2 py-0.5 text-[10px] font-medium text-canvas hover:opacity-90 disabled:opacity-50"
                 >
                   {t('community.createPoll')}
                 </button>
@@ -598,7 +598,7 @@ export function CommunitySidebar() {
             <button
               onClick={() => setShowPollForm((p) => !p)}
               disabled={isSending}
-              className="rounded-sm p-1.5 text-emerald-500 transition-colors hover:bg-emerald-500/10"
+              className="rounded-sm p-1.5 text-success transition-colors hover:bg-success/10"
               title={t('community.createPoll')}
             >
               <BarChart3 size={14} />

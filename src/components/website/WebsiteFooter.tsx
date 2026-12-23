@@ -43,7 +43,7 @@ export function WebsiteFooter() {
   // Same accent-pill treatment as the header's language selector — single
   // visual language for "switch language" across the site.
   const langButtonClass =
-    'flex items-center gap-1.5 rounded-full border border-(--accent)/40 bg-(--accent)/10 px-3 py-1 font-serif text-xs tracking-wider text-(--accent) transition-all hover:border-(--accent) hover:bg-(--accent)/20';
+    'flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent-subtle px-3 py-1 font-serif text-xs tracking-wider text-accent transition-all hover:border-accent';
 
   return (
     <footer className="border-bs border-(--border) bg-(--canvas)">

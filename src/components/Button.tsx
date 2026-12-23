@@ -10,7 +10,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent text-canvas hover:bg-accent-hover focus-visible:ring-accent',
+    'bg-accent-on-tint text-canvas hover:bg-accent-hover focus-visible:ring-accent',
   secondary:
     'bg-surface text-text-primary border border-border hover:bg-surface-raised',
   ghost:

@@ -31,15 +31,35 @@ import {
 // Helper to run axe-core and assert zero critical/serious violations, once
 // `drawn` (an element only the page itself draws, not its spinner or error
 // state, nor a heading it draws above a spinner) is visible and nothing is
-// left loading, so an audit never passes on a page that did not draw.
+// left loading, so an audit never passes on a page that did not draw. Each
+// page is read twice: every rule in the dark theme, then the contrast rule
+// in the light one (R840.12). None of this file's pages is a public website
+// page, which is dark whatever the theme.
 async function auditPage(page: Page, description: string, drawn: Locator) {
   await expect(drawn, `${description}: the page drew`).toBeVisible();
   await expectLoaded(page, description);
   await settleAnimations(page);
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .analyze();
+  expectNoViolations(
+    description,
+    await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze(),
+  );
 
+  const root = page.locator('html');
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  await root.evaluate((el) => el.setAttribute('data-theme', 'light'));
+  await settleAnimations(page);
+  expectNoViolations(
+    `${description} (light theme)`,
+    await new AxeBuilder({ page }).withRules(['color-contrast']).analyze(),
+  );
+  await root.evaluate((el) => el.setAttribute('data-theme', 'dark'));
+}
+
+type AxeResults = Awaited<ReturnType<AxeBuilder['analyze']>>;
+
+function expectNoViolations(description: string, results: AxeResults) {
   const critical = results.violations.filter((v) => v.impact === 'critical');
   const serious = results.violations.filter((v) => v.impact === 'serious');
 

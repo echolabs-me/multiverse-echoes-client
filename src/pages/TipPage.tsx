@@ -146,7 +146,7 @@ export function TipPage() {
               <button
                 onClick={() => handleTip('nowpayments')}
                 disabled={loading !== null || effectiveAmount < 100}
-                className="flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white hover:bg-accent/90 disabled:opacity-50"
+                className="flex items-center justify-center gap-2 rounded-lg bg-accent-on-tint px-4 py-2.5 text-sm font-medium text-canvas hover:bg-accent-hover disabled:opacity-50"
               >
                 <Coins size={16} />
                 {loading === 'nowpayments'

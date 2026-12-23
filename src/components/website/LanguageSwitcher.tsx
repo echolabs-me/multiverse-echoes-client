@@ -96,7 +96,7 @@ export function LanguageSwitcher({ onSelect }: LanguageSwitcherProps) {
           }}
           className={`w-full rounded-md px-3 py-1.5 text-start text-xs transition-colors ${
             i18n.language === lang.code
-              ? 'bg-(--accent-subtle) text-(--accent)'
+              ? 'bg-accent-subtle text-accent'
               : 'text-(--text-secondary) hover:bg-(--surface-raised) hover:text-(--text-primary)'
           }`}
         >

@@ -43,6 +43,39 @@ function renderPage() {
 }
 
 describe('OnboardingProfilePage', () => {
+  it('fills each avatar with its on-tint token, the sixth with --text-secondary (R840)', async () => {
+    const root = document.documentElement;
+    const tokens = [
+      '--accent-on-tint',
+      '--success-on-tint',
+      '--info-on-tint',
+      '--warning-on-tint',
+      '--danger-on-tint',
+      '--text-secondary',
+    ];
+    tokens.forEach((t, i) => root.style.setProperty(t, `#00000${i + 1}`));
+    try {
+      await act(async () => {
+        renderPage();
+      });
+      expect(
+        tokens.map((_, i) =>
+          screen
+            .getByText(String(i + 1), { selector: '.me-avatar-tint' })
+            .style.getPropertyValue('--me-avatar-bg'),
+        ),
+      ).toEqual(tokens.map((_, i) => `#00000${i + 1}`));
+      // The colour badge-contrast.test.ts measures on each fill.
+      tokens.forEach((_, i) =>
+        expect(
+          screen.getByText(String(i + 1), { selector: '.me-avatar-tint' }),
+        ).toHaveClass('text-canvas'),
+      );
+    } finally {
+      tokens.forEach((t) => root.style.removeProperty(t));
+    }
+  });
+
   it('renders profile setup title', async () => {
     await act(async () => {
       renderPage();

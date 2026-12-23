@@ -134,7 +134,7 @@ function FeedItemCard({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => onEchoClick(item.echo_id)}
-                className="text-sm font-medium text-accent hover:text-accent/80"
+                className="text-sm font-medium text-accent hover:text-accent-hover"
               >
                 {item.title}
               </button>

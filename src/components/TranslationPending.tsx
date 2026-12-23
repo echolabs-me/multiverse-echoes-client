@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next';
  * component export — otherwise React Fast Refresh breaks on this file.
  *
  * Matches the existing visual vocabulary of the "Arriving at [shard]…"
- * travel indicator — muted italic text-accent. No layout impact.
+ * travel indicator — italic text-accent. No layout impact.
  *
  * Reference: docs/claude/i18n-multilingual-tasks.md CC TASK 4 Part G Step 20.
  */
@@ -25,7 +25,7 @@ export function TranslationPending() {
   const { t } = useTranslation();
   return (
     <span
-      className="ms-2 inline-block text-[11px] text-accent/70 italic"
+      className="ms-2 inline-block text-[11px] text-accent italic"
       aria-live="polite"
     >
       {t('common.translationPending', 'Translating\u2026')}

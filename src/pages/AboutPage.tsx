@@ -82,7 +82,7 @@ export function AboutPage() {
             <div className="rounded-xl border border-(--border) bg-(--surface) p-6">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <h3 className="mbe-2 text-sm font-semibold text-(--accent)">
+                  <h3 className="mbe-2 text-sm font-semibold text-accent">
                     {t('website.about.stackEngine')}
                   </h3>
                   <ul className="space-y-1 text-sm text-(--text-secondary)">
@@ -94,7 +94,7 @@ export function AboutPage() {
                   </ul>
                 </div>
                 <div>
-                  <h3 className="mbe-2 text-sm font-semibold text-(--accent)">
+                  <h3 className="mbe-2 text-sm font-semibold text-accent">
                     {t('website.about.stackClient')}
                   </h3>
                   <ul className="space-y-1 text-sm text-(--text-secondary)">
@@ -127,13 +127,13 @@ export function AboutPage() {
             </h2>
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="text-center">
-                <p className="text-3xl font-light text-(--accent)">95,000</p>
+                <p className="text-3xl font-light text-accent">95,000</p>
                 <p className="mbs-1 text-sm text-(--text-muted)">
                   {t('website.about.numbersCode')}
                 </p>
               </div>
               <div className="text-center">
-                <p className="text-3xl font-light text-(--accent)">
+                <p className="text-3xl font-light text-accent">
                   {waitlistTotal !== null
                     ? waitlistTotal.toLocaleString()
                     : '—'}
@@ -149,7 +149,7 @@ export function AboutPage() {
           <div className="mbs-16 text-center">
             <Link
               to="/register"
-              className="inline-block rounded-md bg-(--accent) px-8 py-3 text-base font-semibold text-(--canvas) transition-all hover:bg-(--accent-hover) hover:shadow-[0_0_30px_rgba(212,145,92,0.2)]"
+              className="inline-block rounded-md bg-accent-on-tint px-8 py-3 text-base font-semibold text-canvas transition-all hover:bg-accent-hover hover:shadow-[0_0_30px_rgba(212,145,92,0.2)]"
             >
               {t('website.hero.cta')}
             </Link>

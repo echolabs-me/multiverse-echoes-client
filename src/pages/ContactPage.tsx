@@ -155,7 +155,7 @@ export function ContactPage() {
 
           {submitted ? (
             <div
-              className="mbe-10 rounded-xl border border-(--accent)/30 bg-(--accent)/5 p-6 text-center"
+              className="mbe-10 rounded-xl border border-accent/30 bg-accent/5 p-6 text-center"
               role="status"
             >
               <h2 className="mbe-2 text-xl font-medium text-(--text-primary)">
@@ -164,12 +164,7 @@ export function ContactPage() {
               <p className="leading-relaxed text-(--text-secondary)">
                 {t('contact.successDesc')}
                 {cooldown > 0 && (
-                  <>
-                    {' '}
-                    <span className="text-(--text-muted)">
-                      {t('contact.cooldown', { seconds: cooldown })}
-                    </span>
-                  </>
+                  <> {t('contact.cooldown', { seconds: cooldown })}</>
                 )}
               </p>
             </div>
@@ -214,7 +209,7 @@ export function ContactPage() {
                   onChange={(e) => setSubject(e.target.value)}
                   required
                   disabled={!canSubmit}
-                  className="rounded-md border border-(--border) bg-(--surface) px-3 py-2 text-(--text-primary) transition-colors focus:border-(--accent) focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-md border border-(--border) bg-(--surface) px-3 py-2 text-(--text-primary) transition-colors focus:border-accent focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {SUBJECT_KEYS.map((s) => (
                     <option key={s.value} value={s.value}>
@@ -240,7 +235,7 @@ export function ContactPage() {
                 <p
                   className={`text-end text-xs ${
                     messageRemaining < 100
-                      ? 'text-(--accent)'
+                      ? 'text-accent'
                       : 'text-(--text-muted)'
                   }`}
                   aria-live="polite"
@@ -261,7 +256,7 @@ export function ContactPage() {
               )}
 
               {error && (
-                <p className="text-sm text-(--danger,#dc2626)" role="alert">
+                <p className="text-sm text-danger" role="alert">
                   {error}
                 </p>
               )}
@@ -269,7 +264,7 @@ export function ContactPage() {
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="rounded-md bg-(--accent) px-6 py-3 text-sm font-semibold text-(--canvas) transition-all hover:bg-(--accent-hover) hover:shadow-[0_0_30px_rgba(212,145,92,0.2)] disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-md bg-accent-on-tint px-6 py-3 text-sm font-semibold text-canvas transition-all hover:bg-accent-hover hover:shadow-[0_0_30px_rgba(212,145,92,0.2)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmitting ? t('contact.sending') : t('contact.sendMessage')}
               </button>
@@ -278,11 +273,17 @@ export function ContactPage() {
 
           <div className="text-center text-sm text-(--text-muted)">
             {t('contact.lookingElse')}{' '}
-            <Link to="/about" className="text-(--accent) hover:underline">
+            <Link
+              to="/about"
+              className="text-accent underline hover:text-accent-hover"
+            >
               {t('website.nav.about')}
             </Link>
             {' · '}
-            <Link to="/waitlist" className="text-(--accent) hover:underline">
+            <Link
+              to="/waitlist"
+              className="text-accent underline hover:text-accent-hover"
+            >
               {t('auth.joinWaitlist')}
             </Link>
           </div>

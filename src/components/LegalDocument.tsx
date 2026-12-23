@@ -116,7 +116,7 @@ function renderInline(text: string): ReactNode {
         <a
           key={i}
           href={href}
-          className="text-(--accent) hover:text-(--accent-hover)"
+          className="text-accent underline hover:text-accent-hover"
           {...(isExternal
             ? { target: '_blank', rel: 'noopener noreferrer' }
             : {})}
@@ -158,7 +158,7 @@ function renderBlock(block: Block, index: number): ReactNode {
       return (
         <div
           key={index}
-          className="mbs-2 rounded-lg border border-(--accent)/30 bg-(--accent)/5 p-4"
+          className="mbs-2 rounded-lg border border-accent/30 bg-accent/5 p-4"
         >
           {block.blocks.map((b, i) => renderBlock(b, i))}
         </div>
@@ -279,7 +279,7 @@ export function LegalDocument({
 
         {showMachineTranslationBanner && (
           <div
-            className="mbe-6 rounded-lg border border-(--accent)/30 bg-(--accent)/10 px-4 py-3 text-sm text-(--text-secondary)"
+            className="mbe-6 rounded-lg border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-(--text-secondary)"
             role="note"
           >
             {t('common.legalMachineTranslationDisclaimer')}
@@ -288,7 +288,7 @@ export function LegalDocument({
 
         {showEnglishOnlyBanner && (
           <div
-            className="mbe-6 rounded-lg border border-(--accent)/30 bg-(--accent)/10 px-4 py-3 text-sm text-(--text-secondary)"
+            className="mbe-6 rounded-lg border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-(--text-secondary)"
             role="note"
           >
             {t('common.legalDocsEnglishOnly')}

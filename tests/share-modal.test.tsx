@@ -341,6 +341,25 @@ describe('ShareModal — what leaves the page (R839.5, R839.7)', () => {
     expect(colourOf('AI-generated content — Multiverse Echoes')).toBe(
       dark('--text-muted'),
     );
+    // The brand draws `--accent-on-tint`, which is the accent in the dark theme.
+    expect(css.match(/^ {2}--accent-on-tint: (.+);$/m)?.[1]).toBe(
+      'var(--accent)',
+    );
     expect(colourOf('Multiverse Echoes')).toBe(dark('--accent'));
+  });
+
+  it("draws the brand in the theme's own text accent", async () => {
+    const root = document.documentElement;
+    root.style.setProperty('--accent', '#010203');
+    root.style.setProperty('--accent-on-tint', '#040506');
+    try {
+      const { drawn } = await drawImage('Title');
+      expect(
+        drawn.find((d) => d.text.trim() === 'Multiverse Echoes')?.colour,
+      ).toBe('#040506');
+    } finally {
+      root.style.removeProperty('--accent');
+      root.style.removeProperty('--accent-on-tint');
+    }
   });
 });
