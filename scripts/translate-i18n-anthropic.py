@@ -3,8 +3,10 @@
 
 Capacity-fallback adapter for `translate-i18n.py`. Activate when the
 B200 / Gemma sidecar is unavailable (capacity-queued, scheduling hold,
-infra outage). Same CLI surface, same translation contract — only the
-network-call layer differs.
+infra outage). Same CLI surface, same translation contract — the
+network-call layer and the exit codes differ. The workflow
+`.github/workflows/translate-client.yml` runs it with the repository's
+key (R841).
 
 When to prefer this adapter
     The Gemma sidecar path (`translate-i18n.py`) remains the primary
@@ -24,21 +26,29 @@ Contract preserved from `translate-i18n.py`
     - Identical key-set diff logic (only translates pending keys)
     - Identical output: in-place writes to `client/src/locales/<locale>.json`
       with UTF-8, 2-space indent, trailing newline, `ensure_ascii=False`
-    - Identical zh-Hant derivation from zh-Hans via OpenCC s2hk
     - Identical CLI surface: `--check`, `--test`, `--force`, `--locale`,
       `--verbose`
     - Identical checks and retries, through translate-i18n.py's own
-      `apply_checked` (R297.3): a translation whose placeholders do not
-      match, or that loses a brand word, is retried up to 3 times, and a
-      retry that raises counts as one. A value that still fails a check
+      `apply_checked` (R297.3): a translation with no text in it,
+      whose placeholders do not match, or that loses a brand word, is
+      retried up to 3 times, and a retry that raises counts as one. A value that still fails a check
       keeps the English placeholder, is named on stderr with what failed,
-      and makes the exit code 2
+      and makes the exit code 2 when every locale finished
 
 Backend differences
     - No HTTP sidecar, no `/health` probe — `ANTHROPIC_API_KEY` env var
       check at startup; refuses to run if unset (no fallback)
-    - One Anthropic `messages.create` call per locale per run, batching
-      all pending strings into a single JSON-array round-trip
+    - At most `BATCH_SIZE` pending strings a call, each batch one
+      JSON-array round-trip (R841.1). An answer cut at the output limit,
+      or one that is not the list asked for, is asked for again as two
+      halves, down to one value. Any other failed call fails its locale
+      whole, and the locale's file is written once, after its last batch,
+      so a failure leaves it as it was
+    - A value the model answers with its English text ("OK", a brand
+      name) is listed and left, and fails nothing. It is still equal to
+      the English, so the next run asks for it again
+    - In a GitHub Actions run (`GITHUB_STEP_SUMMARY` set), each locale's
+      counts are added to the run's summary
     - `claude-opus-4-7` (Opus, not Sonnet — translation is one-shot
       quality-sensitive work; cost differential is sub-dollar even at
       full fan-out)
@@ -47,18 +57,22 @@ Modes
     Identical to `translate-i18n.py`. See that script's docstring for
     full mode descriptions.
 
-Usage
-    ANTHROPIC_API_KEY=sk-ant-... python client/scripts/translate-i18n-anthropic.py
-    ANTHROPIC_API_KEY=sk-ant-... python client/scripts/translate-i18n-anthropic.py --force
-    ANTHROPIC_API_KEY=sk-ant-... python client/scripts/translate-i18n-anthropic.py --locale ja
-    ANTHROPIC_API_KEY=sk-ant-... python client/scripts/translate-i18n-anthropic.py --check
-    ANTHROPIC_API_KEY=sk-ant-... python client/scripts/translate-i18n-anthropic.py --test
+Usage (the key is read from the environment variable `ANTHROPIC_API_KEY`,
+never typed on a command line; `--check` needs none)
+    python client/scripts/translate-i18n-anthropic.py
+    python client/scripts/translate-i18n-anthropic.py --force
+    python client/scripts/translate-i18n-anthropic.py --locale ja
+    python client/scripts/translate-i18n-anthropic.py --check
+    python client/scripts/translate-i18n-anthropic.py --test
 
 Exit codes
-    0  all (locale, key) pairs translated (or already filled)
-    1  ANTHROPIC_API_KEY unset OR Anthropic SDK import failure
-    2  one or more (locale, key) pairs failed, or failed a check that
-       retries could not pass (details printed)
+    0  every locale finished
+    1  a locale failed and its file is as it was, or nothing ran: the
+       key is unset, the SDK cannot be imported, or an argument is wrong
+    2  every locale finished, and the checks put some values back to
+       their English (named on stderr)
+    `--check` and `--test` answer 2 when they find something, as
+    translate-i18n.py's do.
 """
 from __future__ import annotations
 
@@ -70,7 +84,7 @@ import re
 import sys
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, NoReturn
 
 # Reuse the shared helpers from translate-i18n.py rather than
 # duplicating them. translate-i18n.py is a CLI script (hyphenated
@@ -102,7 +116,6 @@ _sibling = _load_sibling_module()
 # Aliasing here keeps the rest of the file readable while preserving
 # the "single source of truth lives in translate-i18n.py" invariant.
 SIDECAR_LOCALES = _sibling.SIDECAR_LOCALES
-NON_EN_LOCALES = _sibling.NON_EN_LOCALES
 TONE_REQUIRED_FIELDS = _sibling.TONE_REQUIRED_FIELDS
 extract_placeholders = _sibling.extract_placeholders
 placeholders_match = _sibling.placeholders_match
@@ -115,7 +128,6 @@ collect_pairs = _sibling.collect_pairs
 set_at_path = _sibling.set_at_path
 needs_translation = _sibling.needs_translation
 write_locale = _sibling.write_locale
-convert_zh_hant = _sibling.convert_zh_hant
 # The word list has one reader, shared with the Gemma route (R256.1, R266.3).
 DO_NOT_TRANSLATE_YAML = _sibling.DO_NOT_TRANSLATE_YAML
 DO_NOT_TRANSLATE_REQUIRED_SECTIONS = _sibling.DO_NOT_TRANSLATE_REQUIRED_SECTIONS
@@ -133,14 +145,16 @@ EN_LOCALE = LOCALES_DIR / "en.json"
 # ~20 strings) is sub-dollar.
 MODEL = "claude-opus-4-7"
 
-# Per-batch max output tokens. A locale bundle of ~50 strings translates
-# into a JSON array of <5 KB; 4096 tokens is generous headroom.
-MAX_TOKENS = 4096
+# The most values one call carries (R841.1).
+BATCH_SIZE = 50
 
-# Anthropic SDK timeout (per call). Translation generation is bursty
-# but each call should complete in well under 60 s; 120 s headroom for
-# tail latency.
-SDK_TIMEOUT = 120.0
+# Per-call max output tokens. An answer cut here is asked for again as
+# two halves, so the limit bounds a call and loses nothing (R841.1).
+MAX_TOKENS = 16_000
+
+# Anthropic SDK timeout (per call), in seconds: long enough for an answer
+# of MAX_TOKENS.
+SDK_TIMEOUT = 600.0
 
 
 # ---------------------------------------------------------------------------
@@ -169,9 +183,8 @@ def _ensure_api_key() -> None:
     """Refuse to run unless ANTHROPIC_API_KEY is set. No fallback."""
     if not os.environ.get("ANTHROPIC_API_KEY"):
         print(
-            "FATAL: ANTHROPIC_API_KEY is not set in the environment.\n"
-            "Set it via your shell profile, .env, or a one-off:\n"
-            "    ANTHROPIC_API_KEY=sk-ant-... python client/scripts/translate-i18n-anthropic.py",
+            "FATAL: ANTHROPIC_API_KEY is not set in the environment. "
+            "docs/runbooks/translation-generation.md says where it is kept.",
             file=sys.stderr,
         )
         sys.exit(1)
@@ -361,6 +374,29 @@ def parse_json_array_response(raw: str, expected_n: int) -> list[str]:
 # ---------------------------------------------------------------------------
 # Anthropic transport
 # ---------------------------------------------------------------------------
+class TruncatedAnswer(ValueError):
+    """The answer reached MAX_TOKENS, so it is cut."""
+
+
+def _ask(client: Any, system: str, user: str) -> str:
+    """One `messages.create` round-trip. Returns the text of an answer the
+    model finished, and raises for any other (R841.1)."""
+    response = client.messages.create(
+        model=MODEL,
+        max_tokens=MAX_TOKENS,
+        system=system,
+        messages=[{"role": "user", "content": user}],
+    )
+    if response.stop_reason == "max_tokens":
+        raise TruncatedAnswer(f"the answer was cut at {MAX_TOKENS} tokens")
+    if response.stop_reason != "end_turn":
+        raise RuntimeError(f"the model stopped with stop_reason {response.stop_reason!r}")
+    if not response.content:
+        raise RuntimeError("Anthropic response.content is empty")
+    text: str = response.content[0].text
+    return text
+
+
 def translate_batch_anthropic(
     client: Any,
     items: list[str],
@@ -368,25 +404,28 @@ def translate_batch_anthropic(
     tone_entry: dict[str, str],
     do_not_translate: list[str] | None,
 ) -> list[str]:
-    """Call Anthropic with a batched-translation prompt.
+    """Translate `items` in one call, or in two halves when the answer is
+    cut or is not the list asked for, down to one value (R841.1).
 
-    One API call per locale per run. Returns the parsed list of
-    translations (length == len(items), order == input order). Raises
-    on transport failure or response-shape failure; the caller treats
-    any exception as a whole-locale failure (no partial writes).
+    Returns the translations in the order of `items`, one for each. Raises
+    when a call fails, when an answer stops for any other reason, and when
+    one value alone has no whole answer; the caller fails the locale.
     """
     system = build_system_prompt(target_locale, tone_entry, do_not_translate)
-    user = build_user_prompt_batch(items)
-    response = client.messages.create(
-        model=MODEL,
-        max_tokens=MAX_TOKENS,
-        system=system,
-        messages=[{"role": "user", "content": user}],
-    )
-    if not response.content:
-        raise ValueError("Anthropic response.content is empty")
-    raw = response.content[0].text
-    return parse_json_array_response(raw, expected_n=len(items))
+    try:
+        raw = _ask(client, system, build_user_prompt_batch(items))
+        return parse_json_array_response(raw, expected_n=len(items))
+    except ValueError:  # cut (TruncatedAnswer), or not a list of len(items) strings
+        if len(items) == 1:
+            raise
+    middle = len(items) // 2
+    return [
+        translated
+        for half in (items[:middle], items[middle:])
+        for translated in translate_batch_anthropic(
+            client, half, target_locale, tone_entry, do_not_translate
+        )
+    ]
 
 
 def translate_single_anthropic(
@@ -398,16 +437,7 @@ def translate_single_anthropic(
 ) -> str:
     """Single-string Anthropic round-trip. Used for `--test` and for retries."""
     system = build_system_prompt(target_locale, tone_entry, do_not_translate)
-    user = build_user_prompt_single(text)
-    response = client.messages.create(
-        model=MODEL,
-        max_tokens=MAX_TOKENS,
-        system=system,
-        messages=[{"role": "user", "content": user}],
-    )
-    if not response.content:
-        raise ValueError("Anthropic response.content is empty")
-    return response.content[0].text.strip()
+    return _ask(client, system, build_user_prompt_single(text)).strip()
 
 
 # ---------------------------------------------------------------------------
@@ -432,10 +462,9 @@ def translate_locale(
     the brand-term recovery path — re-translates a small subset of
     keys without touching the other ~1240).
 
-    Returns a result dict with the same shape translate-i18n.py uses,
-    so the orchestrator in `mode_translate` can be code-shared (well —
-    structurally shared; the call site is duplicated here so the
-    Anthropic client gets threaded through).
+    Returns a result dict with the shape translate-i18n.py uses, and
+    `as_english`: the paths of the values the model answered with their
+    English text (R841.1).
     """
     pending: list[tuple[list, str]] = []
     for path, en_text, tgt_text in collect_pairs(en_data, target_data):
@@ -447,17 +476,26 @@ def translate_locale(
             pending.append((path, en_text))
 
     if not pending:
-        return {"status": "ok", "count": 0, "elapsed_s": 0.0, "skipped": True}
+        return {
+            "status": "ok",
+            "count": 0,
+            "elapsed_s": 0.0,
+            "skipped": True,
+            "kept_english": [],
+            "as_english": [],
+        }
 
     paths = [p for p, _ in pending]
     texts = [t for _, t in pending]
     tone_entry = tones[target_locale]
 
     start = time.monotonic()
+    translated: list[str] = []
     try:
-        translated = translate_batch_anthropic(
-            client, texts, target_locale, tone_entry, do_not_translate
-        )
+        for i in range(0, len(texts), BATCH_SIZE):
+            translated += translate_batch_anthropic(
+                client, texts[i : i + BATCH_SIZE], target_locale, tone_entry, do_not_translate
+            )
     except Exception as e:  # noqa: BLE001 — any failure reported as-is, no partial write
         return {"status": "failed", "error": f"{type(e).__name__}: {e}", "count": len(texts)}
 
@@ -474,12 +512,28 @@ def translate_locale(
         ),
     )
 
+    put_back = [path for path, _ in kept_english]
+    still_english = {
+        tuple(path) for path, en_text, tgt_text in collect_pairs(en_data, target_data) if en_text == tgt_text
+    }
+    as_english = [path for path in paths if tuple(path) in still_english and path not in put_back]
+
     return {
         "status": "ok",
         "count": len(texts),
         "elapsed_s": round(elapsed, 1),
         "kept_english": kept_english,
+        "as_english": as_english,
     }
+
+
+def write_run_summary(line: str) -> None:
+    """Add `line` to the GitHub Actions run's summary. Outside a run, where
+    `GITHUB_STEP_SUMMARY` is not set, there is none to write to."""
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8", newline="\n") as f:
+            f.write(f"{line}\n")
 
 
 # ---------------------------------------------------------------------------
@@ -495,8 +549,8 @@ def mode_test(
     tones: dict[str, dict[str, str]],
     do_not_translate: list[str],
 ) -> int:
-    """Translate 3 canonical placeholder-bearing strings into all 19
-    sidecar-translated locales, assert placeholder preservation, brand
+    """Translate 3 canonical placeholder-bearing strings into all 20
+    non-English locales, assert placeholder preservation, brand
     words kept (R256.2) and non-empty output. Mirrors translate-i18n.py's
     mode_test."""
     canonical = [
@@ -558,34 +612,31 @@ def mode_translate(
     force: bool,
     target_locales: list[str],
     key_filter: set[str] | None = None,
-    derive_zh_hant: bool = False,
 ) -> int:
     """Default + --force + --locale + --keys paths. Mirrors
     translate-i18n.py with the addition of `--keys` for scoped
-    re-translation.
-
-    `derive_zh_hant` gates the OpenCC s2hk derive step. Default False —
-    the curated `zh-Hant.json` is preserved untouched. See
-    `docs/claude/backlog.md` zh-Hant OpenCC entry for the open design
-    call."""
+    re-translation, and answers the exit codes this file's docstring
+    lists (R841.1)."""
     en_data = json.loads(EN_LOCALE.read_text(encoding="utf-8"))
 
     failures: list[tuple[str, str]] = []
     kept_english: list[tuple[str, list, str]] = []
+    as_english: list[tuple[str, list]] = []
     total_strings = 0
     total_elapsed = 0.0
 
-    sidecar_targets = [t for t in target_locales if t in SIDECAR_LOCALES]
-    derived_targets = [t for t in target_locales if t == "zh-Hant"]
+    def fail(locale: str, error: str) -> None:
+        print(f"FAIL: {error}")
+        failures.append((locale, error))
+        write_run_summary(f"- `{locale}`: failed, its file is as it was: {error}")
 
-    for locale in sidecar_targets:
+    for locale in target_locales:
+        print(f"  {locale:9} -> ... ", end="", flush=True)
         path = LOCALES_DIR / f"{locale}.json"
         if not path.exists():
-            print(f"  {locale:9} -> SKIP: locale file {path.name} not found")
+            fail(locale, f"locale file {path.name} not found")
             continue
         target_data = json.loads(path.read_text(encoding="utf-8"))
-
-        print(f"  {locale:9} -> ... ", end="", flush=True)
         result = translate_locale(
             client,
             locale,
@@ -599,61 +650,58 @@ def mode_translate(
 
         if result.get("skipped"):
             print("OK (no pending keys)")
+            write_run_summary(f"- `{locale}`: 0 pending")
             continue
         if result["status"] != "ok":
-            print(f"FAIL: {result['error']}")
-            failures.append((locale, result["error"]))
+            fail(locale, f"{result['count']} pending, {result['error']}")
             continue
 
         write_result = write_locale(locale, target_data)
         if write_result["status"] != "ok":
-            print(f"FAIL (write): {write_result['error']}")
-            failures.append((locale, write_result["error"]))
+            fail(locale, f"{result['count']} pending, {write_result['error']}")
             continue
 
         total_strings += result["count"]
         total_elapsed += result["elapsed_s"]
         for path_, failure in result["kept_english"]:
             kept_english.append((locale, path_, failure))
+        as_english += [(locale, path_) for path_ in result["as_english"]]
         print(f"OK ({result['count']} strs, {result['elapsed_s']:>5.1f}s, {write_result['size']:>7} B)")
-
-    # zh-Hant derivation runs after zh-Hans completes — same OpenCC
-    # conversion as translate-i18n.py. Opt-in via --derive-zh-hant; default
-    # OFF preserves the curated zh-Hant.json, which holds HK/TW idiomatic
-    # word choices that the OpenCC s2hk derive would overwrite. See
-    # docs/claude/backlog.md zh-Hant OpenCC entry.
-    if derived_targets:
-        if not derive_zh_hant:
-            print(
-                "  zh-Hant   -> SKIP: --derive-zh-hant flag not set; "
-                "curated zh-Hant.json preserved. See docs/claude/backlog.md."
-            )
-        elif "zh-Hans" not in target_locales:
-            print("  zh-Hant -> SKIP: zh-Hans must be in target_locales for OpenCC derivation")
-            failures.append(("zh-Hant", "zh-Hans not translated this run"))
-        else:
-            print("  zh-Hant   -> ", end="", flush=True)
-            result = convert_zh_hant()
-            if result["status"] == "ok":
-                print(f"OK (OpenCC s2hk, {result['size']} B)")
-            else:
-                print(f"FAIL: {result['error']}")
-                failures.append(("zh-Hant", result["error"]))
+        put_back, unchanged = len(result["kept_english"]), len(result["as_english"])
+        write_run_summary(
+            f"- `{locale}`: {result['count']} pending, "
+            f"{result['count'] - put_back - unchanged} translated, "
+            f"{put_back} put back to English, {unchanged} answered as their English"
+        )
 
     print(f"\nTotal: {total_strings} strings translated in {total_elapsed:.1f}s wall time")
+    if as_english:
+        print(f"Answered with their English text, and left ({len(as_english)}):")
+        for locale, key_path in as_english:
+            print(f"  {locale} {'.'.join(str(p) for p in key_path)}")
     report_kept_english(kept_english)
     if failures:
         print(f"\nFAILURES ({len(failures)}):", file=sys.stderr)
         for locale, err in failures:
             print(f"  {locale}: {err}", file=sys.stderr)
-    return 2 if failures or kept_english else 0
+        return 1
+    return 2 if kept_english else 0
 
 
 # ---------------------------------------------------------------------------
 # Entry point
 # ---------------------------------------------------------------------------
+class _Parser(argparse.ArgumentParser):
+    """argparse ends a usage error with exit code 2, which here says that
+    every locale finished; a wrong argument is this script's code 1."""
+
+    def error(self, message: str) -> NoReturn:
+        self.print_usage(sys.stderr)
+        self.exit(1, f"{self.prog}: error: {message}\n")
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(
+    ap = _Parser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -666,7 +714,7 @@ def main() -> None:
     mode_group.add_argument(
         "--test",
         action="store_true",
-        help="Translate 3 canonical strings × 19 sidecar locales, assert preservation.",
+        help="Translate 3 canonical strings × 20 locales, assert preservation.",
     )
     mode_group.add_argument(
         "--force",
@@ -695,22 +743,12 @@ def main() -> None:
         action="store_true",
         help="Print tone guidance per locale before translating.",
     )
-    ap.add_argument(
-        "--derive-zh-hant",
-        action="store_true",
-        help=(
-            "Derive zh-Hant.json from post-translation zh-Hans.json via "
-            "OpenCC s2hk. Default OFF — preserves curated HK/TW idiomatic "
-            "Traditional Chinese. See docs/claude/backlog.md zh-Hant "
-            "OpenCC entry for the open design call."
-        ),
-    )
     args = ap.parse_args()
 
     tones = load_tone_yaml()
     do_not_translate = flatten_do_not_translate(load_do_not_translate())
     if args.verbose:
-        for locale in NON_EN_LOCALES:
+        for locale in SIDECAR_LOCALES:
             entry = tones[locale]
             print(f"  {locale:9} register={entry['register']:30} variant={entry['dialect_variant']}")
         print(f"  do-not-translate vocabulary: {len(do_not_translate)} terms")
@@ -729,22 +767,22 @@ def main() -> None:
         sys.exit(mode_test(client, tones, do_not_translate))
 
     if args.locale is not None:
-        if args.locale not in NON_EN_LOCALES:
+        if args.locale not in SIDECAR_LOCALES:
             print(
-                f"FATAL: --locale must be one of {NON_EN_LOCALES}, got {args.locale!r}",
+                f"FATAL: --locale must be one of {SIDECAR_LOCALES}, got {args.locale!r}",
                 file=sys.stderr,
             )
-            sys.exit(2)
+            sys.exit(1)
         targets = [args.locale]
     else:
-        targets = list(NON_EN_LOCALES)
+        targets = list(SIDECAR_LOCALES)
 
     key_filter: set[str] | None = None
     if args.keys is not None:
         key_filter = {k.strip() for k in args.keys.split(",") if k.strip()}
         if not key_filter:
             print("FATAL: --keys parsed to empty set", file=sys.stderr)
-            sys.exit(2)
+            sys.exit(1)
         sample = sorted(key_filter)[:5]
         suffix = "..." if len(key_filter) > 5 else ""
         print(f"  key filter active: {len(key_filter)} keys ({sample}{suffix})")
@@ -756,7 +794,6 @@ def main() -> None:
         args.force,
         targets,
         key_filter=key_filter,
-        derive_zh_hant=args.derive_zh_hant,
     ))
 
 

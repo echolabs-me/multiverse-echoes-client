@@ -19,7 +19,8 @@ Covers these concerns specific to this adapter:
     7. Do-not-translate YAML loads to expected schema
     8. System prompt injects do-not-translate vocabulary verbatim
     9. System prompt enforces source-plural-form preservation
-   10. --derive-zh-hant default-OFF gate
+   10. Whole answers only, the exit codes, zh-Hant, and the key's name
+       (R841.1)
    11. The word-list fixtures the brand-word check's tests share: this
        reader's verdict on each, and agreement with the check (R266.4);
        a repeated section is refused (R266.3)
@@ -38,7 +39,6 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
-from unittest.mock import MagicMock
 
 import pytest
 import yaml
@@ -184,8 +184,7 @@ def test_build_system_prompt_includes_locale_and_tone_fields_verbatim() -> None:
 def test_pure_helpers_are_re_exports_of_translate_i18n() -> None:
     """The adapter's `extract_placeholders`, `placeholders_match`,
     `collect_pairs`, `set_at_path`, `needs_translation`,
-    `load_tone_yaml`, `write_locale`, `convert_zh_hant`, and the locale
-    constants must be the SAME object as in translate-i18n.py.
+    `load_tone_yaml`, `write_locale` and the locale list must be the SAME object as in translate-i18n.py.
 
     If anyone duplicates one of these helpers locally, the adapter's
     contract would silently drift from the Gemma path's contract — the
@@ -206,7 +205,6 @@ def test_pure_helpers_are_re_exports_of_translate_i18n() -> None:
 
     shared = [
         "SIDECAR_LOCALES",
-        "NON_EN_LOCALES",
         "TONE_REQUIRED_FIELDS",
         "extract_placeholders",
         "placeholders_match",
@@ -215,7 +213,6 @@ def test_pure_helpers_are_re_exports_of_translate_i18n() -> None:
         "set_at_path",
         "needs_translation",
         "write_locale",
-        "convert_zh_hant",
     ]
     for name in shared:
         assert getattr(adapter, name) is getattr(sibling, name), (
@@ -452,89 +449,6 @@ def test_plural_form_preservation_in_system_prompt() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Test 10: --derive-zh-hant default-OFF gate (Backlog #3 defensive guard)
-# ---------------------------------------------------------------------------
-# Mirrors the gate tests in `test_translate_i18n.py` but exercises the
-# adapter-specific call site in translate-i18n-anthropic.py's mode_translate. The
-# patch target is `adapter.convert_zh_hant` (the adapter's module-scope
-# alias of the primary's helper) rather than `translate_i18n.convert_zh_hant`,
-# so the test catches a regression in the adapter's plumbing without
-# depending on the primary path.
-def _seed_adapter_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Redirect LOCALES_DIR + EN_LOCALE to a tmp_path with only en.json,
-    so the sidecar loop short-circuits per-locale and the test exercises
-    only the zh-Hant gate."""
-    en_path = tmp_path / "en.json"
-    en_path.write_text(json.dumps({"a": "Hello"}), encoding="utf-8")
-    monkeypatch.setattr(adapter, "LOCALES_DIR", tmp_path)
-    monkeypatch.setattr(adapter, "EN_LOCALE", en_path)
-
-
-def test_adapter_convert_zh_hant_skipped_when_flag_off(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    """Adapter `mode_translate(..., derive_zh_hant=False)` MUST NOT call
-    `convert_zh_hant` AND MUST emit the deliberate skip-log line. Patches
-    the adapter's module-scope alias (the same name `mode_translate`
-    resolves at line 712), so a future drift between adapter.convert_zh_hant
-    and the primary's binding would still be observable here."""
-    _seed_adapter_env(tmp_path, monkeypatch)
-
-    convert_mock = MagicMock()
-    monkeypatch.setattr(adapter, "convert_zh_hant", convert_mock)
-
-    rc = adapter.mode_translate(
-        client=MagicMock(),
-        tones={},
-        do_not_translate=[],
-        force=False,
-        target_locales=["zh-Hans", "zh-Hant"],
-        key_filter=None,
-        derive_zh_hant=False,
-    )
-    captured = capsys.readouterr()
-
-    convert_mock.assert_not_called()
-    assert "--derive-zh-hant flag not set" in captured.out, (
-        f"skip-log substring missing from stdout. Got: {captured.out!r}"
-    )
-    assert rc == 0, f"expected clean exit, got rc={rc}"
-
-
-def test_adapter_convert_zh_hant_runs_when_flag_on(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    """Adapter `mode_translate(..., derive_zh_hant=True)` MUST call
-    `convert_zh_hant` exactly once with no arguments AND MUST NOT emit
-    the skip-log line."""
-    _seed_adapter_env(tmp_path, monkeypatch)
-
-    convert_mock = MagicMock(return_value={"status": "ok", "size": 1234})
-    monkeypatch.setattr(adapter, "convert_zh_hant", convert_mock)
-
-    rc = adapter.mode_translate(
-        client=MagicMock(),
-        tones={},
-        do_not_translate=[],
-        force=False,
-        target_locales=["zh-Hans", "zh-Hant"],
-        key_filter=None,
-        derive_zh_hant=True,
-    )
-    captured = capsys.readouterr()
-
-    convert_mock.assert_called_once_with()
-    assert "--derive-zh-hant flag not set" not in captured.out, (
-        f"skip-log substring leaked into flag-ON path. Got: {captured.out!r}"
-    )
-    assert rc == 0, f"expected clean exit, got rc={rc}"
-
-
-# ---------------------------------------------------------------------------
 # Test 11: the word-list fixtures both readers' suites share (R266.3, R266.4)
 # ---------------------------------------------------------------------------
 # client/tests/i18n-brand-words.test.ts reads the same fixtures with the
@@ -606,20 +520,26 @@ def test_repeated_section_is_refused_and_named(tmp_path: Path) -> None:
 # ---------------------------------------------------------------------------
 class _StandInClaude:
     """A local stand-in for the Anthropic client. Each `messages.create`
-    answers with the next reply, and a reply that is an exception is raised,
-    so no request leaves the machine (SR51)."""
+    answers with the next reply: a text the model finished, a
+    `(stop_reason, text)` pair, or an exception, which is raised. No request
+    leaves the machine (SR51)."""
 
-    def __init__(self, *replies: str | Exception) -> None:
+    def __init__(self, *replies: str | tuple[str, str] | Exception) -> None:
         self.replies = list(replies)
-        self.calls = 0
+        self.prompts: list[str] = []
         self.messages = self
 
-    def create(self, **_kwargs: Any) -> Any:
-        self.calls += 1
+    @property
+    def calls(self) -> int:
+        return len(self.prompts)
+
+    def create(self, *, messages: list[dict[str, str]], **_kwargs: Any) -> Any:
+        self.prompts.append(messages[0]["content"])
         reply = self.replies.pop(0)
         if isinstance(reply, Exception):
             raise reply
-        return SimpleNamespace(content=[SimpleNamespace(text=reply)])
+        stop_reason, text = reply if isinstance(reply, tuple) else ("end_turn", reply)
+        return SimpleNamespace(stop_reason=stop_reason, content=[SimpleNamespace(text=text)])
 
 
 def _seed_adapter_locale(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, en: dict[str, str]) -> Path:
@@ -722,3 +642,232 @@ def test_adapter_test_mode_fails_a_translation_that_loses_a_brand_word(
 
     assert rc == 2
     assert "es [named-placeholder]: brand words lost ['Multiverse Echoes', 'Echoes']" in capsys.readouterr().err
+
+
+# ---------------------------------------------------------------------------
+# Test 10: whole answers only, the exit codes, zh-Hant, the key (R841.1)
+# ---------------------------------------------------------------------------
+FIVE = {"a": "One", "b": "Two", "c": "Three", "d": "Four", "e": "Five"}
+
+
+def test_an_answer_cut_at_the_limit_is_asked_for_again_as_two_halves(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    es_path = _seed_adapter_locale(tmp_path, monkeypatch, FIVE)
+    client = _StandInClaude(
+        ("max_tokens", '["Uno", "Dos", "Tr'),
+        json.dumps(["Uno", "Dos"]),
+        ("max_tokens", '["Tres'),
+        json.dumps(["Tres"]),
+        json.dumps(["Cuatro", "Cinco"]),
+    )
+
+    rc = _adapter_translate(client)
+
+    assert json.loads(es_path.read_text(encoding="utf-8")) == {
+        "a": "Uno",
+        "b": "Dos",
+        "c": "Tres",
+        "d": "Cuatro",
+        "e": "Cinco",
+    }
+    assert rc == 0
+    assert client.calls == 5
+
+
+def test_an_answer_that_is_not_the_list_asked_for_is_asked_for_again_as_two_halves(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"a": "One", "b": "Two"})
+    client = _StandInClaude(json.dumps(["Uno y dos"]), json.dumps(["Uno"]), json.dumps(["Dos"]))
+
+    rc = _adapter_translate(client)
+
+    assert json.loads(es_path.read_text(encoding="utf-8")) == {"a": "Uno", "b": "Dos"}
+    assert rc == 0
+
+
+@pytest.mark.parametrize(
+    ("reply", "error"),
+    [
+        (("max_tokens", '["Un'), "TruncatedAnswer: the answer was cut at 16000 tokens"),
+        (("refusal", ""), "RuntimeError: the model stopped with stop_reason 'refusal'"),
+        (("refusal", '["Uno"]'), "RuntimeError: the model stopped with stop_reason 'refusal'"),
+        (ConnectionError("no route"), "ConnectionError: no route"),
+    ],
+)
+def test_one_value_with_no_whole_answer_fails_its_locale(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    reply: tuple[str, str] | Exception,
+    error: str,
+) -> None:
+    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"a": "One"})
+    client = _StandInClaude(reply)
+
+    rc = _adapter_translate(client)
+
+    assert rc == 1
+    assert f"  es: 1 pending, {error}\n" in capsys.readouterr().err
+    assert json.loads(es_path.read_text(encoding="utf-8")) == {"a": "One"}
+    assert client.calls == 1
+
+
+def test_a_refusal_of_many_values_is_not_asked_for_again(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _seed_adapter_locale(tmp_path, monkeypatch, FIVE)
+    client = _StandInClaude(("refusal", ""))
+
+    assert _adapter_translate(client) == 1
+    assert client.calls == 1
+
+
+def test_a_failure_in_the_second_batch_leaves_the_file_as_it_was(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    en = {f"k{i}": f"Value {i}" for i in range(adapter.BATCH_SIZE + 1)}
+    es_path = _seed_adapter_locale(tmp_path, monkeypatch, en)
+    before = es_path.read_bytes()
+    first = json.dumps([f"Valor {i}" for i in range(adapter.BATCH_SIZE)])
+
+    client = _StandInClaude(first, ConnectionError("no route"))
+    assert _adapter_translate(client) == 1
+    assert es_path.read_bytes() == before
+    assert client.calls == 2
+
+    # The same two batches answered whole: every value lands under its key.
+    client = _StandInClaude(first, json.dumps([f"Valor {adapter.BATCH_SIZE}"]))
+    assert _adapter_translate(client) == 0
+    assert json.loads(es_path.read_text(encoding="utf-8")) == {
+        f"k{i}": f"Valor {i}" for i in range(adapter.BATCH_SIZE + 1)
+    }
+    assert client.prompts[1].startswith("Translate these 1 English UI strings.")
+
+
+def test_a_value_answered_with_its_english_is_listed_and_fails_nothing(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    summary = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"ok": "OK", "s": "Settings", "hi": "Hello {name}"})
+    client = _StandInClaude(json.dumps(["OK", "Ajustes", "Hola {name}"]))
+
+    rc = _adapter_translate(client)
+
+    assert rc == 0
+    assert json.loads(es_path.read_text(encoding="utf-8")) == {"ok": "OK", "s": "Ajustes", "hi": "Hola {name}"}
+    assert "Answered with their English text, and left (1):\n  es ok\n" in capsys.readouterr().out
+    assert summary.read_text(encoding="utf-8") == (
+        "- `es`: 3 pending, 2 translated, 0 put back to English, 1 answered as their English\n"
+    )
+
+
+def test_a_locale_that_fails_is_code_1_though_another_put_values_back(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    summary = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"hi": "Hello {name}"})
+    (tmp_path / "fr.json").write_bytes(es_path.read_bytes())
+    (tmp_path / "de.json").write_text(json.dumps({"hi": "Hallo {name}"}), encoding="utf-8")
+    client = _StandInClaude(json.dumps(["Hola"]), "Hola", "Hola", "Hola", ("refusal", ""))
+
+    rc = adapter.mode_translate(
+        client=client,
+        tones=adapter.load_tone_yaml(),
+        do_not_translate=ADAPTER_TERMS,
+        force=False,
+        target_locales=["es", "de", "fr", "it"],
+    )
+
+    assert rc == 1
+    assert summary.read_text(encoding="utf-8") == (
+        "- `es`: 1 pending, 0 translated, 1 put back to English, 0 answered as their English\n"
+        "- `de`: 0 pending\n"
+        "- `fr`: failed, its file is as it was: 1 pending, "
+        "RuntimeError: the model stopped with stop_reason 'refusal'\n"
+        "- `it`: failed, its file is as it was: locale file it.json not found\n"
+    )
+
+
+def test_zh_hant_pending_values_are_sent_and_its_own_are_kept(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _seed_adapter_locale(tmp_path, monkeypatch, {"new": "Create", "old": "Load"})
+    path = tmp_path / "zh-Hant.json"
+    path.write_text(json.dumps({"new": "Create", "old": "載入"}), encoding="utf-8")
+    client = _StandInClaude(json.dumps(["建立"]))
+
+    rc = adapter.mode_translate(
+        client=client,
+        tones=adapter.load_tone_yaml(),
+        do_not_translate=ADAPTER_TERMS,
+        force=False,
+        target_locales=["zh-Hant"],
+    )
+
+    assert rc == 0
+    assert "zh-Hant" in adapter.SIDECAR_LOCALES
+    assert json.loads(path.read_text(encoding="utf-8")) == {"new": "建立", "old": "載入"}
+    assert "'Create'" in client.prompts[0]
+    assert "Load" not in client.prompts[0]
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [["--locale", "xx"], ["--keys", ","], ["--no-such-flag"]],
+)
+def test_a_wrong_argument_is_exit_code_1(monkeypatch: pytest.MonkeyPatch, argv: list[str]) -> None:
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "stand-in")
+    monkeypatch.setattr(adapter, "_import_anthropic", lambda: lambda **_kwargs: _StandInClaude())
+    monkeypatch.setattr(sys, "argv", ["translate-i18n-anthropic.py", *argv])
+
+    with pytest.raises(SystemExit) as stopped:
+        adapter.main()
+
+    assert stopped.value.code == 1
+
+
+@pytest.mark.parametrize("key", [None, ""])
+def test_no_key_is_exit_code_1_and_names_the_variable(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    key: str | None,
+) -> None:
+    if key is None:
+        monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    else:
+        monkeypatch.setenv("ANTHROPIC_API_KEY", key)
+    monkeypatch.setattr(sys, "argv", ["translate-i18n-anthropic.py", "--locale", "es"])
+
+    with pytest.raises(SystemExit) as stopped:
+        adapter.main()
+
+    assert stopped.value.code == 1
+    assert "ANTHROPIC_API_KEY is not set" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        ADAPTER_PATH,
+        THIS_DIR / "README.md",
+        THIS_DIR.parents[1] / "docs" / "runbooks" / "translation-generation.md",
+    ],
+    ids=lambda path: path.name,
+)
+def test_no_text_shows_the_key_given_a_value(path: Path) -> None:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    assert any("ANTHROPIC_API_KEY" in line for line in lines), f"{path.name} names no key"
+    shown = [f"{path.name}:{n}: {line}" for n, line in enumerate(lines, 1) if "ANTHROPIC_API_KEY=" in line]
+    assert shown == []

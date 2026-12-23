@@ -8,7 +8,8 @@ advisories and for each listed package's versions (`npm audit`,
 `npm view`), as CI's Client checks run it (R517.2, R524); it runs there and
 in a Linux cloud session, and on Windows it exits non-zero at once (R533.4).
 `translate-i18n-anthropic.py` calls Anthropic's API and needs
-`ANTHROPIC_API_KEY`. `prerender.js` (the build's `postbuild`) launches
+`ANTHROPIC_API_KEY`; the workflow `.github/workflows/translate-client.yml`
+runs it with the repository's key, as the runbook below says. `prerender.js` (the build's `postbuild`) launches
 Playwright's Chromium, a browser build `npm ci` does not install
 (`npx playwright install chromium`). `probe-middleware.mjs` sends no
 request, but imports `functions/_middleware.ts`, so it needs a Node that
@@ -124,20 +125,17 @@ the project's standard tooling list); on Linux / macOS it is built-in.
 | `prerender.js` | Static-prerenders public routes for OG tag rendering. |
 | `probe-middleware.mjs` | Curl-equivalent test for Cloudflare Pages `_middleware.ts` redirect behaviour. |
 | `translate-legal.py` | Translates `client/src/content/legal/{doc}.en.json` to per-locale JSON via the same sidecar. |
-| `translate-i18n.py` | Translates `client/src/locales/en.json` UI strings — this script. |
+| `translate-i18n.py` | Translates `client/src/locales/en.json` UI strings through the sidecar: the script of the Quick Start. |
+| `translate-i18n-anthropic.py` | Translates the same strings through Anthropic's API (`docs/runbooks/translation-generation.md`, "The Anthropic path"). |
 
 ## Python dependencies
 
-The two translation scripts require:
-
-```
-httpx>=0.27,<1.0
-pyyaml>=6.0
-opencc-python-reimplemented>=0.1.7
-```
-
-See [`requirements.txt`](requirements.txt). Install with:
+The translation scripts' packages are listed in
+[`requirements.txt`](requirements.txt). Install with:
 
 ```bash
 pip install -r client/scripts/requirements.txt
 ```
+
+The workflow installs [`requirements-translate.txt`](requirements-translate.txt)
+instead: what the UI scripts import, at exact versions with their hashes.

@@ -16,18 +16,18 @@ Keeps the brand words (R256). Each request carries the terms of
 `i18n-do-not-translate.yaml` that its English value contains, and the
 sidecar tells the model to keep them unchanged.
 
-Every translation passes two checks: its placeholders match the English
-value's, and it keeps every brand word the English value contains. One
-that fails either is retried up to 3 times with exponential backoff, and
+Every translation passes three checks: it has text in it, its placeholders
+match the English value's, and it keeps every brand word the English value
+contains. One that fails any is retried up to 3 times with exponential backoff, and
 a retry that raises counts as one of the 3. A value that still fails a
 check after its retries stays as the English placeholder, is named on
 stderr with what failed and the last error a retry raised, and makes the
 exit code 2 (R297). `translate-i18n-anthropic.py` goes through the same
 check.
 
-zh-Hant is NOT translated by the sidecar directly; it is derived from
-the zh-Hans output via OpenCC s2hk in a second pass after zh-Hans
-completes. Same pattern as `translate-legal.py`.
+zh-Hant is a locale like the others: its pending values are translated
+from the English, and the values it already has are kept (R841.1).
+`translate-legal.py` still derives its zh-Hant pages from zh-Hans.
 
 Modes:
 
@@ -91,19 +91,16 @@ LOCALES_DIR = ROOT / "src" / "locales"
 EN_LOCALE = LOCALES_DIR / "en.json"
 TONE_YAML = Path(__file__).resolve().parent / "i18n-tone.yaml"
 
-# Locales the sidecar translates directly. zh-Hant is derived from
-# zh-Hans via OpenCC s2hk (matches translate-legal.py).
-SIDECAR_LOCALES: list[str] = [
-    "zh-Hans", "hi", "es", "ar", "fr", "bn", "pt-BR", "ru", "ur",
-    "id", "de", "ja", "vi", "tr", "ko", "tl", "it", "th", "ms",
-]
-
-# All 20 non-English locales. MUST match the locale files in
+# All 20 non-English locales, each translated from the English by either
+# route (R841.1). MUST match the locale files in
 # `client/src/locales/` other than en.json, which are the locales
 # `npm run check-i18n` checks (R266.5) — drift would let parity-passing
 # keys ship without a translation slot. Asserted by
 # `test_translate_i18n.py::test_locale_list_matches_the_locale_folder`.
-NON_EN_LOCALES: list[str] = SIDECAR_LOCALES + ["zh-Hant"]
+SIDECAR_LOCALES: list[str] = [
+    "zh-Hans", "zh-Hant", "hi", "es", "ar", "fr", "bn", "pt-BR", "ru", "ur",
+    "id", "de", "ja", "vi", "tr", "ko", "tl", "it", "th", "ms",
+]
 
 TRANSLATION_URL = os.environ.get("TRANSLATION_URL", "http://localhost:8200")
 
@@ -196,7 +193,7 @@ def load_tone_yaml(path: Path = TONE_YAML) -> dict[str, dict[str, str]]:
     if not isinstance(data, dict):
         raise ValueError(f"i18n-tone.yaml must parse to a top-level dict, got {type(data).__name__}")
 
-    expected = {"en", *NON_EN_LOCALES}
+    expected = {"en", *SIDECAR_LOCALES}
     actual = set(data.keys())
     missing = expected - actual
     extra = actual - expected
@@ -458,16 +455,19 @@ def health_probe(url: str = TRANSLATION_URL) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Checked translation with retry: placeholders and brand words (R256.2, R297)
+# Checked translation with retry: text, placeholders and brand words (R256.2, R297)
 # ---------------------------------------------------------------------------
 RETRIES = 3
 
 
 def check_failures(source: str, translated: str, terms: list[str]) -> list[str]:
-    """What `translated` fails of the two checks, in words: its placeholders
-    against `source`'s, and the terms of `terms` that `source` contains and
-    `translated` loses. Empty when it passes both."""
+    """What `translated` fails of the three checks, in words: text in it, when
+    `source` has any (white space alone is none, as `needs_translation`
+    reads it); its placeholders against `source`'s; and the terms of `terms`
+    that `source` contains and `translated` loses. Empty when it passes all."""
     failed: list[str] = []
+    if source.strip() and not translated.strip():
+        failed.append("no text")
     if not placeholders_match(source, translated):
         failed.append(
             f"placeholders expected={extract_placeholders(source)} "
@@ -492,8 +492,8 @@ def translate_with_checks(
     (1s, 2s, 4s). A retry that raises counts as one of them, and the next
     one runs (R297.1).
 
-    Returns `(translation, None)` for the first candidate that passes both
-    checks. When none does, returns `(text, failure)`: the English value,
+    Returns `(translation, None)` for the first candidate that passes every
+    check. When none does, returns `(text, failure)`: the English value,
     which the caller keeps (R297.2), and a line saying what the last
     candidate failed, how many retries ran, and the last error a retry
     raised.
@@ -650,44 +650,6 @@ def write_locale(target_locale: str, target_data: dict) -> dict:
     }
 
 
-def convert_zh_hant() -> dict:
-    """Generate zh-Hant.json from zh-Hans.json via OpenCC s2hk.
-
-    Matches the approach used for legal docs and `client/src/locales/zh-Hant.json`:
-    character-level Simplified -> Hong Kong Traditional conversion. Run
-    AFTER zh-Hans.json has been written by the sidecar pass.
-    """
-    try:
-        from opencc import OpenCC
-    except ImportError:
-        return {"status": "failed", "error": "opencc-python-reimplemented not installed"}
-
-    src_path = LOCALES_DIR / "zh-Hans.json"
-    if not src_path.exists():
-        return {
-            "status": "failed",
-            "error": f"{src_path.name} not found — zh-Hans translation must complete first",
-        }
-
-    cc = OpenCC("s2hk")
-    src = json.loads(src_path.read_text(encoding="utf-8"))
-
-    def walk(o: Any) -> Any:
-        if isinstance(o, dict):
-            return {k: walk(v) for k, v in o.items()}
-        if isinstance(o, list):
-            return [walk(x) for x in o]
-        if isinstance(o, str):
-            return cc.convert(o)
-        return o
-
-    dst = walk(src)
-    write_result = write_locale("zh-Hant", dst)
-    if write_result["status"] != "ok":
-        return write_result
-    return {"status": "ok", "size": write_result["size"]}
-
-
 # ---------------------------------------------------------------------------
 # Modes
 # ---------------------------------------------------------------------------
@@ -695,7 +657,7 @@ def mode_check(en_data: dict) -> int:
     """Dry-run. Exit non-zero if any non-English locale carries values
     still equal to the English source (i.e. unfilled placeholder slots)."""
     failed = False
-    for locale in NON_EN_LOCALES:
+    for locale in SIDECAR_LOCALES:
         path = LOCALES_DIR / f"{locale}.json"
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -770,13 +732,8 @@ def mode_translate(
     force: bool,
     target_locales: list[str],
     terms: list[str],
-    derive_zh_hant: bool = False,
 ) -> int:
-    """Default + --force + --locale paths. Translate locales in `target_locales`.
-
-    `derive_zh_hant` gates the OpenCC s2hk derive step. Default False — the
-    curated `zh-Hant.json` is preserved untouched. See
-    `docs/claude/backlog.md` zh-Hant OpenCC entry for the open design call."""
+    """Default + --force + --locale paths. Translate locales in `target_locales`."""
     en_data = json.loads(EN_LOCALE.read_text(encoding="utf-8"))
 
     failures: list[tuple[str, str]] = []
@@ -784,13 +741,11 @@ def mode_translate(
     total_strings = 0
     total_elapsed = 0.0
 
-    sidecar_targets = [t for t in target_locales if t in SIDECAR_LOCALES]
-    derived_targets = [t for t in target_locales if t == "zh-Hant"]
-
-    for locale in sidecar_targets:
+    for locale in target_locales:
         path = LOCALES_DIR / f"{locale}.json"
         if not path.exists():
-            print(f"  {locale:9} -> SKIP: locale file {path.name} not found")
+            print(f"  {locale:9} -> FAIL: locale file {path.name} not found")
+            failures.append((locale, f"locale file {path.name} not found"))
             continue
         target_data = json.loads(path.read_text(encoding="utf-8"))
 
@@ -816,28 +771,6 @@ def mode_translate(
         for path_, failure in result["kept_english"]:
             kept_english.append((locale, path_, failure))
         print(f"OK ({result['count']} strs, {result['elapsed_s']:>5.1f}s, {write_result['size']:>7} B)")
-
-    # zh-Hant derivation runs after zh-Hans completes — opt-in via
-    # --derive-zh-hant. Default OFF preserves the curated zh-Hant.json,
-    # which holds HK/TW idiomatic word choices that the OpenCC s2hk derive
-    # would overwrite. See docs/claude/backlog.md zh-Hant OpenCC entry.
-    if derived_targets:
-        if not derive_zh_hant:
-            print(
-                "  zh-Hant   -> SKIP: --derive-zh-hant flag not set; "
-                "curated zh-Hant.json preserved. See docs/claude/backlog.md."
-            )
-        elif "zh-Hans" not in target_locales:
-            print("  zh-Hant -> SKIP: zh-Hans must be in target_locales for OpenCC derivation")
-            failures.append(("zh-Hant", "zh-Hans not translated this run"))
-        else:
-            print("  zh-Hant   -> ", end="", flush=True)
-            result = convert_zh_hant()
-            if result["status"] == "ok":
-                print(f"OK (OpenCC s2hk, {result['size']} B)")
-            else:
-                print(f"FAIL: {result['error']}")
-                failures.append(("zh-Hant", result["error"]))
 
     print(f"\nTotal: {total_strings} strings translated in {total_elapsed:.1f}s wall time")
     report_kept_english(kept_english)
@@ -882,16 +815,6 @@ def main() -> None:
         action="store_true",
         help="Print tone guidance per locale before translating.",
     )
-    ap.add_argument(
-        "--derive-zh-hant",
-        action="store_true",
-        help=(
-            "Derive zh-Hant.json from post-translation zh-Hans.json via "
-            "OpenCC s2hk. Default OFF — preserves curated HK/TW idiomatic "
-            "Traditional Chinese. See docs/claude/backlog.md zh-Hant "
-            "OpenCC entry for the open design call."
-        ),
-    )
     args = ap.parse_args()
 
     # Load + validate the tone YAML at startup so a broken table is
@@ -901,7 +824,7 @@ def main() -> None:
     # (R256.1).
     terms = flatten_do_not_translate(load_do_not_translate())
     if args.verbose:
-        for locale in NON_EN_LOCALES:
+        for locale in SIDECAR_LOCALES:
             entry = tones[locale]
             print(f"  {locale:9} register={entry['register']:30} variant={entry['dialect_variant']}")
 
@@ -919,17 +842,17 @@ def main() -> None:
     health_probe()
 
     if args.locale is not None:
-        if args.locale not in NON_EN_LOCALES:
+        if args.locale not in SIDECAR_LOCALES:
             print(
-                f"FATAL: --locale must be one of {NON_EN_LOCALES}, got {args.locale!r}",
+                f"FATAL: --locale must be one of {SIDECAR_LOCALES}, got {args.locale!r}",
                 file=sys.stderr,
             )
             sys.exit(2)
         targets = [args.locale]
     else:
-        targets = list(NON_EN_LOCALES)
+        targets = list(SIDECAR_LOCALES)
 
-    sys.exit(mode_translate(args.force, targets, terms, args.derive_zh_hant))
+    sys.exit(mode_translate(args.force, targets, terms))
 
 
 if __name__ == "__main__":

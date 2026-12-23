@@ -20,7 +20,6 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
-from unittest.mock import MagicMock
 
 import httpx
 import pytest
@@ -75,7 +74,7 @@ def test_tone_yaml_validates_against_21_locale_schema() -> None:
     return a dict keyed by all 21 locales, each with the four required
     fields."""
     tones = translate_i18n.load_tone_yaml()
-    expected_locales = {"en", *translate_i18n.NON_EN_LOCALES}
+    expected_locales = {"en", *translate_i18n.SIDECAR_LOCALES}
     assert set(tones.keys()) == expected_locales, (
         f"i18n-tone.yaml locale set mismatch. "
         f"missing={sorted(expected_locales - set(tones.keys()))} "
@@ -100,7 +99,7 @@ def test_tone_yaml_validates_against_21_locale_schema() -> None:
 # Test 3: locale list parity vs the locale folder check-i18n-keys.js reads
 # ---------------------------------------------------------------------------
 def test_locale_list_matches_the_locale_folder() -> None:
-    """`translate-i18n.py`'s `NON_EN_LOCALES` MUST equal the locale files
+    """`translate-i18n.py`'s `SIDECAR_LOCALES` MUST equal the locale files
     in `client/src/locales/` other than en.json, which are the locales
     `check-i18n-keys.js` checks (R266.5). The pre-commit + CI parity gate
     reads that folder; if Python drifts, translation runs against a
@@ -110,10 +109,10 @@ def test_locale_list_matches_the_locale_folder() -> None:
         path.stem for path in translate_i18n.LOCALES_DIR.glob("*.json") if path.name != "en.json"
     )
 
-    py_locales = sorted(translate_i18n.NON_EN_LOCALES)
+    py_locales = sorted(translate_i18n.SIDECAR_LOCALES)
 
     assert folder_locales == py_locales, (
-        f"NON_EN_LOCALES drift between Python and the locale folder. "
+        f"SIDECAR_LOCALES drift between Python and the locale folder. "
         f"py={py_locales} folder={folder_locales} "
         f"missing_in_py={set(folder_locales) - set(py_locales)} "
         f"extra_in_py={set(py_locales) - set(folder_locales)}"
@@ -201,81 +200,19 @@ def test_collect_pairs_walks_nested_dicts_and_lists() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Test 5: --derive-zh-hant default-OFF gate (Backlog #3 defensive guard)
+# Test 5: a locale with no file is a failure, not a locale that finished
 # ---------------------------------------------------------------------------
-# Two tests pin the gate behaviour at the call-site invocation in
-# translate-i18n.py:`mode_translate`. The OpenCC `convert_zh_hant` helper
-# is patched at the module level so the gate decision (call vs skip) is
-# observable without exercising the OpenCC import or hitting any locale
-# files. The `LOCALES_DIR` and `EN_LOCALE` are redirected to a tmp_path
-# containing only `en.json` — every other sidecar locale file is absent,
-# so the loop's "SKIP: locale file not found" branch fires for each and
-# the actual `translate_locale` is never invoked. This isolates the
-# zh-Hant gate from the per-locale translation pipeline.
-def _seed_translate_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Redirect LOCALES_DIR + EN_LOCALE to a tmp_path with only en.json,
-    so the sidecar loop short-circuits per-locale and the test exercises
-    only the zh-Hant gate."""
-    en_path = tmp_path / "en.json"
-    en_path.write_text(json.dumps({"a": "Hello"}), encoding="utf-8")
-    monkeypatch.setattr(translate_i18n, "LOCALES_DIR", tmp_path)
-    monkeypatch.setattr(translate_i18n, "EN_LOCALE", en_path)
-
-
-def test_convert_zh_hant_skipped_when_flag_off(
+def test_a_locale_with_no_file_fails_the_run(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    """`mode_translate(..., derive_zh_hant=False)` MUST NOT call
-    `convert_zh_hant`, AND MUST emit a deliberate skip-log line so a
-    routine fan-out pass surfaces the change in behaviour."""
-    _seed_translate_env(tmp_path, monkeypatch)
+    _seed_locale(tmp_path, monkeypatch, {"a": "Hello"})
 
-    convert_mock = MagicMock()
-    monkeypatch.setattr(translate_i18n, "convert_zh_hant", convert_mock)
+    rc = translate_i18n.mode_translate(force=False, target_locales=["zh-Hant"], terms=[])
 
-    rc = translate_i18n.mode_translate(
-        force=False,
-        target_locales=["zh-Hans", "zh-Hant"],
-        terms=[],
-        derive_zh_hant=False,
-    )
-    captured = capsys.readouterr()
-
-    convert_mock.assert_not_called()
-    assert "--derive-zh-hant flag not set" in captured.out, (
-        f"skip-log substring missing from stdout. Got: {captured.out!r}"
-    )
-    assert rc == 0, f"expected clean exit, got rc={rc}"
-
-
-def test_convert_zh_hant_runs_when_flag_on(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    """`mode_translate(..., derive_zh_hant=True)` MUST call
-    `convert_zh_hant` exactly once with no arguments (matching today's
-    zero-arg signature) AND MUST NOT emit the skip-log line."""
-    _seed_translate_env(tmp_path, monkeypatch)
-
-    convert_mock = MagicMock(return_value={"status": "ok", "size": 1234})
-    monkeypatch.setattr(translate_i18n, "convert_zh_hant", convert_mock)
-
-    rc = translate_i18n.mode_translate(
-        force=False,
-        target_locales=["zh-Hans", "zh-Hant"],
-        terms=[],
-        derive_zh_hant=True,
-    )
-    captured = capsys.readouterr()
-
-    convert_mock.assert_called_once_with()
-    assert "--derive-zh-hant flag not set" not in captured.out, (
-        f"skip-log substring leaked into flag-ON path. Got: {captured.out!r}"
-    )
-    assert rc == 0, f"expected clean exit, got rc={rc}"
+    assert rc == 2
+    assert "  zh-Hant: locale file zh-Hant.json not found\n" in capsys.readouterr().err
 
 
 # ---------------------------------------------------------------------------
@@ -433,6 +370,30 @@ def test_placeholders_that_do_not_match_after_the_retries_leave_the_english_and_
     assert rc == 2
     assert "  es hi: placeholders expected=['{name}'] actual=[], after 3 retries\n" in capsys.readouterr().err
     assert len(sent) == 4
+
+
+@pytest.mark.parametrize("blank", ["", " \t\n"], ids=["empty", "white space only"])
+def test_an_answer_with_no_text_leaves_the_english_and_fails_the_run(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    blank: str,
+) -> None:
+    # `needs_translation` reads such a value as not translated (R301.3), so
+    # writing it would leave the page with nothing until the next run.
+    es_path = _seed_locale(tmp_path, monkeypatch, {"plain": "Settings"})
+    sent = _stand_in_sidecar(monkeypatch, _replies(blank, blank, blank, blank))
+
+    rc = translate_i18n.mode_translate(force=False, target_locales=["es"], terms=TERMS)
+
+    assert json.loads(es_path.read_text(encoding="utf-8")) == {"plain": "Settings"}
+    assert rc == 2
+    assert "  es plain: no text, after 3 retries\n" in capsys.readouterr().err
+    assert len(sent) == 4
+
+
+def test_an_english_value_with_no_text_needs_none_in_its_translation() -> None:
+    assert translate_i18n.check_failures(" ", "", TERMS) == []
 
 
 def test_the_fallback_reads_the_word_list_through_this_script() -> None:
