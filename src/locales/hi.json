@@ -261,7 +261,15 @@
     "deleteConfirmAction": "स्थायी रूप से हटाओ",
     "deleted": "गूँज हटा दी गई",
     "deleteFailed": "इस गूँज को हटा नहीं सके। कृपया फिर कोशिश करें।",
-    "sceneImageAlt": "Scene from diary entry"
+    "sceneImageAlt": "Scene from diary entry",
+    "dateAndMood": "{{date}} — {{mood}}"
+  },
+  "echoStatus": {
+    "active": "Active",
+    "travelling": "Travelling",
+    "hibernated": "Hibernated",
+    "quarantined": "Quarantined",
+    "deleted": "Deleted"
   },
   "shardView": {
     "echoes": "इस लोक की गूँजें",
@@ -607,9 +615,6 @@
   },
   "oracle": {
     "title": "ऑरेकल सहायक",
-    "subtitle": "प्लेटफ़ॉर्म, तुम्हारी गूँजों, या मल्टीवर्स के बारे में कुछ भी पूछो। मुझे सब दिखता है।",
-    "toggle": "ऑरेकल सहायक टॉगल करो",
-    "tooltip": "ऑरेकल से पूछो — मल्टीवर्स में तुम्हारा मार्गदर्शक",
     "welcomeMessage": "Multiverse Echoes के बारे में कुछ भी पूछो। मैं नेविगेट करने में मदद कर सकता हूँ, सुविधाएँ समझा सकता हूँ, या तुम्हारी गूँजों और लोकों के बारे में सवालों के जवाब दे सकता हूँ।",
     "inputPlaceholder": "ऑरेकल से पूछो…",
     "send": "ओरेकल को भेजें",
@@ -846,7 +851,9 @@
     "analyticsDiaryViewsToday": "Diary Views (today)",
     "analyticsContentFlagged7d": "Content Flagged (7d)",
     "feedbackFilterType": "Filter by type",
-    "feedbackFilterStatus": "Filter by status"
+    "feedbackFilterStatus": "Filter by status",
+    "priorityShort": "P{{n}}",
+    "reportReasonAnonymised": "Removed: the person who reported this deleted their account."
   },
   "nav": {
     "dashboard": "डैशबोर्ड",

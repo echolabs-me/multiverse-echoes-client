@@ -125,7 +125,10 @@ export function MoodHistoryStrip({
                 onMouseMove={(e) => handleMouseMove(e, i)}
                 onFocus={() => setHoveredIndex(i)}
                 onBlur={() => setHoveredIndex(null)}
-                aria-label={`${entry.simulated_date} — ${entry.mood}`}
+                aria-label={t('echoDetail.dateAndMood', {
+                  date: formatSimDate(entry.simulated_date),
+                  mood: getMoodLabel(entry.mood),
+                })}
               >
                 {/* Inner glow overlay on hover */}
                 {isHovered && (

@@ -442,6 +442,23 @@ describe('a write that succeeds keeps focus off the body (R797.1, R797.3)', () =
     );
   });
 
+  it('a status no map names leaves the row as it was until the re-read (R839.3)', async () => {
+    const row = USER('u1', 'ada');
+    vi.mocked(admin.users)
+      .mockResolvedValueOnce([row] as never)
+      .mockReturnValueOnce(deferred<unknown>().promise as never);
+    vi.mocked(admin.suspendUser).mockResolvedValue({
+      ...SUSPENDED,
+      status: 'constructor',
+    } as never);
+    await openTab('admin.tabUsers');
+    await press(screen.getByRole('button', { name: t('admin.suspend') }));
+    expect(admin.suspendUser).toHaveBeenCalledWith('u1');
+    expect(
+      screen.getByText(t('admin.accountStatusActive')),
+    ).toBeInTheDocument();
+  });
+
   it("a Suspend's re-read reads the query last searched, not the text typed since", async () => {
     vi.mocked(admin.users)
       .mockResolvedValueOnce([USER('u1', 'ada')] as never)

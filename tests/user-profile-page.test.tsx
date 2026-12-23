@@ -15,6 +15,7 @@ import i18n from 'i18next';
 
 import { UserProfilePage } from '../src/pages/UserProfilePage.tsx';
 import { ApiRequestError } from '../src/lib/api/client.ts';
+import appI18n from '../src/i18n.ts';
 
 // vi.mock calls hoist to the top of the file, ahead of any `const`
 // declarations — so the mock factories cannot reference module-level
@@ -544,6 +545,11 @@ describe('UserProfilePage — load + error + analytics + EIC rendering', () => {
     expect(screen.getByText('Mira')).toBeInTheDocument();
     expect(screen.getByText('Coral')).toBeInTheDocument();
     expect(screen.getByText('Nyx')).toBeInTheDocument();
+    // The arrow between the two names only decorates.
+    const arrows = screen.getAllByText('↔');
+    expect(arrows).toHaveLength(2);
+    for (const arrow of arrows)
+      expect(arrow).toHaveAttribute('aria-hidden', 'true');
   });
 });
 
@@ -1117,4 +1123,23 @@ describe('UserProfilePage — an action keeps the visit it began in (R483.1)', (
       expect(mocks.getProfile).toHaveBeenCalledTimes(3);
     },
   );
+});
+
+describe("UserProfilePage — an Echo's mood (R839.1)", () => {
+  it('is drawn through its key', async () => {
+    const happy = appI18n.t('moods.happy');
+    appI18n.addResource('en', 'translation', 'moods.happy', '«happy»');
+    try {
+      mocks.listEchoes.mockResolvedValue([
+        { echo_id: 'e1', name: 'Echo One', current_mood: 'joyful' },
+      ]);
+      await act(async () => {
+        renderPage();
+      });
+      expect(await screen.findByText('«happy»')).toBeInTheDocument();
+      expect(screen.queryByText('joyful')).not.toBeInTheDocument();
+    } finally {
+      appI18n.addResource('en', 'translation', 'moods.happy', happy);
+    }
+  });
 });

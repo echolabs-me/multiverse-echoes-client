@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { useNavigate } from 'react-router-dom';
 import {
   Activity,
@@ -44,6 +45,14 @@ import { useToastStore } from '../stores/useToastStore.ts';
 import { useInFlight } from '../hooks/useInFlight.ts';
 import { markers } from '../lib/inFlightMarkers.ts';
 import { isOpenReport, reportActionsFor } from '../lib/reportActions.ts';
+import { formatDate, formatDateTime } from '../lib/formatDate.ts';
+import { ownValue } from '../lib/ownValue.ts';
+import {
+  ANONYMISED_REASON,
+  feedbackStatusText,
+  feedbackTypeText,
+  tierText,
+} from '../lib/serverValueLabels.ts';
 import type {
   SystemHealth,
   AdminReport,
@@ -52,12 +61,9 @@ import type {
   AdminUser,
   Shard,
   FeedbackEntry,
-  FeedbackStatus,
-  FeedbackPriority,
   ModeratorUserItem,
   ReportTargetType,
   ShardType,
-  SubscriptionTier,
 } from '../types/api.ts';
 import type {
   AdminRevenueSnapshotItem,
@@ -65,8 +71,26 @@ import type {
   BillingHealthDunningState,
   CryptoBillingProvider,
   DunningPhase,
+  FeedbackPriority,
+  FeedbackStatus,
+  FeedbackType,
   ShardStatus,
 } from '../types/generated.ts';
+
+/** Each payment provider's own brand name, the same in every language. */
+const PROVIDER_NAME: Record<CryptoBillingProvider, string> = {
+  nowpayments: 'NOWPayments',
+  xaman: 'Xaman',
+};
+
+/** Each feedback priority's number, the one a report's priority is sent as. */
+const PRIORITY_NUMBER: Record<FeedbackPriority, number> = {
+  P0: 0,
+  P1: 1,
+  P2: 2,
+  P3: 3,
+  P4: 4,
+};
 
 type AdminTab =
   | 'dashboard'
@@ -482,17 +506,21 @@ function ReportsView() {
               <div className="flex-1">
                 <div className="flex items-center gap-2">
                   <Badge variant={priorityColors[report.priority] ?? 'default'}>
-                    P{report.priority}
+                    {t('admin.priorityShort', { n: report.priority })}
                   </Badge>
                   <span className="text-sm font-medium text-text-primary">
                     {t('admin.reportTargetValue', {
-                      label: targetLabel[report.target_type],
+                      label:
+                        ownValue(targetLabel, report.target_type) ??
+                        report.target_type,
                       id: report.target_id.slice(0, 8),
                     })}
                   </span>
                 </div>
                 <p className="mbs-1 text-sm text-text-secondary">
-                  {report.reason}
+                  {report.reason === ANONYMISED_REASON
+                    ? t('admin.reportReasonAnonymised')
+                    : report.reason}
                 </p>
                 {report.details && (
                   <p className="mbs-1 text-xs text-text-muted">
@@ -500,7 +528,7 @@ function ReportsView() {
                   </p>
                 )}
                 <div className="mbs-2 flex items-center gap-3 text-xs text-text-muted">
-                  <span>{new Date(report.created_at).toLocaleString()}</span>
+                  <span>{formatDateTime(report.created_at)}</span>
                 </div>
               </div>
 
@@ -608,13 +636,6 @@ function UsersView() {
   const { t } = useTranslation();
   // One key per value of each generated type, as `targetLabel` maps a
   // report's target, so the type check fails when the server adds a value.
-  const tierLabel: Record<SubscriptionTier, string> = {
-    Free: t('tiers.free'),
-    Starter: t('tiers.starter'),
-    Core: t('tiers.core'),
-    Creator: t('tiers.creator'),
-    GodMode: t('tiers.godMode'),
-  };
   const accountStatusLabel: Record<AccountStatus, string> = {
     Active: t('admin.accountStatusActive'),
     Suspended: t('admin.accountStatusSuspended'),
@@ -623,14 +644,10 @@ function UsersView() {
     Purging: t('admin.accountStatusPurging'),
   };
   // `AdminUserSummary` carries both as strings (`format!("{:?}")` of the
-  // enum, `crates/api/src/routes/admin.rs`), so each is read through a
-  // widened view of its map, with the raw value only for a value the map
-  // lacks, as the Shards tab below and the Feedback tab's
-  // `statusLabel[item.status] ?? item.status` do.
-  const tierText = (value: string) =>
-    (tierLabel as Partial<Record<string, string>>)[value] ?? value;
+  // enum, `crates/api/src/routes/admin.rs`), so each is read by `ownValue`,
+  // with the raw value only for a value its map lacks.
   const accountStatusText = (value: string) =>
-    (accountStatusLabel as Partial<Record<string, string>>)[value] ?? value;
+    ownValue(accountStatusLabel, value) ?? value;
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -736,7 +753,7 @@ function UsersView() {
         // write just made while the re-read is out (R784). A lift answers
         // what the suspension interrupted, `pending_deletion` among them;
         // a status the map does not name is left to the re-read.
-        const status = ANSWERED_STATUS[answer.status];
+        const status = ownValue(ANSWERED_STATUS, answer.status);
         if (status !== undefined) {
           setUsers((prev) =>
             prev.map((u) =>
@@ -798,7 +815,7 @@ function UsersView() {
                   <td className="px-3 py-2 text-text-secondary">{u.email}</td>
                   <td className="px-3 py-2">
                     <Badge variant="default">
-                      {tierText(u.subscription_tier)}
+                      {tierText(t, u.subscription_tier)}
                     </Badge>
                   </td>
                   <td className="px-3 py-2">
@@ -868,13 +885,12 @@ function ShardsView() {
     PendingDeletion: t('shardView.statusPendingDeletion'),
   };
   // `ShardSummary` carries both as strings (`format!("{:?}")` of the enum,
-  // `crates/api/src/routes/shards.rs`), so each is read through a widened
-  // view of its map, with the raw value only for a value the map lacks, as
-  // the Feedback tab's `statusLabel[item.status] ?? item.status` does.
+  // `crates/api/src/routes/shards.rs`), so each is read by `ownValue`, with
+  // the raw value only for a value its map lacks.
   const shardTypeText = (value: string) =>
-    (shardTypeLabel as Partial<Record<string, string>>)[value] ?? value;
+    ownValue(shardTypeLabel, value) ?? value;
   const shardStatusText = (value: string) =>
-    (shardStatusLabel as Partial<Record<string, string>>)[value] ?? value;
+    ownValue(shardStatusLabel, value) ?? value;
   const [shards, setShards] = useState<Shard[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -1193,6 +1209,16 @@ const DUNNING_PHASE_OPTIONS: DunningPhase[] = [
   'lapsed',
 ];
 
+/** A revenue snapshot's day. It is a day of UTC's, so it is drawn in UTC. */
+function snapshotDay(periodStart: string): string {
+  return formatDate(periodStart, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 function exportSnapshotsCsv(items: AdminRevenueSnapshotItem[]): void {
   const header = [
     'period_start',
@@ -1342,7 +1368,7 @@ function BillingView() {
       snapshots
         .slice(0, 90)
         .map((s) => ({
-          period_start: s.period_start.slice(0, 10),
+          period_start: s.period_start,
           mrr_usd: s.mrr_usd_cents / 100,
           subscribers: s.paid_subscribers_total,
           churn: s.churned_subscribers_count,
@@ -1505,9 +1531,9 @@ function BillingView() {
             <ResponsiveContainer width="100%" height={220}>
               <LineChart data={chartData}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="period_start" />
+                <XAxis dataKey="period_start" tickFormatter={snapshotDay} />
                 <YAxis />
-                <Tooltip />
+                <Tooltip labelFormatter={(day) => snapshotDay(String(day))} />
                 <Legend />
                 <Line
                   type="monotone"
@@ -1527,9 +1553,9 @@ function BillingView() {
             <ResponsiveContainer width="100%" height={220}>
               <LineChart data={chartData}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="period_start" />
+                <XAxis dataKey="period_start" tickFormatter={snapshotDay} />
                 <YAxis />
-                <Tooltip />
+                <Tooltip labelFormatter={(day) => snapshotDay(String(day))} />
                 <Legend />
                 <Line
                   type="monotone"
@@ -1549,9 +1575,9 @@ function BillingView() {
             <ResponsiveContainer width="100%" height={220}>
               <LineChart data={chartData}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="period_start" />
+                <XAxis dataKey="period_start" tickFormatter={snapshotDay} />
                 <YAxis />
-                <Tooltip />
+                <Tooltip labelFormatter={(day) => snapshotDay(String(day))} />
                 <Legend />
                 <Line
                   type="monotone"
@@ -1622,7 +1648,7 @@ function BillingView() {
                 {snapshots.map((s) => (
                   <tr key={s.snapshot_id} className="border-be border-border">
                     <td className="px-3 py-2 text-text-primary">
-                      {s.period_start.slice(0, 10)}
+                      {snapshotDay(s.period_start)}
                     </td>
                     <td className="px-3 py-2 text-text-primary">
                       {formatUsdCents(s.mrr_usd_cents)}
@@ -1694,7 +1720,7 @@ function BillingView() {
               </option>
               {DUNNING_PHASE_OPTIONS.map((p) => (
                 <option key={p} value={p}>
-                  {t(`admin.billing.dunning.phase.${dunningPhaseI18nKey(p)}`)}
+                  {dunningPhaseText(t, p)}
                 </option>
               ))}
             </select>
@@ -1722,8 +1748,11 @@ function BillingView() {
               <option value="all">
                 {t('admin.billing.dunning.filter.providerAll')}
               </option>
-              <option value="nowpayments">nowpayments</option>
-              <option value="xaman">xaman</option>
+              {Object.entries(PROVIDER_NAME).map(([provider, name]) => (
+                <option key={provider} value={provider}>
+                  {name}
+                </option>
+              ))}
             </select>
           </label>
         </div>
@@ -1769,26 +1798,28 @@ function BillingView() {
                       {d.user_id}
                     </td>
                     <td className="px-3 py-2">
-                      <Badge variant="default">{d.provider}</Badge>
+                      <Badge variant="default">
+                        {ownValue(PROVIDER_NAME, d.provider) ?? d.provider}
+                      </Badge>
                     </td>
                     <td className="px-3 py-2">
-                      <Badge variant={PHASE_VARIANT[d.phase]}>
-                        {t(
-                          `admin.billing.dunning.phase.${dunningPhaseI18nKey(d.phase)}`,
-                        )}
+                      <Badge
+                        variant={ownValue(PHASE_VARIANT, d.phase) ?? 'default'}
+                      >
+                        {dunningPhaseText(t, d.phase)}
                       </Badge>
                     </td>
                     <td className="px-3 py-2 text-text-secondary">
-                      {new Date(d.current_period_end).toLocaleString()}
+                      {formatDateTime(d.current_period_end)}
                     </td>
                     <td className="px-3 py-2 text-text-secondary">
                       {d.grace_period_expires_at
-                        ? new Date(d.grace_period_expires_at).toLocaleString()
+                        ? formatDateTime(d.grace_period_expires_at)
                         : '—'}
                     </td>
                     <td className="px-3 py-2 text-text-secondary">
                       {d.last_notified_at
-                        ? new Date(d.last_notified_at).toLocaleString()
+                        ? formatDateTime(d.last_notified_at)
                         : '—'}
                     </td>
                     <td className="px-3 py-2">
@@ -1844,19 +1875,19 @@ function BillingView() {
   );
 }
 
-function dunningPhaseI18nKey(phase: DunningPhase): string {
-  switch (phase) {
-    case 'active':
-      return 'active';
-    case 'renewal_pending':
-      return 'renewalPending';
-    case 'renewal_imminent':
-      return 'renewalImminent';
-    case 'grace_period':
-      return 'gracePeriod';
-    case 'lapsed':
-      return 'lapsed';
-  }
+const DUNNING_PHASE_KEYS: Record<DunningPhase, string> = {
+  active: 'admin.billing.dunning.phase.active',
+  renewal_pending: 'admin.billing.dunning.phase.renewalPending',
+  renewal_imminent: 'admin.billing.dunning.phase.renewalImminent',
+  grace_period: 'admin.billing.dunning.phase.gracePeriod',
+  lapsed: 'admin.billing.dunning.phase.lapsed',
+};
+
+/** A dunning phase's label, or the server's value for one this build does
+ *  not know. */
+function dunningPhaseText(t: TFunction, phase: string): string {
+  const key = ownValue(DUNNING_PHASE_KEYS, phase);
+  return key === undefined ? phase : t(key);
 }
 
 // ─── Feedback Queue ──────────────────────────────────────────────────────────
@@ -1985,22 +2016,12 @@ function FeedbackQueueView() {
 
   if (loading) return <Spinner />;
 
-  const typeLabel: Record<string, string> = {
-    Bug: t('admin.feedbackTypeBug'),
-    FeatureRequest: t('admin.feedbackTypeFeatureRequest'),
-    Frustration: t('admin.feedbackTypeFrustration'),
-    Praise: t('admin.feedbackTypePraise'),
-    General: t('admin.feedbackTypeGeneral'),
+  const priorityText = (value: string) => {
+    const n = ownValue(PRIORITY_NUMBER, value);
+    return n === undefined ? value : t('admin.priorityShort', { n });
   };
-  const statusLabel: Record<string, string> = {
-    New: t('admin.feedbackStatusNew'),
-    Acknowledged: t('admin.feedbackStatusAcknowledged'),
-    Resolved: t('admin.feedbackStatusResolved'),
-    Wontfix: t('admin.feedbackStatusWontfix'),
-  };
-
   const typeBadgeColor: Record<
-    string,
+    FeedbackType,
     'danger' | 'warning' | 'success' | 'default'
   > = {
     Bug: 'danger',
@@ -2064,17 +2085,22 @@ function FeedbackQueueView() {
                 <div className="flex-1">
                   <div className="mbe-1 flex items-center gap-2">
                     <Badge
-                      variant={typeBadgeColor[item.feedback_type] ?? 'default'}
+                      variant={
+                        ownValue(typeBadgeColor, item.feedback_type) ??
+                        'default'
+                      }
                     >
-                      {typeLabel[item.feedback_type] ?? item.feedback_type}
+                      {feedbackTypeText(t, item.feedback_type)}
                     </Badge>
                     <Badge
                       variant={item.status === 'New' ? 'warning' : 'default'}
                     >
-                      {statusLabel[item.status] ?? item.status}
+                      {feedbackStatusText(t, item.status)}
                     </Badge>
                     {item.priority && (
-                      <Badge variant="danger">{item.priority}</Badge>
+                      <Badge variant="danger">
+                        {priorityText(item.priority)}
+                      </Badge>
                     )}
                   </div>
                   <p className="text-sm text-text-primary">
@@ -2089,7 +2115,8 @@ function FeedbackQueueView() {
                     })}
                     {item.context.echo_id && (
                       <>
-                        {' · '}
+                        {' '}
+                        <span aria-hidden="true">·</span>{' '}
                         {t('admin.feedbackEchoValue', {
                           echoId: `${item.context.echo_id.slice(0, 8)}…`,
                         })}
@@ -2116,7 +2143,7 @@ function FeedbackQueueView() {
                     </p>
                   )}
                   <p className="mbs-1 text-xs text-text-muted">
-                    {new Date(item.created_at).toLocaleString()}
+                    {formatDateTime(item.created_at)}
                   </p>
                 </div>
                 <div className="flex flex-col gap-1">
@@ -2194,11 +2221,11 @@ function FeedbackQueueView() {
                     className="rounded-sm border border-border bg-surface px-2 py-1 text-xs text-text-primary aria-disabled:opacity-40"
                   >
                     <option value="">{t('admin.feedbackPriorityLabel')}</option>
-                    <option value="P0">P0</option>
-                    <option value="P1">P1</option>
-                    <option value="P2">P2</option>
-                    <option value="P3">P3</option>
-                    <option value="P4">P4</option>
+                    {Object.keys(PRIORITY_NUMBER).map((priority) => (
+                      <option key={priority} value={priority}>
+                        {priorityText(priority)}
+                      </option>
+                    ))}
                   </select>
                   {item.status === 'Acknowledged' &&
                     item.priority &&
@@ -2442,7 +2469,7 @@ function ModeratorsView() {
                   </td>
                   <td className="px-3 py-2 text-text-secondary">{m.email}</td>
                   <td className="px-3 py-2 text-text-secondary">
-                    {new Date(m.updated_at).toLocaleString()}
+                    {formatDateTime(m.updated_at)}
                   </td>
                   <td className="px-3 py-2">
                     {confirmDemoteId === m.user_id ? (
@@ -2789,11 +2816,11 @@ function ShareTokensView() {
                     {row.created_by_user_id.slice(0, 8)}…
                   </td>
                   <td className="px-3 py-2 text-text-secondary">
-                    {new Date(row.created_at).toLocaleString()}
+                    {formatDateTime(row.created_at)}
                   </td>
                   <td className="px-3 py-2 text-text-secondary">
                     {row.expires_at
-                      ? new Date(row.expires_at).toLocaleString()
+                      ? formatDateTime(row.expires_at)
                       : t('adminShare.tokens.neverExpires')}
                   </td>
                   <td className="px-3 py-2">

@@ -16,6 +16,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useGpuAvailable } from '@/hooks/useGpuAvailable';
 import { getMoodLabel } from '@/lib/moodLabel';
 import { firstGrapheme } from '../lib/firstGrapheme.ts';
+import { ownValue } from '../lib/ownValue.ts';
 
 // --- Mood colour mapping (mirrors Rust me-core::portrait::mood_to_colour) ---
 
@@ -55,7 +56,7 @@ const DEFAULT_THEME: MoodTheme = {
 };
 
 function getMoodTheme(mood: string): MoodTheme {
-  return MOOD_THEMES[mood.toLowerCase()] ?? DEFAULT_THEME;
+  return ownValue(MOOD_THEMES, mood.toLowerCase()) ?? DEFAULT_THEME;
 }
 
 // --- Silhouette mesh (procedural human bust) ---

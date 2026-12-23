@@ -261,7 +261,15 @@
     "deleteConfirmAction": "Supprimer définitivement",
     "deleted": "Écho supprimé",
     "deleteFailed": "Impossible de supprimer cet Écho. Réessaie.",
-    "sceneImageAlt": "Scene from diary entry"
+    "sceneImageAlt": "Scene from diary entry",
+    "dateAndMood": "{{date}} — {{mood}}"
+  },
+  "echoStatus": {
+    "active": "Active",
+    "travelling": "Travelling",
+    "hibernated": "Hibernated",
+    "quarantined": "Quarantined",
+    "deleted": "Deleted"
   },
   "shardView": {
     "echoes": "Échos dans ce Fragment",
@@ -607,9 +615,6 @@
   },
   "oracle": {
     "title": "Assistant Oracle",
-    "subtitle": "Pose-moi n'importe quelle question sur la plateforme, tes Échos ou le multivers. Je vois tout.",
-    "toggle": "Basculer l'assistant Oracle",
-    "tooltip": "Demande à l'Oracle — ton guide dans le multivers",
     "welcomeMessage": "Pose-moi n'importe quelle question sur Multiverse Echoes. Je peux t'aider à naviguer, t'expliquer des fonctionnalités ou répondre à des questions sur tes Échos et Fragments.",
     "inputPlaceholder": "Demande à l'Oracle…",
     "send": "Envoyer à Oracle",
@@ -846,7 +851,9 @@
     "analyticsDiaryViewsToday": "Diary Views (today)",
     "analyticsContentFlagged7d": "Content Flagged (7d)",
     "feedbackFilterType": "Filter by type",
-    "feedbackFilterStatus": "Filter by status"
+    "feedbackFilterStatus": "Filter by status",
+    "priorityShort": "P{{n}}",
+    "reportReasonAnonymised": "Removed: the person who reported this deleted their account."
   },
   "nav": {
     "dashboard": "Tableau de bord",

@@ -261,7 +261,15 @@
     "deleteConfirmAction": "영구 삭제",
     "deleted": "에코 삭제됨",
     "deleteFailed": "이 Echo를 삭제할 수 없습니다. 다시 시도해 주세요.",
-    "sceneImageAlt": "Scene from diary entry"
+    "sceneImageAlt": "Scene from diary entry",
+    "dateAndMood": "{{date}} — {{mood}}"
+  },
+  "echoStatus": {
+    "active": "Active",
+    "travelling": "Travelling",
+    "hibernated": "Hibernated",
+    "quarantined": "Quarantined",
+    "deleted": "Deleted"
   },
   "shardView": {
     "echoes": "이 파편 속의 메아리",
@@ -607,9 +615,6 @@
   },
   "oracle": {
     "title": "오라클 어시스턴트",
-    "subtitle": "플랫폼, 당신의 에코, 또는 멀티버스에 대해 무엇이든 물어보세요. 저는 모든 것을 봅니다.",
-    "toggle": "오라클 어시스턴트 토글",
-    "tooltip": "오라클에게 물어보세요 — 당신의 멀티버스 가이드",
     "welcomeMessage": "Multiverse Echoes에 대해 무엇이든 물어보세요. 내비게이션 도움, 기능 설명, 또는 Echoes와 Shards에 관한 질문에 답변해 드릴 수 있습니다.",
     "inputPlaceholder": "오라클에게 물어보세요...",
     "send": "오라클로 전송",
@@ -846,7 +851,9 @@
     "analyticsDiaryViewsToday": "Diary Views (today)",
     "analyticsContentFlagged7d": "Content Flagged (7d)",
     "feedbackFilterType": "Filter by type",
-    "feedbackFilterStatus": "Filter by status"
+    "feedbackFilterStatus": "Filter by status",
+    "priorityShort": "P{{n}}",
+    "reportReasonAnonymised": "Removed: the person who reported this deleted their account."
   },
   "nav": {
     "dashboard": "대시보드",

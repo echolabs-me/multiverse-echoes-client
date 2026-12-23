@@ -55,9 +55,13 @@ import type {
   FeedbackEntry,
   EchoResponse,
   Shard,
-  SubscriptionTier,
 } from '../types/api.ts';
 import { firstGrapheme } from '../lib/firstGrapheme.ts';
+import {
+  feedbackStatusText,
+  feedbackTypeText,
+  tierText,
+} from '../lib/serverValueLabels.ts';
 
 export function SettingsPage() {
   const navigate = useNavigate();
@@ -311,25 +315,6 @@ function AccountSection() {
     void load();
   }, []);
 
-  // One key per tier, so the type check fails when the server adds one, as
-  // the admin dashboard's Users tab maps the same value.
-  const tierLabel: Record<SubscriptionTier, string> = {
-    Free: t('tiers.free'),
-    Starter: t('tiers.starter'),
-    Core: t('tiers.core'),
-    Creator: t('tiers.creator'),
-    GodMode: t('tiers.godMode'),
-  };
-
-  // The tier arrives from the server, so a value this build does not know
-  // (a cached bundle after the server adds one) is drawn raw rather than as
-  // an empty Badge. Only the map's own keys are read, so a value naming an
-  // inherited property (`constructor`, `__proto__`) is drawn raw too.
-  const tierText = (value: string) =>
-    Object.hasOwn(tierLabel, value)
-      ? tierLabel[value as SubscriptionTier]
-      : value;
-
   const passwordsMismatch =
     newPassword !== confirmPassword && confirmPassword.length > 0;
 
@@ -380,7 +365,7 @@ function AccountSection() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Badge variant="default">
-              {tierText(user?.subscription_tier ?? 'Free')}
+              {tierText(t, user?.subscription_tier ?? 'Free')}
             </Badge>
           </div>
           <Link
@@ -1233,9 +1218,11 @@ function MyFeedbackSection() {
             >
               <div className="mbe-1 flex items-center gap-2 text-xs">
                 <span className="font-medium text-accent">
-                  {item.feedback_type}
+                  {feedbackTypeText(t, item.feedback_type)}
                 </span>
-                <span className="text-text-muted">·</span>
+                <span className="text-text-muted" aria-hidden="true">
+                  ·
+                </span>
                 <span
                   className={
                     item.status === 'Resolved'
@@ -1243,9 +1230,11 @@ function MyFeedbackSection() {
                       : 'text-text-muted'
                   }
                 >
-                  {item.status}
+                  {feedbackStatusText(t, item.status)}
                 </span>
-                <span className="text-text-muted">·</span>
+                <span className="text-text-muted" aria-hidden="true">
+                  ·
+                </span>
                 <span className="text-text-muted">
                   {t('settings.feedbackSubmittedOn', {
                     date: formatDate(item.created_at),

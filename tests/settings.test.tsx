@@ -216,6 +216,8 @@ void testI18n.use(initReactI18next).init({
         // R284.5: each label and its value are one key. The test text
         // differs from what code once wrote, so a join in code fails here.
         'settings.feedbackSubmittedOn': 'Sent {{date}}',
+        'admin.feedbackTypeBug': '«bug»',
+        'admin.feedbackStatusResolved': '«resolved»',
         'settings.feedbackResolutionValue': 'Resolved as: {{notes}}',
         'settings.sessionName': 'Login {{id}}',
         'settings.sessionLastActive': 'Seen {{date}}',
@@ -417,6 +419,13 @@ describe('SettingsPage', () => {
     expect(
       screen.getByText('Resolved as: Fixed in the next build.'),
     ).toBeInTheDocument();
+    // R839: the type and the status through their keys, and the dots between
+    // them hidden from assistive technology.
+    expect(screen.getByText('«bug»')).toBeInTheDocument();
+    expect(screen.getByText('«resolved»')).toBeInTheDocument();
+    const dots = screen.getAllByText('·');
+    expect(dots).toHaveLength(2);
+    for (const dot of dots) expect(dot).toHaveAttribute('aria-hidden', 'true');
   });
 
   it("shows a session's name and last activity as one key's text each, with its value (R284.5)", async () => {

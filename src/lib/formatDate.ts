@@ -24,7 +24,7 @@ import i18n from '../i18n';
  * matching the flag we use for the locale). Both are well-supported by
  * modern browsers' Intl implementations.
  */
-function intlLocale(appLocale: string): string {
+export function intlLocale(appLocale: string): string {
   if (appLocale === 'zh-Hans') return 'zh-CN';
   if (appLocale === 'zh-Hant') return 'zh-HK';
   return appLocale;

@@ -261,7 +261,15 @@
     "deleteConfirmAction": "永久刪除",
     "deleted": "回聲已刪除",
     "deleteFailed": "無法刪除這個回聲,請再試一次。",
-    "sceneImageAlt": "Scene from diary entry"
+    "sceneImageAlt": "Scene from diary entry",
+    "dateAndMood": "{{date}} — {{mood}}"
+  },
+  "echoStatus": {
+    "active": "Active",
+    "travelling": "Travelling",
+    "hibernated": "Hibernated",
+    "quarantined": "Quarantined",
+    "deleted": "Deleted"
   },
   "shardView": {
     "echoes": "這個位面中的回聲",
@@ -607,9 +615,6 @@
   },
   "oracle": {
     "title": "神諭助手",
-    "subtitle": "關於平台、你的回聲、或多元宇宙的任何問題都可以問我。我看見一切。",
-    "toggle": "切換神諭助手",
-    "tooltip": "問問神諭 — 多元宇宙的嚮導",
     "welcomeMessage": "關於 Multiverse Echoes 的任何問題都可以問我。我可以幫你導航、解釋功能,或回答關於你的回聲和位面的問題。",
     "inputPlaceholder": "問問神諭…",
     "send": "發送至 Oracle",
@@ -846,7 +851,9 @@
     "analyticsDiaryViewsToday": "Diary Views (today)",
     "analyticsContentFlagged7d": "Content Flagged (7d)",
     "feedbackFilterType": "Filter by type",
-    "feedbackFilterStatus": "Filter by status"
+    "feedbackFilterStatus": "Filter by status",
+    "priorityShort": "P{{n}}",
+    "reportReasonAnonymised": "Removed: the person who reported this deleted their account."
   },
   "nav": {
     "dashboard": "儀表盤",

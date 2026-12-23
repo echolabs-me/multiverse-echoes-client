@@ -261,7 +261,15 @@
     "deleteConfirmAction": "Eliminar permanentemente",
     "deleted": "Eco eliminado",
     "deleteFailed": "No se pudo eliminar este Eco. Vuelve a intentarlo.",
-    "sceneImageAlt": "Scene from diary entry"
+    "sceneImageAlt": "Scene from diary entry",
+    "dateAndMood": "{{date}} — {{mood}}"
+  },
+  "echoStatus": {
+    "active": "Active",
+    "travelling": "Travelling",
+    "hibernated": "Hibernated",
+    "quarantined": "Quarantined",
+    "deleted": "Deleted"
   },
   "shardView": {
     "echoes": "Ecos en este Fragmento",
@@ -607,9 +615,6 @@
   },
   "oracle": {
     "title": "Asistente Oráculo",
-    "subtitle": "Pregúntame cualquier cosa sobre la plataforma, tus Ecos o el multiverso. Yo lo veo todo.",
-    "toggle": "Alternar asistente Oráculo",
-    "tooltip": "Pregunta al Oráculo — tu guía en el multiverso",
     "welcomeMessage": "Pregúntame cualquier cosa sobre Multiverse Echoes. Puedo ayudarte a navegar, explicarte funciones o responder preguntas sobre tus Ecos y Fragmentos.",
     "inputPlaceholder": "Pregunta al Oráculo…",
     "send": "Enviar a Oracle",
@@ -846,7 +851,9 @@
     "analyticsDiaryViewsToday": "Diary Views (today)",
     "analyticsContentFlagged7d": "Content Flagged (7d)",
     "feedbackFilterType": "Filter by type",
-    "feedbackFilterStatus": "Filter by status"
+    "feedbackFilterStatus": "Filter by status",
+    "priorityShort": "P{{n}}",
+    "reportReasonAnonymised": "Removed: the person who reported this deleted their account."
   },
   "nav": {
     "dashboard": "Panel",

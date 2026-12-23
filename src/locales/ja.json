@@ -261,7 +261,15 @@
     "deleteConfirmAction": "完全に削除",
     "deleted": "エコーを削除しました",
     "deleteFailed": "このEchoを削除できませんでした。もう一度お試しください。",
-    "sceneImageAlt": "Scene from diary entry"
+    "sceneImageAlt": "Scene from diary entry",
+    "dateAndMood": "{{date}} — {{mood}}"
+  },
+  "echoStatus": {
+    "active": "Active",
+    "travelling": "Travelling",
+    "hibernated": "Hibernated",
+    "quarantined": "Quarantined",
+    "deleted": "Deleted"
   },
   "shardView": {
     "echoes": "この破片に響く残響",
@@ -607,9 +615,6 @@
   },
   "oracle": {
     "title": "オラクル・アシスタント",
-    "subtitle": "プラットフォーム、あなたのエコー、あるいはマルチバースについて、何でも聞いてください。私はすべてを見ています。",
-    "toggle": "Oracleアシスタントを切り替える",
-    "tooltip": "オラクルに問え — マルチバースへのガイド",
     "welcomeMessage": "Multiverse Echoesについて何でも聞いてください。ナビゲーションの手助けや機能の説明、EchoesやShardsに関する質問にお答えします。",
     "inputPlaceholder": "神託に問え…",
     "send": "オラクルに送信",
@@ -846,7 +851,9 @@
     "analyticsDiaryViewsToday": "Diary Views (today)",
     "analyticsContentFlagged7d": "Content Flagged (7d)",
     "feedbackFilterType": "Filter by type",
-    "feedbackFilterStatus": "Filter by status"
+    "feedbackFilterStatus": "Filter by status",
+    "priorityShort": "P{{n}}",
+    "reportReasonAnonymised": "Removed: the person who reported this deleted their account."
   },
   "nav": {
     "dashboard": "ダッシュボード",

@@ -49,6 +49,16 @@ describe('EchoPortrait3D', () => {
     expect(style).toContain('#E74C3C');
   });
 
+  it.each(['constructor', '__proto__', 'brand_new'])(
+    'gives the default colour to the mood %s, which no map holds',
+    (mood) => {
+      const { container } = render(<EchoPortrait3D name="Test" mood={mood} />);
+      const style =
+        container.querySelector('[role="img"]')?.getAttribute('style') ?? '';
+      expect(style).toContain('#8E8E93');
+    },
+  );
+
   it('updates when mood changes', () => {
     const { rerender, container } = render(
       <EchoPortrait3D name="Test" mood="content" />,

@@ -37,6 +37,8 @@ import {
 import { EchoPortrait3D } from '../components/EchoPortrait3D.tsx';
 import { getMoodColor } from '../lib/moodColor.ts';
 import { getMoodLabel } from '../lib/moodLabel.ts';
+import { firstGraphemes } from '../lib/firstGrapheme.ts';
+import { ownValue } from '../lib/ownValue.ts';
 import { formatSimDate } from '../lib/formatSimDate.ts';
 import { useToastStore } from '../stores/useToastStore.ts';
 import { useInFlight } from '../hooks/useInFlight.ts';
@@ -76,6 +78,7 @@ import type {
   Conversation,
   WsEchoEvent,
 } from '../types/api.ts';
+import type { EchoStatus } from '../types/generated.ts';
 
 const PAGE_SIZE = 20;
 const DIARY_MOODS = [
@@ -640,8 +643,17 @@ export function EchoDetailPage() {
     );
   }
 
-  const personaTruncated =
-    activeEcho.persona_text.length > 200 && !showAllPersona;
+  const personaStart = firstGraphemes(activeEcho.persona_text, 200);
+  const personaIsLong = personaStart.length < activeEcho.persona_text.length;
+  const personaTruncated = personaIsLong && !showAllPersona;
+  // One key per status, so the type check fails when the server adds one.
+  const statusLabel: Record<EchoStatus, string> = {
+    Active: t('echoStatus.active'),
+    Travelling: t('echoStatus.travelling'),
+    Hibernated: t('echoStatus.hibernated'),
+    Quarantined: t('echoStatus.quarantined'),
+    Deleted: t('echoStatus.deleted'),
+  };
   // While its request runs, the dialog names the action it sent (R258).
   const hibernateMode =
     hibernating ?? (activeEcho.status === 'Active' ? 'hibernate' : 'wake');
@@ -698,7 +710,8 @@ export function EchoDetailPage() {
                           : 'default'
                     }
                   >
-                    {activeEcho.status}
+                    {ownValue(statusLabel, activeEcho.status) ??
+                      activeEcho.status}
                   </Badge>
                 </div>
                 <p className="mbs-1 text-sm text-text-muted">
@@ -707,11 +720,15 @@ export function EchoDetailPage() {
                   })}
                 </p>
                 <p className="mbs-1 text-sm text-text-secondary">
-                  {t('dashboard.moodValue', {
-                    mood: getMoodLabel(activeEcho.current_mood),
-                  })}{' '}
-                  &middot;{' '}
-                  {t('dashboard.tick', { tick: activeEcho.current_tick })}
+                  <span>
+                    {t('dashboard.moodValue', {
+                      mood: getMoodLabel(activeEcho.current_mood),
+                    })}
+                  </span>{' '}
+                  <span aria-hidden="true">&middot;</span>{' '}
+                  <span>
+                    {t('dashboard.tick', { tick: activeEcho.current_tick })}
+                  </span>
                 </p>
               </div>
             </div>
@@ -772,10 +789,10 @@ export function EchoDetailPage() {
               </div>
               <p className="text-sm text-text-secondary">
                 {personaTruncated
-                  ? activeEcho.persona_text.slice(0, 200) + '...'
+                  ? personaStart + '...'
                   : activeEcho.persona_text}
               </p>
-              {activeEcho.persona_text.length > 200 && (
+              {personaIsLong && (
                 <button
                   onClick={() => setShowAllPersona(!showAllPersona)}
                   className="mbs-1 flex items-center gap-1 text-xs text-accent hover:text-accent/80"
@@ -1040,7 +1057,7 @@ export function EchoDetailPage() {
                     <option value="">{t('echoDetail.allMoods')}</option>
                     {DIARY_MOODS.map((mood) => (
                       <option key={mood} value={mood}>
-                        {mood}
+                        {getMoodLabel(mood)}
                       </option>
                     ))}
                   </select>
@@ -1729,7 +1746,10 @@ function DiaryCard({
         <div className="flex items-start justify-between">
           <div className="flex-1">
             <p className="text-sm font-medium text-text-primary">
-              {formatSimDate(entry.simulated_date)} — {getMoodLabel(entry.mood)}
+              {t('echoDetail.dateAndMood', {
+                date: formatSimDate(entry.simulated_date),
+                mood: getMoodLabel(entry.mood),
+              })}
             </p>
             <p className="mbs-1 text-sm text-text-secondary">{entry.content}</p>
             <p className="mbs-1 text-xs text-text-secondary">

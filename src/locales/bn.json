@@ -261,7 +261,15 @@
     "deleteConfirmAction": "স্থায়ীভাবে মুছে ফেলুন",
     "deleted": "প্রতিধ্বনি মুছে ফেলা হয়েছে",
     "deleteFailed": "এই ইকো-টি মুছে ফেলা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
-    "sceneImageAlt": "Scene from diary entry"
+    "sceneImageAlt": "Scene from diary entry",
+    "dateAndMood": "{{date}} — {{mood}}"
+  },
+  "echoStatus": {
+    "active": "Active",
+    "travelling": "Travelling",
+    "hibernated": "Hibernated",
+    "quarantined": "Quarantined",
+    "deleted": "Deleted"
   },
   "shardView": {
     "echoes": "এই খণ্ডে প্রতিধ্বনিসমূহ",
@@ -607,9 +615,6 @@
   },
   "oracle": {
     "title": "ওরাকল অ্যাসিস্ট্যান্ট",
-    "subtitle": "প্ল্যাটফর্ম, আপনার ইকোস (Echoes), বা মাল্টিভার্স সম্পর্কে আমাকে যা খুশি জিজ্ঞাসা করুন। আমি সবকিছু দেখতে পাই।",
-    "toggle": "ওরাকল অ্যাসিস্ট্যান্ট টগল করুন",
-    "tooltip": "ওরাকল-কে জিজ্ঞাসা করুন — মাল্টিভার্সে আপনার পথপ্রদর্শক",
     "welcomeMessage": "মাল্টিভার্স ইকোস (Multiverse Echoes) সম্পর্কে আমাকে যেকোনো কিছু জিজ্ঞাসা করুন। আমি আপনাকে নেভিগেট করতে, ফিচারগুলো ব্যাখ্যা করতে, অথবা আপনার ইকোস (Echoes) এবং শার্ডস (Shards) সম্পর্কিত প্রশ্নের উত্তর দিতে সাহায্য করতে পারি।",
     "inputPlaceholder": "ওরাকলকে জিজ্ঞাসা করুন...",
     "send": "ওরাকল-এ পাঠান",
@@ -846,7 +851,9 @@
     "analyticsDiaryViewsToday": "Diary Views (today)",
     "analyticsContentFlagged7d": "Content Flagged (7d)",
     "feedbackFilterType": "Filter by type",
-    "feedbackFilterStatus": "Filter by status"
+    "feedbackFilterStatus": "Filter by status",
+    "priorityShort": "P{{n}}",
+    "reportReasonAnonymised": "Removed: the person who reported this deleted their account."
   },
   "nav": {
     "dashboard": "ড্যাশবোর্ড",

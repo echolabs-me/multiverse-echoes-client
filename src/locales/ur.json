@@ -261,7 +261,15 @@
     "deleteConfirmAction": "مستقل طور پر حذف کریں",
     "deleted": "ایکو حذف کر دیا گیا",
     "deleteFailed": "یہ Echo حذف نہیں کیا جا سکا۔ براہ کرم دوبارہ کوشش کریں۔",
-    "sceneImageAlt": "Scene from diary entry"
+    "sceneImageAlt": "Scene from diary entry",
+    "dateAndMood": "{{date}} — {{mood}}"
+  },
+  "echoStatus": {
+    "active": "Active",
+    "travelling": "Travelling",
+    "hibernated": "Hibernated",
+    "quarantined": "Quarantined",
+    "deleted": "Deleted"
   },
   "shardView": {
     "echoes": "اس ٹکڑے میں گونجیں",
@@ -607,9 +615,6 @@
   },
   "oracle": {
     "title": "اوریکل اسسٹنٹ",
-    "subtitle": "مجھ سے پلیٹ فارم، اپنے ایکوز (Echoes)، یا ملٹی ورس کے بارے میں کچھ بھی پوچھیں۔ میں سب کچھ دیکھتا ہوں۔",
-    "toggle": "اوریکل اسسٹنٹ کو ٹوگل کریں",
-    "tooltip": "اوریکل سے پوچھیں — ملٹی ورس کے لیے آپ کا رہنما",
     "welcomeMessage": "ملٹی ورس ایکوز (Multiverse Echoes) کے بارے میں مجھ سے کچھ بھی پوچھیں۔ میں آپ کی رہنمائی کرنے، فیچرز کی وضاحت کرنے، یا آپ کے ایکوز (Echoes) اور شارڈز (Shards) کے بارے میں سوالات کے جوابات دینے میں آپ کی مدد کر سکتا ہوں۔",
     "inputPlaceholder": "اوریکل سے پوچھیں...",
     "send": "اوریکل کو بھیجیں",
@@ -846,7 +851,9 @@
     "analyticsDiaryViewsToday": "Diary Views (today)",
     "analyticsContentFlagged7d": "Content Flagged (7d)",
     "feedbackFilterType": "Filter by type",
-    "feedbackFilterStatus": "Filter by status"
+    "feedbackFilterStatus": "Filter by status",
+    "priorityShort": "P{{n}}",
+    "reportReasonAnonymised": "Removed: the person who reported this deleted their account."
   },
   "nav": {
     "dashboard": "ڈیش بورڈ",

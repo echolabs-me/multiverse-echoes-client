@@ -20,6 +20,7 @@ import { useEchoStore } from '../stores/useEchoStore.ts';
 import { useShardStore } from '../stores/useShardStore.ts';
 import { getMoodColor } from '../lib/moodColor.ts';
 import { getMoodLabel } from '../lib/moodLabel.ts';
+import { firstGraphemes } from '../lib/firstGrapheme.ts';
 import { echoes as echoApi } from '../lib/api/endpoints.ts';
 import { echoDeletionDate, isEchoHibernated } from '../lib/hibernation.ts';
 import { formatDeletionDate } from '../lib/formatDate.ts';
@@ -140,7 +141,7 @@ function EchoCard({
           ) : (
             <span
               className="me-mood-dot size-2.5 shrink-0 rounded-full"
-              aria-label={echo.current_mood}
+              aria-label={getMoodLabel(echo.current_mood)}
             />
           )}
           <span
@@ -151,7 +152,7 @@ function EchoCard({
         </div>
         {/* Row 2: mood + tick */}
         <p className="truncate ps-4.5 text-[11px] text-text-secondary">
-          {getMoodLabel(echo.current_mood)} ·{' '}
+          {getMoodLabel(echo.current_mood)} <span aria-hidden="true">·</span>{' '}
           {t('echoSidebar.tick', { tick: echo.current_tick })}
         </p>
         {/* Row 3: hibernation banner > travelling indicator > diary preview */}
@@ -275,7 +276,7 @@ export function EchoSidebar({ forceVisible }: { forceVisible?: boolean } = {}) {
           setDiaryPreviews((prev) => ({
             ...prev,
             [echo.echo_id]: {
-              snippet: entry ? entry.content.slice(0, 120) : '',
+              snippet: entry ? firstGraphemes(entry.content, 120) : '',
               shardId: entry?.shard_id ?? null,
               tick: echo.current_tick,
             },
@@ -397,7 +398,9 @@ export function EchoSidebar({ forceVisible }: { forceVisible?: boolean } = {}) {
           onClick={() => navigate('/onboarding/create-echo')}
           className="flex w-full items-center justify-center gap-2 rounded-lg border border-accent/30 bg-accent-subtle py-2.5 text-sm font-medium text-accent-on-tint transition-colors hover:bg-accent-subtle"
         >
-          <span className="text-base leading-none">+</span>
+          <span aria-hidden="true" className="text-base leading-none">
+            +
+          </span>
           {t('echoSidebar.createEcho')}
         </button>
       </div>
@@ -477,6 +480,7 @@ export function MobileEchoSwitcher() {
               <button
                 onClick={() => setIsOpen(false)}
                 className="text-text-muted hover:text-text-primary"
+                aria-label={t('echoSidebar.closeAriaLabel')}
               >
                 <X size={14} />
               </button>

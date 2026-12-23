@@ -261,7 +261,15 @@
     "deleteConfirmAction": "Burahin nang permanente",
     "deleted": "Binura ang echo",
     "deleteFailed": "Hindi mabura ang Echo na ito. Pakisubukan muli.",
-    "sceneImageAlt": "Scene from diary entry"
+    "sceneImageAlt": "Scene from diary entry",
+    "dateAndMood": "{{date}} — {{mood}}"
+  },
+  "echoStatus": {
+    "active": "Active",
+    "travelling": "Travelling",
+    "hibernated": "Hibernated",
+    "quarantined": "Quarantined",
+    "deleted": "Deleted"
   },
   "shardView": {
     "echoes": "Mga Alingawngaw sa Pirasong Ito",
@@ -607,9 +615,6 @@
   },
   "oracle": {
     "title": "Katuwang na Oracle",
-    "subtitle": "Magtanong ka lang ng kahit ano tungkol sa platform, sa iyong mga Echoes, o sa multiverse. Nakikita ko ang lahat.",
-    "toggle": "I-toggle ang Oracle assistant",
-    "tooltip": "Magtanong sa Oracle — ang iyong gabay sa Multiverse",
     "welcomeMessage": "Magtanong lang ng kahit ano tungkol sa Multiverse Echoes. Matutulungan kitang mag-navigate, ipaliwanag ang mga feature, o sagutin ang mga tanong tungkol sa iyong mga Echo at Shard.",
     "inputPlaceholder": "Magtanong sa Oracle...",
     "send": "Ipadala sa Oracle",
@@ -846,7 +851,9 @@
     "analyticsDiaryViewsToday": "Diary Views (today)",
     "analyticsContentFlagged7d": "Content Flagged (7d)",
     "feedbackFilterType": "Filter by type",
-    "feedbackFilterStatus": "Filter by status"
+    "feedbackFilterStatus": "Filter by status",
+    "priorityShort": "P{{n}}",
+    "reportReasonAnonymised": "Removed: the person who reported this deleted their account."
   },
   "nav": {
     "dashboard": "Dashboard",

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, act } from '@testing-library/react';
+import { render, screen, act, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import type { ReactElement } from 'react';
 import { I18nextProvider } from 'react-i18next';
@@ -259,5 +259,33 @@ describe("CommunitySidebar's scroll (R811.5)", () => {
     } finally {
       spies.restore();
     }
+  });
+});
+
+describe('marks that only decorate (R839.6)', () => {
+  it("hides the dash before a channel's description", async () => {
+    vi.mocked(channels.list).mockResolvedValue([
+      aChannel({ description: 'Talk about anything' }),
+    ]);
+    await mount(<CommunityPage />);
+    // The channel list and the open channel's header both draw it; only the
+    // header has the dash.
+    const drawn = await screen.findAllByText(/Talk about anything/);
+    const dashes = drawn.flatMap((el) => [
+      ...el.querySelectorAll('[aria-hidden="true"]'),
+    ]);
+    expect(dashes.map((dash) => dash.textContent?.trim())).toEqual(['—']);
+  });
+
+  it("hides the plus before the poll form's add button", async () => {
+    vi.mocked(channels.list).mockResolvedValue([aChannel({})]);
+    await mount(<CommunitySidebar />);
+    await act(async () => {
+      fireEvent.click(
+        screen.getByRole('button', { name: t('community.createPoll') }),
+      );
+    });
+    const add = screen.getByRole('button', { name: t('community.addOption') });
+    expect(add.querySelector('[aria-hidden="true"]')).toHaveTextContent('+');
   });
 });

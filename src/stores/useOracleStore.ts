@@ -4,7 +4,14 @@ import i18n from '../i18n.ts';
 import type { OracleContext, FeedbackType } from '../types/api.ts';
 import { oracle, feedback } from '../lib/api/endpoints.ts';
 import { detectConfirmationIntent } from '../lib/confirmationIntent.ts';
+import { startWithin } from '../lib/firstGrapheme.ts';
+import { feedbackTypeText } from '../lib/serverValueLabels.ts';
 import { translateCaughtError } from '../lib/translateError.ts';
+
+/** A feedback summary's longest, in UTF-16 units. The server makes it a GitHub
+ *  issue's title after a tag of its own, and GitHub refuses a title over 256
+ *  characters. */
+const SUMMARY_MAX = 200;
 
 /** A link an Oracle message can carry into the app (ME-UXF-001 §8). The
  *  server's answer carries none today, so no message has any. */
@@ -52,7 +59,6 @@ function isConfirmation(text: string): boolean {
 }
 
 interface OracleState {
-  isOpen: boolean;
   messages: OracleMessage[];
   isLoading: boolean;
   error: string | null;
@@ -61,9 +67,6 @@ interface OracleState {
   /** Pre-set feedback type from button click (Bug or FeatureRequest). */
   feedbackMode: FeedbackType | null;
 
-  toggle: () => void;
-  open: () => void;
-  close: () => void;
   setContext: (ctx: OracleContext) => void;
   ask: (question: string) => Promise<void>;
   clearHistory: () => void;
@@ -80,17 +83,12 @@ function genId(): string {
 export const useOracleStore = create<OracleState>()(
   persist(
     (set, get) => ({
-      isOpen: false,
       messages: [],
       isLoading: false,
       error: null,
       context: {},
       pendingFeedback: null,
       feedbackMode: null,
-
-      toggle: () => set({ isOpen: !get().isOpen }),
-      open: () => set({ isOpen: true }),
-      close: () => set({ isOpen: false }),
 
       setContext: (ctx) => set({ context: ctx }),
 
@@ -106,7 +104,6 @@ export const useOracleStore = create<OracleState>()(
           timestamp: Date.now(),
         };
         set({
-          isOpen: true,
           feedbackMode: type,
           messages: [...get().messages, oracleMsg],
         });
@@ -141,7 +138,7 @@ export const useOracleStore = create<OracleState>()(
           try {
             const result = await feedback.submit({
               user_message: pf.userMessage,
-              structured_summary: pf.summary,
+              structured_summary: startWithin(pf.summary, SUMMARY_MAX),
               feedback_type: pf.type,
               context: {
                 screen: state.context.screen ?? '',
@@ -153,7 +150,7 @@ export const useOracleStore = create<OracleState>()(
             const serverMsg =
               result.message ??
               i18n.t('oracle.feedbackFallback', {
-                type: pf.type.toLowerCase(),
+                type: feedbackTypeText(i18n.t, pf.type),
               });
             const confirmMsg: OracleMessage = {
               id: genId(),
@@ -206,7 +203,7 @@ export const useOracleStore = create<OracleState>()(
           try {
             const result = await feedback.submit({
               user_message: question,
-              structured_summary: question.slice(0, 200),
+              structured_summary: startWithin(question, SUMMARY_MAX),
               feedback_type: fType,
               context: {
                 screen: state.context.screen ?? '',
@@ -215,7 +212,9 @@ export const useOracleStore = create<OracleState>()(
             });
             const serverMsg =
               result.message ??
-              i18n.t('oracle.feedbackFallback', { type: fType.toLowerCase() });
+              i18n.t('oracle.feedbackFallback', {
+                type: feedbackTypeText(i18n.t, fType),
+              });
             const confirmMsg: OracleMessage = {
               id: genId(),
               role: 'oracle',

@@ -8,6 +8,7 @@ import { EchoDetailPage } from '../src/pages/EchoDetailPage.tsx';
 import { echoes, account } from '../src/lib/api/endpoints.ts';
 import { ApiRequestError } from '../src/lib/api/client.ts';
 import appI18n from '../src/i18n.ts';
+import { formatSimDate } from '../src/lib/formatSimDate.ts';
 
 // Mutable test state — allows the existing smoke tests to keep exercising
 // the null-activeEcho short-circuit path while new loaded-state tests set a
@@ -184,7 +185,16 @@ void testI18n.use(initReactI18next).init({
         'echoDetail.sceneImageAlt': '«diary scene»',
         // R284.5: the label and its value are one key each.
         'dashboard.moodValue': 'Mood: {{mood}}',
+        'dashboard.tick': 'Tick {{tick}}',
         'echoDetail.dayEntryCount': '[{{number}}]',
+        // R839: each worded apart from the server's value, and from what code
+        // once wrote.
+        'echoDetail.dateAndMood': '{{mood}} on {{date}}',
+        'echoStatus.active': '«active»',
+        'echoStatus.travelling': '«travelling»',
+        'echoStatus.hibernated': '«hibernated»',
+        'echoStatus.quarantined': '«quarantined»',
+        'echoStatus.deleted': '«deleted»',
         'diary.generatingVideoProgress': 'Generating video: {{progress}}%',
         'diary.videoError': 'Video failed, tap to retry',
         // Worded apart from the old hardcoded "Error:" prefix, so the test
@@ -1024,5 +1034,119 @@ describe("EchoDetailPage — a diary entry's scene image (R812.4)", () => {
       renderPage();
     });
     expect(await screen.findByAltText('«diary scene»')).toBeInTheDocument();
+  });
+});
+
+describe('EchoDetailPage draws server values through keys (R839)', () => {
+  const HAPPY = appI18n.t('moods.happy');
+
+  beforeEach(() => {
+    appI18n.addResource('en', 'translation', 'moods.happy', '«happy»');
+  });
+  afterEach(() => {
+    mockActiveEcho = null;
+    appI18n.addResource('en', 'translation', 'moods.happy', HAPPY);
+    vi.mocked(echoes.diary).mockResolvedValue({
+      data: [],
+      next_cursor: null,
+    } as never);
+  });
+
+  const echo = (overrides: Record<string, unknown>) => ({
+    echo_id: 'e1',
+    name: 'Test Echo',
+    persona_text: 'A short persona.',
+    what_if_prompt: 'What if...',
+    status: 'Active',
+    current_mood: 'happy',
+    current_tick: 42,
+    current_shard_id: 'shard-1',
+    birth_hash: 'abcdef',
+    created_at: '2026-04-17T00:00:00Z',
+    avatar_url: null,
+    physical_description: null,
+    ...overrides,
+  });
+
+  it.each([
+    ['Active', '«active»'],
+    ['Travelling', '«travelling»'],
+    ['Hibernated', '«hibernated»'],
+    ['Quarantined', '«quarantined»'],
+    ['Deleted', '«deleted»'],
+    // A value no map holds is drawn as the server sent it.
+    ['Dreaming', 'Dreaming'],
+    ['constructor', 'constructor'],
+  ])('the status %s as %s', async (status, text) => {
+    mockActiveEcho = echo({ status });
+    await act(async () => {
+      renderPage();
+    });
+    expect(screen.getByText(text)).toBeInTheDocument();
+  });
+
+  it('hides the dot between the mood and the tick from assistive technology', async () => {
+    mockActiveEcho = echo({});
+    await act(async () => {
+      renderPage();
+    });
+    const dots = screen.getAllByText('·');
+    expect(dots.length).toBeGreaterThan(0);
+    for (const dot of dots) expect(dot).toHaveAttribute('aria-hidden', 'true');
+    // The values beside it stay two texts, each in its own element.
+    for (const value of [/^Mood: \S+$/, 'Tick 42'])
+      expect(
+        screen.getByText(value, { selector: 'p > span' }),
+      ).toBeInTheDocument();
+  });
+
+  it.each([
+    [
+      'cuts a long persona at a character, not inside one',
+      'a'.repeat(199) + '👩‍👩‍👧' + 'tail',
+      'a'.repeat(199) + '👩‍👩‍👧...',
+    ],
+    [
+      'leaves a persona of 200 characters whole',
+      '👩‍👩‍👧'.repeat(200),
+      '👩‍👩‍👧'.repeat(200),
+    ],
+  ])('%s', async (_, persona_text, drawn) => {
+    mockActiveEcho = echo({ persona_text });
+    await act(async () => {
+      renderPage();
+    });
+    expect(screen.getByText(drawn)).toBeInTheDocument();
+  });
+
+  it("draws a diary entry's date and mood as one key, and each mood of the filter as its label", async () => {
+    mockActiveEcho = echo({ current_mood: 'neutral' });
+    vi.mocked(echoes.diary).mockResolvedValue({
+      data: [
+        {
+          diary_id: 'd1',
+          echo_id: 'e1',
+          tick_id: 1,
+          simulated_date: '2087-04-01',
+          content: 'An entry.',
+          content_locale: 'en',
+          mood: 'joyful',
+          location_name: 'Here',
+          shard_id: 's1',
+          nudge_source: null,
+          image_url: null,
+          created_at: '2026-04-17T00:00:00Z',
+        },
+      ],
+      next_cursor: null,
+    } as never);
+    await act(async () => {
+      renderPage();
+    });
+    expect(
+      await screen.findByText(`«happy» on ${formatSimDate('2087-04-01')}`),
+    ).toBeInTheDocument();
+    const option = document.querySelector('option[value="happy"]');
+    expect(option).toHaveTextContent('«happy»');
   });
 });

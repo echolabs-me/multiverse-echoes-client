@@ -14,6 +14,7 @@ import type { ReactNode } from 'react';
 import { I18nextProvider, initReactI18next } from 'react-i18next';
 import i18n from 'i18next';
 
+import { Badge } from '../src/components/Badge.tsx';
 import { MarketplacePage } from '../src/pages/MarketplacePage.tsx';
 
 const mocks = vi.hoisted(() => ({
@@ -103,6 +104,8 @@ void testI18n.use(initReactI18next).init({
           equipError: 'That toggle didn’t go through.',
         },
         common: { retry: 'Retry', close: 'Close' },
+        // Worded apart from the server's tier names (R839.2).
+        tiers: { core: '«core»' },
       },
     },
   },
@@ -1264,4 +1267,102 @@ describe('MarketplacePage — an action keeps the visit it began in (R483.1)', (
       expect(mocks.inventory.mock.calls.length).toBe(reads);
     },
   );
+});
+
+/** The classes of a Badge that takes its default variant. */
+function plainBadgeClasses(): string {
+  const { container, unmount } = render(<Badge>plain</Badge>);
+  const classes = container.querySelector('span')!.className;
+  unmount();
+  return classes;
+}
+
+describe('MarketplacePage — server values (R839)', () => {
+  it('draws the tier an item needs through its key', async () => {
+    mocks.list.mockResolvedValue({
+      data: [item({ price_tier_required: 'Core' })],
+      next_cursor: null,
+    });
+    await act(async () => {
+      renderPage();
+    });
+    expect(
+      await screen.findByText('Tier required: «core»'),
+    ).toBeInTheDocument();
+  });
+
+  it.each(['constructor', '__proto__', 'Mythic'])(
+    'draws the rarity %s, which this build does not know, as it came',
+    async (rarity) => {
+      mocks.list.mockResolvedValue({
+        data: [item({ rarity })],
+        next_cursor: null,
+      });
+      await act(async () => {
+        renderPage();
+      });
+      const badge = await screen.findByText(rarity);
+      expect(badge.className).toBe(plainBadgeClasses());
+    },
+  );
+
+  it.each(['constructor', '__proto__', 'Hats'])(
+    'draws an owned item of the category %s, which this build does not know, as it came',
+    async (category) => {
+      mocks.inventory.mockResolvedValue({
+        data: [
+          inventoryRow({ item: item({ category, rarity: 'constructor' }) }),
+        ],
+        next_cursor: null,
+      });
+      await act(async () => {
+        renderPage();
+      });
+      await act(async () => {
+        fireEvent.click(screen.getByRole('tab', { name: 'My Inventory' }));
+      });
+      const drawn = await screen.findAllByText(category);
+      expect(drawn).toHaveLength(category === 'constructor' ? 2 : 1);
+      const badges = screen
+        .getAllByText('constructor')
+        .filter((text) => text.className === plainBadgeClasses());
+      expect(badges).toHaveLength(1);
+    },
+  );
+
+  it("counts a limited item down in the page's language", async () => {
+    const german = testI18n.cloneInstance({ forkResourceStore: true });
+    german.addResourceBundle(
+      'de',
+      'translation',
+      testI18n.getResourceBundle('en', 'translation'),
+    );
+    await german.changeLanguage('de');
+    mocks.list.mockResolvedValue({
+      data: [
+        item({
+          is_limited_time: true,
+          available_until: '2000-01-01T00:00:00Z',
+        }),
+      ],
+      next_cursor: null,
+    });
+    await act(async () => {
+      render(
+        <I18nextProvider i18n={german}>
+          <MemoryRouter>
+            <MarketplacePage />
+          </MemoryRouter>
+        </I18nextProvider>,
+      );
+    });
+    // Run out, so it is zero seconds, which German writes "0 Sek."
+    const zero = new Intl.NumberFormat('de', {
+      style: 'unit',
+      unit: 'second',
+      unitDisplay: 'narrow',
+    }).format(0);
+    expect(zero).not.toBe('0s');
+    expect(await screen.findByText(`Ends in ${zero}`)).toBeInTheDocument();
+  });
 });

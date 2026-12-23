@@ -4,6 +4,7 @@ import { translateCaughtError } from '../lib/translateError.ts';
 import { Link2, Share2, Image, Check, Loader } from 'lucide-react';
 import { Button } from './Button.tsx';
 import { getComputedTokenColor } from '../lib/tokenColor.ts';
+import { firstGraphemes } from '../lib/firstGrapheme.ts';
 import { useCreateShare } from '../hooks/useCreateShare.ts';
 import type { ShareFeedItemResponse } from '../types/generated.ts';
 
@@ -114,7 +115,7 @@ export function ShareModal({
     try {
       await navigator.share({
         title,
-        text: body.slice(0, 200),
+        text: firstGraphemes(body, 200),
         url: shareUrl,
       });
     } catch {
@@ -142,7 +143,7 @@ export function ShareModal({
     // Title
     ctx.fillStyle = getComputedTokenColor('--text-primary') || '#e8e0d8';
     ctx.font = `bold 24px ${CANVAS_FONT_STACK}`;
-    ctx.fillText(title.slice(0, 60), 40, 60);
+    ctx.fillText(firstGraphemes(title, 60), 40, 60);
 
     // Body (wrap text)
     ctx.fillStyle = getComputedTokenColor('--text-secondary') || '#9ba8b4';
@@ -169,7 +170,7 @@ export function ShareModal({
     }
 
     // Footer disclaimer
-    ctx.fillStyle = getComputedTokenColor('--text-muted') || '#5e6f7e';
+    ctx.fillStyle = getComputedTokenColor('--text-muted') || '#8898a8';
     ctx.font = `12px ${CANVAS_FONT_STACK}`;
     ctx.fillText(t('share.imageDisclaimer'), 40, 390);
 

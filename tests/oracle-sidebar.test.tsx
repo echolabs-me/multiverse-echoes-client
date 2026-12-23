@@ -78,6 +78,12 @@ describe('OracleSidebar', () => {
     expect(screen.getByText('6 questions per minute')).toBeInTheDocument();
   });
 
+  it('shows the lowest limit for a tier this build does not know', () => {
+    auth.tier = 'constructor';
+    renderSidebar();
+    expect(screen.getByText('3 questions per minute')).toBeInTheDocument();
+  });
+
   it("draws the user's and the Oracle's messages with the Oracle's deep links", () => {
     useOracleStore.setState({
       messages: [

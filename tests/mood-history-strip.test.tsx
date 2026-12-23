@@ -5,6 +5,8 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { MoodHistoryStrip } from '../src/components/MoodHistoryStrip.tsx';
 import { getMoodPalette } from '../src/hooks/useMoodAtmosphere.ts';
+import { formatSimDate } from '../src/lib/formatSimDate.ts';
+import { getMoodLabel } from '../src/lib/moodLabel.ts';
 import type { DiaryEntry } from '../src/types/api.ts';
 
 /**
@@ -19,6 +21,8 @@ void testI18n.use(initReactI18next).init({
     en: {
       translation: {
         'echoDetail.moodHistory': 'Mood history',
+        // Its order differs from what code once joined (R839.1).
+        'echoDetail.dateAndMood': '{{mood}} on {{date}}',
       },
     },
   },
@@ -65,7 +69,9 @@ describe('MoodHistoryStrip', () => {
         <MoodHistoryStrip entries={entries} />
       </Wrapper>,
     );
-    expect(screen.getByRole('img', { name: 'Mood history' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: 'Mood history' }),
+    ).toBeInTheDocument();
   });
 
   it('renders correct number of segment buttons for N entries', () => {
@@ -87,7 +93,11 @@ describe('MoodHistoryStrip', () => {
 
   it('segment aria-labels contain mood and date', () => {
     const entries = [
-      makeDiaryEntry({ diary_id: 'a', mood: 'excited', simulated_date: '2087-04-01' }),
+      makeDiaryEntry({
+        diary_id: 'a',
+        mood: 'excited',
+        simulated_date: '2087-04-01',
+      }),
     ];
     render(
       <Wrapper>
@@ -95,7 +105,10 @@ describe('MoodHistoryStrip', () => {
       </Wrapper>,
     );
     const button = screen.getByRole('button');
-    expect(button).toHaveAttribute('aria-label', '2087-04-01 — excited');
+    expect(button).toHaveAttribute(
+      'aria-label',
+      `${getMoodLabel('excited')} on ${formatSimDate('2087-04-01')}`,
+    );
   });
 
   it('handles entries with unrecognised mood strings (falls back to neutral colour)', () => {

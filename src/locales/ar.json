@@ -261,7 +261,15 @@
     "deleteConfirmAction": "حذف نهائيًا",
     "deleted": "تم حذف الصدى",
     "deleteFailed": "تعذَّر حذف هذا الصدى. يرجى المحاولة مرة أخرى.",
-    "sceneImageAlt": "Scene from diary entry"
+    "sceneImageAlt": "Scene from diary entry",
+    "dateAndMood": "{{date}} — {{mood}}"
+  },
+  "echoStatus": {
+    "active": "Active",
+    "travelling": "Travelling",
+    "hibernated": "Hibernated",
+    "quarantined": "Quarantined",
+    "deleted": "Deleted"
   },
   "shardView": {
     "echoes": "الأصداء في هذا العالم",
@@ -607,9 +615,6 @@
   },
   "oracle": {
     "title": "مساعد العرّاف",
-    "subtitle": "اسألني أي شيء عن المنصة أو أصدائك أو الأكوان المتعددة. أنا أرى كل شيء.",
-    "toggle": "تبديل مساعد العرّاف",
-    "tooltip": "اسأل العرّاف — دليلك في الأكوان المتعددة",
     "welcomeMessage": "اسألني أي شيء عن Multiverse Echoes. يمكنني مساعدتك في التنقل، وشرح الميزات، والإجابة عن أسئلتك بشأن أصدائك وعوالمك.",
     "inputPlaceholder": "اسأل العرّاف…",
     "send": "إرسال إلى أوراكل",
@@ -846,7 +851,9 @@
     "analyticsDiaryViewsToday": "Diary Views (today)",
     "analyticsContentFlagged7d": "Content Flagged (7d)",
     "feedbackFilterType": "Filter by type",
-    "feedbackFilterStatus": "Filter by status"
+    "feedbackFilterStatus": "Filter by status",
+    "priorityShort": "P{{n}}",
+    "reportReasonAnonymised": "Removed: the person who reported this deleted their account."
   },
   "nav": {
     "dashboard": "لوحة التحكم",

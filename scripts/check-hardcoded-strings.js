@@ -21,7 +21,11 @@ function collectFiles(dir, extensions) {
   for (const entry of readdirSync(dir)) {
     const fullPath = join(dir, entry);
     const stat = statSync(fullPath);
-    if (stat.isDirectory() && !entry.startsWith('.') && entry !== 'node_modules') {
+    if (
+      stat.isDirectory() &&
+      !entry.startsWith('.') &&
+      entry !== 'node_modules'
+    ) {
       files.push(...collectFiles(fullPath, extensions));
     } else if (extensions.some((ext) => entry.endsWith(ext))) {
       files.push(fullPath);
@@ -44,9 +48,6 @@ const ALLOWED_STRINGS = new Set([
   'Manual screen reader testing',
   'Languages beyond English',
   'Feedback and contact',
-  'Scene from diary entry',
-  'Echo diary with AI portrait',
-  'Nudge your Echo',
   'Account creation and authentication',
   'Delete Echo any time',
   'Solo Mode toggle',
@@ -65,11 +66,38 @@ const ALLOWED_STRINGS = new Set([
 
 // Attributes that should NOT contain translatable text
 const SKIP_ATTRS = new Set([
-  'className', 'class', 'key', 'id', 'name', 'type', 'role', 'href', 'src',
-  'data-testid', 'data-test', 'htmlFor', 'target', 'rel', 'method', 'action',
-  'autoComplete', 'inputMode', 'pattern', 'accept', 'crossOrigin', 'as',
-  'strokeWidth', 'viewBox', 'fill', 'stroke', 'xmlns', 'd', 'variant',
-  'position', 'size', 'severity',
+  'className',
+  'class',
+  'key',
+  'id',
+  'name',
+  'type',
+  'role',
+  'href',
+  'src',
+  'data-testid',
+  'data-test',
+  'htmlFor',
+  'target',
+  'rel',
+  'method',
+  'action',
+  'autoComplete',
+  'inputMode',
+  'pattern',
+  'accept',
+  'crossOrigin',
+  'as',
+  'strokeWidth',
+  'viewBox',
+  'fill',
+  'stroke',
+  'xmlns',
+  'd',
+  'variant',
+  'position',
+  'size',
+  'severity',
 ]);
 
 const warnings = [];
@@ -80,7 +108,12 @@ const lib = collectFiles(join(ROOT, 'src/lib'), ['.ts', '.tsx']);
 const stores = collectFiles(join(ROOT, 'src/stores'), ['.ts', '.tsx']);
 const appFile = join(ROOT, 'src/App.tsx');
 const files = [...pages, ...components, ...lib, ...stores];
-try { statSync(appFile); files.push(appFile); } catch { /* App.tsx not found — skip */ }
+try {
+  statSync(appFile);
+  files.push(appFile);
+} catch {
+  /* App.tsx not found — skip */
+}
 
 for (const file of files) {
   const content = readFileSync(file, 'utf8');
@@ -95,7 +128,9 @@ for (const file of files) {
     if (/^\s*(import|\/\/|\/\*|\*|type |interface )/.test(line)) continue;
 
     // Check for JSX text content: >English text here<
-    const jsxTextMatches = line.matchAll(/>\s*([A-Z][a-z]+(?:\s+[a-zA-Z]+){2,})\s*</g);
+    const jsxTextMatches = line.matchAll(
+      />\s*([A-Z][a-z]+(?:\s+[a-zA-Z]+){2,})\s*</g,
+    );
     for (const m of jsxTextMatches) {
       const text = m[1].trim();
       if (ALLOWED_STRINGS.has(text)) continue;
@@ -106,19 +141,28 @@ for (const file of files) {
     }
 
     // Check string props: placeholder="...", title="...", alt="..."
-    const propMatches = line.matchAll(/(\w+)="([A-Z][a-z]+(?:\s+[a-zA-Z]+)+)"/g);
+    const propMatches = line.matchAll(
+      /(\w+)="([A-Z][a-z]+(?:\s+[a-zA-Z]+)+)"/g,
+    );
     for (const m of propMatches) {
       const attr = m[1];
       const text = m[2];
       if (SKIP_ATTRS.has(attr)) continue;
       if (ALLOWED_STRINGS.has(text)) continue;
-      warnings.push({ file: relPath, line: lineNum, text: `${attr}="${text}"`, kind: 'prop' });
+      warnings.push({
+        file: relPath,
+        line: lineNum,
+        text: `${attr}="${text}"`,
+        kind: 'prop',
+      });
     }
   }
 }
 
 if (warnings.length > 0) {
-  console.log(`WARNING: ${warnings.length} potential hardcoded string(s) found:`);
+  console.log(
+    `WARNING: ${warnings.length} potential hardcoded string(s) found:`,
+  );
   for (const { file, line, text, kind } of warnings) {
     console.log(`  ${file}:${line} [${kind}] ${text}`);
   }
@@ -127,7 +171,9 @@ if (warnings.length > 0) {
   console.log('  - Replace with t() call and add key to en.json');
   console.log('  - Add to ALLOWED_STRINGS in this script if intentional');
 } else {
-  console.log('Hardcoded string check passed. No obvious untranslated UI text found.');
+  console.log(
+    'Hardcoded string check passed. No obvious untranslated UI text found.',
+  );
 }
 
 // Always exit 0 — this is a warning, not a blocker

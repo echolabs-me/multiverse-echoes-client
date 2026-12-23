@@ -540,7 +540,7 @@ export function CommunitySidebar() {
                     onClick={() => setPollOptions((prev) => [...prev, ''])}
                     className="text-[10px] font-medium text-accent hover:text-accent-hover"
                   >
-                    + {t('community.addOption')}
+                    <span aria-hidden="true">+</span> {t('community.addOption')}
                   </button>
                 )}
                 <div className="flex-1" />

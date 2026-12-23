@@ -4,6 +4,8 @@ import * as path from 'path';
 import { afterEach, vi } from 'vitest';
 import {
   firstGrapheme,
+  firstGraphemes,
+  startWithin,
   resetGraphemeSegmenterForTests,
 } from '../src/lib/firstGrapheme.ts';
 
@@ -106,6 +108,38 @@ function sourceFiles(dir: string): string[] {
     });
 }
 
+describe('firstGraphemes (R839.5)', () => {
+  it.each([
+    ['', 3, ''],
+    ['abc', 3, 'abc'],
+    ['abcd', 3, 'abc'],
+    ['ab👩‍👩‍👧cd', 3, 'ab👩‍👩‍👧'],
+    ['🇯🇵🇩🇪🇫🇷', 2, '🇯🇵🇩🇪'],
+    ['e\u0301e\u0301e\u0301', 2, 'e\u0301e\u0301'],
+    ['🌸🌸', 2, '🌸🌸'],
+    ['abc', 0, ''],
+  ])('%j cut to %i is %j', (text, max, cut) => {
+    expect(firstGraphemes(text, max)).toBe(cut);
+  });
+});
+
+describe('startWithin (R839.5)', () => {
+  it.each([
+    ['', 3, ''],
+    ['abc', 3, 'abc'],
+    ['abcd', 3, 'abc'],
+    // Each letter is two units, and a third letter's half does not fit.
+    ['e\u0301e\u0301e\u0301', 5, 'e\u0301e\u0301'],
+    ['a👩‍👩‍👧b', 8, 'a'],
+    ['a👩‍👩‍👧b', 9, 'a👩‍👩‍👧'],
+    // One character longer than the limit is cut between code points.
+    ['e' + '\u0301'.repeat(9), 4, 'e' + '\u0301'.repeat(3)],
+    ['👩‍👩‍👧', 4, '👩\u200d'],
+  ])('%j within %i units is %j', (text, max, start) => {
+    expect(startWithin(text, max)).toBe(start);
+  });
+});
+
 describe('firstGrapheme where the browser has no Intl.Segmenter', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -122,6 +156,8 @@ describe('firstGrapheme where the browser has no Intl.Segmenter', () => {
     expect(firstGrapheme('\u0600')).toBe('\u0600');
     expect(firstGrapheme('\ufe0f')).toBeUndefined();
     expect(firstGrapheme('\u0001\ufff9Ann')).toBe('A');
+    // A cut falls back to code points, so no surrogate pair is split.
+    expect(firstGraphemes('a🌸b', 2)).toBe('a🌸');
   });
 });
 
@@ -219,6 +255,9 @@ describe('every initial is a first grapheme', () => {
  * fallback can change what it gives (TN push 2's Copilot review; push 3's
  * read 1).
  *   I:  the helper's import, `import { firstGrapheme } from '<..>/lib/firstGrapheme.ts';`
+ *   J:  the import of one of the two cuts beside it, which names the file and not the
+ *       function: `import { firstGraphemes } from '<..>/lib/firstGrapheme.ts';`,
+ *       or from './firstGrapheme.ts' in a file beside it, or `startWithin`
  *   G1: a JSX child `{firstGrapheme(<name>) ?? '?'}` alone on its line
  *   G2: a JSX child `{firstGrapheme(<name>)?.toUpperCase() ?? '?'}` alone on its line
  *   G3: `const <id> = firstGrapheme(<name>)?.toUpperCase() ?? '?';`, on one
@@ -231,6 +270,7 @@ const CALL_NAME = String.raw`${ID}(?:\.${ID})*`;
 const UPPER_OR_MARK = String.raw`\?\.toUpperCase\(\) \?\? '\?'`;
 const USE_FORMS = [
   String.raw`^import \{ firstGrapheme \} from '(?:\.\./)+lib/firstGrapheme\.ts';$`,
+  String.raw`^import \{ (?:firstGraphemes|startWithin) \} from '(?:(?:\.\./)+lib|\.)/firstGrapheme\.ts';$`,
   String.raw`^[ \t]*\{firstGrapheme\(${CALL_NAME}\) \?\? '\?'\}$`,
   String.raw`^[ \t]*\{firstGrapheme\(${CALL_NAME}\)${UPPER_OR_MARK}\}$`,
   String.raw`^[ \t]*const ${ID} =(?: |\n[ \t]*)firstGrapheme\(${CALL_NAME}\)${UPPER_OR_MARK};$`,
@@ -287,6 +327,9 @@ describe('every use of firstGrapheme falls back to ?', () => {
 
   it.each([
     "import { firstGrapheme } from '../lib/firstGrapheme.ts';",
+    "import { firstGraphemes } from '../lib/firstGrapheme.ts';",
+    "import { firstGraphemes } from './firstGrapheme.ts';",
+    "import { startWithin } from '../lib/firstGrapheme.ts';",
     "            {firstGrapheme(echoName) ?? '?'}",
     "{firstGrapheme(echo.name) ?? '?'}",
     "  {firstGrapheme(username)?.toUpperCase() ?? '?'}",
@@ -327,6 +370,11 @@ describe('every use of firstGrapheme falls back to ?', () => {
     ["const i = '' +\n  firstGrapheme(n)?.toUpperCase() ?? '?';", 3],
     ["const initials = names.map(firstGrapheme).join('');", 2],
     ["import { firstGrapheme as g } from '../lib/firstGrapheme.ts';", 2],
+    ["import { firstGraphemes as g } from '../lib/firstGrapheme.ts';", 2],
+    ["import * as g from '../lib/firstGrapheme.ts';", 2],
+    ["import { startWithin as g } from '../lib/firstGrapheme.ts';", 2],
+    ["import { firstGraphemes } from './other/firstGrapheme.ts';", 2],
+    ["import { firstGraphemes } from '../lib/firstGrapheme.ts'; g()", 2],
     ['    .map((word) => firstGrapheme(word))', 2],
     [
       AVATAR_CHAIN.replace(

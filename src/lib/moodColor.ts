@@ -1,3 +1,5 @@
+import { ownValue } from './ownValue.ts';
+
 /** Map a mood string to its accent colour (matches EchoPortrait3D MOOD_THEMES). */
 
 const MOOD_COLORS: Record<string, string> = {
@@ -25,5 +27,5 @@ const MOOD_COLORS: Record<string, string> = {
 const DEFAULT_COLOR = '#8E8E93';
 
 export function getMoodColor(mood: string): string {
-  return MOOD_COLORS[mood.toLowerCase()] ?? DEFAULT_COLOR;
+  return ownValue(MOOD_COLORS, mood.toLowerCase()) ?? DEFAULT_COLOR;
 }

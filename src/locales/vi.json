@@ -261,7 +261,15 @@
     "deleteConfirmAction": "Xóa vĩnh viễn",
     "deleted": "Echo đã bị xóa",
     "deleteFailed": "Không thể xóa Echo này. Vui lòng thử lại.",
-    "sceneImageAlt": "Scene from diary entry"
+    "sceneImageAlt": "Scene from diary entry",
+    "dateAndMood": "{{date}} — {{mood}}"
+  },
+  "echoStatus": {
+    "active": "Active",
+    "travelling": "Travelling",
+    "hibernated": "Hibernated",
+    "quarantined": "Quarantined",
+    "deleted": "Deleted"
   },
   "shardView": {
     "echoes": "Những tiếng vang trong Mảnh vỡ này",
@@ -607,9 +615,6 @@
   },
   "oracle": {
     "title": "Trợ lý Oracle",
-    "subtitle": "Hãy hỏi tôi bất cứ điều gì về nền tảng này, về các Echoes của bạn, hoặc về đa vũ trụ. Tôi nhìn thấy tất cả.",
-    "toggle": "Bật/tắt trợ lý Oracle",
-    "tooltip": "Hỏi Oracle — người dẫn đường của bạn đến với Đa vũ trụ",
     "welcomeMessage": "Hãy hỏi tôi bất cứ điều gì về Multiverse Echoes. Tôi có thể giúp bạn điều hướng, giải thích các tính năng, hoặc trả lời các câu hỏi về Echoes và Shards của bạn.",
     "inputPlaceholder": "Hỏi Nhà Tiên Tri...",
     "send": "Gửi đến Oracle",
@@ -846,7 +851,9 @@
     "analyticsDiaryViewsToday": "Diary Views (today)",
     "analyticsContentFlagged7d": "Content Flagged (7d)",
     "feedbackFilterType": "Filter by type",
-    "feedbackFilterStatus": "Filter by status"
+    "feedbackFilterStatus": "Filter by status",
+    "priorityShort": "P{{n}}",
+    "reportReasonAnonymised": "Removed: the person who reported this deleted their account."
   },
   "nav": {
     "dashboard": "Bảng điều khiển",

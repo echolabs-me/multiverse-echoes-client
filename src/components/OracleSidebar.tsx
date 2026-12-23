@@ -12,6 +12,7 @@ import { useOracleStore } from '../stores/useOracleStore.ts';
 import { useAuthStore } from '../stores/useAuthStore.ts';
 import type { OracleMessage } from '../stores/useOracleStore.ts';
 import { scrollToEnd } from '../lib/scrollToEnd.ts';
+import { ownValue } from '../lib/ownValue.ts';
 
 const RATE_LIMITS: Record<string, number> = {
   Free: 3,
@@ -49,7 +50,7 @@ export function OracleSidebar() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const tier = user?.subscription_tier ?? 'Free';
-  const rateLimit = RATE_LIMITS[tier] ?? 3;
+  const rateLimit = ownValue(RATE_LIMITS, tier) ?? 3;
 
   // Update context when route changes
   useEffect(() => {

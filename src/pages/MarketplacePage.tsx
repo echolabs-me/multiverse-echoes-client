@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import {
   translateCaughtError,
   isPlatformError,
@@ -24,6 +25,10 @@ import {
   whenCurrent,
 } from '../hooks/useCurrentKey.ts';
 import { markers } from '../lib/inFlightMarkers.ts';
+import { intlLocale } from '../lib/formatDate.ts';
+import { formatDuration } from '../lib/formatDuration.ts';
+import { ownValue } from '../lib/ownValue.ts';
+import { tierText } from '../lib/serverValueLabels.ts';
 import type {
   InventoryRowResponse,
   ItemRarity,
@@ -36,8 +41,8 @@ import type {
 // Spec §8.5 top-tab order. The `Uncategorized` sentinel from
 // MarketplaceCategory is deliberately excluded — it is a migration
 // artifact, never a tab the user should see (per Lane E Commit 2.5
-// enum docstring). A row that surfaces `Uncategorized` post-backfill
-// indicates a bug to investigate, not a tab to render.
+// enum docstring). A row that keeps it after the server's backfill is one the
+// backfill could not rewrite (CATEGORY_LABEL_KEYS below).
 const CATEGORY_TABS: ReadonlyArray<MarketplaceCategory> = [
   'DashboardTheme',
   'PortraitStyle',
@@ -50,31 +55,26 @@ const CATEGORY_TABS: ReadonlyArray<MarketplaceCategory> = [
 
 const INVENTORY_TAB_ID = 'myInventory';
 
-function categoryTabLabelKey(c: MarketplaceCategory): string {
-  // Map the PascalCase enum value to the camelCase i18n key half.
-  // Keeping the explicit map (rather than a lowercase transform)
-  // makes net-new categories surface as missing keys at lint time
-  // instead of silently falling back to a generic label.
-  switch (c) {
-    case 'DashboardTheme':
-      return 'marketplace.tabs.dashboardTheme';
-    case 'PortraitStyle':
-      return 'marketplace.tabs.portraitStyle';
-    case 'ExportTemplate':
-      return 'marketplace.tabs.exportTemplate';
-    case 'ShardAesthetic':
-      return 'marketplace.tabs.shardAesthetic';
-    case 'ScenarioPack':
-      return 'marketplace.tabs.scenarioPack';
-    case 'SeasonalCosmetic':
-      return 'marketplace.tabs.seasonalCosmetic';
-    case 'SoundPack':
-      return 'marketplace.tabs.soundPack';
-    case 'Uncategorized':
-      // Defensive: never rendered. Static lint won't catch the
-      // unreachable arm without it (exhaustive switch).
-      return 'marketplace.tabs.dashboardTheme';
-  }
+// One key per category, so the type check fails when the server adds one.
+const CATEGORY_LABEL_KEYS: Record<MarketplaceCategory, string> = {
+  DashboardTheme: 'marketplace.tabs.dashboardTheme',
+  PortraitStyle: 'marketplace.tabs.portraitStyle',
+  ExportTemplate: 'marketplace.tabs.exportTemplate',
+  ShardAesthetic: 'marketplace.tabs.shardAesthetic',
+  ScenarioPack: 'marketplace.tabs.scenarioPack',
+  SeasonalCosmetic: 'marketplace.tabs.seasonalCosmetic',
+  SoundPack: 'marketplace.tabs.soundPack',
+  // The server rewrites this sentinel to a real category when it starts
+  // (crates/api/src/marketplace_category_backfill.rs). A row it could not
+  // rewrite, such as one whose creator's account is deleted, takes this label.
+  Uncategorized: 'marketplace.tabs.dashboardTheme',
+};
+
+/** A category's label, or the server's value for one this build does not
+ *  know. */
+function categoryText(t: TFunction, category: string): string {
+  const key = ownValue(CATEGORY_LABEL_KEYS, category);
+  return key === undefined ? category : t(key);
 }
 
 const RARITY_BADGE_VARIANT: Record<
@@ -87,8 +87,18 @@ const RARITY_BADGE_VARIANT: Record<
   Legendary: 'danger',
 };
 
-function rarityLabelKey(r: ItemRarity): string {
-  return `marketplace.rarity.${r.toLowerCase()}`;
+const RARITY_LABEL_KEYS: Record<ItemRarity, string> = {
+  Common: 'marketplace.rarity.common',
+  Rare: 'marketplace.rarity.rare',
+  Epic: 'marketplace.rarity.epic',
+  Legendary: 'marketplace.rarity.legendary',
+};
+
+/** A rarity's label, or the server's value for one this build does not
+ *  know. */
+function rarityText(t: TFunction, rarity: string): string {
+  const key = ownValue(RARITY_LABEL_KEYS, rarity);
+  return key === undefined ? rarity : t(key);
 }
 
 function tierRank(t: SubscriptionTier): number {
@@ -113,19 +123,6 @@ function tierMeets(
   return tierRank(user) >= tierRank(required);
 }
 
-function formatDuration(remainingMs: number): string {
-  if (remainingMs <= 0) return '0s';
-  const totalSeconds = Math.floor(remainingMs / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  if (days > 0) return `${days}d ${hours}h`;
-  if (hours > 0) return `${hours}h ${minutes}m`;
-  if (minutes > 0) return `${minutes}m ${seconds}s`;
-  return `${seconds}s`;
-}
-
 function CountdownTimer({ availableUntil }: { availableUntil: string }) {
   const target = useMemo(
     () => new Date(availableUntil).getTime(),
@@ -139,11 +136,11 @@ function CountdownTimer({ availableUntil }: { availableUntil: string }) {
   }, []);
 
   const remaining = Math.max(0, target - now);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <span className="text-xs text-text-muted">
       {t('marketplace.limitedTimeRemaining', {
-        duration: formatDuration(remaining),
+        duration: formatDuration(remaining, intlLocale(i18n.language)),
       })}
     </span>
   );
@@ -196,8 +193,10 @@ function ItemCard({
             <h3 className="truncate text-sm font-medium text-text-primary">
               {item.name}
             </h3>
-            <Badge variant={RARITY_BADGE_VARIANT[item.rarity]}>
-              {t(rarityLabelKey(item.rarity))}
+            <Badge
+              variant={ownValue(RARITY_BADGE_VARIANT, item.rarity) ?? 'default'}
+            >
+              {rarityText(t, item.rarity)}
             </Badge>
           </div>
           <p className="mbs-1 text-xs text-text-secondary">
@@ -206,7 +205,7 @@ function ItemCard({
           {item.price_tier_required !== 'Free' && (
             <p className="text-xs text-text-muted">
               {t('marketplace.tierRequired', {
-                tier: item.price_tier_required,
+                tier: tierText(t, item.price_tier_required),
               })}
             </p>
           )}
@@ -283,12 +282,14 @@ function InventoryRow({ row, onToggle, busy }: InventoryRowProps) {
           <span className="truncate text-sm font-medium text-text-primary">
             {item.name}
           </span>
-          <Badge variant={RARITY_BADGE_VARIANT[item.rarity]}>
-            {t(rarityLabelKey(item.rarity))}
+          <Badge
+            variant={ownValue(RARITY_BADGE_VARIANT, item.rarity) ?? 'default'}
+          >
+            {rarityText(t, item.rarity)}
           </Badge>
         </div>
         <p className="mbs-1 text-xs text-text-muted">
-          {t(categoryTabLabelKey(item.category))}
+          {categoryText(t, item.category)}
         </p>
       </div>
       <button
@@ -592,7 +593,7 @@ export function MarketplacePage() {
   const tabs = useMemo(() => {
     const categoryTabs = CATEGORY_TABS.map((c) => ({
       id: c,
-      label: t(categoryTabLabelKey(c)),
+      label: categoryText(t, c),
       testId: `marketplace-tab-${categoryTabTestIdSlug(c)}`,
     }));
     return [

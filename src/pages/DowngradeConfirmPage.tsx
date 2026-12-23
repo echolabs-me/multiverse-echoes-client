@@ -7,6 +7,7 @@ import { Button, Card, Spinner, EmptyState } from '../components/index.ts';
 import { echoes as echoesApi, subscription } from '../lib/api/endpoints.ts';
 import { ApiRequestError } from '../lib/api/client.ts';
 import { isEchoHibernated } from '../lib/hibernation.ts';
+import { tierText } from '../lib/serverValueLabels.ts';
 import type {
   DowngradeSessionView,
   EchoResponse,
@@ -207,8 +208,8 @@ export function DowngradeConfirmPage() {
           <>
             <p className="mbe-6 text-sm text-text-secondary">
               {t('tiers.deletion.consent.summary', {
-                oldTier: loadState.session.old_tier,
-                newTier: loadState.session.new_tier,
+                oldTier: tierText(t, loadState.session.old_tier),
+                newTier: tierText(t, loadState.session.new_tier),
               })}
             </p>
 
@@ -225,7 +226,7 @@ export function DowngradeConfirmPage() {
                     })
                   : t('tiers.deletion.consent.echoesNoneHibernated', {
                       total: loadState.activeEchoes,
-                      newTier: loadState.session.new_tier,
+                      newTier: tierText(t, loadState.session.new_tier),
                       cap: loadState.newTierCap,
                     })}
               </p>

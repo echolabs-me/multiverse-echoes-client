@@ -515,12 +515,11 @@ test("the dashboard leads to the Echo's page, and the Echoes list renders Echo d
   await page.waitForLoadState('networkidle');
 
   // Luna's card in the Echoes list shows her data
-  await expect(
-    page
-      .getByRole('complementary', { name: 'Echoes' })
-      .getByRole('button', { name: /^Curious Luna Contemplative · Tick 42/ }),
-  ).toBeVisible();
+  const card = page
+    .getByRole('complementary', { name: 'Echoes' })
+    .getByRole('button', { name: /^Contemplative Luna Contemplative Tick 42/ });
+  await expect(card).toBeVisible();
 
-  // Mood should be displayed
-  await expect(page.getByLabel('Curious')).toBeVisible({ timeout: 3000 });
+  // The mood dot is named by the mood's label
+  await expect(card.getByLabel('Contemplative')).toBeVisible({ timeout: 3000 });
 });

@@ -10,6 +10,8 @@
  * the LLM invents before we add them here).
  */
 import i18n from '../i18n';
+import { firstGraphemes } from './firstGrapheme.ts';
+import { ownValue } from './ownValue.ts';
 
 const MOOD_ALIASES: Record<string, string> = {
   happy: 'happy',
@@ -40,10 +42,11 @@ const MOOD_ALIASES: Record<string, string> = {
 };
 
 export function getMoodLabel(mood: string): string {
-  const key = MOOD_ALIASES[mood.toLowerCase()];
+  const key = ownValue(MOOD_ALIASES, mood.toLowerCase());
   if (key) {
     return i18n.t(`moods.${key}`);
   }
   // Graceful fallback: capitalise unknown mood
-  return mood.charAt(0).toUpperCase() + mood.slice(1).toLowerCase();
+  const first = firstGraphemes(mood, 1);
+  return first.toUpperCase() + mood.slice(first.length).toLowerCase();
 }

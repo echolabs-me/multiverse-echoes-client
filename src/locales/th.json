@@ -261,7 +261,15 @@
     "deleteConfirmAction": "ลบถาวร",
     "deleted": "Echo ถูกลบแล้ว",
     "deleteFailed": "ไม่สามารถลบ Echo นี้ได้ โปรดลองอีกครั้ง",
-    "sceneImageAlt": "Scene from diary entry"
+    "sceneImageAlt": "Scene from diary entry",
+    "dateAndMood": "{{date}} — {{mood}}"
+  },
+  "echoStatus": {
+    "active": "Active",
+    "travelling": "Travelling",
+    "hibernated": "Hibernated",
+    "quarantined": "Quarantined",
+    "deleted": "Deleted"
   },
   "shardView": {
     "echoes": "เสียงสะท้อนในเศษเสี้ยวนี้",
@@ -607,9 +615,6 @@
   },
   "oracle": {
     "title": "ผู้ช่วย Oracle",
-    "subtitle": "ถามฉันได้ทุกเรื่องเกี่ยวกับแพลตฟอร์ม, Echoes ของคุณ หรือพหุจักรวาล ฉันเห็นทุกสิ่งทุกอย่าง",
-    "toggle": "สลับการใช้งานผู้ช่วย Oracle",
-    "tooltip": "ถามออราเคิล — ผู้นำทางของคุณสู่พหุจักรวาล",
     "welcomeMessage": "ถามฉันได้ทุกเรื่องเกี่ยวกับ Multiverse Echoes ฉันสามารถช่วยคุณนำทาง อธิบายฟีเจอร์ต่างๆ หรือตอบคำถามเกี่ยวกับ Echoes และ Shards ของคุณได้",
     "inputPlaceholder": "ถามพยากรณ์...",
     "send": "ส่งไปยัง Oracle",
@@ -846,7 +851,9 @@
     "analyticsDiaryViewsToday": "Diary Views (today)",
     "analyticsContentFlagged7d": "Content Flagged (7d)",
     "feedbackFilterType": "Filter by type",
-    "feedbackFilterStatus": "Filter by status"
+    "feedbackFilterStatus": "Filter by status",
+    "priorityShort": "P{{n}}",
+    "reportReasonAnonymised": "Removed: the person who reported this deleted their account."
   },
   "nav": {
     "dashboard": "แผงควบคุม",

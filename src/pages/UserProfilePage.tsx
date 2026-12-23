@@ -18,6 +18,7 @@ import {
   whenCurrent,
 } from '../hooks/useCurrentKey.ts';
 import { markers } from '../lib/inFlightMarkers.ts';
+import { getMoodLabel } from '../lib/moodLabel.ts';
 import type {
   EchoInCommonRef,
   PublicEchoRef,
@@ -378,7 +379,9 @@ export function UserProfilePage() {
                     >
                       {e.name}
                     </Link>
-                    <p className="mbs-1 text-sm opacity-80">{e.current_mood}</p>
+                    <p className="mbs-1 text-sm opacity-80">
+                      {getMoodLabel(e.current_mood)}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -407,7 +410,9 @@ export function UserProfilePage() {
                     >
                       {row.viewer_echo_name}
                     </Link>
-                    <span className="opacity-60"> ↔ </span>
+                    <span aria-hidden="true" className="opacity-60">
+                      {' ↔ '}
+                    </span>
                     <Link
                       to={`/echoes/${row.target_echo_id}`}
                       className="underline"

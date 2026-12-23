@@ -488,7 +488,8 @@ export function CommunityPage() {
                 </h2>
                 {activeChannel.description && (
                   <span className="text-xs text-text-muted">
-                    — {activeChannel.description}
+                    <span aria-hidden="true">—</span>{' '}
+                    {activeChannel.description}
                   </span>
                 )}
               </div>

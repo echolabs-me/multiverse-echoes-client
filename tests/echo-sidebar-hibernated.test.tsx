@@ -1,10 +1,15 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, act, fireEvent } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import { EchoSidebar, MobileEchoSwitcher } from '../src/components/EchoSidebar.tsx';
+import appI18n from '../src/i18n.ts';
+import { echoes } from '../src/lib/api/endpoints.ts';
+import {
+  EchoSidebar,
+  MobileEchoSwitcher,
+} from '../src/components/EchoSidebar.tsx';
 
 // ME-MIS-001 §5.2 Surface A — hibernated Echo card banner. Covers the
 // two EchoSidebar.tsx render sites (EchoCard in the desktop sidebar and
@@ -205,5 +210,75 @@ describe('MobileEchoSwitcher — hibernated Echo deletion row', () => {
     // preserved enumeration ("informational, not alert").
     expect(deletionLine.getAttribute('role')).toBe('status');
     expect(deletionLine.getAttribute('aria-live')).toBe('polite');
+  });
+});
+
+describe('EchoSidebar draws text through keys (R839)', () => {
+  const HAPPY = appI18n.t('moods.happy');
+
+  beforeEach(() => {
+    appI18n.addResource('en', 'translation', 'moods.happy', '«happy»');
+    mockEchoList = [
+      { ...activeEchoFixture, current_mood: 'joyful' },
+      hibernatedEchoFixture,
+    ];
+  });
+  afterEach(() => {
+    appI18n.addResource('en', 'translation', 'moods.happy', HAPPY);
+    vi.mocked(echoes.diary).mockResolvedValue({
+      data: [],
+      next_cursor: null,
+    } as never);
+  });
+
+  it("names the mood dot with the mood's label, and hides the separating dot", async () => {
+    await act(async () => {
+      renderSidebar();
+    });
+    expect(screen.getByLabelText('«happy»')).toHaveClass('me-mood-dot');
+    expect(screen.queryByLabelText('joyful')).not.toBeInTheDocument();
+    for (const dot of screen.getAllByText('·'))
+      expect(dot).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('cuts a diary preview at a character, not inside one', async () => {
+    vi.mocked(echoes.diary).mockResolvedValue({
+      data: [{ content: 'b'.repeat(119) + '👩‍👩‍👧' + 'tail', shard_id: 's1' }],
+      next_cursor: null,
+    } as never);
+    await act(async () => {
+      renderSidebar();
+    });
+    expect(
+      screen.getByText((text) => text.includes('b'.repeat(119))).textContent,
+    ).toContain('b'.repeat(119) + '👩‍👩‍👧');
+    expect(screen.queryByText(/tail/)).not.toBeInTheDocument();
+  });
+
+  it('names the create button by its words alone', async () => {
+    await act(async () => {
+      renderSidebar();
+    });
+    expect(
+      screen.getByRole('button', { name: 'Create Echo' }),
+    ).toBeInTheDocument();
+  });
+
+  it("names the switcher's close button", async () => {
+    await act(async () => {
+      renderSwitcher();
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Sleepy One/ }));
+    });
+    // The overlay behind the list and the button in its header.
+    const close = screen.getAllByRole('button', { name: 'Close switcher' });
+    expect(close).toHaveLength(2);
+    await act(async () => {
+      fireEvent.click(close[1]);
+    });
+    expect(
+      screen.queryByRole('button', { name: 'Close switcher' }),
+    ).not.toBeInTheDocument();
   });
 });

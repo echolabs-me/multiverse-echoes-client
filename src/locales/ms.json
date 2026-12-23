@@ -261,7 +261,15 @@
     "deleteConfirmAction": "Padam secara kekal",
     "deleted": "Gema dipadamkan",
     "deleteFailed": "Tidak dapat memadam Echo ini. Sila cuba lagi.",
-    "sceneImageAlt": "Scene from diary entry"
+    "sceneImageAlt": "Scene from diary entry",
+    "dateAndMood": "{{date}} — {{mood}}"
+  },
+  "echoStatus": {
+    "active": "Active",
+    "travelling": "Travelling",
+    "hibernated": "Hibernated",
+    "quarantined": "Quarantined",
+    "deleted": "Deleted"
   },
   "shardView": {
     "echoes": "Gema dalam Serpihan ini",
@@ -607,9 +615,6 @@
   },
   "oracle": {
     "title": "Pembantu Oracle",
-    "subtitle": "Tanya saya apa sahaja tentang platform ini, Echoes anda, atau multiverse. Saya melihat segalanya.",
-    "toggle": "Tukar pembantu Oracle",
-    "tooltip": "Tanya Oracle — panduan anda ke Multiverse",
     "welcomeMessage": "Tanya saya apa sahaja tentang Multiverse Echoes. Saya boleh membantu anda mengemudi, menerangkan ciri-ciri, atau menjawab soalan tentang Echoes dan Shards anda.",
     "inputPlaceholder": "Tanya Sang Oracle...",
     "send": "Hantar ke Oracle",
@@ -846,7 +851,9 @@
     "analyticsDiaryViewsToday": "Diary Views (today)",
     "analyticsContentFlagged7d": "Content Flagged (7d)",
     "feedbackFilterType": "Filter by type",
-    "feedbackFilterStatus": "Filter by status"
+    "feedbackFilterStatus": "Filter by status",
+    "priorityShort": "P{{n}}",
+    "reportReasonAnonymised": "Removed: the person who reported this deleted their account."
   },
   "nav": {
     "dashboard": "Papan Pemuka",

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle } from 'lucide-react';
 import { useBillingHealth } from '../stores/useBillingHealth.ts';
+import { ownValue } from '../lib/ownValue.ts';
 import type { DunningPhase } from '../types/generated.ts';
 
 /**
@@ -66,7 +67,7 @@ function pickVariant(
     return PAYMENT_FAILED_VARIANT;
   }
   if (phase === null) return null;
-  return PHASE_VARIANTS[phase] ?? null;
+  return ownValue(PHASE_VARIANTS, phase) ?? null;
 }
 
 export function BillingBanner() {

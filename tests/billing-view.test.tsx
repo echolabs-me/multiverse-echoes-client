@@ -10,6 +10,7 @@ import { I18nextProvider } from 'react-i18next';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { MemoryRouter } from 'react-router-dom';
+import appI18n from '../src/i18n.ts';
 import { AdminDashboardPage } from '../src/pages/AdminDashboardPage.tsx';
 
 /**
@@ -301,6 +302,44 @@ describe('BillingView', () => {
         document.querySelector('[data-testid="chart-churn"]'),
       ).not.toBeNull();
     });
+  });
+
+  it("draws a snapshot's UTC day in the page's language, wherever the reader is", async () => {
+    vi.stubEnv('TZ', 'America/New_York');
+    try {
+      // The zone took: that day began the evening before in New York.
+      expect(new Date('2026-04-26T00:00:00Z').getDate()).toBe(25);
+      await appI18n.changeLanguage('de');
+      renderPage();
+      await selectBillingTab();
+      await waitFor(() => {
+        expect(
+          screen.getByText('26. Apr. 2026', { selector: 'td' }),
+        ).toBeInTheDocument();
+      });
+      for (const id of ['chart-mrr', 'chart-subscribers', 'chart-churn']) {
+        const chart = document.querySelector(`[data-testid="${id}"]`)!;
+        await waitFor(() => {
+          expect(
+            chart.querySelector('.recharts-xAxis-tick-labels')?.textContent,
+            `${id}: the axis`,
+          ).toContain('26. Apr. 2026');
+        });
+        fireEvent.mouseMove(chart.querySelector('.recharts-wrapper')!, {
+          clientX: 300,
+          clientY: 100,
+        });
+        await waitFor(() => {
+          expect(
+            chart.querySelector('.recharts-tooltip-label')?.textContent,
+            `${id}: the tooltip`,
+          ).toBe('26. Apr. 2026');
+        });
+      }
+    } finally {
+      vi.unstubAllEnvs();
+      await appI18n.changeLanguage('en');
+    }
   });
 
   it('draws each chart with recharts: an svg surface and one line', async () => {

@@ -18,6 +18,8 @@ import { useNotificationStore } from '../stores/useNotificationStore.ts';
 import { useInFlight } from '../hooks/useInFlight.ts';
 import { markers } from '../lib/inFlightMarkers.ts';
 import { trackEvent } from '../lib/analytics.ts';
+import { formatDateTime } from '../lib/formatDate.ts';
+import { ownValue } from '../lib/ownValue.ts';
 import {
   translateCaughtError,
   isPlatformError,
@@ -37,7 +39,7 @@ const categoryIcons: Record<string, typeof Bell> = {
 };
 
 function getCategoryIcon(category: string) {
-  const Icon = categoryIcons[category] ?? Bell;
+  const Icon = ownValue(categoryIcons, category) ?? Bell;
   return <Icon size={16} className="text-accent" aria-hidden="true" />;
 }
 
@@ -210,7 +212,7 @@ export function NotificationsPage() {
                       {notification.body}
                     </p>
                     <span className="mbs-1 text-xs text-text-muted">
-                      {new Date(notification.created_at).toLocaleString()}
+                      {formatDateTime(notification.created_at)}
                     </span>
                   </div>
                   {!notification.read && (

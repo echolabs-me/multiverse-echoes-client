@@ -63,6 +63,7 @@ void testI18n.use(initReactI18next).init({
         // differs from what code once wrote, so a join in code fails here.
         'admin.reportQueueCount': 'Reports waiting: {{number}}',
         'admin.slaDeadline': 'SLA deadline',
+        'admin.priorityShort': 'P{{n}}',
         'admin.resolve': 'Resolve',
         'admin.selectAction': 'Select action',
         'admin.resolutionNotes': 'Resolution notes',

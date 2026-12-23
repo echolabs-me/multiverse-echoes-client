@@ -261,7 +261,15 @@
     "deleteConfirmAction": "Удалить навсегда",
     "deleted": "Эхо удалено",
     "deleteFailed": "Не удалось удалить этот Echo. Пожалуйста, попробуйте еще раз.",
-    "sceneImageAlt": "Scene from diary entry"
+    "sceneImageAlt": "Scene from diary entry",
+    "dateAndMood": "{{date}} — {{mood}}"
+  },
+  "echoStatus": {
+    "active": "Active",
+    "travelling": "Travelling",
+    "hibernated": "Hibernated",
+    "quarantined": "Quarantined",
+    "deleted": "Deleted"
   },
   "shardView": {
     "echoes": "Эхо в этом Осколке",
@@ -607,9 +615,6 @@
   },
   "oracle": {
     "title": "Помощник Oracle",
-    "subtitle": "Спрашивайте меня о чем угодно: о платформе, ваших Эхо или о мультивселенной. Я вижу всё.",
-    "toggle": "Переключить помощника Oracle",
-    "tooltip": "Спроси Оракула — твоего проводника по Мультивселенной",
     "welcomeMessage": "Спрашивайте меня о чем угодно касательно Multiverse Echoes. Я помогу вам сориентироваться, объясню возможности или отвечу на вопросы о ваших Эхо и Осколках.",
     "inputPlaceholder": "Спросите Оракула...",
     "send": "Отправить в Oracle",
@@ -846,7 +851,9 @@
     "analyticsDiaryViewsToday": "Diary Views (today)",
     "analyticsContentFlagged7d": "Content Flagged (7d)",
     "feedbackFilterType": "Filter by type",
-    "feedbackFilterStatus": "Filter by status"
+    "feedbackFilterStatus": "Filter by status",
+    "priorityShort": "P{{n}}",
+    "reportReasonAnonymised": "Removed: the person who reported this deleted their account."
   },
   "nav": {
     "dashboard": "Панель управления",

@@ -38,16 +38,61 @@ const mocks = vi.hoisted(() => {
       ],
     } as unknown,
     tierLimits: [
-      { tier: 'Free', echo_count_limit: 1, conversation_daily_limit: 1, influence_daily_limit: 2, nudge_daily_limit: 1, private_shards_included: 0, follow_cap: 5, api_requests_per_minute: 10, api_key_limit: 0 },
-      { tier: 'Starter', echo_count_limit: 3, conversation_daily_limit: 5, influence_daily_limit: 4, nudge_daily_limit: 3, private_shards_included: 0, follow_cap: 20, api_requests_per_minute: 30, api_key_limit: 1 },
-      { tier: 'Core', echo_count_limit: 5, conversation_daily_limit: 10, influence_daily_limit: 6, nudge_daily_limit: 10, private_shards_included: 0, follow_cap: 50, api_requests_per_minute: 60, api_key_limit: 3 },
+      {
+        tier: 'Free',
+        echo_count_limit: 1,
+        conversation_daily_limit: 1,
+        influence_daily_limit: 2,
+        nudge_daily_limit: 1,
+        private_shards_included: 0,
+        follow_cap: 5,
+        api_requests_per_minute: 10,
+        api_key_limit: 0,
+      },
+      {
+        tier: 'Starter',
+        echo_count_limit: 3,
+        conversation_daily_limit: 5,
+        influence_daily_limit: 4,
+        nudge_daily_limit: 3,
+        private_shards_included: 0,
+        follow_cap: 20,
+        api_requests_per_minute: 30,
+        api_key_limit: 1,
+      },
+      {
+        tier: 'Core',
+        echo_count_limit: 5,
+        conversation_daily_limit: 10,
+        influence_daily_limit: 6,
+        nudge_daily_limit: 10,
+        private_shards_included: 0,
+        follow_cap: 50,
+        api_requests_per_minute: 60,
+        api_key_limit: 3,
+      },
     ] as unknown[],
     echoList: [] as unknown[],
     // Controls the `echoes.list()` mock. `'success'` returns
     // `mocks.echoList`. `'reject'` throws — the trigger for the
     // retryable error surface the Copilot amend mandates.
     echoListMode: 'success' as 'success' | 'reject',
-    shardsGet: async (id: string) => ({ shard_id: id, name: `Shard ${id}`, shard_type: 'Private', status: 'Active', description: '', current_active_count: 0, current_hibernated_count: 0, max_active_echoes: 5, banner_image: null, created_at: '2026-01-01T00:00:00Z', content_locale: 'en', provisioning_type: 'Included', archived_at: null, archive_expires_at: null }),
+    shardsGet: async (id: string) => ({
+      shard_id: id,
+      name: `Shard ${id}`,
+      shard_type: 'Private',
+      status: 'Active',
+      description: '',
+      current_active_count: 0,
+      current_hibernated_count: 0,
+      max_active_echoes: 5,
+      banner_image: null,
+      created_at: '2026-01-01T00:00:00Z',
+      content_locale: 'en',
+      provisioning_type: 'Included',
+      archived_at: null,
+      archive_expires_at: null,
+    }),
     addToast: () => undefined,
     // Counts every call to the downgrade endpoints, so a test can
     // assert that a button sends no request.
@@ -83,7 +128,9 @@ vi.mock('../src/lib/api/endpoints.ts', () => ({
 }));
 
 vi.mock('../src/stores/useToastStore.ts', () => ({
-  useToastStore: (selector?: (s: { addToast: typeof mocks.addToast }) => unknown) => {
+  useToastStore: (
+    selector?: (s: { addToast: typeof mocks.addToast }) => unknown,
+  ) => {
     const state = { addToast: mocks.addToast };
     return selector ? selector(state) : state;
   },
@@ -95,6 +142,9 @@ void testI18n.use(initReactI18next).init({
     en: {
       translation: {
         'common.back': 'Back',
+        // Worded apart from the server's tier names (R839.2).
+        'tiers.core': '«core»',
+        'tiers.starter': '«starter»',
         'tiers.deletion.consent.title': 'Confirm your downgrade',
         'tiers.deletion.consent.loading': 'Loading your downgrade details…',
         'tiers.deletion.consent.noPending': 'No pending downgrade decisions.',
@@ -254,9 +304,13 @@ describe('DowngradeConfirmPage — ME-MIS-001 §5.2 Surface C', () => {
       await new Promise((r) => setTimeout(r, 0));
     });
     const zero = await result.findByText(
-      /No Echoes will be hibernated. All 2 fit under the Starter cap of 3/,
+      /No Echoes will be hibernated. All 2 fit under the «starter» cap of 3/,
     );
     expect(zero).toBeInTheDocument();
+    // Both tiers by their keys (R839.2).
+    expect(
+      result.getByText(/^You're moving from «core» to «starter»\./),
+    ).toBeInTheDocument();
   });
 
   it('gates the Proceed button behind the consent checkbox', async () => {
@@ -305,8 +359,8 @@ describe('DowngradeConfirmPage — ME-MIS-001 §5.2 Surface C', () => {
     // reassigning the exported mock's .list via the module record.
     const endpointsModule = await import('../src/lib/api/endpoints.ts');
     const originalList = endpointsModule.echoes.list;
-    (endpointsModule.echoes as { list: () => Promise<unknown[]> }).list =
-      () => deferred;
+    (endpointsModule.echoes as { list: () => Promise<unknown[]> }).list = () =>
+      deferred;
 
     const result = await act(async () => renderConfirm());
     // Flush everything except the deferred echoes.list resolution.
@@ -315,7 +369,9 @@ describe('DowngradeConfirmPage — ME-MIS-001 §5.2 Surface C', () => {
     });
     // Session + tierLimits are in; echoList is still pending. The
     // ONLY acceptable state is `loading` — no ready/zero flash.
-    expect(result.getByText('Loading your downgrade details…')).toBeInTheDocument();
+    expect(
+      result.getByText('Loading your downgrade details…'),
+    ).toBeInTheDocument();
     expect(
       result.queryByText(/Echoes will be hibernated/i),
     ).not.toBeInTheDocument();
@@ -395,11 +451,12 @@ describe('DowngradeChoicePage — consent gate', () => {
     const result = await act(async () => renderChoiceWithoutConsent());
     // Navigate.replace lands on the confirm route immediately; the
     // placeholder at that route confirms the redirect fired.
+    expect(result.queryByTestId('landed-on-confirm')).toBeInTheDocument();
     expect(
-      result.queryByTestId('landed-on-confirm'),
-    ).toBeInTheDocument();
-    expect(
-      result.queryByRole('heading', { level: 1, name: 'Private Shard decisions' }),
+      result.queryByRole('heading', {
+        level: 1,
+        name: 'Private Shard decisions',
+      }),
     ).not.toBeInTheDocument();
   });
 });
