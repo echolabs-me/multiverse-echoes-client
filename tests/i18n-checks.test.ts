@@ -10,13 +10,14 @@ import {
   writeFileSync,
 } from 'fs';
 import { tmpdir } from 'os';
-import { dirname, join } from 'path';
+import { dirname, join, normalize } from 'path';
 import { SUPPORTED_LOCALES } from '../src/i18n.ts';
 
 const CLIENT = join(__dirname, '..');
 
 /** Runs the package's `script` as the hook and CI do, on a client that holds
- *  the scripts, two locale files and `files`. */
+ *  the scripts, two locale files and `files`. The checks print a path as the
+ *  system writes it, so a test names it by `normalize`. */
 function run(script: string, files: Record<string, string>) {
   const root = mkdtempSync(join(tmpdir(), 'i18n-checks-'));
   try {
@@ -333,7 +334,7 @@ describe('check-i18n and English kept in a t() call (R850.9)', () => {
       'src/lib/a.ts': `// first line\nexport const a = ${call};\n`,
     });
     expect(status).toBe(1);
-    expect(output).toContain(`src/lib/a.ts:2 — ${named}`);
+    expect(output).toContain(`${normalize('src/lib/a.ts')}:2 — ${named}`);
   });
 });
 
@@ -419,7 +420,7 @@ describe('check-strings (R850.10)', () => {
       'src/pages/A.tsx': `// first line\nexport const A = () => ${jsx};\n`,
     });
     expect(status).toBe(1);
-    expect(output).toContain(`src/pages/A.tsx:2 ${named}`);
+    expect(output).toContain(`${normalize('src/pages/A.tsx')}:2 ${named}`);
   });
 
   it.each([
@@ -434,7 +435,7 @@ describe('check-strings (R850.10)', () => {
     expect(status).toBe(1);
     const line = page.split('\n').findIndex((l) => l.includes('Delete')) + 1;
     expect(output).toContain(
-      `src/pages/A.tsx:${line} [JSX text] Delete this old thing`,
+      `${normalize('src/pages/A.tsx')}:${line} [JSX text] Delete this old thing`,
     );
   });
 
@@ -453,7 +454,9 @@ describe('check-strings (R850.10)', () => {
         [path]: 'export const A = <p>Delete this old thing</p>;\n',
       });
       expect(status).toBe(1);
-      expect(output).toContain(`${path}:1 [JSX text] Delete this old thing`);
+      expect(output).toContain(
+        `${normalize(path)}:1 [JSX text] Delete this old thing`,
+      );
     },
   );
 });
