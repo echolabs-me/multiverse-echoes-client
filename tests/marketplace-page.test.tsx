@@ -90,8 +90,6 @@ void testI18n.use(initReactI18next).init({
           limitedTimeRemaining: 'Ends in {{duration}}',
           equip: 'Equip',
           unequip: 'Unequip',
-          equipped: 'Equipped',
-          notEquipped: 'Not equipped',
           rarity: {
             common: 'Common',
             rare: 'Rare',

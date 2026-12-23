@@ -18,7 +18,9 @@ beforeEach(() => {
     const url = typeof input === 'string' ? input : (input as URL).toString();
     if (url.endsWith('/waitlist/count')) {
       return Promise.resolve(
-        new Response(JSON.stringify({ total: 847, invited: 0 }), { status: 200 }),
+        new Response(JSON.stringify({ total: 847, invited: 0 }), {
+          status: 200,
+        }),
       );
     }
     if (url.endsWith('/waitlist')) {
@@ -96,7 +98,9 @@ describe('WaitlistPage', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Join the Waitlist' }),
     ).toBeInTheDocument();
-    expect(screen.getByText('Create an AI Echo of yourself.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Create an AI Echo of yourself.'),
+    ).toBeInTheDocument();
   });
 
   it('renders email input and join button', async () => {
@@ -129,9 +133,8 @@ describe('WaitlistPage', () => {
     await act(async () => {
       renderPage();
     });
-    // Count banner (WaitlistPage.tsx:142-147) renders the number via
-    // toLocaleString() and the label via t('waitlist.alreadyWaiting')
-    // as separate elements (not a single interpolated string like the
+    // WaitlistPage.tsx's count banner draws the number by `formatNumber`
+    // and the label by t('waitlist.alreadyWaiting'), as separate elements (not a single interpolated string like the
     // legacy 'socialProofCount' key).
     expect(await screen.findByText('847')).toBeInTheDocument();
     expect(screen.getByText('people already waiting')).toBeInTheDocument();

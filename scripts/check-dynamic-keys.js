@@ -33,49 +33,89 @@ function resolve(obj, dotPath) {
 // When you add a new enum value to the backend, add it here too.
 const DYNAMIC_KEYS = [
   // moods.* — moodLabel.ts, activity hints
-  ...['happy', 'content', 'sad', 'melancholy', 'angry', 'anxious', 'restless',
-      'calm', 'excited', 'contemplative', 'neutral', 'unknown']
-    .map((m) => `moods.${m}`),
+  ...[
+    'happy',
+    'content',
+    'sad',
+    'melancholy',
+    'angry',
+    'anxious',
+    'restless',
+    'calm',
+    'excited',
+    'contemplative',
+    'neutral',
+  ].map((m) => `moods.${m}`),
 
   // relationships.* — EchoDetailPage relationship_type + status
-  ...['Friend', 'Rival', 'RomanticPartner', 'Colleague', 'Acquaintance',
-      'Family', 'Mentor', 'Adversary']
-    .map((r) => `relationships.${r}`),
-  ...['Active', 'Inactive', 'Broken', 'Faded', 'Ended', 'Severed']
-    .map((s) => `relationships.${s}`),
+  ...[
+    'Friend',
+    'Rival',
+    'RomanticPartner',
+    'Colleague',
+    'Acquaintance',
+    'Family',
+    'Mentor',
+    'Adversary',
+  ].map((r) => `relationships.${r}`),
+  ...['Active', 'Faded', 'Ended', 'Severed'].map((s) => `relationships.${s}`),
 
   // feedTypes.* — PersonalFeedPage, SocialFeedPage
-  ...['diary_entry', 'life_event', 'relationship_change', 'achievement',
-      'global_event_participation', 'user_shared']
-    .map((f) => `feedTypes.${f}`),
+  ...[
+    'diary_entry',
+    'life_event',
+    'relationship_change',
+    'achievement',
+    'global_event_participation',
+    'user_shared',
+  ].map((f) => `feedTypes.${f}`),
 
   // export.status* — StoryExportModal
-  ...['statusPending', 'statusProcessing', 'statusComplete', 'statusFailed',
-      'statusReady']
-    .map((s) => `export.${s}`),
+  ...[
+    'statusPending',
+    'statusProcessing',
+    'statusComplete',
+    'statusFailed',
+  ].map((s) => `export.${s}`),
 
-  // shardNames.* / shardDescriptions.* — StoryExportModal, ShardBrowserPage
-  ...['cyber-tokyo-2045', 'nomad-australia-2030', 'renaissance-florence-1490']
-    .flatMap((s) => [`shardNames.${s}`, `shardDescriptions.${s}`]),
+  // shardNames.* / shardDescriptions.* — lib/serverValueLabels.ts
+  ...[
+    'cyber-tokyo-2045',
+    'nomad-australia-2030',
+    'renaissance-florence-1490',
+  ].flatMap((s) => [`shardNames.${s}`, `shardDescriptions.${s}`]),
 
   // shardBrowser.status* / type*
-  ...['statusActive', 'statusInactive', 'statusPaused', 'statusArchived',
-      'statusPendingDeletion']
-    .map((s) => `shardBrowser.${s}`),
-  ...['typePublic', 'typePersonal', 'typePrivate']
-    .map((t) => `shardBrowser.${t}`),
+  ...[
+    'statusActive',
+    'statusPaused',
+    'statusArchived',
+    'statusPendingDeletion',
+  ].map((s) => `shardBrowser.${s}`),
+  ...['typePublic', 'typePersonal', 'typePrivate'].map(
+    (t) => `shardBrowser.${t}`,
+  ),
 
   // shardView.status* / type*
-  ...['statusActive', 'statusInactive', 'statusHibernated', 'statusPaused',
-      'statusArchived', 'statusPendingDeletion']
-    .map((s) => `shardView.${s}`),
-  ...['typePublic', 'typePersonal', 'typePrivate']
-    .map((t) => `shardView.${t}`),
+  ...[
+    'statusActive',
+    'statusPaused',
+    'statusArchived',
+    'statusPendingDeletion',
+  ].map((s) => `shardView.${s}`),
+  ...['typePublic', 'typePersonal', 'typePrivate'].map((t) => `shardView.${t}`),
 
   // website.howItWorks.step*
-  ...['step1Title', 'step1Desc', 'step2Title', 'step2Desc',
-      'step3Title', 'step3Desc', 'step4Title', 'step4Desc']
-    .map((s) => `website.howItWorks.${s}`),
+  ...[
+    'step1Title',
+    'step1Desc',
+    'step2Title',
+    'step2Desc',
+    'step3Title',
+    'step3Desc',
+    'step4Title',
+    'step4Desc',
+  ].map((s) => `website.howItWorks.${s}`),
 ];
 
 const missing = [];
@@ -86,7 +126,9 @@ for (const key of DYNAMIC_KEYS) {
 }
 
 if (missing.length > 0) {
-  console.error(`FAIL: ${missing.length} dynamic i18n key(s) missing from en.json:`);
+  console.error(
+    `FAIL: ${missing.length} dynamic i18n key(s) missing from en.json:`,
+  );
   for (const k of missing) {
     console.error(`  ${k}`);
   }
@@ -94,5 +136,7 @@ if (missing.length > 0) {
   console.error('Add the missing keys to en.json and all locale files.');
   process.exit(1);
 } else {
-  console.log(`Dynamic key check passed. ${DYNAMIC_KEYS.length} runtime keys verified against en.json.`);
+  console.log(
+    `Dynamic key check passed. ${DYNAMIC_KEYS.length} runtime keys verified against en.json.`,
+  );
 }

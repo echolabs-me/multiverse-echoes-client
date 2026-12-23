@@ -6,6 +6,10 @@ import { Card, Badge, Spinner, EmptyState } from '../components/index.ts';
 import { useShardStore } from '../stores/useShardStore.ts';
 import { isShardArchived, shardDeletionDate } from '../lib/hibernation.ts';
 import { formatDeletionDate } from '../lib/formatDate.ts';
+import {
+  shardDescriptionText,
+  shardNameText,
+} from '../lib/serverValueLabels.ts';
 
 export function ShardBrowserPage() {
   const navigate = useNavigate();
@@ -20,12 +24,17 @@ export function ShardBrowserPage() {
   const filteredShards = useMemo(() => {
     if (!searchQuery.trim()) return shardList;
     const q = searchQuery.toLowerCase();
-    return shardList.filter(
-      (s) =>
-        s.name.toLowerCase().includes(q) ||
-        s.description.toLowerCase().includes(q),
+    // What a card draws, and the server's own words: a reader may have a
+    // Shard's name in either.
+    return shardList.filter((s) =>
+      [
+        shardNameText(t, s),
+        shardDescriptionText(t, s),
+        s.name,
+        s.description,
+      ].some((text) => text.toLowerCase().includes(q)),
     );
-  }, [shardList, searchQuery]);
+  }, [shardList, searchQuery, t]);
 
   return (
     <div className="flex-1 overflow-y-auto">
@@ -94,10 +103,7 @@ export function ShardBrowserPage() {
                   <div className="flex flex-col gap-2 p-4">
                     <div className="flex items-start justify-between">
                       <h3 className="text-sm font-semibold text-text-primary">
-                        {t(
-                          `shardNames.${shard.name.toLowerCase().replace(/\s+/g, '-')}`,
-                          { defaultValue: shard.name },
-                        )}
+                        {shardNameText(t, shard)}
                       </h3>
                       <Badge
                         data-testid="shard-status-badge"
@@ -116,10 +122,7 @@ export function ShardBrowserPage() {
                       </Badge>
                     </div>
                     <p className="line-clamp-4 text-xs text-text-secondary">
-                      {t(
-                        `shardDescriptions.${shard.name.toLowerCase().replace(/\s+/g, '-')}`,
-                        { defaultValue: shard.description },
-                      )}
+                      {shardDescriptionText(t, shard)}
                     </p>
                     {/* ME-MIS-001 §5.2 Surface B — archived Shard card
                         chip. `archive_expires_at` is server-provided
@@ -144,7 +147,7 @@ export function ShardBrowserPage() {
                           defaultValue: shard.shard_type,
                         })}
                       </span>
-                      <span>&middot;</span>
+                      <span aria-hidden="true">&middot;</span>
                       <span>
                         {t('shardBrowser.echoCount', {
                           current: shard.current_active_count,

@@ -111,6 +111,16 @@ export function formatDeletionDate(date: string | Date): string {
   });
 }
 
+/** A revenue snapshot's day. It is a day of UTC's, so it is drawn in UTC. */
+export function snapshotDay(periodStart: string): string {
+  return formatDate(periodStart, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 /**
  * Format a date and time together — convenience for timestamps displayed
  * in a single string (e.g. "5 Apr 2026, 14:32").

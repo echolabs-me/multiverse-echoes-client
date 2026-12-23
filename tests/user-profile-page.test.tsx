@@ -92,7 +92,6 @@ void testI18n.use(initReactI18next).init({
           friendsOnlyMessage: 'Follow to see more.',
           notFound: 'User not found.',
           errorLoading: 'Couldn’t load this profile. Please try again.',
-          actionPending: 'Working…',
           actionFailed: 'That action didn’t go through. Please try again.',
           foundingEcho: 'Founding Echo',
         },

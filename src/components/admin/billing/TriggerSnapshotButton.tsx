@@ -4,6 +4,7 @@ import {
   translateCaughtError,
   isPlatformError,
 } from '../../../lib/translateError.ts';
+import { snapshotDay } from '../../../lib/formatDate.ts';
 import { Button } from '../../Button.tsx';
 import { adminBilling } from '../../../lib/api/endpoints.ts';
 import { useToastStore } from '../../../stores/useToastStore.ts';
@@ -27,7 +28,7 @@ export function TriggerSnapshotButton({ onInserted }: Props) {
       } else {
         addToast(
           t('admin.billing.snapshot.alreadyExistsToast', {
-            period: res.period_start.slice(0, 10),
+            period: snapshotDay(res.period_start),
           }),
           'info',
         );

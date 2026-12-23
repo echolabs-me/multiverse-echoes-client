@@ -3,6 +3,7 @@ import { render, screen, act } from '@testing-library/react';
 import { I18nextProvider } from 'react-i18next';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { getMoodLabel } from '../src/lib/moodLabel.ts';
 import { CommunityPulseCard } from '../src/components/CommunityPulseCard.tsx';
 
 /**
@@ -54,6 +55,7 @@ void testI18n.use(initReactI18next).init({
         'communityFeed.hoursAgo': '{{count}}h ago',
         'communityFeed.daysAgo': '{{count}}d ago',
         'communityFeed.exploringShard': 'Exploring {{shard}}',
+        'shardNames.cyber-tokyo-2045': '«Tokyo»',
         'communityFeed.goingAboutDay': 'Going about their day',
       },
     },
@@ -121,5 +123,89 @@ describe('CommunityPulseCard', () => {
     // Echo name ('Alice') is rendered alongside the title row
     // (CommunityPulseCard.tsx:105 renders echoName in a <span>).
     expect(screen.getByText('Alice')).toBeInTheDocument();
+  });
+
+  it("names a built-in shard through its key, and a user's own as they wrote it (R850.2)", async () => {
+    // The second shard answers only when told to.
+    let answerSecond = () => {};
+    mockShardsGet.mockImplementation((id: string) =>
+      id === 's1'
+        ? Promise.resolve({ name: 'Cyber Tokyo 2045', shard_type: 'Public' })
+        : new Promise((resolve) => {
+            answerSecond = () =>
+              resolve({ name: 'Cyber Tokyo 2045', shard_type: 'Private' });
+          }),
+    );
+    const diary = (echo_id: string, shard_id: string) => ({
+      item_id: `i-${shard_id}`,
+      item_type: 'diary_entry',
+      echo_id,
+      shard_id,
+      title: 'Diary',
+      body: 'Text',
+      significance: 0.1,
+      tick_id: 1,
+      created_at: new Date().toISOString(),
+      is_public: true,
+    });
+    mockPersonalFeed.mockResolvedValue({
+      data: [diary('e1', 's1'), diary('e2', 's2')],
+      next_cursor: null,
+    });
+    await act(async () => {
+      renderCard();
+    });
+    expect(await screen.findByText('Exploring «Tokyo»')).toBeInTheDocument();
+    await act(async () => {
+      answerSecond();
+    });
+    expect(
+      await screen.findByText('Exploring Cyber Tokyo 2045'),
+    ).toBeInTheDocument();
+    // Each shard once, though the first answer drew the card again while the
+    // second was still to come.
+    expect(mockShardsGet.mock.calls.map(([id]) => id as string)).toEqual([
+      's1',
+      's2',
+    ]);
+    // The dot's colour is the mood; its name says it.
+    for (const mood of ['happy', 'calm'])
+      expect(
+        screen.getByRole('img', { name: getMoodLabel(mood) }),
+      ).toBeInTheDocument();
+  });
+
+  it('asks again, with the next feed, for a shard that could not be fetched', async () => {
+    vi.useFakeTimers();
+    try {
+      mockShardsGet.mockRejectedValueOnce(new Error('offline'));
+      mockPersonalFeed.mockImplementation(() =>
+        Promise.resolve({
+          data: [
+            {
+              item_id: 'i1',
+              item_type: 'diary_entry',
+              echo_id: 'e1',
+              shard_id: 's1',
+              title: 'Diary',
+              body: 'Text',
+              significance: 0.1,
+              tick_id: 1,
+              created_at: new Date().toISOString(),
+              is_public: true,
+            },
+          ],
+          next_cursor: null,
+        }),
+      );
+      renderCard();
+      await act(() => vi.advanceTimersByTimeAsync(59_000));
+      expect(mockShardsGet).toHaveBeenCalledTimes(1);
+      await act(() => vi.advanceTimersByTimeAsync(2_000));
+      expect(mockShardsGet).toHaveBeenCalledTimes(2);
+      expect(screen.getByText('Exploring Stub Shard')).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

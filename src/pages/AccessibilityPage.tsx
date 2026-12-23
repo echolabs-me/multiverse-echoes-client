@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { LegalDocument } from '../components/LegalDocument.tsx';
 
 /**
@@ -5,10 +6,11 @@ import { LegalDocument } from '../components/LegalDocument.tsx';
  * LegalDocument. Source of truth is `src/content/legal/accessibility.{locale}.json`.
  */
 export function AccessibilityPage() {
+  const { t } = useTranslation();
   return (
     <LegalDocument
       docName="accessibility"
-      metaDescription="Accessibility statement for Multiverse Echoes. WCAG 2.1 Level AA commitment, keyboard navigation, screen reader support."
+      metaDescription={t('common.legalMetaDescAccessibility')}
     />
   );
 }

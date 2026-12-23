@@ -2,12 +2,20 @@
  * Currency + numeric formatting helpers.
  *
  * Sister module to `formatDate.ts`. These helpers do NOT read from
- * `i18n.language` — currency display is locale-as-argument because
- * cents → dollars is an admin-dashboard concern (always USD; per
- * ME-MIS-001 §1.1 the platform's pricing-page SSOT is USD-denominated)
- * but the digit grouping and decimal separator should follow the
- * caller's intent. Default locale is `en-US`.
+ * `i18n.language`: each takes its locale as an argument. `formatNumber`
+ * requires the app's. The currency helpers default to `en-US`: cents →
+ * dollars is an admin-dashboard concern (always USD; per ME-MIS-001 §1.1
+ * the platform's pricing-page SSOT is USD-denominated), but the digit
+ * grouping and decimal separator should follow the caller's intent.
  */
+
+import { intlLocale } from './formatDate.ts';
+
+/** A whole number as the app's language writes it. `appLocale` is
+ *  `i18n.language`: with no locale, `toLocaleString()` takes the browser's. */
+export function formatNumber(value: number, appLocale: string): string {
+  return new Intl.NumberFormat(intlLocale(appLocale)).format(value);
+}
 
 /**
  * Format a USD amount expressed in integer cents.

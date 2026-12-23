@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { LegalDocument } from '../components/LegalDocument.tsx';
 
 /**
@@ -6,10 +7,11 @@ import { LegalDocument } from '../components/LegalDocument.tsx';
  * handles lazy-loading, fallback, and markdown-inline rendering.
  */
 export function TermsPage() {
+  const { t } = useTranslation();
   return (
     <LegalDocument
       docName="terms"
-      metaDescription="Terms of Service for Multiverse Echoes. Governs use of the platform, Echo creation, and community guidelines."
+      metaDescription={t('common.legalMetaDescTerms')}
     />
   );
 }

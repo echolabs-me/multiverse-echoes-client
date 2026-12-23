@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Input } from '../components/index.ts';
+import { formatNumber } from '../lib/format.ts';
 
 const WAITLIST_API = 'https://api.echolabs.me';
 
@@ -57,7 +58,7 @@ async function signupForWaitlist(
 }
 
 export function WaitlistPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [searchParams] = useSearchParams();
 
   const [email, setEmail] = useState('');
@@ -143,7 +144,9 @@ export function WaitlistPage() {
           {/* Count banner — big number, same treatment as About › The Numbers */}
           <div className="mbe-10 rounded-xl border border-(--border) bg-(--surface) p-6 text-center">
             <p className="text-4xl font-light text-accent">
-              {totalCount !== null ? totalCount.toLocaleString() : '—'}
+              {totalCount !== null
+                ? formatNumber(totalCount, i18n.language)
+                : '—'}
             </p>
             <p className="mbs-1 text-sm text-(--text-muted)">
               {t('waitlist.alreadyWaiting')}

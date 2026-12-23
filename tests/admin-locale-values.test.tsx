@@ -81,6 +81,7 @@ Object.assign(bundle.shardView, {
   statusArchived: '«shard archived»',
   statusPendingDeletion: '«shard pending»',
 });
+Object.assign(bundle.shardNames, { 'cyber-tokyo-2045': '«Tokyo»' });
 Object.assign(bundle.admin.billing.dunning.phase, {
   active: '«phase active»',
   renewalPending: '«phase pending»',
@@ -222,6 +223,16 @@ describe('the Shards tab (R812.2)', () => {
     expect(screen.getAllByText('«type public»')).toHaveLength(2);
     expect(screen.queryByText('Public')).not.toBeInTheDocument();
     expect(screen.queryByText('Paused')).not.toBeInTheDocument();
+  });
+
+  it("draws a built-in shard's name through its key, a user's own as written", async () => {
+    vi.mocked(admin.shards).mockResolvedValue([
+      { ...SHARD('s1', 'Public', 'Active'), name: 'Cyber Tokyo 2045' },
+      { ...SHARD('s2', 'Private', 'Active'), name: 'Cyber Tokyo 2045' },
+    ] as never);
+    await openTab('admin.tabShards');
+    expect(screen.getByText('«Tokyo»')).toBeInTheDocument();
+    expect(screen.getByText('Cyber Tokyo 2045')).toBeInTheDocument();
   });
 
   it('draws a type or status no map holds as the server sent it', async () => {

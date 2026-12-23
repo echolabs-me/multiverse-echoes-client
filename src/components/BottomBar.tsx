@@ -44,7 +44,7 @@ export function BottomBar({
   return (
     <nav
       className={`flex h-14 items-center justify-around border-bs border-border bg-surface md:hidden ${className}`}
-      aria-label={t('common.mobileNav', 'Mobile navigation')}
+      aria-label={t('common.mobileNav')}
     >
       {items.map((item) => (
         <button
@@ -58,7 +58,7 @@ export function BottomBar({
           aria-current={activeId === item.id ? 'page' : undefined}
         >
           {item.icon}
-          <span>{t(item.labelKey, item.id)}</span>
+          <span>{t(item.labelKey)}</span>
         </button>
       ))}
     </nav>

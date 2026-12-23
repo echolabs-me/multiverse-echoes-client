@@ -9,6 +9,7 @@ import { ArrowLeft, AlertTriangle } from 'lucide-react';
 import { Button, Card, Spinner, EmptyState } from '../components/index.ts';
 import { subscription, shards as shardsApi } from '../lib/api/endpoints.ts';
 import { ApiRequestError } from '../lib/api/client.ts';
+import { tierText } from '../lib/serverValueLabels.ts';
 import { useToastStore } from '../stores/useToastStore.ts';
 import { useCurrentKey, useLatestLoad } from '../hooks/useCurrentKey.ts';
 import type {
@@ -258,7 +259,13 @@ export function DowngradeChoicePage() {
         if (updated.state === STATE_COMMITTED) {
           addToast(t('tiers.downgrade.successMessage'), 'success');
         } else {
-          addToast(t('tiers.downgrade.upgradeBackHeld'), 'info');
+          addToast(
+            t('tiers.downgrade.upgradeBackHeld', {
+              upgradeBack: t('tiers.downgrade.upgradeBack'),
+              included: t('tiers.downgrade.included'),
+            }),
+            'info',
+          );
         }
         await applySession(updated, mutation.answer());
         if (!inVisit()) return;
@@ -386,15 +393,18 @@ function ChoiceSurface({
       <div>
         <p className="mbe-2 text-sm text-text-secondary">
           {t('tiers.downgrade.pickIncludedTitle', {
-            oldTier: session.old_tier,
-            newTier: session.new_tier,
+            oldTier: tierText(t, session.old_tier),
+            newTier: tierText(t, session.new_tier),
           })}
         </p>
         <p className="mbe-6 text-sm text-text-muted">
           {t('tiers.downgrade.pickIncludedSubtitle')}
         </p>
         <p className="mbe-4 text-xs text-text-muted">
-          {t('tiers.downgrade.timeoutWarning', { hours: hoursRemaining })}
+          {t('tiers.downgrade.timeoutWarning', {
+            count: hoursRemaining,
+            hours: hoursRemaining,
+          })}
         </p>
 
         <div className="space-y-3">
@@ -436,12 +446,15 @@ function ChoiceSurface({
     <div>
       <p className="mbe-2 text-sm text-text-secondary">
         {t('tiers.downgrade.shardDecisionTitle', {
-          oldTier: session.old_tier,
-          newTier: session.new_tier,
+          oldTier: tierText(t, session.old_tier),
+          newTier: tierText(t, session.new_tier),
         })}
       </p>
       <p className="mbe-4 text-xs text-text-muted">
-        {t('tiers.downgrade.timeoutWarning', { hours: hoursRemaining })}
+        {t('tiers.downgrade.timeoutWarning', {
+          count: hoursRemaining,
+          hours: hoursRemaining,
+        })}
       </p>
 
       {session.picked_included_shard_id && (

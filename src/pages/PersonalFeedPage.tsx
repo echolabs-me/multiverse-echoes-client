@@ -13,6 +13,7 @@ import {
 import { useEchoStore } from '../stores/useEchoStore.ts';
 import { useFeedStore } from '../stores/useFeedStore.ts';
 import { trackEvent } from '../lib/analytics.ts';
+import { formatDateTime } from '../lib/formatDate.ts';
 import type { FeedItem } from '../types/api.ts';
 
 const PAGE_SIZE = 20;
@@ -140,14 +141,14 @@ function FeedItemCard({
               </button>
               <Badge variant="default">
                 {t(`feedTypes.${item.item_type}`, {
-                  defaultValue: item.item_type.replace('_', ' '),
+                  defaultValue: item.item_type,
                 })}
               </Badge>
             </div>
             <p className="mbs-1 text-sm text-text-secondary">{item.body}</p>
             <div className="mbs-1 flex items-center gap-2">
               <span className="text-xs text-text-muted">
-                {new Date(item.created_at).toLocaleString()}
+                {formatDateTime(item.created_at)}
               </span>
               <button
                 onClick={() => setShareOpen(true)}

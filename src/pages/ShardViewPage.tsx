@@ -31,6 +31,11 @@ import { getMoodLabel } from '../lib/moodLabel.ts';
 import type { FeedItem } from '../types/api.ts';
 import type { ShardEchoSummary } from '../types/generated.ts';
 import { firstGrapheme } from '../lib/firstGrapheme.ts';
+import {
+  echoStatusText,
+  shardDescriptionText,
+  shardNameText,
+} from '../lib/serverValueLabels.ts';
 
 export function ShardViewPage() {
   const { shardId } = useParams<{ shardId: string }>();
@@ -152,7 +157,7 @@ export function ShardViewPage() {
             <div className="mbe-4 overflow-hidden rounded-xl">
               <img
                 src={activeShard.banner_image}
-                alt={activeShard.name}
+                alt={shardNameText(t, activeShard)}
                 className="h-48 w-full object-cover sm:h-56"
                 loading="eager"
               />
@@ -162,10 +167,10 @@ export function ShardViewPage() {
           {/* Shard header */}
           <div className="mbe-6">
             <h1 className="text-2xl font-bold text-text-primary">
-              {activeShard.name}
+              {shardNameText(t, activeShard)}
             </h1>
             <p className="mbs-1 text-sm text-text-secondary">
-              {activeShard.description}
+              {shardDescriptionText(t, activeShard)}
             </p>
             <div className="mbs-2 flex items-center gap-3 text-sm text-text-muted">
               <Badge
@@ -273,9 +278,7 @@ export function ShardViewPage() {
                           echo.status === 'Active' ? 'success' : 'default'
                         }
                       >
-                        {t(`shardView.status${echo.status}`, {
-                          defaultValue: echo.status,
-                        })}
+                        {echoStatusText(t, echo.status)}
                       </Badge>
                     </div>
                   </Card>

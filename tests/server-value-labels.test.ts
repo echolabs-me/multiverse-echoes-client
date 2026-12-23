@@ -2,7 +2,10 @@ import { describe, it, expect } from 'vitest';
 import i18next from 'i18next';
 import en from '../src/locales/en.json';
 import { ownValue } from '../src/lib/ownValue.ts';
+import { getMoodPalette } from '../src/hooks/useMoodAtmosphere.ts';
 import {
+  dunningPhaseText,
+  echoStatusText,
   feedbackStatusText,
   feedbackTypeText,
   tierText,
@@ -34,6 +37,20 @@ Object.assign(bundle.admin, {
   feedbackStatusAcknowledged: '«acknowledged»',
   feedbackStatusResolved: '«resolved»',
   feedbackStatusWontfix: '«wontfix»',
+});
+Object.assign(bundle.echoStatus, {
+  active: '«active»',
+  travelling: '«travelling»',
+  hibernated: '«hibernated»',
+  quarantined: '«quarantined»',
+  deleted: '«deleted»',
+});
+Object.assign(bundle.admin.billing.dunning.phase, {
+  active: '«current»',
+  renewalPending: '«pending»',
+  renewalImminent: '«imminent»',
+  gracePeriod: '«grace»',
+  lapsed: '«lapsed»',
 });
 const instance = i18next.createInstance();
 void instance.init({
@@ -69,6 +86,28 @@ describe('the shared labels (R839.2)', () => {
       },
     ],
     [
+      'Echo status',
+      echoStatusText,
+      {
+        Active: '«active»',
+        Travelling: '«travelling»',
+        Hibernated: '«hibernated»',
+        Quarantined: '«quarantined»',
+        Deleted: '«deleted»',
+      },
+    ],
+    [
+      'dunning phase',
+      dunningPhaseText,
+      {
+        active: '«current»',
+        renewal_pending: '«pending»',
+        renewal_imminent: '«imminent»',
+        grace_period: '«grace»',
+        lapsed: '«lapsed»',
+      },
+    ],
+    [
       'feedback type',
       feedbackTypeText,
       {
@@ -101,9 +140,11 @@ describe('the shared labels (R839.2)', () => {
     (value) => {
       expect([
         tierText(t, value),
+        echoStatusText(t, value),
+        dunningPhaseText(t, value),
         feedbackTypeText(t, value),
         feedbackStatusText(t, value),
-      ]).toEqual([value, value, value]);
+      ]).toEqual([value, value, value, value, value]);
     },
   );
 });
@@ -115,6 +156,7 @@ describe('a mood no map holds (R839.3)', () => {
     ['toString', 'Tostring'],
   ])('%s takes the neutral colour and is drawn as %s', (mood, text) => {
     expect(getMoodColor(mood)).toBe(getMoodColor('neutral'));
+    expect(getMoodPalette(mood)).toBe(getMoodPalette('neutral'));
     expect(getMoodLabel(mood)).toBe(text);
   });
 

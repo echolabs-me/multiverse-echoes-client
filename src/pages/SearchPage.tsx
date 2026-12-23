@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -16,6 +17,7 @@ import { search } from '../lib/api/endpoints.ts';
 import { trackEvent } from '../lib/analytics.ts';
 import { useLatestLoad, whenCurrent } from '../hooks/useCurrentKey.ts';
 import { formatDate } from '../lib/formatDate.ts';
+import { ownValue } from '../lib/ownValue.ts';
 import type { SearchItemType, SearchResult } from '../types/api.ts';
 
 type ContentType =
@@ -79,6 +81,11 @@ const typeLabels: Record<string, string> = {
   Shard: 'search.typeShard',
   Message: 'search.typeMessage',
 };
+
+function searchTypeText(t: TFunction, type: string): string {
+  const key = ownValue(typeLabels, type);
+  return key === undefined ? type : t(key);
+}
 
 export function SearchPage() {
   const { t } = useTranslation();
@@ -302,13 +309,19 @@ export function SearchPage() {
     }
   };
 
-  // Group results by type
-  const grouped = results.reduce<Record<string, SearchResult[]>>((acc, r) => {
-    const key = RESULT_TAB[r.item_type];
-    if (!acc[key]) acc[key] = [];
-    acc[key].push(r);
-    return acc;
-  }, {});
+  // Group results by type, in an object that inherits nothing: a group named
+  // `__proto__` would otherwise replace the prototype and be drawn nowhere.
+  const grouped = results.reduce<Record<string, SearchResult[]>>(
+    (acc, r) => {
+      // A type this build does not know keeps the server's name as its heading.
+      const key = ownValue(RESULT_TAB, r.item_type) ?? r.item_type;
+      const group = ownValue(acc, key);
+      if (group) group.push(r);
+      else acc[key] = [r];
+      return acc;
+    },
+    Object.create(null) as Record<string, SearchResult[]>,
+  );
 
   function highlightSnippet(
     text: string | undefined | null,
@@ -388,7 +401,9 @@ export function SearchPage() {
                     : 'bg-surface text-text-secondary hover:bg-surface-raised'
                 }`}
               >
-                {type === 'all' ? t('search.allTypes') : t(typeLabels[type])}
+                {type === 'all'
+                  ? t('search.allTypes')
+                  : searchTypeText(t, type)}
               </button>
             ))}
           </div>
@@ -407,7 +422,9 @@ export function SearchPage() {
               className="rounded-sm border border-border bg-surface px-2 py-1 text-xs text-text-primary"
               aria-label={t('search.dateFrom')}
             />
-            <span className="text-xs text-text-muted">—</span>
+            <span className="text-xs text-text-muted" aria-hidden="true">
+              —
+            </span>
             <input
               type="date"
               value={dateTo}
@@ -488,8 +505,8 @@ export function SearchPage() {
                 {Object.entries(grouped).map(([type, items]) => (
                   <section key={type}>
                     <h3 className="mbe-2 flex items-center gap-2 text-sm font-semibold text-text-secondary">
-                      {typeIcons[type]}
-                      {t(typeLabels[type])}
+                      {ownValue(typeIcons, type)}
+                      {searchTypeText(t, type)}
                       <span className="text-text-muted">
                         {t('search.groupCount', { number: items.length })}
                       </span>

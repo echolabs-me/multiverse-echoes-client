@@ -20,6 +20,7 @@ import { useEchoStore } from '../stores/useEchoStore.ts';
 import { useShardStore } from '../stores/useShardStore.ts';
 import { getMoodColor } from '../lib/moodColor.ts';
 import { getMoodLabel } from '../lib/moodLabel.ts';
+import { shardNameText } from '../lib/serverValueLabels.ts';
 import { firstGraphemes } from '../lib/firstGrapheme.ts';
 import { echoes as echoApi } from '../lib/api/endpoints.ts';
 import { echoDeletionDate, isEchoHibernated } from '../lib/hibernation.ts';
@@ -118,7 +119,6 @@ function EchoCard({
         type="button"
         aria-label={t('echoSidebar.dragHandleLabel', {
           name: echo.name,
-          defaultValue: 'Reorder Echo {{name}}',
         })}
         className="me-mood-fg shrink-0 cursor-grab touch-none px-1 py-3 opacity-40 transition-opacity hover:opacity-80 active:cursor-grabbing"
         {...dragHandleProps}
@@ -295,7 +295,9 @@ export function EchoSidebar({ forceVisible }: { forceVisible?: boolean } = {}) {
     }
   }, [echoList, diaryPreviews]);
 
-  const shardNameMap = new Map(shardList.map((s) => [s.shard_id, s.name]));
+  const shardNameMap = new Map(
+    shardList.map((s) => [s.shard_id, shardNameText(t, s)]),
+  );
 
   // Determine active echo: from URL param or from dashboard's selected echo.
   const activeId =
@@ -428,7 +430,9 @@ export function MobileEchoSwitcher() {
     if (shardList.length === 0) void fetchShards();
   }, [shardList.length, fetchShards]);
 
-  const shardNameMap = new Map(shardList.map((s) => [s.shard_id, s.name]));
+  const shardNameMap = new Map(
+    shardList.map((s) => [s.shard_id, shardNameText(t, s)]),
+  );
   const activeEcho = echoList.find((e) => e.echo_id === echoId);
 
   if (echoList.length <= 1) return null;
@@ -450,6 +454,8 @@ export function MobileEchoSwitcher() {
                     getMoodColor(activeEcho.current_mood),
                   );
               }}
+              role="img"
+              aria-label={getMoodLabel(activeEcho.current_mood)}
               className="me-mood-dot size-2 shrink-0 rounded-full"
             />
           )}
@@ -510,6 +516,8 @@ export function MobileEchoSwitcher() {
                               getMoodColor(echo.current_mood),
                             );
                         }}
+                        role="img"
+                        aria-label={getMoodLabel(echo.current_mood)}
                         className="me-mood-dot size-2.5 shrink-0 rounded-full"
                       />
                       <div className="min-w-0 flex-1">

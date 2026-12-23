@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 /**
- * Hardcoded string detector — warns about English UI text not wrapped in t().
- * Runs as a CI warning (non-blocking). Catches obvious misses like
- * <button>Cancel Deletion</button> that should use t('settings.cancelDeletion').
+ * Hardcoded string detector — finds English UI text not wrapped in t(), such
+ * as <button>Cancel this deletion</button>, which should use a key. A text
+ * between tags needs three words in a row, and a prop's two. A hit fails: the pre-commit hook and CI
+ * (Client) both run it. It reads every file of src/ by the line, and a text
+ * that starts a line by the line before it too, so it catches the obvious
+ * misses and not every one.
  *
  * Usage: node scripts/check-hardcoded-strings.js
  */
@@ -34,34 +37,12 @@ function collectFiles(dir, extensions) {
   return files;
 }
 
-// Known false positives — brand names, technical strings, etc.
+// English that stays: the brand, and LanguageSelectionPage's, which is drawn
+// before a language is chosen (R850.10).
 const ALLOWED_STRINGS = new Set([
   'Multiverse Echoes',
-  'English',
-  'Core+',
-  'DELETE',
-  'Bearer',
-  'Content-Type',
-  'Authorization',
-  'Screen reader support',
-  'Dark and light modes',
-  'Manual screen reader testing',
-  'Languages beyond English',
-  'Feedback and contact',
-  'Account creation and authentication',
-  'Delete Echo any time',
-  'Solo Mode toggle',
-  'Content moderation and safety',
-  'Analytics and service improvement',
-  'Enforcement and legal compliance',
-  'Account and profile data',
-  'Persona and simulation data',
-  'Until Echo or account deletion',
-  'Data export files',
-  'Database encrypted with BitLocker',
-  'Card payment processing',
-  'Terms of Service',
-  'Your persona data',
+  'Multiverse Echoes is an autonomous life simulation platform where AI versions of yourself live in parallel worlds. Choose your language to begin.',
+  'Multiverse Echoes — Choose your language',
 ]);
 
 // Attributes that should NOT contain translatable text
@@ -102,20 +83,7 @@ const SKIP_ATTRS = new Set([
 
 const warnings = [];
 
-const pages = collectFiles(join(ROOT, 'src/pages'), ['.tsx']);
-const components = collectFiles(join(ROOT, 'src/components'), ['.tsx']);
-const lib = collectFiles(join(ROOT, 'src/lib'), ['.ts', '.tsx']);
-const stores = collectFiles(join(ROOT, 'src/stores'), ['.ts', '.tsx']);
-const appFile = join(ROOT, 'src/App.tsx');
-const files = [...pages, ...components, ...lib, ...stores];
-try {
-  statSync(appFile);
-  files.push(appFile);
-} catch {
-  /* App.tsx not found — skip */
-}
-
-for (const file of files) {
+for (const file of collectFiles(join(ROOT, 'src'), ['.ts', '.tsx'])) {
   const content = readFileSync(file, 'utf8');
   const relPath = relative(ROOT, file);
   const lines = content.split('\n');
@@ -127,26 +95,31 @@ for (const file of files) {
     // Skip imports, comments, type annotations
     if (/^\s*(import|\/\/|\/\*|\*|type |interface )/.test(line)) continue;
 
-    // Check for JSX text content: >English text here<
-    const jsxTextMatches = line.matchAll(
-      />\s*([A-Z][a-z]+(?:\s+[a-zA-Z]+){2,})\s*</g,
-    );
+    // Check for JSX text content: three words of English that start here right
+    // after a tag's `>` or a value's `}`, or at the start of a line whose line
+    // before ends a tag or a value (an arrow's `=>` ends neither), whatever
+    // follows them.
+    const jsxTextMatches = [
+      ...line.matchAll(/(?:(?<!=)>|\})\s*([A-Z][a-z]+(?:\s+[a-zA-Z]+){2,})/g),
+    ];
+    const before = lines.slice(0, i).findLast((l) => l.trim() !== '') ?? '';
+    const opening = /^\s*([A-Z][a-z]+(?:\s+[a-zA-Z]+){2,})/.exec(line);
+    if (opening && /(?:[^=]>|\})\s*$/.test(before)) {
+      jsxTextMatches.push(opening);
+    }
     for (const m of jsxTextMatches) {
       const text = m[1].trim();
       if (ALLOWED_STRINGS.has(text)) continue;
-      // Check it's not inside a {t(...)} expression
-      if (!line.includes('{t(')) {
-        warnings.push({ file: relPath, line: lineNum, text, kind: 'JSX text' });
-      }
+      warnings.push({ file: relPath, line: lineNum, text, kind: 'JSX text' });
     }
 
     // Check string props: placeholder="...", title="...", alt="..."
     const propMatches = line.matchAll(
-      /(\w+)="([A-Z][a-z]+(?:\s+[a-zA-Z]+)+)"/g,
+      /([\w-]+)=\{?(["'`])([A-Z][a-z]+(?:(?!\2).)*\s[a-zA-Z](?:(?!\2).)*)\2/g,
     );
     for (const m of propMatches) {
       const attr = m[1];
-      const text = m[2];
+      const text = m[3];
       if (SKIP_ATTRS.has(attr)) continue;
       if (ALLOWED_STRINGS.has(text)) continue;
       warnings.push({
@@ -160,20 +133,19 @@ for (const file of files) {
 }
 
 if (warnings.length > 0) {
-  console.log(
-    `WARNING: ${warnings.length} potential hardcoded string(s) found:`,
+  console.error(
+    `ERROR: ${warnings.length} potential hardcoded string(s) found:`,
   );
   for (const { file, line, text, kind } of warnings) {
-    console.log(`  ${file}:${line} [${kind}] ${text}`);
+    console.error(`  ${file}:${line} [${kind}] ${text}`);
   }
-  console.log('');
-  console.log('These may be false positives. Review and either:');
-  console.log('  - Replace with t() call and add key to en.json');
-  console.log('  - Add to ALLOWED_STRINGS in this script if intentional');
+  console.error('');
+  console.error('Review each and either:');
+  console.error('  - Replace with t() call and add key to en.json');
+  console.error('  - Add to ALLOWED_STRINGS in this script if intentional');
+  process.exitCode = 1;
 } else {
   console.log(
     'Hardcoded string check passed. No obvious untranslated UI text found.',
   );
 }
-
-// Always exit 0 — this is a warning, not a blocker

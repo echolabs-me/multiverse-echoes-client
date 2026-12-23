@@ -7,6 +7,7 @@ import { conversations } from '../lib/api/endpoints.ts';
 import { trackEvent } from '../lib/analytics.ts';
 import { formatTime } from '../lib/formatDate.ts';
 import { getMoodLabel } from '../lib/moodLabel.ts';
+import { ownValue } from '../lib/ownValue.ts';
 import type { ConversationMessage, ConversationQueued } from '../types/api.ts';
 import { scrollToEnd } from '../lib/scrollToEnd.ts';
 
@@ -58,7 +59,7 @@ export function EchoConversationPanel({
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const tier = user?.subscription_tier ?? 'Free';
-  const limits = TIER_LIMITS[tier] ?? TIER_LIMITS.Free;
+  const limits = ownValue(TIER_LIMITS, tier) ?? TIER_LIMITS.Free;
 
   // Load a specific past conversation or find/create an active one.
   useEffect(() => {

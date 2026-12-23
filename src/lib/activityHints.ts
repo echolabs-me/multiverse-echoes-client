@@ -8,6 +8,7 @@
  * Moods match the 10 palettes from useMoodAtmosphere (Step 11).
  */
 import i18n from '../i18n';
+import { ownValue } from './ownValue.ts';
 
 const HINTS_PER_MOOD = 8;
 
@@ -52,7 +53,7 @@ const MOOD_ALIASES: Record<string, string> = {
 
 function normaliseMoodKey(mood: string | undefined | null): string {
   if (!mood) return 'neutral';
-  return MOOD_ALIASES[mood.toLowerCase()] ?? 'neutral';
+  return ownValue(MOOD_ALIASES, mood.toLowerCase()) ?? 'neutral';
 }
 
 /**
@@ -86,5 +87,5 @@ export function getRandomHint(
 
   // Pick random and resolve via i18n
   const randomKey = pool[Math.floor(Math.random() * pool.length)];
-  return i18n.t(randomKey, { defaultValue: 'living their life...' });
+  return i18n.t(randomKey);
 }

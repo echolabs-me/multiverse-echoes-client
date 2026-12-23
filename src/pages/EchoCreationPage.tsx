@@ -10,6 +10,10 @@ import { useSharedShardNotice } from '../hooks/useSharedShardNotice.tsx';
 import { shards as shardsApi } from '../lib/api/endpoints.ts';
 import { ApiRequestError } from '../lib/api/client.ts';
 import { trackEvent } from '../lib/analytics.ts';
+import {
+  shardDescriptionText,
+  shardNameText,
+} from '../lib/serverValueLabels.ts';
 import type { Shard } from '../types/api.ts';
 
 type Step = 'details' | 'consent' | 'destination' | 'birth';
@@ -415,7 +419,7 @@ export function EchoCreationPage() {
                       />
                     )}
                     <h3 className="font-semibold text-text-primary">
-                      {shard.name}
+                      {shardNameText(t, shard)}
                     </h3>
                     <span className="text-xs text-text-secondary">
                       {shard.shard_type === 'Private'
@@ -424,7 +428,7 @@ export function EchoCreationPage() {
                     </span>
                   </div>
                   <p className="mbs-1 text-sm text-text-secondary">
-                    {shard.description}
+                    {shardDescriptionText(t, shard)}
                   </p>
                 </Card>
               ))}

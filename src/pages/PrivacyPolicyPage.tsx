@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { LegalDocument } from '../components/LegalDocument.tsx';
 
 /**
@@ -5,10 +6,11 @@ import { LegalDocument } from '../components/LegalDocument.tsx';
  * LegalDocument. Source of truth is `src/content/legal/privacy.{locale}.json`.
  */
 export function PrivacyPolicyPage() {
+  const { t } = useTranslation();
   return (
     <LegalDocument
       docName="privacy"
-      metaDescription="Privacy Policy for Multiverse Echoes. How we collect, use, and protect your data. GDPR and CCPA compliant."
+      metaDescription={t('common.legalMetaDescPrivacy')}
     />
   );
 }

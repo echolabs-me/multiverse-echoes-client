@@ -1,10 +1,12 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Zap, Users, Navigation, TrendingUp } from 'lucide-react';
 import { useEchoStore } from '../stores/useEchoStore.ts';
 import { getMoodColor } from '../lib/moodColor.ts';
+import { getMoodLabel } from '../lib/moodLabel.ts';
 import { feeds } from '../lib/api/endpoints.ts';
-import type { FeedItem } from '../types/api.ts';
+import { shardNameText } from '../lib/serverValueLabels.ts';
+import type { FeedItem, ShardDetail } from '../types/api.ts';
 
 /**
  * Community Pulse — event ticker showing significant moments across all
@@ -15,7 +17,8 @@ export function CommunityPulseCard() {
   const { t } = useTranslation();
   const { echoList } = useEchoStore();
   const [items, setItems] = useState<FeedItem[]>([]);
-  const [shardNames, setShardNames] = useState<Record<string, string>>({});
+  const [shardsById, setShardsById] = useState<Record<string, ShardDetail>>({});
+  const requestedShards = useRef(new Set<string>());
 
   const fetchFeed = useCallback(() => {
     void feeds
@@ -30,23 +33,24 @@ export function CommunityPulseCard() {
     return () => clearInterval(interval);
   }, [fetchFeed]);
 
-  // Resolve shard names from items we have.
+  // Fetch the shards of the items we have, for their names, each once. One
+  // that could not be fetched is asked for again with the next feed.
   useEffect(() => {
-    const unknownShardIds = items
-      .map((i) => i.shard_id)
-      .filter((id) => id && !shardNames[id]);
-    const unique = [...new Set(unknownShardIds)];
-    for (const id of unique) {
+    for (const { shard_id: id } of items) {
+      if (!id || requestedShards.current.has(id)) continue;
+      requestedShards.current.add(id);
       void import('../lib/api/endpoints.ts').then(({ shards }) =>
         shards
           .get(id)
           .then((s) => {
-            setShardNames((prev) => ({ ...prev, [id]: s.name }));
+            setShardsById((prev) => ({ ...prev, [id]: s }));
           })
-          .catch(() => {}),
+          .catch(() => {
+            requestedShards.current.delete(id);
+          }),
       );
     }
-  }, [items, shardNames]);
+  }, [items]);
 
   const echoNameMap = new Map(echoList.map((e) => [e.echo_id, e]));
 
@@ -68,7 +72,8 @@ export function CommunityPulseCard() {
         const echo = echoNameMap.get(item.echo_id);
         const echoName = echo?.name ?? item.echo_id.slice(0, 8);
         const moodColor = echo ? getMoodColor(echo.current_mood) : '#8E8E93';
-        const shardName = shardNames[item.shard_id] ?? '';
+        const shard = shardsById[item.shard_id];
+        const shardName = shard ? shardNameText(t, shard) : '';
         const isLifeEvent = item.item_type === 'life_event';
         const isRelationship = item.item_type === 'relationship_change';
         const isDiary = item.item_type === 'diary_entry';
@@ -114,7 +119,13 @@ export function CommunityPulseCard() {
             className="me-community-row w-full rounded-lg border-s-[3px] bg-surface-raised/50 px-2.5 py-1.5 text-start"
           >
             <div className="flex items-center gap-1.5">
-              <span className="me-mood-dot size-2 shrink-0 rounded-full" />
+              <span
+                {...(echo && {
+                  role: 'img',
+                  'aria-label': getMoodLabel(echo.current_mood),
+                })}
+                className="me-mood-dot size-2 shrink-0 rounded-full"
+              />
               <Icon
                 size={11}
                 className={`shrink-0 ${iconColor} ${isLifeEvent ? 'fill-accent' : ''}`}

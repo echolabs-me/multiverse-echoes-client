@@ -78,12 +78,12 @@ describe('AboutPage', () => {
     expect(fetchCalls).toContain('https://api.echolabs.me/waitlist/count');
   });
 
-  it('renders the live waitlist count (formatted with locale separator) from the count endpoint response', async () => {
+  it('renders the live waitlist count (with the separator of the app language) from the count endpoint response', async () => {
     await act(async () => {
       renderPage();
     });
-    // AboutPage.tsx renders {waitlistTotal.toLocaleString()} after the
-    // count fetch resolves; mock returns 1234 → "1,234" in the en locale.
+    // AboutPage.tsx draws the count by `formatNumber`, in the app's language,
+    // once its fetch resolves: the mock's 1234 is "1,234" in English.
     expect(await screen.findByText('1,234')).toBeInTheDocument();
   });
 });

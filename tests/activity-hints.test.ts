@@ -67,13 +67,15 @@ describe('hint pool size (en.json activityHints.*)', () => {
   describe('all 10 moods have at least 6 hints', () => {
     for (const mood of ALL_MOODS) {
       it(`"${mood}" has >= 6 hints`, () => {
-        expect(Object.keys(activityHints[mood]).length).toBeGreaterThanOrEqual(6);
+        expect(Object.keys(activityHints[mood]).length).toBeGreaterThanOrEqual(
+          6,
+        );
       });
     }
   });
 
   it('all moods have exactly 8 hints', () => {
-    // Matches HINTS_PER_MOOD = 8 in activityHints.ts:12 — the source
+    // Matches HINTS_PER_MOOD = 8 in activityHints.ts — the source
     // loop builds activityHints.<mood>.0 through .7. Locale bundle
     // structure and source constant must stay in sync; this asserts the
     // locale side of the invariant.
@@ -82,11 +84,16 @@ describe('hint pool size (en.json activityHints.*)', () => {
     }
   });
 
+  it('a mood named as an inherited property resolves to the neutral pool (R850.4)', () => {
+    const neutral = Object.values(activityHints.neutral);
+    expect(neutral).toContain(getRandomHint('constructor'));
+  });
+
   it('unknown mood resolves to the neutral pool', () => {
-    // normaliseMoodKey in activityHints.ts:37 falls unknown moods back
+    // normaliseMoodKey in activityHints.ts falls unknown moods back
     // to 'neutral'. Calling getRandomHint('nonsense') many times must
     // produce only strings that exist in the neutral pool (not any
-    // other mood's pool, not the defaultValue).
+    // other mood's pool, not a key).
     const neutralPool = new Set(Object.values(activityHints.neutral));
     for (let i = 0; i < 50; i++) {
       const hint = getRandomHint('nonsense');
@@ -104,7 +111,11 @@ describe('shard-keyword matching', () => {
     }
     // Cyber shard hints include "neon reflections", "holographic feed", etc.
     const hasCyberHint = [...hints].some(
-      (h) => h.includes('neon') || h.includes('holographic') || h.includes('circuit') || h.includes('city grid'),
+      (h) =>
+        h.includes('neon') ||
+        h.includes('holographic') ||
+        h.includes('circuit') ||
+        h.includes('city grid'),
     );
     expect(hasCyberHint).toBe(true);
   });
@@ -115,7 +126,11 @@ describe('shard-keyword matching', () => {
       hints.add(getRandomHint('calm', 'TOKYO DISTRICT'));
     }
     const hasTokyoHint = [...hints].some(
-      (h) => h.includes('karaoke') || h.includes('alleyways') || h.includes('trains') || h.includes('neon'),
+      (h) =>
+        h.includes('karaoke') ||
+        h.includes('alleyways') ||
+        h.includes('trains') ||
+        h.includes('neon'),
     );
     expect(hasTokyoHint).toBe(true);
   });
@@ -126,7 +141,11 @@ describe('shard-keyword matching', () => {
       hints.add(getRandomHint('happy', 'Renaissance Quarter'));
     }
     const hasRenaissanceHint = [...hints].some(
-      (h) => h.includes('fresco') || h.includes('lute') || h.includes('candlelight') || h.includes('charcoal'),
+      (h) =>
+        h.includes('fresco') ||
+        h.includes('lute') ||
+        h.includes('candlelight') ||
+        h.includes('charcoal'),
     );
     expect(hasRenaissanceHint).toBe(true);
   });
@@ -137,7 +156,10 @@ describe('shard-keyword matching', () => {
       hints.add(getRandomHint('content', 'Florence Market'));
     }
     const hasFlorenceHint = [...hints].some(
-      (h) => h.includes('Arno') || h.includes('church bells') || h.includes('artisans'),
+      (h) =>
+        h.includes('Arno') ||
+        h.includes('church bells') ||
+        h.includes('artisans'),
     );
     expect(hasFlorenceHint).toBe(true);
   });
@@ -148,7 +170,11 @@ describe('shard-keyword matching', () => {
       hints.add(getRandomHint('calm', 'Outback Station'));
     }
     const hasOutbackHint = [...hints].some(
-      (h) => h.includes('red dust') || h.includes('plains') || h.includes('campfire') || h.includes('stars'),
+      (h) =>
+        h.includes('red dust') ||
+        h.includes('plains') ||
+        h.includes('campfire') ||
+        h.includes('stars'),
     );
     expect(hasOutbackHint).toBe(true);
   });

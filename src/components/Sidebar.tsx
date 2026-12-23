@@ -16,16 +16,14 @@ export function Sidebar({ children, className = '' }: SidebarProps) {
       className={`flex h-full flex-col border-e border-border bg-surface transition-[width] duration-(--duration-slow) ${
         collapsed ? 'w-16' : 'w-64'
       } ${className}`}
-      aria-label={t('common.sidebar', 'Sidebar navigation')}
+      aria-label={t('common.sidebar')}
     >
       <div className="flex-1 overflow-y-auto p-2">{!collapsed && children}</div>
       <button
         onClick={() => setCollapsed(!collapsed)}
         className="flex items-center justify-center border-bs border-border p-3 text-text-muted hover:text-text-primary"
         aria-label={
-          collapsed
-            ? t('common.expandSidebar', 'Expand sidebar')
-            : t('common.collapseSidebar', 'Collapse sidebar')
+          collapsed ? t('common.expandSidebar') : t('common.collapseSidebar')
         }
       >
         {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}

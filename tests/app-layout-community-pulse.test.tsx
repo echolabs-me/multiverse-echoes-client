@@ -299,6 +299,22 @@ describe('AppLayout logout (R265)', () => {
   });
 });
 
+describe('AppLayout phone menu', () => {
+  it('the phone menu button says whether the menu is open', async () => {
+    mockIsTablet = false;
+    await act(async () => {
+      renderAt('/dashboard');
+    });
+    // The test i18n has no `nav.menu`, so the label is the key.
+    const menu = screen.getByRole('button', { name: 'nav.menu' });
+    expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await act(async () => {
+      fireEvent.click(menu);
+    });
+    expect(menu).toHaveAttribute('aria-expanded', 'true');
+  });
+});
+
 describe('AppLayout phone Oracle dialog', () => {
   beforeEach(() => {
     // A phone viewport, so the bottom bar's Oracle button opens the dialog.
@@ -329,7 +345,7 @@ describe('AppLayout phone Oracle dialog', () => {
     await act(async () => {
       view = renderAt('/dashboard');
     });
-    fireEvent.click(screen.getByRole('button', { name: 'oracle' }));
+    fireEvent.click(screen.getByRole('button', { name: 'oracle.title' }));
     const dialog = document.querySelector('dialog');
     expect(dialog).not.toBeNull();
     expect(showModal).toHaveBeenCalledTimes(1);

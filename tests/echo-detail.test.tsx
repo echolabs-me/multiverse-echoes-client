@@ -4,6 +4,8 @@ import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { useShardStore } from '../src/stores/useShardStore.ts';
+import type { Shard } from '../src/types/api.ts';
 import { EchoDetailPage } from '../src/pages/EchoDetailPage.tsx';
 import { echoes, account } from '../src/lib/api/endpoints.ts';
 import { ApiRequestError } from '../src/lib/api/client.ts';
@@ -1085,6 +1087,40 @@ describe('EchoDetailPage draws server values through keys (R839)', () => {
     expect(screen.getByText(text)).toBeInTheDocument();
   });
 
+  it("names a built-in shard an Echo travels to through the shard's key (R850.2)", async () => {
+    const before = useShardStore.getState().shardList;
+    testI18n.addResource(
+      'en',
+      'translation',
+      'echoDetail.travellingTo',
+      'To {{shard}}',
+    );
+    testI18n.addResource(
+      'en',
+      'translation',
+      'shardNames.cyber-tokyo-2045',
+      '«Tokyo»',
+    );
+    useShardStore.setState({
+      shardList: [
+        {
+          shard_id: 'shard-1',
+          name: 'Cyber Tokyo 2045',
+          shard_type: 'Public',
+        } as Shard,
+      ],
+    });
+    try {
+      mockActiveEcho = echo({});
+      await act(async () => {
+        renderPage();
+      });
+      expect(screen.getByText('To «Tokyo»')).toBeInTheDocument();
+    } finally {
+      useShardStore.setState({ shardList: before });
+    }
+  });
+
   it('hides the dot between the mood and the tick from assistive technology', async () => {
     mockActiveEcho = echo({});
     await act(async () => {
@@ -1148,5 +1184,10 @@ describe('EchoDetailPage draws server values through keys (R839)', () => {
     ).toBeInTheDocument();
     const option = document.querySelector('option[value="happy"]');
     expect(option).toHaveTextContent('«happy»');
+    // The search beside it has a name of its own, not a placeholder alone.
+    expect(screen.getByRole('textbox')).toHaveAttribute(
+      'aria-label',
+      'echoDetail.searchDiary',
+    );
   });
 });

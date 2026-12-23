@@ -63,11 +63,14 @@ export function MoodHistoryStrip({
       {/* Header row */}
       <div className="mbe-3 flex items-center justify-between">
         <p className="text-xs font-semibold tracking-wider text-text-secondary uppercase">
-          {t('echoDetail.moodJourney', 'Mood Journey')}
+          {t('echoDetail.moodJourney')}
         </p>
         {chronological.length > 1 && (
           <p className="text-[10px] text-text-muted tabular-nums">
-            {formatSimDate(firstDate)} — {formatSimDate(lastDate)}
+            {t('echoDetail.moodDateRange', {
+              from: formatSimDate(firstDate),
+              to: formatSimDate(lastDate),
+            })}
           </p>
         )}
       </div>
@@ -76,8 +79,8 @@ export function MoodHistoryStrip({
       <div
         className="me-mh-strip relative"
         data-any-hovered={hoveredIndex !== null}
-        role="img"
-        aria-label={t('echoDetail.moodHistory', 'Mood history')}
+        role="group"
+        aria-label={t('echoDetail.moodHistory')}
         onMouseLeave={() => setHoveredIndex(null)}
       >
         {/* Segment bar — the tall coloured blocks */}

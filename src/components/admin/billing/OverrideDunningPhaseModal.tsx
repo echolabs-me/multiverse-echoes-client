@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { translateCaughtError } from '../../../lib/translateError.ts';
+import { dunningPhaseText } from '../../../lib/serverValueLabels.ts';
 import { Modal } from '../../Modal.tsx';
 import { Button } from '../../Button.tsx';
 import { adminBilling } from '../../../lib/api/endpoints.ts';
@@ -19,21 +20,6 @@ const ALL_PHASES: DunningPhase[] = [
 ];
 
 const REASON_MAX = 500;
-
-function dunningPhaseI18nKey(phase: DunningPhase): string {
-  switch (phase) {
-    case 'active':
-      return 'active';
-    case 'renewal_pending':
-      return 'renewalPending';
-    case 'renewal_imminent':
-      return 'renewalImminent';
-    case 'grace_period':
-      return 'gracePeriod';
-    case 'lapsed':
-      return 'lapsed';
-  }
-}
 
 interface Props {
   open: boolean;
@@ -103,7 +89,7 @@ export function OverrideDunningPhaseModal({
           >
             {targetPhases.map((p) => (
               <option key={p} value={p}>
-                {t(`admin.billing.dunning.phase.${dunningPhaseI18nKey(p)}`)}
+                {dunningPhaseText(t, p)}
               </option>
             ))}
           </select>

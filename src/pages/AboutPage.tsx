@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import { formatNumber } from '../lib/format.ts';
 
 const WAITLIST_API = 'https://api.echolabs.me';
 
 export function AboutPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   // Same source of truth as /waitlist — D1 via the me-waitlist Worker.
   // Otherwise this number drifts from the one shown on /waitlist and
   // visitors notice the inconsistency.
@@ -127,7 +128,9 @@ export function AboutPage() {
             </h2>
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="text-center">
-                <p className="text-3xl font-light text-accent">95,000</p>
+                <p className="text-3xl font-light text-accent">
+                  {formatNumber(95_000, i18n.language)}
+                </p>
                 <p className="mbs-1 text-sm text-(--text-muted)">
                   {t('website.about.numbersCode')}
                 </p>
@@ -135,7 +138,7 @@ export function AboutPage() {
               <div className="text-center">
                 <p className="text-3xl font-light text-accent">
                   {waitlistTotal !== null
-                    ? waitlistTotal.toLocaleString()
+                    ? formatNumber(waitlistTotal, i18n.language)
                     : '—'}
                 </p>
                 <p className="mbs-1 text-sm text-(--text-muted)">

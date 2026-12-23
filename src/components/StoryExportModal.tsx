@@ -17,6 +17,7 @@ import { account, echoes as echoesApi } from '../lib/api/endpoints.ts';
 import { ApiRequestError } from '../lib/api/client.ts';
 import { translateCaughtError } from '../lib/translateError.ts';
 import type { ExportFormat, DataExport } from '../types/api.ts';
+import { shardNameText } from '../lib/serverValueLabels.ts';
 
 interface StoryExportModalProps {
   open: boolean;
@@ -123,11 +124,7 @@ export function StoryExportModal({
             const shard = await import('../lib/api/endpoints.ts').then((m) =>
               m.shards.get(sid),
             );
-            const slug = shard.name.toLowerCase().replace(/\s+/g, '-');
-            shardCache.set(
-              sid,
-              t(`shardNames.${slug}`, { defaultValue: shard.name }),
-            );
+            shardCache.set(sid, shardNameText(t, shard));
           } catch {
             // ignore
           }

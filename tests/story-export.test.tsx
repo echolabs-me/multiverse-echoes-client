@@ -55,7 +55,6 @@ void testI18n.use(initReactI18next).init({
         'export.tierRequired': 'Video requires Core tier.',
         'export.upgradeCta': 'View plans',
         'export.statusProcessing': 'Generating export...',
-        'export.statusReady': 'Export ready!',
         'export.statusFailed': 'Export failed.',
         'export.comingPostLaunch': 'Coming post-launch',
         'export.download': 'Download',
@@ -86,10 +85,35 @@ beforeEach(() => {
   mockListEchoes.mockResolvedValue([
     { echo_id: 'echo-123', name: 'Sakura', current_shard_id: 'shard-1' },
   ]);
-  mockGetShard.mockResolvedValue({ name: 'Cyber-Tokyo 2045' });
+  mockGetShard.mockResolvedValue({
+    name: 'Cyber-Tokyo 2045',
+    shard_type: 'Public',
+  });
 });
 
 describe('StoryExportModal', () => {
+  it("names each Echo's shard, a built-in one through its key (R850.2)", async () => {
+    testI18n.addResource(
+      'en',
+      'translation',
+      'shardNames.cyber-tokyo-2045',
+      '«Tokyo»',
+    );
+    await act(async () => {
+      render(
+        <Wrapper>
+          <StoryExportModal
+            open={true}
+            onClose={() => {}}
+            echoName="Sakura"
+            echoId="echo-123"
+          />
+        </Wrapper>,
+      );
+    });
+    expect(await screen.findByText('«Tokyo»')).toBeInTheDocument();
+  });
+
   it('renders all format options including video and PDF', async () => {
     await act(async () => {
       render(

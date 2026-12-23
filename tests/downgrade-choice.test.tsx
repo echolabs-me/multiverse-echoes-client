@@ -84,9 +84,9 @@ vi.mock('react-router-dom', async () => {
 
 // ── i18n ────────────────────────────────────────────────────────
 //
-// Keys copied verbatim from client/src/locales/en.json `tiers.downgrade.*`.
-// Tests pin the English surface contract — a rename on the page side
-// without updating the en.json key would break these assertions.
+// Keys of client/src/locales/en.json's `tiers.downgrade.*`, worded as there
+// or, where a test reads only what goes into one, shorter. A label a test
+// tells apart from its English is in « ».
 
 const testI18n = i18n.createInstance();
 void testI18n.use(initReactI18next).init({
@@ -105,8 +105,9 @@ void testI18n.use(initReactI18next).init({
           'Choose one Private Shard to keep as Included. The others need a decision on the next screen.',
         'tiers.downgrade.shardDecisionTitle':
           "You're moving from {{oldTier}} to {{newTier}}. Decide what happens to each Private Shard that lost its Included slot.",
-        'tiers.downgrade.timeoutWarning':
-          'You have about {{hours}} hours to decide. Undecided shards are archived automatically when this window closes.',
+        'tiers.downgrade.timeoutWarning_one': 'About {{hours}} hour to decide.',
+        'tiers.downgrade.timeoutWarning_other':
+          'About {{hours}} hours to decide.',
         'tiers.downgrade.keepingIncluded': '{{shard}} stays Included.',
         'tiers.downgrade.keepIncluded': 'Keep as Included',
         'tiers.downgrade.buyAddon': 'Buy add-on ($4.99/mo)',
@@ -119,7 +120,10 @@ void testI18n.use(initReactI18next).init({
         'tiers.downgrade.successMessage':
           'Your downgrade decisions have been applied.',
         'tiers.downgrade.upgradeBackHeld':
-          'Shards marked Upgrade back stay Included until this window closes, and are archived then unless you upgrade back. Any other decisions have been applied.',
+          'Shards marked {{upgradeBack}} stay {{included}} until the time to decide runs out. Any other decisions have been applied.',
+        'tiers.downgrade.included': '«included»',
+        'tiers.creator': '«creator»',
+        'tiers.godMode': '«god»',
       },
     },
   },
@@ -224,6 +228,23 @@ describe('DowngradeChoicePage', () => {
     expect(screen.getByText('Database unreachable')).toBeInTheDocument();
   });
 
+  it.each([
+    ['PickingIncluded', 1, 'About 1 hour to decide.'],
+    ['PickingIncluded', 12, 'About 12 hours to decide.'],
+    ['AwaitingShardDecisions', 1, 'About 1 hour to decide.'],
+    ['AwaitingShardDecisions', 12, 'About 12 hours to decide.'],
+  ])('in %s, tells %i left in its own plural', async (state, left, text) => {
+    mockDowngradePending.mockResolvedValue(
+      sessionView({
+        state,
+        expires_at: new Date(Date.now() + left * 3_600_000).toISOString(),
+      }),
+    );
+    mockShardsGet.mockResolvedValue(shardWithName(SHARD_A, 'Alpha'));
+    await renderPage();
+    expect(screen.getByText(text)).toBeInTheDocument();
+  });
+
   it('renders the PickingIncluded pick-1-of-3 screen with Keep-as-Included buttons', async () => {
     mockDowngradePending.mockResolvedValue(
       sessionView({
@@ -245,6 +266,20 @@ describe('DowngradeChoicePage', () => {
     expect(screen.getByText('Shard-2222')).toBeInTheDocument();
     expect(screen.getByText('Shard-3333')).toBeInTheDocument();
     expect(screen.getAllByText('Keep as Included')).toHaveLength(3);
+  });
+
+  it.each([
+    ['PickingIncluded', "You're moving from «god» to «creator»."],
+    ['AwaitingShardDecisions', "You're moving from «god» to «creator»."],
+  ])('%s draws both tiers through their keys (R850.1)', async (state, text) => {
+    mockDowngradePending.mockResolvedValue(sessionView({ state }));
+    mockShardsGet.mockImplementation((id: string) =>
+      Promise.resolve(shardWithName(id, 'A shard')),
+    );
+    await renderPage();
+    expect(
+      screen.getByText((drawn) => drawn.startsWith(text)),
+    ).toBeInTheDocument();
   });
 
   it('POSTs pick-included-shard when the user clicks Keep-as-Included', async () => {
@@ -422,7 +457,7 @@ describe('DowngradeChoicePage', () => {
     expect(mockCommit).toHaveBeenCalledWith(SESSION_ID);
     expect(mockAddToast.mock.calls).toEqual([
       [
-        'Shards marked Upgrade back stay Included until this window closes, and are archived then unless you upgrade back. Any other decisions have been applied.',
+        'Shards marked Upgrade back stay «included» until the time to decide runs out. Any other decisions have been applied.',
         'info',
       ],
     ]);

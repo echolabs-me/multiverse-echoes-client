@@ -279,7 +279,7 @@ export function ContactPage() {
             >
               {t('website.nav.about')}
             </Link>
-            {' · '}
+            <span aria-hidden="true">{' · '}</span>
             <Link
               to="/waitlist"
               className="text-accent underline hover:text-accent-hover"

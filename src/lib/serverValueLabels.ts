@@ -1,5 +1,7 @@
 import type { TFunction } from 'i18next';
 import type {
+  DunningPhase,
+  EchoStatus,
   FeedbackStatus,
   FeedbackType,
   SubscriptionTier,
@@ -23,6 +25,28 @@ export function tierText(t: TFunction, tier: string): string {
   return ownValue(labels, tier) ?? tier;
 }
 
+export function echoStatusText(t: TFunction, status: string): string {
+  const labels: Record<EchoStatus, string> = {
+    Active: t('echoStatus.active'),
+    Travelling: t('echoStatus.travelling'),
+    Hibernated: t('echoStatus.hibernated'),
+    Quarantined: t('echoStatus.quarantined'),
+    Deleted: t('echoStatus.deleted'),
+  };
+  return ownValue(labels, status) ?? status;
+}
+
+export function dunningPhaseText(t: TFunction, phase: string): string {
+  const labels: Record<DunningPhase, string> = {
+    active: t('admin.billing.dunning.phase.active'),
+    renewal_pending: t('admin.billing.dunning.phase.renewalPending'),
+    renewal_imminent: t('admin.billing.dunning.phase.renewalImminent'),
+    grace_period: t('admin.billing.dunning.phase.gracePeriod'),
+    lapsed: t('admin.billing.dunning.phase.lapsed'),
+  };
+  return ownValue(labels, phase) ?? phase;
+}
+
 export function feedbackTypeText(t: TFunction, type: string): string {
   const labels: Record<FeedbackType, string> = {
     Bug: t('admin.feedbackTypeBug'),
@@ -42,6 +66,33 @@ export function feedbackStatusText(t: TFunction, status: string): string {
     Wontfix: t('admin.feedbackStatusWontfix'),
   };
   return ownValue(labels, status) ?? status;
+}
+
+/** The part of a built-in shard's locale key its name makes. */
+function shardSlug(name: string): string {
+  return name.toLowerCase().replace(/\s+/g, '-');
+}
+
+/** A shard's name: a built-in one's from the locale files, a user's own as
+ *  they wrote it, one that shares a built-in's name included. Every built-in
+ *  is Public, and no user's own is. */
+export function shardNameText(
+  t: TFunction,
+  shard: { name: string; shard_type: string },
+): string {
+  if (shard.shard_type !== 'Public') return shard.name;
+  return t(`shardNames.${shardSlug(shard.name)}`, { defaultValue: shard.name });
+}
+
+/** A shard's description, told apart as `shardNameText` tells its name. */
+export function shardDescriptionText(
+  t: TFunction,
+  shard: { name: string; shard_type: string; description: string },
+): string {
+  if (shard.shard_type !== 'Public') return shard.description;
+  return t(`shardDescriptions.${shardSlug(shard.name)}`, {
+    defaultValue: shard.description,
+  });
 }
 
 /** The reason the server stores in place of a deleted user's own, which

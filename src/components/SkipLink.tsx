@@ -23,7 +23,7 @@ export function SkipLink({ targetId = 'main-content' }: SkipLinkProps) {
       href={`#${targetId}`}
       className="absolute inset-s-2 -inset-bs-12 z-50 rounded-md bg-accent-on-tint px-4 py-2 text-sm font-medium text-canvas focus:inset-bs-2"
     >
-      {t('common.skipToContent', 'Skip to main content')}
+      {t('common.skipToContent')}
     </a>
   );
 }

@@ -38,7 +38,7 @@ import { EchoPortrait3D } from '../components/EchoPortrait3D.tsx';
 import { getMoodColor } from '../lib/moodColor.ts';
 import { getMoodLabel } from '../lib/moodLabel.ts';
 import { firstGraphemes } from '../lib/firstGrapheme.ts';
-import { ownValue } from '../lib/ownValue.ts';
+import { echoStatusText, shardNameText } from '../lib/serverValueLabels.ts';
 import { formatSimDate } from '../lib/formatSimDate.ts';
 import { useToastStore } from '../stores/useToastStore.ts';
 import { useInFlight } from '../hooks/useInFlight.ts';
@@ -78,7 +78,6 @@ import type {
   Conversation,
   WsEchoEvent,
 } from '../types/api.ts';
-import type { EchoStatus } from '../types/generated.ts';
 
 const PAGE_SIZE = 20;
 const DIARY_MOODS = [
@@ -646,14 +645,6 @@ export function EchoDetailPage() {
   const personaStart = firstGraphemes(activeEcho.persona_text, 200);
   const personaIsLong = personaStart.length < activeEcho.persona_text.length;
   const personaTruncated = personaIsLong && !showAllPersona;
-  // One key per status, so the type check fails when the server adds one.
-  const statusLabel: Record<EchoStatus, string> = {
-    Active: t('echoStatus.active'),
-    Travelling: t('echoStatus.travelling'),
-    Hibernated: t('echoStatus.hibernated'),
-    Quarantined: t('echoStatus.quarantined'),
-    Deleted: t('echoStatus.deleted'),
-  };
   // While its request runs, the dialog names the action it sent (R258).
   const hibernateMode =
     hibernating ?? (activeEcho.status === 'Active' ? 'hibernate' : 'wake');
@@ -710,8 +701,7 @@ export function EchoDetailPage() {
                           : 'default'
                     }
                   >
-                    {ownValue(statusLabel, activeEcho.status) ??
-                      activeEcho.status}
+                    {echoStatusText(t, activeEcho.status)}
                   </Badge>
                 </div>
                 <p className="mbs-1 text-sm text-text-muted">
@@ -1000,10 +990,12 @@ export function EchoDetailPage() {
               (diaryEntries.length === 0 ||
                 diaryEntries[0]?.shard_id !== activeEcho.current_shard_id) &&
               (() => {
-                const shardName =
-                  shardList.find(
-                    (s) => s.shard_id === activeEcho.current_shard_id,
-                  )?.name ?? activeEcho.current_shard_id;
+                const shard = shardList.find(
+                  (s) => s.shard_id === activeEcho.current_shard_id,
+                );
+                const shardName = shard
+                  ? shardNameText(t, shard)
+                  : activeEcho.current_shard_id;
                 return (
                   <div className="mbe-4 flex items-center gap-3 rounded-lg border border-accent/30 bg-accent/5 px-4 py-3">
                     <Navigation size={18} className="shrink-0 text-accent" />
@@ -1045,6 +1037,7 @@ export function EchoDetailPage() {
                       value={diarySearch}
                       onChange={(e) => setDiarySearch(e.target.value)}
                       placeholder={t('echoDetail.searchDiary')}
+                      aria-label={t('echoDetail.searchDiary')}
                       className="w-full rounded-lg border border-border bg-surface py-1.5 ps-8 pe-3 text-sm text-text-primary placeholder:text-text-muted focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
                     />
                   </div>

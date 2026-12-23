@@ -86,7 +86,7 @@ export function EchoActivityHint({
     >
       <p
         className={`text-xs text-text-secondary italic transition-opacity duration-300 ease-in-out ${
-          fading ? 'opacity-0' : 'opacity-80'
+          fading ? 'opacity-0' : 'opacity-100'
         }`}
       >
         {hint}

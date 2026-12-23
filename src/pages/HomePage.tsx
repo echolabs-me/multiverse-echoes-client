@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { PricingSection } from '../components/website/PricingSection.tsx';
 import { useAuthStore } from '../stores/useAuthStore.ts';
+import { formatNumber } from '../lib/format.ts';
 
 const WAITLIST_API = 'https://api.echolabs.me';
 
@@ -387,14 +388,16 @@ export function HomePage() {
           <SectionDivider />
           <div className="mbs-12 flex flex-col items-center gap-2">
             <p className="text-4xl font-light text-(--text-primary)">
-              {waitlistCount !== null ? waitlistCount.toLocaleString() : '—'}
+              {waitlistCount !== null
+                ? formatNumber(waitlistCount, i18n.language)
+                : '—'}
             </p>
             <p className="text-sm text-(--text-secondary)">
               {waitlistCount !== null
                 ? t('website.social.waitlistCount', {
-                    count: waitlistCount.toLocaleString(),
+                    count: waitlistCount,
                   })
-                : t('website.social.waitlistCount', { count: 'Many' })}
+                : t('website.social.waitlistCountUnknown')}
             </p>
             <p className="mbs-4 text-xs text-(--text-muted) italic">
               {t('website.social.builtBy')}
@@ -420,7 +423,7 @@ export function HomePage() {
             to="/about"
             className="text-sm tracking-wider text-(--text-secondary) underline decoration-(--border) underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
           >
-            {t('website.founder.readMore')} →
+            {t('website.founder.readMore')} <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>

@@ -26,7 +26,8 @@ export function TopBar({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
-  const displayName = userName ?? user?.display_name ?? 'User';
+  const displayName =
+    userName ?? user?.display_name ?? t('community.unknownUser');
   const handleSearch = onSearchClick ?? (() => navigate('/search'));
 
   return (
@@ -68,7 +69,7 @@ export function TopBar({
         <button
           onClick={onNotificationClick}
           className="relative rounded-md p-2 text-text-secondary hover:bg-surface-raised hover:text-text-primary"
-          aria-label={t('common.notifications', 'Notifications')}
+          aria-label={t('common.notifications')}
         >
           <Bell size={20} />
           {notificationCount > 0 && (
@@ -81,7 +82,7 @@ export function TopBar({
         <button
           onClick={onProfileClick}
           className="rounded-full"
-          aria-label={t('common.profile', 'Profile')}
+          aria-label={t('common.profile')}
         >
           <Avatar src={avatarSrc} alt={displayName} size="sm" />
         </button>

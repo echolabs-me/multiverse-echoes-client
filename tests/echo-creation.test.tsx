@@ -44,6 +44,8 @@ void testI18n.use(initReactI18next).init({
     en: {
       translation: {
         'echo.createTitle': 'Create your Echo',
+        'shardNames.cyber-tokyo-2045': '«Tokyo»',
+        'shardDescriptions.cyber-tokyo-2045': '«Neon»',
         'echo.nameLabel': 'Echo name',
         'echo.namePlaceholder': 'Give your Echo a name',
         'echo.whatIfLabel': 'What if...',
@@ -392,6 +394,21 @@ describe('EchoCreationPage', () => {
     expect(screen.queryByText('Old Home')).toBeNull();
     expect(screen.queryByText('Old Port')).toBeNull();
     expect(screen.queryByText('Personal Shard')).toBeNull();
+  });
+
+  it('draws a built-in shard’s name and description through their keys (R850.2)', async () => {
+    vi.mocked(shards.list).mockResolvedValue([
+      {
+        shard_id: 'pub1',
+        name: 'Cyber Tokyo 2045',
+        description: 'A neon city.',
+        shard_type: 'Public',
+        status: 'Active',
+      },
+    ] as unknown as Awaited<ReturnType<typeof shards.list>>);
+    await reachDestination();
+    expect(screen.getByText('«Tokyo»')).toBeInTheDocument();
+    expect(screen.getByText('«Neon»')).toBeInTheDocument();
   });
 
   it('names each option’s type in text, with its icon hidden from screen readers (R461.1)', async () => {

@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { TFunction } from 'i18next';
 import { useNavigate } from 'react-router-dom';
 import {
   Activity,
@@ -45,12 +44,14 @@ import { useToastStore } from '../stores/useToastStore.ts';
 import { useInFlight } from '../hooks/useInFlight.ts';
 import { markers } from '../lib/inFlightMarkers.ts';
 import { isOpenReport, reportActionsFor } from '../lib/reportActions.ts';
-import { formatDate, formatDateTime } from '../lib/formatDate.ts';
+import { formatDateTime, snapshotDay } from '../lib/formatDate.ts';
 import { ownValue } from '../lib/ownValue.ts';
 import {
   ANONYMISED_REASON,
+  dunningPhaseText,
   feedbackStatusText,
   feedbackTypeText,
+  shardNameText,
   tierText,
 } from '../lib/serverValueLabels.ts';
 import type {
@@ -929,7 +930,9 @@ function ShardsView() {
                   : 0;
               return (
                 <tr key={s.shard_id} className="border-be border-border">
-                  <td className="px-3 py-2 text-text-primary">{s.name}</td>
+                  <td className="px-3 py-2 text-text-primary">
+                    {shardNameText(t, s)}
+                  </td>
                   <td className="px-3 py-2 text-text-secondary">
                     {shardTypeText(s.shard_type)}
                   </td>
@@ -1208,16 +1211,6 @@ const DUNNING_PHASE_OPTIONS: DunningPhase[] = [
   'grace_period',
   'lapsed',
 ];
-
-/** A revenue snapshot's day. It is a day of UTC's, so it is drawn in UTC. */
-function snapshotDay(periodStart: string): string {
-  return formatDate(periodStart, {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
-}
 
 function exportSnapshotsCsv(items: AdminRevenueSnapshotItem[]): void {
   const header = [
@@ -1873,21 +1866,6 @@ function BillingView() {
       )}
     </div>
   );
-}
-
-const DUNNING_PHASE_KEYS: Record<DunningPhase, string> = {
-  active: 'admin.billing.dunning.phase.active',
-  renewal_pending: 'admin.billing.dunning.phase.renewalPending',
-  renewal_imminent: 'admin.billing.dunning.phase.renewalImminent',
-  grace_period: 'admin.billing.dunning.phase.gracePeriod',
-  lapsed: 'admin.billing.dunning.phase.lapsed',
-};
-
-/** A dunning phase's label, or the server's value for one this build does
- *  not know. */
-function dunningPhaseText(t: TFunction, phase: string): string {
-  const key = ownValue(DUNNING_PHASE_KEYS, phase);
-  return key === undefined ? phase : t(key);
 }
 
 // ─── Feedback Queue ──────────────────────────────────────────────────────────

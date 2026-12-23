@@ -2,7 +2,7 @@
 /**
  * i18n key sync checker.
  *
- * Verifies five things:
+ * Verifies six things:
  *   1. Every `t('key')` call in the source tree resolves to a key in en.json
  *      (the primary check from CC-066).
  *   2. Every non-English locale bundle has the same flattened key set as
@@ -13,8 +13,11 @@
  *   5. Every locale keeps the brand words of i18n-do-not-translate.yaml
  *      that each English value contains, outside the shrinking baseline in
  *      i18n-brand-baseline.json (R256, R260, see i18n-brand-words.js).
+ *   6. No t() call carries English of its own: each takes a key and at most
+ *      an object of options, whose `defaultValue` is a value the code holds
+ *      (R850).
  *
- * Exit code 1 if any of the five fails.
+ * Exit code 1 if any of the six fails.
  * Usage: node scripts/check-i18n-keys.js
  */
 
@@ -84,10 +87,60 @@ const srcFiles = collectFiles(join(ROOT, 'src'), ['.ts', '.tsx']);
 
 // Regex to match t('key') or t("key") — captures the key string
 const tCallRegex = /\bt\(\s*['"]([^'"]+)['"]/g;
+// The forms a t() call may take: its key a quoted text, a template of a key's
+// characters and a dot that a value goes into (one without is read by neither
+// key check) or a name, then nothing or an object of options; and the bare
+// `t()` a comment writes. Every other call fails, one in a comment included
+// (SR57), so no text can stand as a second argument, whatever goes before it.
+// The check reads each place the name `t` stands, however it is reached
+// (`i18n.t`, `i18n['t']`), and not the `t` of a word such as "can't" or of a
+// text's '\t'.
+const nameRegex = /(?<![\p{L}\p{N}_$\\]|\p{L}['’])t(?![\p{L}\p{N}_$])/gu;
+// Where the name may stand without being called, each place named by what the
+// tree writes there (SR57). A second name for it, however it is given
+// (`{ t: tr }`, `= t`, `= (t)`, `= ok ? t : u`, `[t]`), a call in any other
+// spelling and a quoted `t` match none, so they fail.
+const allowedName = new RegExp(
+  [
+    // taken out of the hook
+    String.raw`(?<=\bconst \{ )t(?=(?:, i18n)? \} = useTranslation\(\))`,
+    // passed to a helper that makes a text
+    String.raw`(?<=\b\w+Text\(\s*(?:[\w$.]+,\s*)*(?:i18n\.)?)t(?=\s*[,)])`,
+    // in a hook's list of what it depends on
+    String.raw`(?<=,\s*\[\s*(?:[\w$.?]+,\s*)*)t(?=(?:,\s*[\w$.?]+)*,?\s*\],?\s*\))`,
+    // another value of that name: a parameter, a type's, a number
+    String.raw`(?<=\()t(?=\) =>)`,
+    String.raw`(?<=\bswitch \()t(?=\) \{)`,
+    String.raw`t(?=: (?:TFunction|SubscriptionTier|number)\b)`,
+    String.raw`(?<=\bconst )t(?= = )`,
+    String.raw`(?<=\.style\.\w+ = )t(?= \?\? '';)`,
+    String.raw`t(?= [-+*<] )`,
+    String.raw`(?<=[-+*<] )t(?= )`,
+    String.raw`t(?=\.(?!(?:call|apply|bind)\b)\w)`,
+    // in code a comment quotes
+    '(?<=`Some\\()t(?=\\)`)',
+    't(?=`[.,;:)])',
+  ].join('|'),
+  'yu',
+);
+// What gives `t` where no `t` need be written: the hook, imported, or its parts
+// taken out by name; `getFixedT`, in no form; and the function's type, imported,
+// or given to a parameter named `t`.
+const sourceRegex = /\b(?:useTranslation|getFixedT|TFunction)\b/g;
+const allowedSource =
+  /(?<=\bimport \{ )useTranslation(?= \} from 'react-i18next';)|(?<=\bconst \{ (?:t|i18n|t, i18n) \} = )useTranslation(?=\(\);)|(?<=\bimport type \{ )TFunction(?= \} from 'i18next';)|(?<=[(\s]t: )TFunction\b/y;
+const allowedCall =
+  /^t\((?:\)|\s*(?:'[^'\\\n]*'|"[^"\\\n]*"|`\w+\.(?=[^`]*\$\{)(?:[\w.]|\$\{[\w$.?()]+\})+`|[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\s*(?:,?\s*\)|,\s*\{))/;
+// The forms of `defaultValue` allowed, each a value the code holds: a t()
+// option, such as an enum's name from the server that this build does not
+// know; and a form field's own prop. Every other `defaultValue` fails, one in a comment included (SR57).
+const allowedDefaultValue =
+  /^defaultValue(?::\s*[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*\s*[,}]|=\{[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*\})/;
 // Regex to detect dynamic keys like t(`settings.${x}`)
 const dynamicKeyRegex = /\bt\(\s*`[^`]*\$\{/g;
 
 const missingKeys = [];
+const englishInCode = [];
 const dynamicKeys = [];
 
 for (const file of srcFiles) {
@@ -104,17 +157,37 @@ for (const file of srcFiles) {
   // Check static t() calls
   while ((match = tCallRegex.exec(content)) !== null) {
     const key = match[1];
-    // Skip keys that use the fallback overload: t('key', 'fallback')
-    // These are intentionally using fallbacks for keys not yet in en.json
     if (!availableKeys.has(key)) {
       const lineNum = content.substring(0, match.index).split('\n').length;
-      // Check if this call has a fallback (second argument)
-      const afterMatch = content.substring(match.index + match[0].length);
-      const hasFallback = /^\s*,\s*['"]/.test(afterMatch);
-      if (!hasFallback) {
-        missingKeys.push({ file: relPath, line: lineNum, key });
-      }
+      missingKeys.push({ file: relPath, line: lineNum, key });
     }
+  }
+
+  // Check for English kept in the code
+  while ((match = nameRegex.exec(content)) !== null) {
+    const rest = content.substring(match.index);
+    allowedName.lastIndex = match.index;
+    if (allowedCall.test(rest) || allowedName.test(content)) continue;
+    const lineNum = content.substring(0, match.index).split('\n').length;
+    const call = rest.substring(0, 80).replace(/\s+/g, ' ');
+    englishInCode.push({ file: relPath, line: lineNum, call });
+  }
+  while ((match = sourceRegex.exec(content)) !== null) {
+    allowedSource.lastIndex = match.index;
+    if (allowedSource.test(content)) continue;
+    const lineNum = content.substring(0, match.index).split('\n').length;
+    const call = content.substring(match.index).split('\n')[0];
+    englishInCode.push({ file: relPath, line: lineNum, call });
+  }
+  for (
+    let at = content.indexOf('defaultValue');
+    at !== -1;
+    at = content.indexOf('defaultValue', at + 1)
+  ) {
+    if (allowedDefaultValue.test(content.substring(at))) continue;
+    const lineNum = content.substring(0, at).split('\n').length;
+    const call = content.substring(at).split('\n')[0];
+    englishInCode.push({ file: relPath, line: lineNum, call });
   }
 }
 
@@ -134,8 +207,21 @@ if (missingKeys.length > 0) {
   for (const { file, line, key } of missingKeys) {
     console.error(`  ${file}:${line} — t('${key}') not found in en.json`);
   }
-  process.exit(1);
 }
+
+if (englishInCode.length > 0) {
+  console.error(
+    `ERROR: ${englishInCode.length} use(s) of t, of what gives it, or of a default in a form this check does not know:`,
+  );
+  for (const { file, line, call } of englishInCode) {
+    console.error(`  ${file}:${line} — ${call}`);
+  }
+  console.error(
+    'Put the text in en.json, and give t() a key and an object of options alone. Take t from the hook as `const { t } = useTranslation();` or `const { t, i18n } = useTranslation();`, and keep that name for it, a parameter included (`t: TFunction`).',
+  );
+}
+
+if (missingKeys.length > 0 || englishInCode.length > 0) process.exit(1);
 
 // 4. Multi-locale parity — every non-English bundle must have the same flattened
 //    key set as en.json. Enforces that translations stay in lockstep as en.json

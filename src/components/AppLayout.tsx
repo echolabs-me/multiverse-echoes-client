@@ -126,7 +126,7 @@ function NavSidebar({ isTablet = false }: { isTablet?: boolean }) {
   return (
     <aside
       className="hidden h-full w-19 shrink-0 flex-col border-e border-border bg-surface md:flex"
-      aria-label={t('common.sidebar', 'Sidebar navigation')}
+      aria-label={t('common.sidebar')}
     >
       <nav className="flex-1 overflow-y-auto px-1.5 py-2">
         <ul className="flex flex-col gap-1">
@@ -143,7 +143,7 @@ function NavSidebar({ isTablet = false }: { isTablet?: boolean }) {
               >
                 {item.icon}
                 <span className="text-[9px] leading-tight font-medium">
-                  {t(item.labelKey, item.id)}
+                  {t(item.labelKey)}
                 </span>
                 {item.badge != null && item.badge > 0 && (
                   <span className="absolute inset-e-0.5 inset-bs-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-0.5 text-[9px] font-bold text-canvas">
@@ -410,7 +410,8 @@ export function AppLayout() {
           <button
             onClick={() => setMobileNavOpen(!mobileNavOpen)}
             className="rounded-md p-2 text-text-secondary hover:bg-surface-raised hover:text-text-primary md:hidden"
-            aria-label={t('nav.menu', 'Menu')}
+            aria-label={t('nav.menu')}
+            aria-expanded={mobileNavOpen}
           >
             {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -562,7 +563,7 @@ export function AppLayout() {
       {/* Mobile bottom bar */}
       <nav
         className="flex h-14 items-center justify-around border-bs border-border bg-surface md:hidden"
-        aria-label={t('common.mobileNav', 'Mobile navigation')}
+        aria-label={t('common.mobileNav')}
       >
         {mobileNavItems.map((item) => (
           <button
@@ -584,7 +585,7 @@ export function AppLayout() {
             aria-current={item.path && isActive(item.path) ? 'page' : undefined}
           >
             {item.icon}
-            <span>{t(item.labelKey, item.id)}</span>
+            <span>{t(item.labelKey)}</span>
             {item.badge != null && item.badge > 0 && (
               <span className="absolute inset-e-0 -inset-bs-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-canvas">
                 {item.badge > 99 ? '99+' : item.badge}

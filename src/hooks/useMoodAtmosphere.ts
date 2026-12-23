@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react';
+import { ownValue } from '../lib/ownValue.ts';
 
 /**
  * Mood atmosphere system — Phase 6B Step 11
@@ -127,7 +128,7 @@ function normaliseMood(raw: string | undefined | null): string {
   const normalised = raw.toLowerCase().trim();
 
   // Direct match
-  if (normalised in PALETTES) return normalised;
+  if (ownValue(PALETTES, normalised)) return normalised;
 
   // Fuzzy mapping for common LLM variations
   const aliases: Record<string, string> = {
@@ -157,7 +158,8 @@ function normaliseMood(raw: string | undefined | null): string {
     indifferent: 'neutral',
   };
 
-  if (normalised in aliases) return aliases[normalised];
+  const alias = ownValue(aliases, normalised);
+  if (alias) return alias;
 
   // Check if any palette key is a substring
   for (const key of Object.keys(PALETTES)) {
@@ -169,7 +171,7 @@ function normaliseMood(raw: string | undefined | null): string {
 
 export function getMoodPalette(mood: string | undefined | null): MoodPalette {
   const key = normaliseMood(mood);
-  return PALETTES[key] ?? DEFAULT_PALETTE;
+  return ownValue(PALETTES, key) ?? DEFAULT_PALETTE;
 }
 
 /**

@@ -201,6 +201,11 @@ export function NotificationsPage() {
                     {getCategoryIcon(notification.category)}
                   </div>
                   <div className="flex-1">
+                    {!notification.read && (
+                      <span className="sr-only">
+                        {t('notifications.unread')}
+                      </span>
+                    )}
                     <p
                       className={`text-sm font-medium ${
                         notification.read ? 'text-text-primary' : ''

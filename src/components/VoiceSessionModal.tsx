@@ -290,8 +290,8 @@ export function VoiceSessionModal({
   const stateLabel = {
     idle: t('voice.tapToStart'),
     connecting: t('voice.connecting'),
-    listening: t('voice.listening', 'Listening...'),
-    thinking: t('voice.thinking', 'Thinking...'),
+    listening: t('voice.listening'),
+    thinking: t('voice.thinking'),
     speaking: t('voice.speaking'),
     error: error || t('voice.error'),
   }[state];
@@ -328,7 +328,7 @@ export function VoiceSessionModal({
         remainingSeconds > 0 && (
           <div className="absolute inset-s-4 inset-bs-4 flex items-center gap-2 rounded-lg bg-warning/15 px-3 py-2 text-sm text-warning">
             <Clock size={16} />
-            {t('voice.durationWarning', 'Call ends in {{time}}', {
+            {t('voice.durationWarning', {
               time: formatTime(remainingSeconds),
             })}
           </div>
@@ -460,7 +460,7 @@ export function VoiceSessionModal({
               <button
                 onClick={sendEndOfUtterance}
                 className="rounded-full bg-accent-subtle p-4 text-accent-on-tint hover:ring-1 hover:ring-accent"
-                aria-label={t('voice.send', 'Send')}
+                aria-label={t('voice.send')}
               >
                 <Send size={24} />
               </button>

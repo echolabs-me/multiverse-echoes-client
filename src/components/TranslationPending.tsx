@@ -28,7 +28,7 @@ export function TranslationPending() {
       className="ms-2 inline-block text-[11px] text-accent italic"
       aria-live="polite"
     >
-      {t('common.translationPending', 'Translating\u2026')}
+      {t('common.translationPending')}
     </span>
   );
 }

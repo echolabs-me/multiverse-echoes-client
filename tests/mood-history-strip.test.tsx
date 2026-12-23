@@ -23,6 +23,7 @@ void testI18n.use(initReactI18next).init({
         'echoDetail.moodHistory': 'Mood history',
         // Its order differs from what code once joined (R839.1).
         'echoDetail.dateAndMood': '{{mood}} on {{date}}',
+        'echoDetail.moodDateRange': '{{from}} to {{to}}',
       },
     },
   },
@@ -70,7 +71,7 @@ describe('MoodHistoryStrip', () => {
       </Wrapper>,
     );
     expect(
-      screen.getByRole('img', { name: 'Mood history' }),
+      screen.getByRole('group', { name: 'Mood history' }),
     ).toBeInTheDocument();
   });
 
@@ -120,7 +121,7 @@ describe('MoodHistoryStrip', () => {
         <MoodHistoryStrip entries={entries} />
       </Wrapper>,
     );
-    expect(container.querySelector('[role="img"]')).toBeInTheDocument();
+    expect(container.querySelector('[role="group"]')).toBeInTheDocument();
   });
 
   it('each segment button uses its mood primary colour in style', () => {
@@ -163,7 +164,7 @@ describe('MoodHistoryStrip', () => {
       </Wrapper>,
     );
     // Reversed: b (oldest) first, a (newest) last — shown as single line
-    expect(screen.getByText('2087-03-01 — 2087-04-05')).toBeInTheDocument();
+    expect(screen.getByText('2087-03-01 to 2087-04-05')).toBeInTheDocument();
   });
 
   it('does not show date range for single entry', () => {
