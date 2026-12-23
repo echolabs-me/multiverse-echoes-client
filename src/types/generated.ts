@@ -862,6 +862,47 @@ export type ChannelMessage = {
 	external_author_name?: string | null,
 };
 
+/**
+ *  One channel message as a viewer is shown it. The name is its own:
+ *  `crate::error::MessageResponse` is another type, and two schemas under one
+ *  name leave the OpenAPI document with one of them.
+ */
+export type ChannelMessageResponse = {
+	message_id: string,
+	channel_id: string,
+	author_id: string,
+	author_display_name: string,
+	/**
+	 *  True when the author was removed because they opted out of community
+	 *  features or deleted their account. The client then shows them as a
+	 *  former community member (R211, R212.2).
+	 */
+	author_removed: boolean,
+	/**
+	 *  The Discord name of the author of a message relayed from Discord by
+	 *  someone without a linked account. When set, `author_display_name` is
+	 *  this name and `author_id` is the nil id; the client shows it with a
+	 *  "via Discord" tag (R218).
+	 */
+	external_author_name: string | null,
+	content: string,
+	message_type: MessageType,
+	created_at: string,
+	edited_at: string | null,
+	is_edited: boolean,
+	can_edit: boolean,
+	can_delete: boolean,
+	image_url: string | null,
+	poll_data: string | null,
+	/**
+	 *  True iff the message's `author_id` owns the Founding Echo badge.
+	 *  Computed once per response via a single batched
+	 *  `UserInventoryRepository::get_founding_echo_owners` call. See
+	 *  ME-MIS-001 §7.3.
+	 */
+	owner_is_founding_echo: boolean,
+};
+
 export type ChannelResponse = {
 	channel_id: string,
 	name: string,
@@ -2435,7 +2476,8 @@ export type MarketplaceItemResponse = {
 	available_until: string | null,
 	/**
 	 *  User who authored a creator-economy item, when applicable.
-	 *  `None` for first-party catalog entries. Wire shape is the Uuid
+	 *  `None` for first-party catalog entries, and when the creator's account
+	 *  is not active, unless the caller is the creator or an admin. Wire shape is the Uuid
 	 *  serialised as a string by serde — kept as `Uuid` in Rust to
 	 *  match the codebase convention for ID fields on response DTOs.
 	 */
@@ -2504,42 +2546,6 @@ export type MemoryView = {
 	importance_score: number,
 	is_summarised: boolean,
 	created_at: string,
-};
-
-export type MessageResponse = {
-	message_id: string,
-	channel_id: string,
-	author_id: string,
-	author_display_name: string,
-	/**
-	 *  True when the author was removed because they opted out of community
-	 *  features or deleted their account. The client then shows them as a
-	 *  former community member (R211, R212.2).
-	 */
-	author_removed: boolean,
-	/**
-	 *  The Discord name of the author of a message relayed from Discord by
-	 *  someone without a linked account. When set, `author_display_name` is
-	 *  this name and `author_id` is the nil id; the client shows it with a
-	 *  "via Discord" tag (R218).
-	 */
-	external_author_name: string | null,
-	content: string,
-	message_type: MessageType,
-	created_at: string,
-	edited_at: string | null,
-	is_edited: boolean,
-	can_edit: boolean,
-	can_delete: boolean,
-	image_url: string | null,
-	poll_data: string | null,
-	/**
-	 *  True iff the message's `author_id` owns the Founding Echo badge.
-	 *  Computed once per response via a single batched
-	 *  `UserInventoryRepository::get_founding_echo_owners` call. See
-	 *  ME-MIS-001 §7.3.
-	 */
-	owner_is_founding_echo: boolean,
 };
 
 export type MessageType = "UserMessage" | "SystemMessage" | "EchoHighlight";
@@ -3400,7 +3406,9 @@ export type ShardSummary = {
 	archive_expires_at: string | null,
 	/**
 	 *  Admin-set flag surfacing a notable emergent phenomenon for the
-	 *  Public Shard browser. Mirrors `Shard.admin_flag`. Reference:
+	 *  Public Shard browser. Mirrors `Shard.admin_flag`, but that
+	 *  `flagged_by_admin_id` is the nil id when that admin's account is not
+	 *  active, unless the caller is that admin or an admin. Reference:
 	 *  ME-SDB-001 §9.2.
 	 */
 	admin_flag: ShardAdminFlag | null,

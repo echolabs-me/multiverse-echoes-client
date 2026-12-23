@@ -8,10 +8,10 @@
  */
 
 import { test, expect, type Page, type Route } from './fixtures';
-import type { MessageResponse } from '../src/types/generated';
+import type { ChannelMessageResponse } from '../src/types/generated';
 import { setupMockApi, authenticateUser, MOCK_USER } from './helpers';
 
-const OWN: MessageResponse = {
+const OWN: ChannelMessageResponse = {
   message_id: 'msg-own-001',
   channel_id: 'ch-001',
   author_id: MOCK_USER.user_id,

@@ -33,13 +33,13 @@ export type ApiTypeParity = [
   Expect<
     Equal<
       Omit<Api.ChannelMessage, 'external_author_name'>,
-      Omit<Gen.MessageResponse, 'external_author_name'>
+      Omit<Gen.ChannelMessageResponse, 'external_author_name'>
     >
   >,
   Expect<
     Equal<
       Required<Pick<Api.ChannelMessage, 'external_author_name'>>,
-      Required<Pick<Gen.MessageResponse, 'external_author_name'>>
+      Required<Pick<Gen.ChannelMessageResponse, 'external_author_name'>>
     >
   >,
   Expect<Equal<Api.Channel, Gen.ChannelResponse>>,

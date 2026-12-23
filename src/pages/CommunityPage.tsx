@@ -393,7 +393,7 @@ export function CommunityPage() {
   };
 
   // Edit/delete eligibility is computed server-side and returned on each message.
-  // Source: crates/api/src/routes/channels.rs MessageResponse::from_message().
+  // Source: crates/api/src/routes/channels.rs ChannelMessageResponse::from_message().
   const canEditMessage = (msg: ChannelMessage) => msg.can_edit ?? false;
   const canDeleteMessage = (msg: ChannelMessage) => msg.can_delete ?? false;
 
