@@ -469,9 +469,9 @@ export type ApiKey = {
 	// Last 4 characters of the key for display.
 	key_prefix: string,
 	/**
-	 *  API-key scopes per ME-API-001 §3.3 (e.g. `echo:read`, `community:write`).
-	 *  Empty vec means "no scope-restricted access" — handlers that
-	 *  gate on a scope (none today) reject empty.
+	 *  API-key scopes per ME-API-001 §3.3 (e.g. `echoes:read`, `channels:write`).
+	 *  Every route a key may call needs one, so a key with none can do
+	 *  nothing.
 	 */
 	scopes?: string[],
 	created_at: string,
@@ -1062,34 +1062,27 @@ export type ConversationRole = "User" | "Echo";
 export type CreateApiKeyRequest = {
 	name: string,
 	/**
-	 *  API-key scopes per the `<resource>:<verb>` convention enforced
-	 *  by handlers via `AuthContext::require_scope`. Resource name
-	 *  matches the route's path segment (kebab-case, plural where the
-	 *  route is plural). Verb is `read` for GET, `write` for
-	 *  POST/PUT/PATCH, `delete` for DELETE.
+	 *  What the key may do. A request needs the scope
+	 *  `<resource>:<verb>`: the resource is the first part of the path
+	 *  (`/account/me/...` is `account`), and the verb is `read` for GET
+	 *  and HEAD, `delete` for DELETE and `write` for every other method.
+	 *  Four groups of routes differ: `/me/billing-health` is `billing`,
+	 *  `/echoes/{id}/conversations` is `conversations`,
+	 *  `/echoes/{id}/voice` is `voice`, and `/account/me/story-export` is
+	 *  `echoes:read` for every method.
 	 * 
-	 *  Active scope set as of Lane S Block F: `account:delete`
-	 *  (withdrawing a family invite), `analytics:write`,
+	 *  A key may hold: `account:read|write|delete`, `analytics:write`,
 	 *  `billing:read`, `channels:read|write|delete`,
-	 *  `conversations:read|write|delete`, `echoes:read|write|delete`,
-	 *  `feeds:read`, `marketplace:read|write`, `moderation:write`,
-	 *  `oracle:read|write`, `payments:read|write`, `search:read`,
-	 *  `shards:read|write|delete`, `subscription:read|write`,
-	 *  `system:read`, `users:read`, `voice:read|write`. Account-self
-	 *  routes (`/account/me/*`, including this `/api-keys` endpoint)
-	 *  otherwise require NO scope — the key holder IS the account, so
-	 *  scope-gating self-management would be circular.
+	 *  `conversations:read|write`, `echoes:read|write|delete`,
+	 *  `feeds:read|write`, `marketplace:read|write`, `moderation:write`,
+	 *  `oracle:read|write`, `payments:read|write`, `reports:read|write`,
+	 *  `search:read`, `shards:read|write|delete`,
+	 *  `social:read|write|delete`, `subscription:read|write`,
+	 *  `system:read`, `users:read` and `voice:read|write`. Any other
+	 *  answers 400 `VALIDATION_ERROR`; one named twice is kept once.
 	 * 
-	 *  Empty `[]` means "no scope-restricted access" — every
-	 *  scope-gated handler will reject; only the account-self
-	 *  routes that require none remain reachable.
-	 * 
-	 *  ME-API-001 §3.3's spec catalog uses singular forms (`echo:*`,
-	 *  `feed:*`, etc.); the enforced names use plural matching the
-	 *  route segment. The handler-source naming is authoritative per
-	 *  CLAUDE.md "HANDLER SOURCE IS THE TRUTH"; the spec catalog row
-	 *  is tracked as drift in the Lane S audit (TIER-001 Req 21
-	 *  neighbour row, ME-API-001 audit Req 13).
+	 *  Empty `[]` makes a key that can do nothing. Some requests take no
+	 *  key, whatever its scopes (ME-API-001 §3.3).
 	 */
 	scopes?: string[],
 	// Optional expiration boundary for the key. `None` (or omitted) = never expires.
