@@ -43,5 +43,11 @@
     "kind": "json",
     "english": "workers/text/en.json",
     "path": "workers/text/{locale}.json"
+  },
+  {
+    "name": "server-text",
+    "kind": "json",
+    "english": "assets/server-text/en.json",
+    "path": "assets/server-text/{locale}.json"
   }
 ]

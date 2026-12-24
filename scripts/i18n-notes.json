@@ -1345,5 +1345,64 @@
       "note": "Told to someone under 16, kindly.",
       "keep": ["Multiverse Echoes"]
     }
+  },
+  "server-text": {
+    "billing.paymentFailedFirst.title": {
+      "note": "A notification’s title: a subscription payment did not go through. Short."
+    },
+    "billing.gracePeriodEntered.title": {
+      "note": "A notification’s title. The grace period is the time the subscription goes on after a payment failed."
+    },
+    "billing.subscriptionLapsed.title": {
+      "note": "A notification’s title: the subscription ended because it was not paid. Short."
+    },
+    "billing.subscriptionLapsed.body": {
+      "note": "The free tier is the plan that costs nothing. Hibernated content is what was put to sleep, and can be woken."
+    },
+    "billing.stripePaymentFailed.title": {
+      "note": "A notification’s title: a card payment did not go through. Short."
+    },
+    "billing.refundProcessed.title": {
+      "note": "A notification’s title: money was paid back. Short."
+    },
+    "moderation.reportActionTaken.title": {
+      "note": "A notification’s title, told to the person who reported something."
+    },
+    "moderation.reportNoBreach.title": {
+      "note": "A notification’s title, told to the person who reported something."
+    },
+    "moderation.warned.title": {
+      "note": "A notification’s title, told to the person who is warned."
+    },
+    "moderation.suspended.title": {
+      "note": "A notification’s title, told to the person whose account is suspended."
+    },
+    "moderation.echoPaused.title": {
+      "note": "{{name}} is the Echo’s name, in any script. A notification’s title."
+    },
+    "moderation.echoPaused.body": {
+      "note": "{{name}} is the Echo’s name, in any script. It refers to the Echo."
+    },
+    "moderation.echoRestored.title": {
+      "note": "{{name}} is the Echo’s name, in any script. A notification’s title."
+    },
+    "moderation.echoRestored.body": {
+      "note": "{{name}} is the Echo’s name, in any script."
+    },
+    "feedback.acknowledged.title": {
+      "note": "A notification’s title. Feedback is a message the person sent about the platform."
+    },
+    "feedback.resolved.title": {
+      "note": "A notification’s title. What the person wrote about has been taken care of."
+    },
+    "feedback.notPlanned.title": {
+      "note": "A notification’s title. The text under it says, kindly, that the change will not be made."
+    },
+    "feedback.fixed.title": {
+      "note": "A notification’s title. The problem the person wrote about has been solved."
+    },
+    "feedback.fixed.body": {
+      "note": "{{title}} is the title of the person’s feedback, in quotation marks. Deployed means that everyone has the fix now."
+    }
   }
 }

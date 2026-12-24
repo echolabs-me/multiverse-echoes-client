@@ -54,7 +54,7 @@ python client/scripts/translate-i18n-anthropic.py --check
 | `generate-sitemap.js` | Builds `dist/sitemap.xml` at build time. |
 | `prerender.js` | Static-prerenders public routes for OG tag rendering. |
 | `probe-middleware.mjs` | Curl-equivalent test for Cloudflare Pages `_middleware.ts` redirect behaviour. |
-| `translate-i18n-anthropic.py` | Translates every catalogue: the client's texts, the legal pages, the emails and the glossary. |
+| `translate-i18n-anthropic.py` | Translates every catalogue that `i18n-catalogues.json` lists: the client's texts, the legal pages, the Workers' and the server's texts, the emails and the glossary. |
 | `i18n-catalogues.js`, `i18n-brand-words.js`, `i18n-locales.js` | What the check scripts share. |
 
 ## Python dependencies
