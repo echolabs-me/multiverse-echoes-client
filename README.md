@@ -65,7 +65,6 @@ src/
     api/            # Typed API client + endpoint functions
     ws/             # WebSocket client with auto-reconnect
     extensions.ts   # Extension slot registry (for mods)
-    exportTemplates.ts  # Export template registry (for mods)
   styles/
     tokens.css      # CSS design tokens (theme layer)
     global.css      # Global styles + Tailwind theme mapping
@@ -77,7 +76,7 @@ src/
 
 ## Modding
 
-The client supports custom themes, export templates, and extension panels. See [MODDING.md](MODDING.md) for the full guide.
+The client supports custom themes and extension panels. See [MODDING.md](MODDING.md) for the full guide.
 
 ## API Documentation
 

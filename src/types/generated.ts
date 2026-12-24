@@ -3524,9 +3524,10 @@ export type ShareSnapshot = {
 };
 
 /**
- *  The content fields of a feed-item snapshot. Mirrors the user-visible
- *  surface of `crate::models::community::FeedItem` at share-time:
- *  `headline`, `body`, `echo_id`, `echo_name`, `shard_id`.
+ *  What a share shows of a feed item: the `headline` and `body` its sharer
+ *  read, in the language `content_locale` names, with the item's `echo_id`,
+ *  `echo_name` and `shard_id` at share-time. The og-router Worker reads these
+ *  names from the JSON.
  * 
  *  Echo-name materialisation: snapshotted at share-time (Lane H Commit 3,
  *  Decision 1). This deliberately reverses Lane H Commit 1's prior choice
@@ -3550,6 +3551,13 @@ export type ShareSnapshotContent = {
 	headline: string,
 	// Body text at share-time.
 	body: string,
+	/**
+	 *  The language `headline` and `body` were read in when they were shared:
+	 *  the sharer's, or `en` where their text had no translation yet. The
+	 *  Worker writes the page's own words in it. Empty on a snapshot written
+	 *  before the field existed, which the Worker reads as English.
+	 */
+	content_locale?: string,
 	/**
 	 *  Echo whose feed item this is. Non-optional; every feed item
 	 *  belongs to an Echo.

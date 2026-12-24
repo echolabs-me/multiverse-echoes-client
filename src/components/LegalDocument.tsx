@@ -25,11 +25,11 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Helmet } from 'react-helmet-async';
 import { ArrowLeft } from 'lucide-react';
 import enTerms from '../content/legal/terms.en.json';
 import enPrivacy from '../content/legal/privacy.en.json';
 import enAccessibility from '../content/legal/accessibility.en.json';
+import { PageMeta } from './website/PageMeta.tsx';
 
 export type LegalDocName = 'terms' | 'privacy' | 'accessibility';
 
@@ -263,10 +263,7 @@ export function LegalDocument({
       data-legal-loaded={ready}
       className="flex min-h-screen flex-col bg-canvas"
     >
-      <Helmet>
-        <title>{metaTitle}</title>
-        <meta name="description" content={metaDescription} />
-      </Helmet>
+      <PageMeta title={metaTitle} description={metaDescription} />
       <div className="mx-auto w-full max-w-3xl px-6 pbs-28 pbe-6">
         <button
           onClick={() => navigate(-1)}

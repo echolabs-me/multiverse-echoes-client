@@ -101,6 +101,27 @@ describe('Pages middleware — ?lng= legacy redirect', () => {
     expect(res.status).toBe(200);
   });
 
+  it.each([
+    ['/pricing', '/plans/'],
+    ['/pricing/', '/plans/'],
+    ['/es/pricing', '/es/plans/'],
+    ['/pt-BR/pricing/', '/pt-BR/plans/'],
+    ['/pricing?lng=es', '/es/plans/'],
+    ['/fr/pricing?lng=klingon&ref=twitter', '/fr/plans/?ref=twitter'],
+  ])('sends the old address %s to %s', async (from, to) => {
+    const res = await redirectFor(`https://echolabsme.com${from}`);
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe(to);
+  });
+
+  it.each(['/klingon/pricing?lng=es', '/pricing/old', '/en/x/pricing'])(
+    'passes %s through',
+    async (path) => {
+      const res = await redirectFor(`https://echolabsme.com${path}`);
+      expect(res.status).toBe(200);
+    },
+  );
+
   it('passes through for non-public paths (auth/app routes)', async () => {
     const res = await redirectFor('https://echolabsme.com/dashboard?lng=es');
     expect(res.status).toBe(200);

@@ -6,9 +6,9 @@ import {
   isPlatformError,
 } from '../lib/translateError.ts';
 import { ApiRequestError } from '../lib/api/client.ts';
-import { Helmet } from 'react-helmet-async';
 import { ArrowLeft, Check, Settings } from 'lucide-react';
 import { Card, Badge, Tooltip } from '../components/index.ts';
+import { PageMeta } from '../components/website/PageMeta.tsx';
 import {
   StripeLogo,
   NowPaymentsLogo,
@@ -294,10 +294,7 @@ export function PlansPage() {
 
   return (
     <div className="flex flex-col">
-      <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDesc} />
-      </Helmet>
+      <PageMeta title={pageTitle} description={pageDesc} />
       <div className="mx-auto w-full max-w-6xl p-6">
         <button
           onClick={() => navigate(-1)}

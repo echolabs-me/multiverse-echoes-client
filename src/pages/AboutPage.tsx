@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { formatNumber } from '../lib/format.ts';
+import { PageMeta } from '../components/website/PageMeta.tsx';
 
 const WAITLIST_API = 'https://api.echolabs.me';
 
@@ -31,20 +31,10 @@ export function AboutPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t('website.about.title')}</title>
-        <meta name="description" content={t('website.about.metaDesc')} />
-        <meta property="og:title" content={t('website.about.title')} />
-        <meta property="og:description" content={t('website.about.metaDesc')} />
-        <meta
-          property="og:image"
-          content="https://echolabsme.com/og-image-v2.png"
-        />
-        {/* og:url is emitted path-aware by WebsiteLayout. */}
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@EchoLabsME" />
-      </Helmet>
+      <PageMeta
+        title={t('website.about.title')}
+        description={t('website.about.metaDesc')}
+      />
 
       <div className="px-4 pbs-28 pbe-16 sm:px-6">
         <article className="mx-auto max-w-2xl">

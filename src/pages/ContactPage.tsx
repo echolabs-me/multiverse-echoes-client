@@ -12,11 +12,11 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '../lib/format.ts';
 import { Input } from '../components/index.ts';
+import { PageMeta } from '../components/website/PageMeta.tsx';
 
 const CONTACT_API = 'https://api.echolabs.me/contact';
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as
@@ -134,19 +134,10 @@ export function ContactPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t('contact.metaTitle')}</title>
-        <meta name="description" content={t('contact.metaDesc')} />
-        <meta property="og:title" content={t('contact.metaTitle')} />
-        <meta property="og:description" content={t('contact.metaDesc')} />
-        <meta
-          property="og:image"
-          content="https://echolabsme.com/og-image-v2.png"
-        />
-        {/* og:url is emitted path-aware by WebsiteLayout. */}
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-      </Helmet>
+      <PageMeta
+        title={t('contact.metaTitle')}
+        description={t('contact.metaDesc')}
+      />
 
       <div className="px-4 pbs-28 pbe-16 sm:px-6">
         <article className="mx-auto max-w-2xl">

@@ -1255,6 +1255,40 @@
       "note": "A link to the website’s home page. The address stays as it is.",
       "keep": ["echolabsme.com"]
     },
+    "common.imageAlt": {
+      "note": "Describes the platform’s picture, for someone who cannot see it.",
+      "keep": ["Multiverse Echoes"]
+    },
+    "share.pageTitle": {
+      "note": "A page’s title. {{headline}} is the title of a diary entry or an event; {{name}} is the Echo it is about, a character simulated by AI.",
+      "keep": ["Multiverse Echoes"]
+    },
+    "share.anEcho": {
+      "note": "Stands in for the character’s name when it is not known. An Echo is a character simulated by AI."
+    },
+    "share.attribution": {
+      "note": "Says whose story the page tells: {{name}} is the Echo’s name, a character simulated by AI."
+    },
+    "share.sharedBy": {
+      "note": "{{name}} is the person who shared the page."
+    },
+    "share.disclaimer": {
+      "note": "A notice that the law and the platform’s rules ask for, under every shared text. Translate its whole meaning."
+    },
+    "share.notFoundTitle": {
+      "note": "The title of a page: the link leads to nothing shared."
+    },
+    "share.notFoundDescription": {
+      "note": "To revoke a link is to take it back, so that it stops working."
+    },
+    "profile.description": {
+      "note": "{{name}} is a person’s name.",
+      "keep": ["Multiverse Echoes"]
+    },
+    "profile.imageAlt": {
+      "note": "Describes the picture on a person’s profile, for someone who cannot see it. {{name}} is that person’s name.",
+      "keep": ["Multiverse Echoes"]
+    },
     "waitlist.email.subject": {
       "note": "The subject of the email that confirms an address. A spot is a place on the waitlist.",
       "keep": ["Multiverse Echoes"]

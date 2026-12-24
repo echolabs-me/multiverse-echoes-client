@@ -23,8 +23,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 // Single source of truth for routes + locales. See public-routes.json
-// header comment for the cross-reference contract with prerender.js +
-// worker.js's ROUTE_OG.
+// header comment for the cross-reference contract with prerender.js.
 const MANIFEST = JSON.parse(
   readFileSync(join(__dirname, 'public-routes.json'), 'utf-8'),
 );

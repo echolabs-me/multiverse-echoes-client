@@ -13,8 +13,8 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams, Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import { Input } from '../components/index.ts';
+import { PageMeta } from '../components/website/PageMeta.tsx';
 import { formatNumber } from '../lib/format.ts';
 
 const WAITLIST_API = 'https://api.echolabs.me';
@@ -126,19 +126,12 @@ export function WaitlistPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t('waitlist.metaTitle')}</title>
-        <meta name="description" content={t('waitlist.metaDesc')} />
-        <meta property="og:title" content={t('waitlist.ogTitle')} />
-        <meta property="og:description" content={t('waitlist.ogDesc')} />
-        <meta
-          property="og:image"
-          content="https://echolabsme.com/og-image-v2.png"
-        />
-        {/* og:url is emitted path-aware by WebsiteLayout. */}
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-      </Helmet>
+      <PageMeta
+        title={t('waitlist.metaTitle')}
+        description={t('waitlist.metaDesc')}
+        previewTitle={t('waitlist.ogTitle')}
+        previewDescription={t('waitlist.ogDesc')}
+      />
 
       <div className="px-4 pbs-28 pbe-16 sm:px-6">
         <article className="mx-auto max-w-2xl">

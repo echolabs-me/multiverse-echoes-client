@@ -1,5 +1,6 @@
 /**
- * Cloudflare Pages Function — middleware for legacy locale query strings.
+ * Cloudflare Pages Function — middleware for legacy addresses: the locale
+ * query string, and `/pricing`, which old links use for the page at `/plans/`.
  *
  * Historical URLs used a `?lng=xx` query parameter to signal the preferred
  * locale (e.g., `https://echolabsme.com/home?lng=es`). The site has since
@@ -18,6 +19,8 @@
  *   - `/about?lng=en`          → 301 → `/about`  (English stays unprefixed)
  *   - `/?lng=ja`               → 301 → `/ja/home` (bypasses flag picker)
  *   - `/?lng=en`               → 301 → `/home`
+ *   - `/pricing`, `/es/pricing` → 301 → `/plans/`, `/es/plans/`
+ *   - `/pricing?lng=es`        → 301 → `/es/plans/`
  *   - Other query params (e.g. `?lng=es&ref=twitter`) are preserved.
  *   - Unknown locale values   → pass through (no redirect, let React Router
  *                                decide; usually renders as flag page).
@@ -72,6 +75,16 @@ interface PagesContext {
 
 export const onRequest = async ({ request, next }: PagesContext): Promise<Response> => {
   const url = new URL(request.url);
+  const pricing = /^(?:\/([^/]+))?\/pricing\/?$/.exec(url.pathname);
+  if (pricing) {
+    const [, locale = 'en'] = pricing;
+    if (!SUPPORTED_LOCALES.has(locale)) return next();
+    url.pathname = '/plans';
+    // A language in the path wins over none in the query.
+    if (!SUPPORTED_LOCALES.has(url.searchParams.get('lng') ?? '')) {
+      url.searchParams.set('lng', locale);
+    }
+  }
   const lng = url.searchParams.get('lng');
 
   if (!lng || !SUPPORTED_LOCALES.has(lng)) {

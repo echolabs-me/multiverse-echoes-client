@@ -127,6 +127,11 @@ export function LanguageSelectionPage() {
 
   const animClass = reduced ? 'me-anim-none' : '';
 
+  // A link to the bare domain previews as the English home page: this page is
+  // prerendered once, for visitors whose language is not known yet.
+  const previewTitle = t('website.home.ogTitle', { lng: 'en' });
+  const previewDescription = t('website.home.ogDesc', { lng: 'en' });
+
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-canvas px-4">
       <Helmet>
@@ -154,14 +159,10 @@ export function LanguageSelectionPage() {
           />
         ))}
         <meta property="og:url" content={`${CANONICAL_BASE_URL}/`} />
-        <meta
-          property="og:title"
-          content="Multiverse Echoes — Choose your language"
-        />
-        <meta
-          property="og:description"
-          content="Multiverse Echoes is an autonomous life simulation platform where AI versions of yourself live in parallel worlds. Choose your language to begin."
-        />
+        <meta property="og:title" content={previewTitle} />
+        <meta property="og:description" content={previewDescription} />
+        <meta name="twitter:title" content={previewTitle} />
+        <meta name="twitter:description" content={previewDescription} />
         <meta property="og:type" content="website" />
         <meta
           property="og:image"

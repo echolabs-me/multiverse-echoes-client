@@ -8,7 +8,7 @@
     "dev": "vite",
     "prebuild": "node scripts/generate-sitemap.js && node scripts/generate-choose-language-inline.js",
     "build": "tsc -b && vite build",
-    "postbuild": "node scripts/prerender.js",
+    "postbuild": "node scripts/prerender.js && node scripts/check-previews.js",
     "generate-sitemap": "node scripts/generate-sitemap.js",
     "typecheck": "tsc -b",
     "lint": "eslint .",

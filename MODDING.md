@@ -1,14 +1,13 @@
 # Modding Guide — Multiverse Echoes Client
 
-This document describes the modding architecture of the Multiverse Echoes open-source client. You can create custom themes, export templates, and extension panels without forking the client.
+This document describes the modding architecture of the Multiverse Echoes open-source client. You can create custom themes and extension panels without forking the client.
 
 ## Table of Contents
 
 1. [Theme Overrides](#theme-overrides)
-2. [Export Templates](#export-templates)
-3. [Extension Slots](#extension-slots)
-4. [Component Architecture](#component-architecture)
-5. [API for Mods](#api-for-mods)
+2. [Extension Slots](#extension-slots)
+3. [Component Architecture](#component-architecture)
+4. [API for Mods](#api-for-mods)
 
 ---
 
@@ -110,62 +109,6 @@ The `default` Badge is `text-secondary` on `surface-raised`. `client/tests/tint-
 
 ---
 
-## Export Templates
-
-The Story Export feature uses a template registry. Built-in templates ship with text, JSON, and timeline formats. Custom templates can be registered at runtime.
-
-### Creating a Custom Export Template
-
-```typescript
-import { registerExportTemplate } from './lib/exportTemplates';
-import type { ExportTemplate, ExportData } from './lib/exportTemplates';
-
-const poetryTemplate: ExportTemplate = {
-  id: 'my-mod-poetry',
-  name: 'Poetry Format',
-  description: 'Renders diary entries as verse stanzas.',
-  format: 'text',
-  builtin: false,
-  render: (data: ExportData) => {
-    const lines = [`~ ${data.echoName} ~\n`];
-    for (const entry of data.diaryEntries) {
-      lines.push(entry.content.replace(/\. /g, '.\n'));
-      lines.push('---\n');
-    }
-    return lines.join('\n');
-  },
-};
-
-registerExportTemplate(poetryTemplate);
-```
-
-### ExportData Shape
-
-The `render` function receives:
-
-```typescript
-interface ExportData {
-  echoName: string;
-  whatIfPrompt: string;
-  persona: string;
-  diaryEntries: Array<{ tick: number; content: string; created_at: string }>;
-  lifeEvents: Array<{ tick: number; event_type: string; description: string; created_at: string }>;
-  relationships: Array<{ target_name: string; type: string; sentiment: number }>;
-}
-```
-
-### Built-in Templates
-
-| ID | Name | Format | Description |
-|----|------|--------|-------------|
-| `builtin-text` | Plain Text | text | Sections for diary, events, relationships |
-| `builtin-json` | JSON | json | Machine-readable full export |
-| `builtin-timeline` | Timeline | text | Chronological interleaving of events |
-
-Built-in templates cannot be overridden or unregistered.
-
----
-
 ## Extension Slots
 
 The client provides named "slots" where mods can inject React components into the UI.
@@ -234,7 +177,6 @@ client/src/
     api/            # Typed API client + endpoint functions
     ws/             # WebSocket client with reconnect
     extensions.ts   # Extension slot registry
-    exportTemplates.ts  # Export template registry
     sounds.ts       # Notification sound system
   styles/
     tokens.css      # CSS custom properties (the theme layer)

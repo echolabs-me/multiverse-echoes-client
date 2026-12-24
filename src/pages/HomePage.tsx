@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { PricingSection } from '../components/website/PricingSection.tsx';
+import { PageMeta } from '../components/website/PageMeta.tsx';
 import { useAuthStore } from '../stores/useAuthStore.ts';
 import { formatNumber } from '../lib/format.ts';
 
@@ -77,24 +78,13 @@ export function HomePage() {
 
   return (
     <>
+      <PageMeta
+        title={t('website.home.metaTitle')}
+        description={t('website.home.metaDesc')}
+        previewTitle={t('website.home.ogTitle')}
+        previewDescription={t('website.home.ogDesc')}
+      />
       <Helmet>
-        <title>{t('website.home.metaTitle')}</title>
-        <meta name="description" content={t('website.home.metaDesc')} />
-        <meta property="og:title" content={t('website.home.ogTitle')} />
-        <meta property="og:description" content={t('website.home.ogDesc')} />
-        <meta
-          property="og:image"
-          content="https://echolabsme.com/og-image-v2.png"
-        />
-        {/* og:url is emitted path-aware by WebsiteLayout so it matches the
-            active locale's URL (/es/home, /ja/plans, …). Don't hardcode here. */}
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@EchoLabsME" />
-        <meta
-          name="twitter:image"
-          content="https://echolabsme.com/og-image-v2.png"
-        />
         <script type="application/ld+json">
           {JSON.stringify({
             '@context': 'https://schema.org',
