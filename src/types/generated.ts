@@ -1998,9 +1998,9 @@ export type FamilyMember = {
 	member_id: string,
 	group_id: string,
 	/**
-	 *  The invited account. `None` while the invite is outstanding and
-	 *  the accepting user has not yet been resolved. Filled on
-	 *  acceptance.
+	 *  The account that accepted the invite, written with `accepted_at`.
+	 *  `None` on every row never accepted, so an invite holds an address
+	 *  and never says whose account it is (R855).
 	 */
 	user_id: string | null,
 	/**
@@ -2038,8 +2038,9 @@ export type FamilyMemberResponse = {
  *  - `Invited`: token issued, not yet redeemed.
  *  - `Active`: accepted; the row is the member's family grant (R608), so
  *    the member's tier counts it at `family_member_tier`.
- *  - `Removed`: soft-deleted historical row (kept so an old token can no
- *    longer be re-redeemed against the same group).
+ *  - `Removed`: an invite withdrawn before it was accepted, whose row goes with
+ *    the sweep of invites nobody accepted; or a member who left or whom the
+ *    owner removed.
  */
 export type FamilyMemberStatus = "Invited" | "Active" | "Removed";
 

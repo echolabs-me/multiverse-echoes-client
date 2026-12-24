@@ -112,9 +112,8 @@ export type WaitlistStatus = _WaitlistStatus;
 
 // --- Common ---
 
-/** The error envelope (`ErrorBody` in `crates/api/src/error.rs`). The rate
- *  limiter's 429 carries `retry_after_seconds` and neither `status` nor
- *  `request_id`. A failed body validation answers a different shape,
+/** The error envelope (`ErrorBody` in `crates/api/src/error.rs`). A 429
+ *  carries `retry_after_seconds`. A failed body validation answers a different shape,
  *  [`ValidationErrorBody`]. */
 export interface ApiError {
   error: {
