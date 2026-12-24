@@ -1,921 +1,1256 @@
-"""Unit tests for the pure helpers in `translate-i18n-anthropic.py`.
+"""Tests of the client's translation tool, `translate-i18n-anthropic.py` (R852).
 
-No real Anthropic API calls — the SDK is mocked at module load time so
-test execution stays offline + free. Mirrors the offline test pattern
-of `test_translate_i18n.py`, with extra coverage for the JSON-array
-response parser the Anthropic adapter introduces and for the
-do-not-translate vocabulary loader + system-prompt injection added in
-the brand-term recovery fold-in.
-
-Covers these concerns specific to this adapter:
-
-    1. JSON-array response parsing (happy path)
-    2. Markdown-fence stripping (defensive recovery)
-    3. JSON-array response parsing — count-mismatch failure
-    4. JSON-array response parsing — non-list payload rejection
-    5. System prompt incorporates locale tone guidance verbatim
-    6. Re-export invariant — pure helpers are the same Python objects
-       as in translate-i18n.py
-    7. Do-not-translate YAML loads to expected schema
-    8. System prompt injects do-not-translate vocabulary verbatim
-    9. System prompt enforces source-plural-form preservation
-   10. Whole answers only, the exit codes, zh-Hant, and the key's name
-       (R841.1)
-   11. The word-list fixtures the brand-word check's tests share: this
-       reader's verdict on each, and agreement with the check (R266.4);
-       a repeated section is refused (R266.3)
-   12. The checks and retries translate-i18n.py makes, through its own
-       function (R297.3), and the brand-word check in --test
-
-Run with:
-
-    python -m pytest client/scripts/test_translate_i18n_anthropic.py -v
+A stand-in answers for the API, so nothing here leaves the machine and the SDK
+is never imported. Each test that runs the tool does so on a small tree of its
+own: a glossary, one JSON catalogue, one of templates, and the repository's own
+word list, plural forms and tones.
 """
+
 from __future__ import annotations
 
+import dataclasses
 import importlib.util
 import json
+import re
+import shutil
 import sys
+from collections.abc import Callable
 from pathlib import Path
-from types import SimpleNamespace
+from types import ModuleType, SimpleNamespace
 from typing import Any
 
 import pytest
-import yaml
 
 THIS_DIR = Path(__file__).resolve().parent
-ADAPTER_PATH = THIS_DIR / "translate-i18n-anthropic.py"
+REPO = THIS_DIR.parents[1]
+TOOL_PATH = THIS_DIR / "translate-i18n-anthropic.py"
 
 
-def _load_adapter_module():
-    spec = importlib.util.spec_from_file_location("translate_i18n_anthropic", ADAPTER_PATH)
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"Cannot load module spec for {ADAPTER_PATH}")
+def _load() -> ModuleType:
+    # The file's name has hyphens, so it is loaded by its path.
+    spec = importlib.util.spec_from_file_location("translate_i18n_anthropic", TOOL_PATH)
+    assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
-    sys.modules["translate_i18n_anthropic"] = module
+    # Its dataclasses look their module up by name.
+    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
 
 
-adapter = _load_adapter_module()
+tool = _load()
 
 
 # ---------------------------------------------------------------------------
-# Test 1: parse_json_array_response handles the happy path
+# The stand-ins
 # ---------------------------------------------------------------------------
-def test_parse_json_array_response_happy_path() -> None:
-    """A well-formed JSON array of N strings parses to that exact list,
-    in order. This is the contract `translate_batch_anthropic` relies
-    on — every other branch is a defensive guard."""
-    raw = '["Bonjour", "Au revoir", "Merci"]'
-    out = adapter.parse_json_array_response(raw, expected_n=3)
-    assert out == ["Bonjour", "Au revoir", "Merci"], (
-        f"Expected ordered round-trip; got {out!r}"
-    )
+Item = dict[str, Any]
 
 
-# ---------------------------------------------------------------------------
-# Test 2: markdown-fence stripping recovers a fenced JSON payload
-# ---------------------------------------------------------------------------
-def test_parse_json_array_response_strips_markdown_fence() -> None:
-    """Models occasionally wrap JSON in ```json ... ``` despite the
-    system prompt forbidding fences. Defensive parsing strips the
-    fence so a single instruction-following lapse doesn't fail the
-    whole locale.
+class Answer:
+    """What the stand-in says to one call, when it is not the plain list."""
 
-    Rule #30 invert: feed the SAME content WITHOUT the fence and confirm
-    it ALSO parses (proves the fence-stripper isn't masking a parser
-    that depends on the fence)."""
-    fenced = '```json\n["a", "b"]\n```'
-    bare = '["a", "b"]'
-
-    fenced_result = adapter.parse_json_array_response(fenced, expected_n=2)
-    bare_result = adapter.parse_json_array_response(bare, expected_n=2)
-
-    assert fenced_result == ["a", "b"], (
-        f"fenced payload must parse; got {fenced_result!r}"
-    )
-    assert bare_result == ["a", "b"], (
-        f"bare payload must also parse (rule-30 polarity); got {bare_result!r}"
-    )
-    assert fenced_result == bare_result, (
-        "fenced and bare payloads with identical content MUST produce "
-        "identical parse results"
-    )
+    def __init__(self, stop: str = "end_turn", text: str | None = None, raises: BaseException | None = None) -> None:
+        self.stop, self.text, self.raises = stop, text, raises
 
 
-# ---------------------------------------------------------------------------
-# Test 3: parse_json_array_response rejects count mismatches
-# ---------------------------------------------------------------------------
-def test_parse_json_array_response_rejects_count_mismatch() -> None:
-    """If the model returns the wrong number of translations the
-    locale write must abort — silently keeping a too-short or too-long
-    list would mis-align the (path, value) pairs and corrupt the
-    bundle.
+class Refused(Exception):
+    """An answer that is an error, as the SDK raises it."""
 
-    Rule #30 invert verification: the assertion message MUST include
-    BOTH the actual length and the expected length. We confirm by
-    asserting on the message contents — not just that ValueError was
-    raised. Without precise diagnostics, callers debugging mid-run
-    failures would have to print-debug the response themselves."""
-    raw = '["one", "two"]'  # length 2
-    with pytest.raises(ValueError) as excinfo:
-        adapter.parse_json_array_response(raw, expected_n=5)
-    msg = str(excinfo.value)
-    assert "2" in msg and "5" in msg, (
-        f"ValueError message must cite both actual (2) and expected (5) lengths; "
-        f"got {msg!r}"
-    )
+    def __init__(self, status: int, **headers: str) -> None:
+        super().__init__(f"status {status}")
+        self.status_code = status
+        self.response = SimpleNamespace(headers={name.replace("_", "-"): x for name, x in headers.items()})
 
 
-# ---------------------------------------------------------------------------
-# Test 4: parse_json_array_response rejects non-list payloads
-# ---------------------------------------------------------------------------
-def test_parse_json_array_response_rejects_non_list_payload() -> None:
-    """A JSON object or scalar parsed as the response must fail the
-    type guard with a precise diagnostic — not silently coerce."""
-    raw = '{"a": "b"}'
-    with pytest.raises(ValueError) as excinfo:
-        adapter.parse_json_array_response(raw, expected_n=1)
-    assert "list" in str(excinfo.value).lower()
+class StandIn:
+    """The API. `translate` gives the translation of an item, `fault` what the
+    reader says of one, and `first` whole answers for the first calls of a
+    model, by its name. An answer uses `tokens` each way, or with None writes
+    all it may."""
 
-
-# ---------------------------------------------------------------------------
-# Test 5: build_system_prompt threads tone guidance into the prompt
-# ---------------------------------------------------------------------------
-def test_build_system_prompt_includes_locale_and_tone_fields_verbatim() -> None:
-    """The system prompt must include the locale code AND every required
-    field from the tone YAML entry (register, dialect_variant, notes).
-    Without this, the Anthropic adapter would translate without the
-    tone guidance the Gemma sidecar applies internally — silent
-    register drift in production translations.
-
-    Rule #30 polarity check below: confirm a TYPO in any field of the
-    tone entry would fail this assertion."""
-    tone_entry = {
-        "locale": "ja",
-        "register": "formal_ui_desu_masu",
-        "dialect_variant": "Standard Japanese (ja-JP)",
-        "notes": "Use polite desu / masu form for UI strings.",
-    }
-    prompt = adapter.build_system_prompt("ja", tone_entry)
-    assert "ja" in prompt, "locale code must appear in system prompt"
-    assert tone_entry["register"] in prompt, (
-        f"register must appear verbatim; missing from {prompt!r}"
-    )
-    assert tone_entry["dialect_variant"] in prompt, (
-        "dialect_variant must appear verbatim"
-    )
-    # `notes` is YAML-loaded with `>` folded indicator — the loader
-    # collapses whitespace; `in` check tolerates leading/trailing whitespace.
-    assert tone_entry["notes"].strip() in prompt, (
-        f"notes must appear verbatim (modulo strip); missing from {prompt!r}"
-    )
-
-    # Polarity: a different register value MUST NOT appear in the
-    # prompt — confirms the field was rendered, not hardcoded.
-    bogus = "formal_BOGUS_register_does_not_appear"
-    assert bogus not in prompt, "polarity check failed (placeholder leak)"
-
-
-# ---------------------------------------------------------------------------
-# Test 6: shared helpers are aliased not re-implemented
-# ---------------------------------------------------------------------------
-def test_pure_helpers_are_re_exports_of_translate_i18n() -> None:
-    """The adapter's `extract_placeholders`, `placeholders_match`,
-    `collect_pairs`, `set_at_path`, `needs_translation`,
-    `load_tone_yaml`, `write_locale` and the locale list must be the SAME object as in translate-i18n.py.
-
-    If anyone duplicates one of these helpers locally, the adapter's
-    contract would silently drift from the Gemma path's contract — the
-    placeholder regex sets, idempotent-fill predicate, or locale list
-    could subtly differ run-to-run. The only correct way to mirror the
-    contract is to re-export the same Python objects."""
-    # The adapter's `_load_sibling_module` cached translate-i18n.py under
-    # `sys.modules['translate_i18n']` at adapter import time. Reuse that
-    # exact instance — loading the file a second time under a different
-    # synthetic name would create independent module objects with
-    # value-equal but identity-distinct constants, making `is` comparison
-    # impossible by construction.
-    sibling = sys.modules.get("translate_i18n")
-    assert sibling is not None, (
-        "translate-i18n.py should already be loaded under "
-        "sys.modules['translate_i18n'] by adapter import; got None"
-    )
-
-    shared = [
-        "SIDECAR_LOCALES",
-        "TONE_REQUIRED_FIELDS",
-        "extract_placeholders",
-        "placeholders_match",
-        "load_tone_yaml",
-        "collect_pairs",
-        "set_at_path",
-        "needs_translation",
-        "write_locale",
-    ]
-    for name in shared:
-        assert getattr(adapter, name) is getattr(sibling, name), (
-            f"adapter.{name} must be the same object as translate_i18n.{name} "
-            f"(re-export, not duplicate). got "
-            f"adapter.{name}={getattr(adapter, name)!r} vs "
-            f"sibling.{name}={getattr(sibling, name)!r}"
-        )
-
-
-# ---------------------------------------------------------------------------
-# Test 7: do-not-translate YAML loads to the expected three-section schema
-# ---------------------------------------------------------------------------
-def test_yaml_config_loaded_correctly() -> None:
-    """`load_do_not_translate` must accept the shipped
-    `i18n-do-not-translate.yaml` and return a dict with the three
-    required sections (`product_nouns`, `brand_technical_terms`,
-    `shard_proper_nouns`), each containing a non-empty list of
-    non-empty strings.
-
-    This test's purpose is structural: the brand-term invariant the
-    YAML enforces (Echo / Echoes / Multiverse Echoes / Shard / Tick
-    / etc. must NEVER be translated) only holds if the YAML actually
-    parses with these vocabulary terms present. A mis-spelled section
-    name (`shard_propernouns`), a list-of-objects instead of list-of-
-    strings, or an accidentally-empty section would all let the
-    adapter ship a system prompt without the protection.
-
-    Rule #30 invert: confirms via `flatten_do_not_translate` that the
-    flattened list contains "Multiverse Echoes" + "Echo" + "Echoes"
-    in exactly the order the YAML lists them — this catches both a
-    mis-ordered YAML (longest-match-first invariant) and a missing
-    canonical term."""
-    vocab = adapter.load_do_not_translate()
-
-    # Schema: three required sections.
-    expected_sections = {"product_nouns", "brand_technical_terms", "shard_proper_nouns"}
-    assert set(vocab.keys()) == expected_sections, (
-        f"YAML section set drift. expected={sorted(expected_sections)} "
-        f"got={sorted(vocab.keys())}"
-    )
-
-    # Every section must have at least one non-empty string entry.
-    for section, entries in vocab.items():
-        assert isinstance(entries, list), (
-            f"section {section!r} must be a list; got {type(entries).__name__}"
-        )
-        assert len(entries) > 0, (
-            f"section {section!r} is empty — at least one term required"
-        )
-        for i, term in enumerate(entries):
-            assert isinstance(term, str) and term.strip(), (
-                f"section {section!r} entry [{i}] must be a non-empty string; "
-                f"got {term!r}"
-            )
-
-    # Canonical terms that anchor the brand-term invariant must be
-    # present in product_nouns. If any of these go missing, the
-    # adapter's system prompt loses the most-frequent-violation
-    # protection and brand drift returns.
-    canonical_product_nouns = {"Multiverse Echoes", "Echo", "Echoes", "Shard", "Tick"}
-    actual_product_nouns = set(vocab["product_nouns"])
-    missing = canonical_product_nouns - actual_product_nouns
-    assert not missing, (
-        f"product_nouns missing canonical terms: {sorted(missing)}. "
-        f"actual product_nouns={vocab['product_nouns']}"
-    )
-
-    # Flattened list preserves the YAML's longest-match-first ordering.
-    flat = adapter.flatten_do_not_translate(vocab)
-    me_idx = flat.index("Multiverse Echoes")
-    echoes_idx = flat.index("Echoes")
-    echo_idx = flat.index("Echo")
-    assert me_idx < echoes_idx < echo_idx, (
-        f"YAML order broken — 'Multiverse Echoes' must precede 'Echoes' "
-        f"which must precede 'Echo' so longest-match-first scanning works "
-        f"in the system prompt. got indices: "
-        f"Multiverse Echoes={me_idx} Echoes={echoes_idx} Echo={echo_idx}"
-    )
-
-
-# ---------------------------------------------------------------------------
-# Test 8: build_system_prompt injects the do-not-translate vocabulary
-# ---------------------------------------------------------------------------
-def test_brand_terms_preserved_in_system_prompt() -> None:
-    """The system prompt must include EVERY entry from the
-    do-not-translate vocabulary verbatim, marked as a CRITICAL
-    instruction that overrides the voice/tone guidance.
-
-    This test catches the regression class that produced the initial
-    17bd345 brand-term failures: if the adapter loads the YAML but
-    doesn't actually inject the terms into the prompt sent to the
-    model, brand vocabulary still gets translated. The test pins
-    both halves of the invariant: (a) every term appears in the
-    prompt, (b) the prompt explicitly tells the model these
-    override the locale's natural register.
-
-    Rule #30 invert below: confirms a NEW vocabulary term added to
-    the input list also appears in the rendered prompt. Hardcoded
-    fallback would pass the canonical-list assertion but fail this
-    polarity check."""
-    tone_entry = {
-        "locale": "es",
-        "register": "formal_usted",
-        "dialect_variant": "International Spanish",
-        "notes": "Use 'usted' for direct address.",
-    }
-    do_not_translate = [
-        "Multiverse Echoes",
-        "Echo",
-        "Echoes",
-        "Shard",
-        "FLUX.2",
-        "Cyber-Tokyo 2045",
-    ]
-    prompt = adapter.build_system_prompt("es", tone_entry, do_not_translate)
-
-    # (a) Every vocabulary term appears verbatim.
-    for term in do_not_translate:
-        assert term in prompt, (
-            f"vocabulary term {term!r} must appear verbatim in system prompt; "
-            f"missing from prompt of length {len(prompt)}"
-        )
-
-    # (b) The prompt explicitly marks the section as overriding tone.
-    assert "VERBATIM" in prompt or "verbatim" in prompt, (
-        "system prompt must explicitly use the word 'VERBATIM' to convey "
-        "the strict-preservation invariant"
-    )
-    assert "CRITICAL" in prompt, (
-        "system prompt must mark the do-not-translate section as CRITICAL "
-        "so the model treats it as overriding the tone register"
-    )
-
-    # Rule #30 polarity: a NEW term added to the input list MUST also
-    # appear in the rendered prompt. If build_system_prompt hardcoded
-    # the canonical list instead of rendering from input, this would
-    # fail.
-    sentinel = "ZZZ_SentinelBrandTerm_DoesNotExist_42"
-    polarity_prompt = adapter.build_system_prompt(
-        "es", tone_entry, do_not_translate + [sentinel]
-    )
-    assert sentinel in polarity_prompt, (
-        f"polarity check failed: adding {sentinel!r} to the input list did "
-        f"NOT cause it to appear in the rendered prompt — implies hardcoded "
-        f"vocabulary instead of input-rendered"
-    )
-
-    # Polarity inverse: if the input list is empty, the do-not-translate
-    # section should be omitted entirely (no "CRITICAL: DO-NOT-TRANSLATE"
-    # marker should leak when there are no terms).
-    empty_prompt = adapter.build_system_prompt("es", tone_entry, [])
-    assert "DO-NOT-TRANSLATE VOCABULARY" not in empty_prompt, (
-        "empty vocabulary list must omit the section header — otherwise "
-        "the model sees 'CRITICAL: ... (empty list)' which is confusing"
-    )
-
-
-# ---------------------------------------------------------------------------
-# Test 9: build_system_prompt enforces source-plural-form preservation
-# ---------------------------------------------------------------------------
-def test_plural_form_preservation_in_system_prompt() -> None:
-    """The system prompt must include the PLURAL FORM PRESERVATION rule
-    that requires sentence restructuring when locale grammar would
-    otherwise collapse a source plural ('Echoes') to singular ('Echo').
-
-    This test pins the regression class that surfaced after the initial
-    do-not-translate fix: the model preserved 'Echo' verbatim (which IS
-    in the YAML) but collapsed source plural 'Echoes' to singular 'Echo'
-    in 4 locales (fr, pt-BR, tl, it) where natural quantifier-singular
-    grammar pulled toward singular. Without the explicit
-    "RESTRUCTURE the sentence" instruction, the model satisfies the
-    do-not-translate rule on a substring basis (Echo ⊆ Echoes) while
-    still failing the source-form-preservation invariant.
-
-    Rule #30 polarity below: if the rule were absent, the polarity
-    check that asserts 'PLURAL FORM PRESERVATION' header is absent
-    from the empty-vocabulary prompt would still hold, but the
-    presence assertion in the populated-vocabulary prompt would fail.
-    Confirms the rule is conditional on do_not_translate being
-    populated."""
-    tone_entry = {
-        "locale": "fr",
-        "register": "formal_vous",
-        "dialect_variant": "Standard French",
-        "notes": "Address users with the formal 'vous' form.",
-    }
-    do_not_translate = ["Multiverse Echoes", "Echoes", "Echo"]
-    prompt = adapter.build_system_prompt("fr", tone_entry, do_not_translate)
-
-    # (a) The section header is present.
-    assert "PLURAL FORM PRESERVATION" in prompt, (
-        f"system prompt must include the 'PLURAL FORM PRESERVATION' "
-        f"section so the model knows to restructure rather than collapse "
-        f"plural→singular. missing from prompt of length {len(prompt)}"
-    )
-
-    # (b) The rule mentions the actual source/locale forms it's
-    # disambiguating between — 'Echoes' (plural source) and 'Echo'
-    # (singular). Without these tokens the rule is too abstract.
-    assert "Echoes" in prompt and "Echo" in prompt, (
-        "PLURAL rule must mention both 'Echoes' (source plural) and "
-        "'Echo' (collapsed singular) to anchor the disambiguation"
-    )
-
-    # (c) The rule mentions the natural-grammar trigger words from at
-    # least one of the four observed locales (aucun / nessun / nenhum /
-    # ningún). If a future refactor drops these examples, the model
-    # loses the most-vivid context for what restructuring looks like.
-    triggers = ["aucun", "nessun", "nenhum", "ningún"]
-    assert any(trigger in prompt for trigger in triggers), (
-        f"PLURAL rule must reference at least one observed quantifier "
-        f"trigger word (one of {triggers}); none found in prompt"
-    )
-
-    # (d) The rule explicitly uses the word RESTRUCTURE — that's the
-    # action verb the model needs to know is permitted. Without it the
-    # model defaults to literal translation and hits the morphology
-    # mismatch.
-    assert "RESTRUCTURE" in prompt or "restructure" in prompt.lower(), (
-        "PLURAL rule must use the word 'RESTRUCTURE' (or lowercase) so "
-        "the model knows sentence-level rewriting is permitted"
-    )
-
-    # Rule #30 polarity: when the do-not-translate list is empty, the
-    # PLURAL FORM PRESERVATION section must also be absent (it's
-    # conditional on the dnt block, not unconditional).
-    empty_prompt = adapter.build_system_prompt("fr", tone_entry, [])
-    assert "PLURAL FORM PRESERVATION" not in empty_prompt, (
-        "empty vocabulary list must omit the PLURAL FORM PRESERVATION "
-        "section — without brand terms there's nothing to preserve "
-        "the plural form of"
-    )
-
-
-# ---------------------------------------------------------------------------
-# Test 11: the word-list fixtures both readers' suites share (R266.3, R266.4)
-# ---------------------------------------------------------------------------
-# client/tests/i18n-brand-words.test.ts reads the same fixtures with the
-# brand-word check. Each suite proves its own reader's verdicts, and that
-# every fixture the check accepts, this script accepts with the same words.
-FIXTURES = THIS_DIR / "fixtures" / "do-not-translate"
-VERDICTS = json.loads((FIXTURES / "verdicts.json").read_text(encoding="utf-8"))
-
-
-def _verdict(verdict: str | list[str]) -> str | set[str]:
-    """A verdict with its words as a set, so verdicts compare by words."""
-    return verdict if verdict == "refuse" else set(verdict)
-
-
-def _translation_script_reads(name: str) -> str | set[str]:
-    """What `load_do_not_translate` does with a fixture: "refuse", or the
-    set of words it reads. A bad byte raises UnicodeDecodeError, which is a
-    ValueError; any other error, such as a missing file, is not a verdict
-    and fails the test."""
-    try:
-        vocab = adapter.load_do_not_translate(FIXTURES / name)
-    except (ValueError, yaml.YAMLError):
-        return "refuse"
-    return {word for words in vocab.values() for word in words}
-
-
-def test_fixture_files_are_the_ones_verdicts_lists() -> None:
-    files = sorted(p.name for p in FIXTURES.iterdir() if p.name != "verdicts.json")
-    assert files == sorted(VERDICTS["fixtures"])
-
-
-@pytest.mark.parametrize("name", sorted(VERDICTS["fixtures"]))
-def test_translation_script_verdict_on_each_fixture(name: str) -> None:
-    fixture = VERDICTS["fixtures"][name]
-    assert _translation_script_reads(name) == _verdict(fixture["translate"]), fixture["shape"]
-
-
-def test_every_fixture_the_check_accepts_reads_the_same_words_here() -> None:
-    disagree = [
-        name
-        for name, fixture in VERDICTS["fixtures"].items()
-        if fixture["check"] != "refuse" and _translation_script_reads(name) != set(fixture["check"])
-    ]
-    assert disagree == []
-
-
-def test_real_word_list_reads_the_words_the_check_reads() -> None:
-    vocab = adapter.load_do_not_translate()
-    words = [word for entries in vocab.values() for word in entries]
-    assert len(words) == 18
-    assert set(words) == set(VERDICTS["real"])
-
-
-def test_repeated_section_is_refused_and_named(tmp_path: Path) -> None:
-    path = tmp_path / "words.yaml"
-    path.write_text(
-        'product_nouns:\n  - "Echo"\n'
-        'brand_technical_terms:\n  - "Rust"\n'
-        'shard_proper_nouns:\n  - "Nomad Australia"\n'
-        'product_nouns:\n  - "Tick"\n',
-        encoding="utf-8",
-    )
-    with pytest.raises(ValueError, match="repeats top-level section 'product_nouns'"):
-        adapter.load_do_not_translate(path)
-
-
-# ---------------------------------------------------------------------------
-# Test 12: the checks and retries, through translate-i18n.py's function (R297.3)
-# ---------------------------------------------------------------------------
-class _StandInClaude:
-    """A local stand-in for the Anthropic client. Each `messages.create`
-    answers with the next reply: a text the model finished, a
-    `(stop_reason, text)` pair, or an exception, which is raised. No request
-    leaves the machine (SR51)."""
-
-    def __init__(self, *replies: str | tuple[str, str] | Exception) -> None:
-        self.replies = list(replies)
-        self.prompts: list[str] = []
+    def __init__(
+        self,
+        translate: Callable[[Item], str] = lambda item: f"訳 {item['english']}",
+        fault: Callable[[Item], str | None] = lambda item: None,
+        first: dict[str, list[Answer | None]] | None = None,
+        tokens: int | None = 100,
+    ) -> None:
+        self.translate, self.fault, self.first, self.tokens = translate, fault, first or {}, tokens
+        self.calls: list[dict[str, Any]] = []
         self.messages = self
 
-    @property
-    def calls(self) -> int:
-        return len(self.prompts)
+    def stream(self, **sent: Any) -> StandIn:
+        self.calls.append(sent)
+        return self
 
-    def create(self, *, messages: list[dict[str, str]], **_kwargs: Any) -> Any:
-        self.prompts.append(messages[0]["content"])
-        reply = self.replies.pop(0)
-        if isinstance(reply, Exception):
-            raise reply
-        stop_reason, text = reply if isinstance(reply, tuple) else ("end_turn", reply)
-        return SimpleNamespace(stop_reason=stop_reason, content=[SimpleNamespace(text=text)])
+    def __enter__(self) -> StandIn:
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        return None
+
+    def get_final_message(self) -> Any:
+        sent = self.calls[-1]
+        items = json.loads(sent["messages"][0]["content"])
+        queue = self.first.get(sent["model"], [])
+        answer = (queue.pop(0) if queue else None) or Answer()
+        if answer.raises:
+            raise answer.raises
+        if sent["model"] == tool.TRANSLATOR.name:
+            said: Any = {"translations": [{"id": x["id"], "text": self.translate(x)} for x in items]}
+        else:
+            said = {"faults": [{"id": x["id"], "fault": why} for x in items if (why := self.fault(x))]}
+        return SimpleNamespace(
+            stop_reason=answer.stop,
+            content=[
+                SimpleNamespace(type="thinking", thinking="", signature="x"),
+                SimpleNamespace(type="text", text=json.dumps(said) if answer.text is None else answer.text),
+            ],
+            usage=SimpleNamespace(
+                input_tokens=self.tokens or 0,
+                output_tokens=sent["max_tokens"] if self.tokens is None else self.tokens,
+                cache_creation_input_tokens=None,
+                cache_read_input_tokens=0,
+            ),
+        )
+
+    def sent(self, model: Any = None) -> list[list[Item]]:
+        """The items of each call to `model`, the translator when left out."""
+        name = (model or tool.TRANSLATOR).name
+        return [json.loads(x["messages"][0]["content"]) for x in self.calls if x["model"] == name]
+
+    def asked(self, english: str) -> list[Item]:
+        """Each time the translator was asked for `english`."""
+        return [item for items in self.sent() for item in items if item["english"] == english]
 
 
-def _seed_adapter_locale(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, en: dict[str, str]) -> Path:
-    """An en.json and an es.json holding the English placeholders. The
-    adapter reads them through its own paths and writes through
-    translate-i18n.py's `write_locale`, so both modules point here; the
-    backoff between retries is stubbed."""
-    (tmp_path / "en.json").write_text(json.dumps(en), encoding="utf-8")
-    es_path = tmp_path / "es.json"
-    es_path.write_text(json.dumps(en), encoding="utf-8")
-    sibling = sys.modules["translate_i18n"]
-    for module in (adapter, sibling):
-        monkeypatch.setattr(module, "LOCALES_DIR", tmp_path)
-        monkeypatch.setattr(module, "EN_LOCALE", tmp_path / "en.json")
-    monkeypatch.setattr(sibling.time, "sleep", lambda _s: None)
-    return es_path
+class Tree:
+    """A repository with three catalogues, and what the tool does to it.
+    `waits` is each wait between two tries, in seconds."""
+
+    def __init__(self, root: Path) -> None:
+        self.root = root
+        self.waits: list[float] = []
+        scripts = root / "client" / "scripts"
+        scripts.mkdir(parents=True)
+        for name in ("i18n-tone.yaml", "i18n-do-not-translate.yaml", "i18n-plural-forms.json"):
+            shutil.copy(THIS_DIR / name, scripts / name)
+        self.write("client/scripts/i18n-catalogues.json", [
+            {"name": "glossary", "kind": "json", "english": "g/en.json", "path": "g/{locale}.json"},
+            {"name": "app", "kind": "json", "english": "app/en.json", "path": "app/{locale}.json", "skip": ["type"]},
+            {"name": "mail", "kind": "template", "english": "mail/en/{text}.tera", "path": "mail/{locale}/{text}.tera"},
+        ])
+        self.write("client/scripts/i18n-notes.json", {"glossary": {"nudge": {"note": "A hint given to an Echo."}}})
+        self.write("g/en.json", {"nudge": "Nudge"})
+        self.write("app/en.json", {"greeting": "Good morning to everyone"})
+        self.text("mail/en/hello.body.tera", '<html lang="en"><p>Hello</p></html>\n')
+        (root / "client" / "src").mkdir()
+
+    def text(self, path: str, text: str) -> None:
+        (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / path).write_text(text, encoding="utf-8")
+
+    def write(self, path: str, value: Any) -> None:
+        self.text(path, tool.dump_json(value))
+
+    def read(self, path: str) -> Any:
+        return json.loads((self.root / path).read_text(encoding="utf-8"))
+
+    def record(self, locale: str = "ja") -> Any:
+        return self.read(f"client/scripts/i18n-sources/{locale}.json")
+
+    def run(self, api: StandIn, *arguments: str, locale: str = "ja") -> int:
+        """Run the tool as its command line does, and return its exit code."""
+        with pytest.MonkeyPatch.context() as patch:
+            patch.setattr(tool, "connect", lambda: api)
+            return self.command("--locale", locale, *arguments)
+
+    def command(self, *arguments: str) -> int:
+        with pytest.MonkeyPatch.context() as patch:
+            patch.setattr(sys, "argv", ["translate-i18n-anthropic.py", *arguments])
+            with pytest.raises(SystemExit) as ended:
+                tool.main()
+        assert isinstance(ended.value.code, int)
+        return ended.value.code
+
+    def settle(self, locale: str = "ja") -> None:
+        """Translate everything, so that a test starts with nothing pending."""
+        assert self.run(StandIn(), locale=locale) == 0
 
 
-ADAPTER_TERMS = ["Multiverse Echoes", "Echoes", "Echo"]
+@pytest.fixture
+def tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Tree:
+    monkeypatch.setattr(tool, "REPO", tmp_path)
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    made = Tree(tmp_path)
+    monkeypatch.setattr(tool, "time", SimpleNamespace(sleep=made.waits.append))
+    return made
 
 
-def _adapter_translate(client: _StandInClaude) -> int:
-    return adapter.mode_translate(
-        client=client,
-        tones=adapter.load_tone_yaml(),
-        do_not_translate=ADAPTER_TERMS,
-        force=False,
-        target_locales=["es"],
+# ---------------------------------------------------------------------------
+# What the model is given
+# ---------------------------------------------------------------------------
+def test_a_value_is_sent_with_all_that_says_what_it_means(tree: Tree) -> None:
+    tree.write("app/en.json", {
+        "mood": {"happy": "Happy", "content": "Content", "sad": "Sad"},
+        "delete": {"button": "Delete it", "hint": 'Press "Delete it" and type DELETE to go on'},
+        "votes_one": "{{count}} vote for it here",
+        "votes_other": "{{count}} votes for it here",
+    })
+    tree.write("client/scripts/i18n-notes.json", {
+        "app": {
+            "mood.*": {"note": "How an Echo feels."},
+            "delete.hint": {"note": "The page compares the word.", "keep": ["DELETE"]},
+            "votes": {"note": "Votes in a poll."},
+        },
+    })
+    tree.text("client/src/a.tsx", "// one\n  t('mood.content'),\n")
+    tree.text("client/src/b.tsx", 't("mood.content");\nt("mood.content"); // a third is not sent\n')
+    api = StandIn(lambda x: f"訳 {x['english']}")
+    assert tree.run(api) == 0
+
+    [content] = api.asked("Content")
+    assert content.items() >= {
+        "keys": ["app: mood.content"],
+        "note": "How an Echo feels.",
+        "beside": {"happy": "Happy", "sad": "Sad"},
+        "source": ["a.tsx:2: t('mood.content'),", 'b.tsx:1: t("mood.content");'],
+    }.items()
+    # The short text it quotes was translated before it.
+    [hint] = api.asked('Press "Delete it" and type DELETE to go on')
+    assert hint["keep"] == ["DELETE"]
+    assert hint["quotes"] == {"Delete it": ["訳 Delete it"]}
+    [votes] = api.asked("{{count}} votes for it here")
+    assert votes["note"] == "Votes in a poll."
+    assert votes["plural"].startswith("the form `other` of votes")
+    # What is empty is left out.
+    assert api.asked("Happy")[0].keys() == {"id", "english", "keys", "note", "beside"}
+
+
+@pytest.mark.parametrize(
+    ("key", "near"),
+    [
+        # Numbered texts are beside one another, and not beside another group's.
+        ("hints.rest.1", {"0": "Sleep a while", "2": "Sit in the sun"}),
+        # In a list, what is beside a text is the rest of its section.
+        ("parts.0.title", {"lines.0": "First line", "lines.1": "Second line"}),
+        ("parts.0.lines.1", {"title": "A title", "lines.0": "First line"}),
+    ],
+)
+def test_what_is_beside_a_text(tree: Tree, key: str, near: dict[str, str]) -> None:
+    tree.write("app/en.json", {
+        "hints": {
+            "rest": {"0": "Sleep a while", "1": "Take a walk", "2": "Sit in the sun"},
+            "work": {"0": "Write a page"},
+        },
+        "parts": [{"title": "A title", "lines": ["First line", "Second line"]}, {"title": "Another title"}],
+    })
+    values = tool.load_catalogues()[1].values("ja", tool.load_plural_forms())
+    assert tool.beside(values[key], values) == near
+
+
+def test_the_reader_is_sent_the_answer_with_the_note_and_the_form_of_address(tree: Tree) -> None:
+    note = {"note": "Said at the start.", "keep": ["Good"]}
+    tree.write("client/scripts/i18n-notes.json", {"app": {"greeting": note}})
+    api = StandIn(lambda x: f"訳 {x['english']}")
+    assert tree.run(api, "--keys", "greeting") == 0
+    read = [item for items in api.sent(tool.READER) for item in items if item["keys"] == ["app: greeting"]]
+    assert read == [{
+        "id": 0,
+        "english": "Good morning to everyone",
+        "keys": ["app: greeting"],
+        "note": "Said at the start.",
+        "keep": ["Good"],
+        "answer": "訳 Good morning to everyone",
+    }]
+    for call in api.calls:
+        system = call["system"][0]["text"]
+        assert "Use polite desu / masu form" in system
+        assert "Multiverse Echoes; Echoes; Echo; Shards; Shard" in system
+
+
+def test_the_glossary_is_first_and_goes_with_every_later_question(tree: Tree) -> None:
+    api = StandIn()
+    assert tree.run(api, "--keys", "greeting") == 0
+    first, second = [call for call in api.calls if call["model"] == tool.TRANSLATOR.name]
+    assert [x["english"] for x in json.loads(first["messages"][0]["content"])] == ["Nudge"]
+    assert "The glossary." not in first["system"][0]["text"]
+    line = "- Nudge (A hint given to an Echo.): 訳 Nudge"
+    assert line in second["system"][0]["text"]
+    assert all(line in call["system"][0]["text"] for call in api.calls[2:])
+
+
+@pytest.mark.parametrize("why", ["faulted", "unread"])
+def test_no_text_is_asked_for_without_the_whole_glossary(
+    tree: Tree, capsys: pytest.CaptureFixture[str], why: str
+) -> None:
+    refused = [Answer(raises=Refused(400))] if why == "unread" else []
+    api = StandIn(
+        fault=lambda x: "Wrong." if x["english"] == "Nudge" and why == "faulted" else None,
+        first={tool.READER.name: list(refused)},
     )
+    assert tree.run(api) == 2
+    assert {x["english"] for items in api.sent() for x in items} == {"Nudge"}
+    assert tree.read("app/ja.json") == {"greeting": "Good morning to everyone"}
+    assert not (tree.root / "client/scripts/i18n-sources/ja.json").exists()
+    assert "stopped after the glossary: 1 of its terms still pending" in capsys.readouterr().out
+    # Once the term is there, the texts are asked for with it.
+    api = StandIn()
+    assert tree.run(api) == 0
+    assert len(api.asked("Good morning to everyone")) == 1
 
 
-def test_adapter_a_retry_that_raises_is_followed_by_the_next_retry(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"meet": "Meet your Echo"})
-    client = _StandInClaude(json.dumps(["Conoce a tu Eco"]), RuntimeError("overloaded"), "Conoce a tu Echo")
-
-    rc = _adapter_translate(client)
-
-    assert json.loads(es_path.read_text(encoding="utf-8")) == {"meet": "Conoce a tu Echo"}
-    assert rc == 0
-    assert client.calls == 3
-
-
-def test_adapter_three_raised_retries_leave_the_english_and_fail_the_run(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"meet": "Meet your Echo"})
-    client = _StandInClaude(
-        json.dumps(["Conoce a tu Eco"]),
-        RuntimeError("overloaded 1"),
-        RuntimeError("overloaded 2"),
-        RuntimeError("overloaded 3"),
-    )
-
-    rc = _adapter_translate(client)
-
-    assert json.loads(es_path.read_text(encoding="utf-8")) == {"meet": "Meet your Echo"}
-    assert rc == 2
-    err = capsys.readouterr().err
-    assert (
-        "  es meet: brand words lost: Echo, after 3 retries; "
-        "last error: retry 3/3 raised RuntimeError: overloaded 3\n"
-    ) in err
-    assert client.calls == 4
+def test_a_term_translated_anew_makes_the_texts_that_use_it_pending(tree: Tree) -> None:
+    texts = {
+        "a": "Nudging an Echo is a hint", "b": "A nudge is sent to it", "c": "Nothing of that kind", "d": "Renudge",
+        "e": "It was egged on",
+    }
+    note = {"note": "A hint given to an Echo.", "forms": ["egged"]}
+    tree.write("client/scripts/i18n-notes.json", {"glossary": {"nudge": note}})
+    tree.write("g/en.json", {"nudge": "Nudge", "nudges": "Nudges"})
+    tree.write("app/en.json", {**texts, "same": "Nudges"})
+    tree.settle()
+    # The same answer changes nothing.
+    assert tree.run(StandIn(), "--force", "--catalogue", "glossary") == 0
+    assert tree.record()["app"].keys() == {*texts, "same"}
+    api = StandIn(lambda x: "合図" if x["english"] == "Nudge" else f"訳 {x['english']}")
+    assert tree.run(api, "--force", "--catalogue", "glossary") == 0
+    # The one that is a term too was given the term's answer.
+    assert tree.record()["app"].keys() == {"c", "d", "same"}
+    assert tree.record()["glossary"].keys() == {"nudge", "nudges"}
+    api = StandIn()
+    assert tree.run(api, "--catalogue", "app") == 0
+    assert sorted(x["english"] for items in api.sent() for x in items) == sorted([texts["a"], texts["b"], texts["e"]])
+    assert "Nudge" in api.calls[0]["system"][0]["text"] and "合図" in api.calls[0]["system"][0]["text"]
 
 
-def test_adapter_placeholders_that_do_not_match_after_the_retries_leave_the_english_and_fail_the_run(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"hi": "Hello {name}", "plain": "Settings"})
-    client = _StandInClaude(json.dumps(["Hola", "Ajustes"]), "Hola", "Hola", "Hola")
-
-    rc = _adapter_translate(client)
-
-    es = json.loads(es_path.read_text(encoding="utf-8"))
-    assert es == {"hi": "Hello {name}", "plain": "Ajustes"}
-    assert rc == 2
-    assert "  es hi: placeholders expected=['{name}'] actual=[], after 3 retries\n" in capsys.readouterr().err
-    assert client.calls == 4
+def test_a_term_that_was_its_english_makes_the_texts_that_use_it_pending_too(tree: Tree) -> None:
+    """A new term is written as its English until it is translated, and the
+    answer for a term can be its English: the texts were made without the
+    translation it gets now."""
+    tree.write("g/en.json", {"nudge": "Nudge", "same": "Portrait"})
+    tree.write("app/en.json", {"a": "Nudging an Echo", "b": "Its portrait", "c": "Nothing of that kind"})
+    tree.settle()
+    tree.write("g/ja.json", {"nudge": "Nudge", "same": "Portrait"})
+    assert tree.run(StandIn(), "--force", "--catalogue", "glossary") == 0
+    assert tree.record()["app"].keys() == {"c"}
 
 
-def test_adapter_test_mode_fails_a_translation_that_loses_a_brand_word(
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    # --test checks the brand words as translate-i18n.py's --test does (R256.2).
-    kept_placeholders = [
-        "Hola {name}, bienvenido a Multiverse Ecos.",
-        "<strong>Importante:</strong> revisa tu configuración.",
-        "Creaste %d Ecos hoy.",
+@pytest.mark.parametrize("before", [{}, {"account": "Profile"}])
+def test_a_new_term_makes_the_texts_that_use_it_pending_when_its_text_stays(tree: Tree, before: dict[str, str]) -> None:
+    """A term added, or given another English, whose answer is the text the
+    language holds already."""
+    tree.write("app/en.json", {"a": "Make an account", "c": "Nothing of that kind"})
+    tree.write("g/en.json", {"nudge": "Nudge", **before})
+    english = StandIn(lambda x: x["english"].replace("Profile", "Account"))
+    assert tree.run(english, locale="fr") == 0
+    assert tree.record("fr")["app"].keys() == {"a", "c"}
+    tree.write("g/en.json", {"nudge": "Nudge", "account": "Account"})
+    assert tree.command("--locale", "fr", "--sync") == 0
+    assert tree.read("g/fr.json") == {"nudge": "Nudge", "account": "Account"}
+    assert tree.run(english, "--catalogue", "glossary", locale="fr") == 0
+    assert tree.record("fr")["app"].keys() == {"c"}
+
+
+@pytest.mark.parametrize(
+    ("english", "of"),
+    [
+        ("Hibernating", ["hibernate"]),
+        ("What if? *", ["what-if"]),
+        ("a 'what if' prompt", ["what-if"]),
+        ("What-if", ["what-if"]),
+        ("whatever if it does", []),
+        ("Renudge", []),
+        ("Two memories", ["memory"]),
+        ("Life events", ["life event"]),
+        ("Echo woken", ["wake"]),
+        ("It woke at noon", ["wake"]),
+        ("Waking", ["wake"]),
+        ("awoken", []),
+    ],
+)
+def test_the_glossary_terms_a_text_uses(english: str, of: list[str]) -> None:
+    """With the repository's own glossary and notes."""
+    notes = tool.load_notes()["glossary"]
+    glossary = json.loads((REPO / "client/scripts/i18n-glossary/en.json").read_text(encoding="utf-8"))
+    found = [
+        term
+        for key, term in glossary.items()
+        if any(tool.uses(english, word) for word in (term, *notes[key].forms)) and term != "Echo"
     ]
-    client = _StandInClaude(*(kept_placeholders * len(adapter.SIDECAR_LOCALES)))
+    assert found == of
 
-    rc = adapter.mode_test(client, adapter.load_tone_yaml(), ADAPTER_TERMS)
 
-    assert rc == 2
-    assert "es [named-placeholder]: brand words lost ['Multiverse Echoes', 'Echoes']" in capsys.readouterr().err
+def test_a_text_that_quotes_a_pending_button_waits_for_it(tree: Tree, capsys: pytest.CaptureFixture[str]) -> None:
+    long = "Press “Save now” when you are done with it"
+    tree.write("app/en.json", {"button": "Save now", "help": long, "quoted": "“Save now”"})
+    api = StandIn(fault=lambda x: "Wrong." if x["english"] == "Save now" else None)
+    assert tree.run(api) == 2
+    assert api.asked(long) == []
+    # A short one that quotes it goes in the same list as it, so it waits for nothing.
+    assert len(api.asked("“Save now”")) == 1
+    assert "app: help: it quotes Save now, still pending" in capsys.readouterr().out
+    api = StandIn()
+    assert tree.run(api) == 0
+    assert api.asked(long)[0]["quotes"] == {"Save now": ["訳 Save now"]}
+
+
+def test_a_text_that_quotes_a_button_waits_for_each_one_of_that_english(tree: Tree) -> None:
+    long = "Press “Save now” when you are done with it"
+    tree.write("client/scripts/i18n-notes.json", {"glossary": {}, "app": {"draft": {"note": "Of a draft."}}})
+    tree.write("app/en.json", {"button": "Save now", "draft": "Save now", "help": long})
+    api = StandIn(fault=lambda x: "Wrong." if x.get("note") == "Of a draft." else None)
+    assert tree.run(api) == 2
+    assert api.asked(long) == []
+    assert tree.record()["app"].keys() == {"button"}
+
+
+def test_a_button_translated_anew_makes_the_longer_texts_that_quote_it_pending(tree: Tree) -> None:
+    long = "Press “Save now” when you are done with it"
+    tree.write("app/en.json", {
+        "button": "Save now",
+        "help": long,
+        "bold": "You press <strong>Save now</strong> to end",
+        "c": "Save now, please, all",
+    })
+    tree.settle()
+    # The same answer changes nothing.
+    assert tree.run(StandIn(), "--force", "--keys", "button") == 0
+    assert tree.record()["app"].keys() == {"button", "help", "bold", "c"}
+    api = StandIn(lambda x: "保存" if x["english"] == "Save now" else f"訳 {x['english']}")
+    assert tree.run(api, "--force", "--keys", "button") == 0
+    assert tree.record()["app"].keys() == {"button", "c"}
+    # In a run that may ask for them, they are asked for with the new one.
+    api = StandIn(lambda x: "保管" if x["english"] == "Save now" else f"訳 {x['english']}")
+    tree.settle()
+    assert tree.run(api, "--force", "--catalogue", "app") == 0
+    assert api.asked(long)[0]["quotes"] == {"Save now": ["保管"]}
+    assert tree.record()["app"].keys() == {"button", "help", "bold", "c"}
+
+
+def test_a_new_answer_for_a_changed_button_is_in_the_same_runs_longer_texts(tree: Tree) -> None:
+    long = "Press “Save now” when you are done with it"
+    tree.write("app/en.json", {"button": "Store it", "help": long})
+    tree.settle()
+    tree.write("app/en.json", {"button": "Save now", "help": long})
+    api = StandIn()
+    assert tree.run(api) == 0
+    assert api.asked(long)[0]["quotes"] == {"Save now": ["訳 Save now"]}
+
+
+def test_a_glossary_left_pending_stops_nothing_when_nothing_else_is_chosen(
+    tree: Tree, capsys: pytest.CaptureFixture[str]
+) -> None:
+    api = StandIn(fault=lambda x: "Wrong.")
+    assert tree.run(api, "--catalogue", "glossary") == 2
+    assert "stopped" not in capsys.readouterr().out
+
+
+def test_each_call_is_in_the_form_the_api_takes(tree: Tree) -> None:
+    """Neither model takes a temperature, a forced tool or a `thinking`
+    that is off, and each has its effort said and its rules cached."""
+    api = StandIn()
+    assert tree.run(api) == 0
+    assert {call["model"] for call in api.calls} == {"claude-opus-5-6", "claude-sonnet-5-6"}
+    for call in api.calls:
+        assert call.keys() == {"model", "max_tokens", "system", "messages", "output_config"}
+        assert call["output_config"]["effort"] == "medium"
+        assert call["output_config"]["format"]["type"] == "json_schema"
+        assert call["output_config"]["format"]["schema"]["additionalProperties"] is False
+        assert [block["cache_control"] for block in call["system"]] == [{"type": "ephemeral"}]
+
+
+def test_the_same_english_is_asked_once_and_twice_when_its_notes_differ(tree: Tree) -> None:
+    tree.write("app/en.json", {"a": {"save": "Save"}, "b": {"save": "Save"}, "c": {"save": "Save"}})
+    tree.write("client/scripts/i18n-notes.json", {"app": {"c.save": {"note": "Money kept, not a file."}}})
+    api = StandIn(lambda x: "貯金" if "note" in x else "保存")
+    assert tree.run(api, "--catalogue", "app") == 0
+    assert [(x["keys"], x.get("note")) for x in api.asked("Save")] == [
+        (["app: a.save", "app: b.save"], None),
+        (["app: c.save"], "Money kept, not a file."),
+    ]
+    assert tree.read("app/ja.json") == {"a": {"save": "保存"}, "b": {"save": "保存"}, "c": {"save": "貯金"}}
+
+    # A key added later takes the answer the others have, unasked.
+    tree.write("app/en.json", {"a": {"save": "Save"}, "b": {"save": "Save"}, "c": {"save": "Save"}, "d": "Save"})
+    api = StandIn()
+    assert tree.run(api, "--catalogue", "app") == 0
+    assert api.calls == []
+    assert tree.read("app/ja.json")["d"] == "保存"
 
 
 # ---------------------------------------------------------------------------
-# Test 10: whole answers only, the exit codes, zh-Hant, the key (R841.1)
+# What is pending
 # ---------------------------------------------------------------------------
-FIVE = {"a": "One", "b": "Two", "c": "Three", "d": "Four", "e": "Five"}
+def test_a_value_is_pending_until_the_record_has_its_english(tree: Tree, capsys: pytest.CaptureFixture[str]) -> None:
+    # A translation nobody recorded the English of is asked for.
+    tree.write("app/ja.json", {"greeting": "おはよう"})
+    assert tree.command("--locale", "ja", "--check") == 2
+    assert capsys.readouterr().out == "ja: 3 pending (glossary 1, app 1, mail 1)\n"
+    tree.settle()
+    assert tree.record()["app"] == {"greeting": tool.digest("Good morning to everyone")}
+    capsys.readouterr()
+    assert tree.command("--locale", "ja", "--check") == 0
+    assert capsys.readouterr().out == "ja: 0 pending\n"
+
+    tree.write("app/en.json", {"greeting": "Good evening to everyone"})
+    api = StandIn()
+    assert tree.run(api) == 0
+    assert [x["english"] for items in api.sent() for x in items] == ["Good evening to everyone"]
+    assert tree.read("app/ja.json") == {"greeting": "訳 Good evening to everyone"}
 
 
-def test_an_answer_cut_at_the_limit_is_asked_for_again_as_two_halves(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    es_path = _seed_adapter_locale(tmp_path, monkeypatch, FIVE)
-    client = _StandInClaude(
-        ("max_tokens", '["Uno", "Dos", "Tr'),
-        json.dumps(["Uno", "Dos"]),
-        ("max_tokens", '["Tres'),
-        json.dumps(["Tres"]),
-        json.dumps(["Cuatro", "Cinco"]),
-    )
-
-    rc = _adapter_translate(client)
-
-    assert json.loads(es_path.read_text(encoding="utf-8")) == {
-        "a": "Uno",
-        "b": "Dos",
-        "c": "Tres",
-        "d": "Cuatro",
-        "e": "Cinco",
-    }
-    assert rc == 0
-    assert client.calls == 5
+def test_an_accepted_answer_that_is_its_english_is_not_asked_for_again(tree: Tree) -> None:
+    tree.write("app/en.json", {"ok": "OK"})
+    assert tree.run(StandIn(lambda x: x["english"]), locale="de") == 0
+    assert tree.read("app/de.json") == {"ok": "OK"}
+    again = StandIn()
+    assert tree.run(again, locale="de") == 0
+    assert again.calls == []
 
 
-def test_an_answer_that_is_not_the_list_asked_for_is_asked_for_again_as_two_halves(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"a": "One", "b": "Two"})
-    client = _StandInClaude(json.dumps(["Uno y dos"]), json.dumps(["Uno"]), json.dumps(["Dos"]))
-
-    rc = _adapter_translate(client)
-
-    assert json.loads(es_path.read_text(encoding="utf-8")) == {"a": "Uno", "b": "Dos"}
-    assert rc == 0
+def test_force_asks_again_and_keys_and_catalogues_choose(tree: Tree) -> None:
+    tree.write("app/en.json", {"a": {"one": "First of them all"}, "b": "Second of them all"})
+    tree.settle()
+    api = StandIn()
+    assert tree.run(api, "--force", "--keys", "a.one") == 0
+    assert [x["english"] for items in api.sent() for x in items] == ["First of them all"]
+    api = StandIn()
+    assert tree.run(api, "--force", "--catalogue", "mail") == 0
+    assert [x["keys"] for items in api.sent() for x in items] == [["mail: hello.body"]]
 
 
-def test_a_value_whose_quotes_break_its_list_is_asked_for_as_plain_text(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    # What the model answered for zh-Hans, twice: plain double quotes round a
-    # button's name, inside a value of its JSON list.
-    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"a": "One", "b": 'Open "Settings"'})
-    client = _StandInClaude('["Uno", "Abre "Ajustes""]', json.dumps(["Uno"]), '["Abre "Ajustes""]', 'Abre "Ajustes"')
-
-    rc = _adapter_translate(client)
-
-    assert json.loads(es_path.read_text(encoding="utf-8")) == {"a": "Uno", "b": 'Abre "Ajustes"'}
-    assert rc == 0
-    assert client.prompts[3].endswith('\n\nOpen "Settings"')
-    assert "Keep quotation\nmarks that are in the string, and add none around it." in client.prompts[3]
-
-
-def test_a_plain_text_answer_that_fails_fails_its_locale(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"a": 'Open "Settings"'})
-    client = _StandInClaude('["Abre "Ajustes""]', ("refusal", ""))
-
-    rc = _adapter_translate(client)
-
-    assert rc == 1
-    assert "  es: 1 pending, RuntimeError: the model stopped with stop_reason 'refusal'\n" in capsys.readouterr().err
-    assert json.loads(es_path.read_text(encoding="utf-8")) == {"a": 'Open "Settings"'}
-    assert client.calls == 2
+def test_a_forced_value_whose_answer_is_not_accepted_is_pending(tree: Tree) -> None:
+    tree.write("app/en.json", {"a": "First of them all", "b": "Second of them all", "same": "First of them all"})
+    tree.settle()
+    held, made = tree.read("app/ja.json"), tree.record()["app"]
+    api = StandIn(lambda x: "新しい", lambda x: "Wrong." if x["english"] == "First of them all" else None)
+    assert tree.run(api, "--force", "--keys", "a,b") == 2
+    # It shows what it had, and so does the key that shares its question.
+    assert tree.read("app/ja.json") == {**held, "b": "新しい"}
+    assert tree.record()["app"] == {"b": made["b"]}
+    # An ordinary run asks for it again.
+    api = StandIn(lambda x: "正しい")
+    assert tree.run(api) == 0
+    assert [x["english"] for items in api.sent() for x in items] == ["First of them all"]
+    assert tree.read("app/ja.json") == {"a": "正しい", "b": "新しい", "same": "正しい"}
 
 
-def test_a_value_never_answered_with_a_text_keeps_its_english(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    # The list, the plain text, and the three checked retries.
-    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"a": "One"})
-    client = _StandInClaude("", "", "", "", "")
+def test_a_forced_run_that_stops_leaves_the_rest_for_the_next(tree: Tree, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(tool, "BATCH_VALUES", 1)
+    tree.write("app/en.json", {"a": "First of them all", "b": "Second of them all"})
+    tree.settle()
+    down = Answer(raises=Refused(400))
+    api = StandIn(lambda x: "新しい", first={tool.TRANSLATOR.name: [None, down]})
+    assert tree.run(api, "--force", "--catalogue", "app") == 2
+    assert tree.read("app/ja.json") == {"a": "新しい", "b": "訳 Second of them all"}
+    assert tree.record()["app"].keys() == {"a"}
 
-    rc = _adapter_translate(client)
 
-    assert json.loads(es_path.read_text(encoding="utf-8")) == {"a": "One"}
-    assert rc == 2
-    assert client.calls == 5
+def test_a_forced_term_and_the_text_that_shares_its_question_are_asked_for_once(tree: Tree) -> None:
+    tree.write("client/scripts/i18n-notes.json", {
+        name: {key: {"note": "A hint."}} for name, key in (("glossary", "nudge"), ("app", "title"))
+    })
+    tree.write("app/en.json", {"title": "Nudge"})
+    tree.settle()
+    api = StandIn(lambda x: "合図")
+    assert tree.run(api, "--force", "--catalogue", "app,glossary") == 0
+    assert len(api.asked("Nudge")) == 1
+    assert (tree.read("g/ja.json"), tree.read("app/ja.json")) == ({"nudge": "合図"}, {"title": "合図"})
+
+
+# ---------------------------------------------------------------------------
+# The checks on an answer
+# ---------------------------------------------------------------------------
+NAMES = tool.load_names()
 
 
 @pytest.mark.parametrize(
-    ("reply", "error"),
+    ("english", "answer", "locale", "keep", "said"),
     [
-        (("max_tokens", '["Un'), "TruncatedAnswer: the answer was cut at 16000 tokens"),
-        (("refusal", ""), "RuntimeError: the model stopped with stop_reason 'refusal'"),
-        (("refusal", '["Uno"]'), "RuntimeError: the model stopped with stop_reason 'refusal'"),
-        (ConnectionError("no route"), "ConnectionError: no route"),
+        ("Hello", "  \n", "de", (), "It has no text."),
+        ("Hello", "H\ufffdllo", "de", (), "a letter was lost"),
+        ("Hi {{name}}", "Hallo {{Name}}", "de", (), "lost ['{{name}}'], added ['{{Name}}']"),
+        ("Hi {{name}}", "Hallo", "de", (), "lost ['{{name}}'], added []"),
+        ("Go", "Los {{name}}", "de", (), "lost [], added ['{{name}}']"),
+        ("<b>Go</b>", "<b>Los", "de", (), "lost ['</b>'], added []"),
+        ("Hi {% if x %}you{% endif %}", "Hallo {% if x %}du", "de", (), "lost ['{% endif %}']"),
+        ("See [terms](/terms)", "Siehe [Bedingungen](/agb)", "de", (), "lost ['(/terms)'], added ['(/agb)']"),
+        ("**Now**", "Jetzt", "de", (), "lost ['**', '**']"),
+        ("In 30 days", "In 3 Tagen", "de", (), "Its numbers differ: lost ['30'], added ['3']."),
+        ("In 30 days", "In Tagen", "de", (), "Its numbers differ: lost ['30'], added []."),
+        ("Type DELETE", "LÖSCHEN eingeben", "de", ("DELETE",), "have to stand in it as they are: DELETE."),
+        ("Your Echo", "Dein Echoes", "de", (), ""),
+        ("Your Echo", "Votre Écho", "fr", (), "have to stand in it as they are: Echo."),
+        ("Good morning", "Good morning", "ja", (), "no word in the language's own letters"),
+        ("Good morning", "Dobroe utro", "ru", (), "no word in the language's own letters"),
+        # Each of these is right.
+        ("Hi {{name}}, 1,000 coins", "Hallo {{name}}, 1.000 Münzen", "de", (), ""),
+        ("In 30 days", "خلال ٣٠ يومًا", "ar", (), ""),
+        ("1,000 coins", "1000 Münzen", "de", (), ""),
+        ("1,234,567 lines", "12,34,567 पंक्तियाँ", "hi", (), ""),
+        ("On 5 May 2026", "2026年5月5日", "ja", (), ""),
+        ("Echo", "Echo", "ja", (), ""),
+        ("God Mode", "God Mode", "th", ("God Mode",), ""),
+        ("{{count}} / {{max}}", "{{count}} / {{max}}", "ko", (), ""),
+        ("An echo of it", "Un écho", "fr", (), ""),
+        ("Echoing halls", "Des salles sonores", "fr", (), ""),
+        ("A PreEcho sound", "Un son avant", "fr", (), ""),
     ],
 )
-def test_one_value_with_no_whole_answer_fails_its_locale(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-    reply: tuple[str, str] | Exception,
-    error: str,
-) -> None:
-    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"a": "One"})
-    client = _StandInClaude(reply)
-
-    rc = _adapter_translate(client)
-
-    assert rc == 1
-    assert f"  es: 1 pending, {error}\n" in capsys.readouterr().err
-    assert json.loads(es_path.read_text(encoding="utf-8")) == {"a": "One"}
-    assert client.calls == 1
-
-
-def test_a_refusal_of_many_values_is_not_asked_for_again(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    _seed_adapter_locale(tmp_path, monkeypatch, FIVE)
-    client = _StandInClaude(("refusal", ""))
-
-    assert _adapter_translate(client) == 1
-    assert client.calls == 1
-
-
-def test_a_failure_in_the_second_batch_leaves_the_file_as_it_was(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    en = {f"k{i}": f"Value {i}" for i in range(adapter.BATCH_SIZE + 1)}
-    es_path = _seed_adapter_locale(tmp_path, monkeypatch, en)
-    before = es_path.read_bytes()
-    first = json.dumps([f"Valor {i}" for i in range(adapter.BATCH_SIZE)])
-
-    client = _StandInClaude(first, ConnectionError("no route"))
-    assert _adapter_translate(client) == 1
-    assert es_path.read_bytes() == before
-    assert client.calls == 2
-
-    # The same two batches answered whole: every value lands under its key.
-    client = _StandInClaude(first, json.dumps([f"Valor {adapter.BATCH_SIZE}"]))
-    assert _adapter_translate(client) == 0
-    assert json.loads(es_path.read_text(encoding="utf-8")) == {
-        f"k{i}": f"Valor {i}" for i in range(adapter.BATCH_SIZE + 1)
-    }
-    assert client.prompts[1].startswith("Translate these 1 English UI strings.")
-
-
-def test_a_value_answered_with_its_english_is_listed_and_fails_nothing(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    summary = tmp_path / "summary.md"
-    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
-    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"ok": "OK", "s": "Settings", "hi": "Hello {name}"})
-    client = _StandInClaude(json.dumps(["OK", "Ajustes", "Hola {name}"]))
-
-    rc = _adapter_translate(client)
-
-    assert rc == 0
-    assert json.loads(es_path.read_text(encoding="utf-8")) == {"ok": "OK", "s": "Ajustes", "hi": "Hola {name}"}
-    assert "Answered with their English text, and left (1):\n  es ok\n" in capsys.readouterr().out
-    assert summary.read_text(encoding="utf-8") == (
-        "- `es`: 3 pending, 2 translated, 0 put back to English, 1 answered as their English\n"
-    )
-
-
-def test_a_locale_that_fails_is_code_1_though_another_put_values_back(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    summary = tmp_path / "summary.md"
-    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
-    es_path = _seed_adapter_locale(tmp_path, monkeypatch, {"hi": "Hello {name}"})
-    (tmp_path / "fr.json").write_bytes(es_path.read_bytes())
-    (tmp_path / "de.json").write_text(json.dumps({"hi": "Hallo {name}"}), encoding="utf-8")
-    client = _StandInClaude(json.dumps(["Hola"]), "Hola", "Hola", "Hola", ("refusal", ""))
-
-    rc = adapter.mode_translate(
-        client=client,
-        tones=adapter.load_tone_yaml(),
-        do_not_translate=ADAPTER_TERMS,
-        force=False,
-        target_locales=["es", "de", "fr", "it"],
-    )
-
-    assert rc == 1
-    assert summary.read_text(encoding="utf-8") == (
-        "- `es`: 1 pending, 0 translated, 1 put back to English, 0 answered as their English\n"
-        "- `de`: 0 pending\n"
-        "- `fr`: failed, its file is as it was: 1 pending, "
-        "RuntimeError: the model stopped with stop_reason 'refusal'\n"
-        "- `it`: failed, its file is as it was: locale file it.json not found\n"
-    )
-
-
-def test_zh_hant_pending_values_are_sent_and_its_own_are_kept(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    _seed_adapter_locale(tmp_path, monkeypatch, {"new": "Create", "old": "Load"})
-    path = tmp_path / "zh-Hant.json"
-    path.write_text(json.dumps({"new": "Create", "old": "載入"}), encoding="utf-8")
-    client = _StandInClaude(json.dumps(["建立"]))
-
-    rc = adapter.mode_translate(
-        client=client,
-        tones=adapter.load_tone_yaml(),
-        do_not_translate=ADAPTER_TERMS,
-        force=False,
-        target_locales=["zh-Hant"],
-    )
-
-    assert rc == 0
-    assert "zh-Hant" in adapter.SIDECAR_LOCALES
-    assert json.loads(path.read_text(encoding="utf-8")) == {"new": "建立", "old": "載入"}
-    assert "'Create'" in client.prompts[0]
-    assert "Load" not in client.prompts[0]
-
-
-@pytest.mark.parametrize(
-    "argv",
-    [["--locale", "xx"], ["--keys", ","], ["--no-such-flag"]],
-)
-def test_a_wrong_argument_is_exit_code_1(monkeypatch: pytest.MonkeyPatch, argv: list[str]) -> None:
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "stand-in")
-    monkeypatch.setattr(adapter, "_import_anthropic", lambda: lambda **_kwargs: _StandInClaude())
-    monkeypatch.setattr(sys, "argv", ["translate-i18n-anthropic.py", *argv])
-
-    with pytest.raises(SystemExit) as stopped:
-        adapter.main()
-
-    assert stopped.value.code == 1
-
-
-@pytest.mark.parametrize("key", [None, ""])
-def test_no_key_is_exit_code_1_and_names_the_variable(
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-    key: str | None,
-) -> None:
-    if key is None:
-        monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+def test_the_checks_on_an_answer(english: str, answer: str, locale: str, keep: tuple[str, ...], said: str) -> None:
+    found = tool.faults(english, answer, locale, NAMES, keep)
+    if said:
+        assert len(found) == 1
+        assert said in found[0]
     else:
-        monkeypatch.setenv("ANTHROPIC_API_KEY", key)
-    monkeypatch.setattr(sys, "argv", ["translate-i18n-anthropic.py", "--locale", "es"])
-
-    with pytest.raises(SystemExit) as stopped:
-        adapter.main()
-
-    assert stopped.value.code == 1
-    assert "ANTHROPIC_API_KEY is not set" in capsys.readouterr().err
+        assert found == []
 
 
 @pytest.mark.parametrize(
-    "path",
+    ("locale", "tag"),
+    [("ar", '<html lang="ar" dir="rtl">'), ("ur", '<html lang="ur" dir="rtl">'), ("ja", '<html lang="ja">')],
+)
+def test_the_tool_writes_an_emails_html_tag(tree: Tree, locale: str, tag: str) -> None:
+    letters = {"ar": "مرحبا", "ur": "سلام", "ja": "今日は"}[locale]
+    api = StandIn(lambda x: x["english"].replace("Hello", letters) if "Hello" in x["english"] else letters)
+    assert tree.run(api, locale=locale) == 0
+    body = (tree.root / f"mail/{locale}/hello.body.tera").read_text(encoding="utf-8")
+    assert body == f"{tag}<p>{letters}</p></html>\n"
+
+
+# ---------------------------------------------------------------------------
+# The second model, and answers that cannot be used
+# ---------------------------------------------------------------------------
+def test_a_faulted_value_is_asked_for_once_more_with_its_fault(tree: Tree) -> None:
+    api = StandIn(
+        lambda x: "正しい" if "fault" in x else "違う",
+        lambda x: "It means another thing." if x["answer"] == "違う" and x["keys"] == ["app: greeting"] else None,
+    )
+    assert tree.run(api, "--catalogue", "app") == 0
+    assert [x.get("fault") for x in api.asked("Good morning to everyone")] == [None, "It means another thing."]
+    assert tree.read("app/ja.json") == {"greeting": "正しい"}
+    assert "greeting" in tree.record()["app"]
+
+
+def test_a_value_faulted_twice_keeps_what_it_had_and_stays_pending(
+    tree: Tree, capsys: pytest.CaptureFixture[str]
+) -> None:
+    tree.write("app/ja.json", {"greeting": "前の訳"})
+    # The check faults the first answer, and the reader the second.
+    api = StandIn(
+        lambda x: "違う" if "fault" in x else "wrong letters" if "app: greeting" in x["keys"] else "訳",
+        lambda x: "Still wrong." if x["keys"] == ["app: greeting"] else None,
+    )
+    assert tree.run(api, "--catalogue", "app") == 2
+    assert api.asked("Good morning to everyone")[1]["fault"] == "It has no word in the language's own letters."
+    assert len(api.asked("Good morning to everyone")) == 2
+    assert tree.read("app/ja.json") == {"greeting": "前の訳"}
+    assert "app" not in tree.record()
+    out = capsys.readouterr().out
+    assert "- `ja`: 1 written, 1 left pending" in out
+    assert "  - app: greeting: faulted twice: Still wrong." in out
+
+
+def test_no_answer_is_written_unread(tree: Tree, capsys: pytest.CaptureFixture[str]) -> None:
+    down = Answer(raises=ConnectionError("the reader is down"))
+    api = StandIn(first={tool.READER.name: [None, *[down] * tool.TRIES]})
+    assert tree.run(api, "--catalogue", "app") == 2
+    assert tree.read("app/ja.json") == {"greeting": "Good morning to everyone"}
+    assert "app" not in tree.record()
+    assert "app: greeting: not read: the call to claude-sonnet-5-6 failed: ConnectionError" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("stop", ["refusal", "max_tokens", "schema_enforcement_failed"])
+def test_a_call_that_stops_early_writes_nothing(tree: Tree, capsys: pytest.CaptureFixture[str], stop: str) -> None:
+    # Its text looks whole, so only its stop says that it is not.
+    api = StandIn(first={tool.TRANSLATOR.name: [None, Answer(stop), Answer(stop)]})
+    assert tree.run(api, "--catalogue", "app") == 2
+    # A schema that was not kept is asked for once more, since that can pass.
+    assert len(api.asked("Good morning to everyone")) == (2 if stop == "schema_enforcement_failed" else 1)
+    assert tree.read("app/ja.json") == {"greeting": "Good morning to everyone"}
+    assert "app" not in tree.record()
+    assert f"not answered: claude-opus-5-6 stopped with {stop}" in capsys.readouterr().out
+
+
+def test_a_schema_kept_at_the_second_try_is_taken(tree: Tree) -> None:
+    api = StandIn(first={tool.TRANSLATOR.name: [None, Answer("schema_enforcement_failed")]})
+    assert tree.run(api, "--catalogue", "app") == 0
+    assert tree.read("app/ja.json") == {"greeting": "訳 Good morning to everyone"}
+
+
+def test_an_answer_cut_short_is_asked_for_again_as_two_halves(tree: Tree) -> None:
+    tree.write("app/en.json", {f"k{i}": f"This is the text number {i}" for i in range(4)})
+    api = StandIn(first={tool.TRANSLATOR.name: [None, Answer("max_tokens"), Answer(text='{"translations": [{"id"')]})
+    assert tree.run(api, "--catalogue", "app") == 0
+    assert [[x["id"] for x in items] for items in api.sent()[1:]] == [[0, 1, 2, 3], [0, 1], [0], [1], [2, 3]]
+    assert tree.read("app/ja.json") == {f"k{i}": f"訳 This is the text number {i}" for i in range(4)}
+
+
+@pytest.mark.parametrize("stop", ["limit", "calls", "cancelled"])
+def test_what_was_read_is_kept_when_a_later_half_stops_the_language(
+    tree: Tree, monkeypatch: pytest.MonkeyPatch, stop: str
+) -> None:
+    tree.settle()
+    tree.write("app/en.json", {f"k{i}": f"This is the text number {i}" for i in range(4)})
+    api = StandIn()
+    ask, reads = tool.Api.ask, []
+
+    def read(self: Any, model: Any, system: str, items: list[Item], *rest: Any) -> Any:
+        if model is tool.READER:
+            reads.append([x["id"] for x in items])
+            if len(reads) == 1:
+                raise tool.NoAnswer("cut short")
+            if len(reads) == 3:
+                raise {"limit": tool.LimitReached, "calls": tool.CallsFail}.get(stop, KeyboardInterrupt)(stop)
+        return ask(self, model, system, items, *rest)
+
+    monkeypatch.setattr(tool.Api, "ask", read)
+    if stop == "cancelled":
+        with pytest.raises(KeyboardInterrupt):
+            tree.run(api)
+    else:
+        assert tree.run(api) == (2 if stop == "limit" else 1)
+    assert reads == [[0, 1, 2, 3], [0, 1], [2, 3]]
+    assert tree.record()["app"].keys() == {"k0", "k1"}
+    assert tree.read("app/ja.json") == {
+        f"k{i}": ("訳 " if i < 2 else "") + f"This is the text number {i}" for i in range(4)
+    }
+
+
+@pytest.mark.parametrize(
+    "text",
     [
-        ADAPTER_PATH,
-        THIS_DIR / "README.md",
-        THIS_DIR.parents[1] / "docs" / "runbooks" / "translation-generation.md",
+        '{"translations": [{"id": 0, "text": "訳"}, {"id": 0, "text": "訳"}]}',
+        '{"translations": [{"id": 9, "text": "訳"}]}',
+        '{"translations": [{"id": 0}]}',
+        "[]",
     ],
-    ids=lambda path: path.name,
+)
+def test_an_answer_that_names_no_text_it_was_sent_is_not_taken(tree: Tree, text: str) -> None:
+    api = StandIn(first={tool.TRANSLATOR.name: [None, Answer(text=text)]})
+    assert tree.run(api, "--catalogue", "app") == 2
+    assert tree.read("app/ja.json") == {"greeting": "Good morning to everyone"}
+
+
+def test_a_text_the_answer_leaves_out_is_asked_for_again(tree: Tree) -> None:
+    api = StandIn(first={tool.TRANSLATOR.name: [None, Answer(text='{"translations": []}')]})
+    assert tree.run(api, "--catalogue", "app") == 0
+    assert [x.get("fault") for x in api.asked("Good morning to everyone")] == [None, "It has no text."]
+
+
+def test_a_reader_that_keeps_failing_stops_the_language_while_the_translator_answers(
+    tree: Tree, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(tool, "BATCH_VALUES", 1)
+    tree.write("app/en.json", {f"k{i}": f"This is the text number {i}" for i in range(9)})
+    down = Answer(raises=Refused(400))
+    api = StandIn(first={tool.READER.name: [None, *[down] * 9]})
+    assert tree.run(api, "--catalogue", "app") == 1
+    # No fourth translation is paid for that nobody would read.
+    assert len(api.sent()) == 1 + 3
+    assert "3 calls to claude-sonnet-5-6 failed in a row" in capsys.readouterr().out
+
+
+def test_calls_that_keep_failing_stop_the_language_with_code_1(
+    tree: Tree, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(tool, "BATCH_VALUES", 1)
+    tree.write("app/en.json", {f"k{i}": f"This is the text number {i}" for i in range(9)})
+    down = Answer(raises=ConnectionError("down"))
+    api = StandIn(first={tool.TRANSLATOR.name: [None, None, *[down] * 9]})
+    assert tree.run(api, "--catalogue", "app") == 1
+    # Three calls of three tries each, after the two that passed.
+    assert len(api.sent()) == 2 + 9
+    texts = tree.read("app/ja.json")
+    assert texts["k0"] == "訳 This is the text number 0"
+    assert texts["k1"] == "This is the text number 1"
+    assert tree.record()["app"].keys() == {"k0"}
+    assert "3 calls to claude-opus-5-6 failed in a row, the last with ConnectionError: down" in capsys.readouterr().out
+
+
+def test_a_forced_run_stopped_at_its_first_call_leaves_its_values_pending(
+    tree: Tree, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    tree.settle()
+    held = tree.read("app/ja.json")
+
+    def cancelled(*_: Any) -> None:
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(tool.Api, "ask", cancelled)
+    with pytest.raises(KeyboardInterrupt):
+        tree.run(StandIn(), "--force")
+    monkeypatch.undo()
+    assert not tree.record().get("app")
+    said = "- `ja`: 0 written, 3 left pending, $0.00; stopped from outside, by a cancel or the step's time limit"
+    assert said in capsys.readouterr().out
+    assert tree.read("app/ja.json") == held
+
+
+def test_a_call_stopped_from_outside_counts_as_all_it_could_have_cost(
+    tree: Tree, capsys: pytest.CaptureFixture[str]
+) -> None:
+    api = StandIn(first={tool.TRANSLATOR.name: [Answer(raises=KeyboardInterrupt())]})
+    with pytest.raises(KeyboardInterrupt):
+        tree.run(api)
+    assert len(api.calls) == 1
+    spent = re.search(r"left pending, \$(\d+\.\d\d); stopped from outside", capsys.readouterr().out)
+    assert spent and float(spent[1]) > 0
+
+
+def test_two_languages_files_of_one_name_are_written_apart(tree: Tree, monkeypatch: pytest.MonkeyPatch) -> None:
+    parts: list[Path] = []
+    replace = Path.replace
+
+    def seen(path: Path, to: Path) -> Path:
+        parts.append(path)
+        return replace(path, to)
+
+    monkeypatch.setattr(Path, "replace", seen)
+    for locale in ("ja", "ko"):
+        tool._write(tree.root / f"mail/{locale}/reset.tera", locale)
+    staged = [part.relative_to(tree.root / ".tmp").as_posix() for part in parts]
+    assert staged == ["mail/ja/reset.tera", "mail/ko/reset.tera"]
+
+
+def test_a_run_stopped_while_it_writes_leaves_each_file_whole(tree: Tree, monkeypatch: pytest.MonkeyPatch) -> None:
+    tree.settle()
+    held = tree.read("app/ja.json")
+    tree.write("app/en.json", {"greeting": "Good evening to everyone"})
+    write = Path.write_text
+
+    def stopped(path: Path, text: str, **how: Any) -> int:
+        write(path, text[: len(text) // 2], **how)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(Path, "write_text", stopped)
+    with pytest.raises(KeyboardInterrupt):
+        tool._write(tree.root / "app/ja.json", tool.dump_json({"greeting": "訳 Good evening to everyone"}))
+    assert tree.read("app/ja.json") == held
+    # What it leaves is where git does not look, so no branch carries it.
+    assert sorted(p.relative_to(tree.root).as_posix() for p in tree.root.rglob("ja.json*")) == [
+        ".tmp/app/ja.json",
+        "app/ja.json",
+        "client/scripts/i18n-sources/ja.json",
+        "g/ja.json",
+    ]
+    assert ".tmp/" in (REPO / ".gitignore").read_text(encoding="utf-8").splitlines()
+
+
+# ---------------------------------------------------------------------------
+# What it costs
+# ---------------------------------------------------------------------------
+def test_a_language_stops_before_its_limit_and_keeps_what_is_finished(
+    tree: Tree, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(tool, "BATCH_VALUES", 1)
+    texts = {f"k{i}": f"This is the text number {i}" for i in range(40)}
+    tree.write("app/en.json", texts)
+    # Every answer is as long as its call allows.
+    api = StandIn(tokens=None)
+    assert tree.run(api) == 2
+    spent = sum(
+        call["max_tokens"] * (20 if call["model"] == tool.TRANSLATOR.name else 10) / 1e6 for call in api.calls
+    )
+    assert 4 < spent <= tool.LIMIT == 5
+    out = capsys.readouterr().out
+    assert f"${spent:.2f}; stopped at ${spent:.2f}: the next call could pass the $5.00 limit" in out
+    # What was read is kept and recorded, and the rest is still English.
+    finished = tree.record()["app"].keys()
+    assert 0 < len(finished) < len(texts)
+    assert tree.read("app/ja.json") == {k: f"訳 {v}" if k in finished else v for k, v in texts.items()}
+    # The next run asks for the rest alone.
+    api = StandIn()
+    assert tree.run(api, "--catalogue", "app") == 0
+    assert sum(len(items) for items in api.sent()) == len(texts) - len(finished)
+
+
+ASK = (tool.TRANSLATOR, "system", [{"id": 0, "english": "x"}], "translations", "text", 1000)
+
+
+def test_each_try_that_fails_counts_as_all_it_could_have_cost(tree: Tree, monkeypatch: pytest.MonkeyPatch) -> None:
+    # It may have been answered, and paid for, before the connection was lost.
+    lost = [Answer(raises=ConnectionError("lost")) for _ in range(9)]
+    api = tool.Api(StandIn(first={tool.TRANSLATOR.name: list(lost)}))
+    with pytest.raises(tool.NoAnswer):
+        api.ask(*ASK)
+    assert len(api.client.calls) == tool.TRIES == 3
+    assert tree.waits == [10, 20]
+    once = api.spent / 3
+    assert once > (tool.THINKING_TOKENS + 2000) * 20 / 1e6
+    # So a second try that could pass the limit is not made.
+    monkeypatch.setattr(tool, "LIMIT", 1.5 * once)
+    api = tool.Api(StandIn(first={tool.TRANSLATOR.name: list(lost)}))
+    with pytest.raises(tool.LimitReached):
+        api.ask(*ASK)
+    assert len(api.client.calls) == 1
+
+
+@pytest.mark.parametrize(
+    ("error", "waits"),
+    [
+        (Refused(429, retry_after="7"), [7]),
+        (Refused(429, retry_after="900"), [60]),
+        (Refused(429, retry_after="Thu, 24 Dec 2026 01:00:00 GMT"), [10]),
+        (Refused(529), [10]),
+        (Refused(408), [10]),
+        (Refused(409), [10]),
+        # An error that comes while the answer is being written.
+        (Refused(200), [10]),
+        (ConnectionError("lost"), [10]),
+        # The same request would be refused again.
+        (Refused(400), None),
+        (Refused(401), None),
+    ],
+)
+def test_a_call_is_tried_again_when_that_can_help(tree: Tree, error: Exception, waits: list[float] | None) -> None:
+    api = tool.Api(StandIn(first={tool.TRANSLATOR.name: [Answer(raises=error)]}))
+    if waits is None:
+        with pytest.raises(tool.NoAnswer):
+            api.ask(*ASK)
+        assert (len(api.client.calls), tree.waits) == (1, [])
+    else:
+        assert api.ask(*ASK) == {0: "訳 x"}
+        assert (len(api.client.calls), tree.waits, api.failed.total()) == (2, waits, 0)
+
+
+def test_the_sdk_tries_nothing_again_by_itself(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Its own tries would be neither counted nor held to the limit.
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "a stand-in")
+    monkeypatch.setitem(sys.modules, "anthropic", SimpleNamespace(Anthropic=lambda **given: given))
+    assert tool.connect() == {"timeout": 600.0, "max_retries": 0}
+
+
+def test_each_kind_of_token_is_counted_at_its_own_price() -> None:
+    api = tool.Api(None)
+    usage = SimpleNamespace(
+        input_tokens=1_000_000,
+        output_tokens=1_000_000,
+        cache_creation_input_tokens=1_000_000,
+        cache_read_input_tokens=1_000_000,
+    )
+    api._add(tool.TRANSLATOR, usage)
+    assert api.spent == pytest.approx(4 + 20 + 5 + 0.20)
+    api.spent = 0
+    api._add(tool.READER, usage)
+    assert api.spent == pytest.approx(2 + 10 + 2.5 + 0.10)
+
+
+# ---------------------------------------------------------------------------
+# --sync
+# ---------------------------------------------------------------------------
+def test_sync_gives_a_language_the_englishs_keys_and_files_and_no_others(tree: Tree) -> None:
+    tree.settle()
+    made = tree.record()
+    tree.write("app/en.json", {"new": "A new text", "greeting": "Good morning to everyone"})
+    tree.write("app/ja.json", {"greeting": "おはよう", "gone": "古い"})
+    tree.text("mail/en/bye.subject.tera", "Goodbye")
+    tree.text("mail/ja/old.subject.tera", "古い")
+    assert tree.command("--locale", "ja", "--sync") == 0
+    assert list(tree.read("app/ja.json").items()) == [("new", "A new text"), ("greeting", "おはよう")]
+    assert (tree.root / "mail/ja/bye.subject.tera").read_text(encoding="utf-8") == "Goodbye"
+    assert not (tree.root / "mail/ja/old.subject.tera").exists()
+    assert tree.record() == made
+    # A language with no file at all has each made for it, and no record.
+    assert tree.command("--locale", "ko", "--sync") == 0
+    assert tree.read("app/ko.json") == tree.read("app/en.json")
+    assert not (tree.root / "client/scripts/i18n-sources/ko.json").exists()
+
+
+@pytest.mark.parametrize("locale", tool.LOCALES)
+def test_sync_fills_a_plural_form_from_the_languages_own_text(tree: Tree, locale: str) -> None:
+    forms = tool.load_plural_forms()[locale]
+    tree.write("app/en.json", {"votes_one": "{{count}} vote", "votes_other": "{{count}} votes"})
+    tree.write(f"app/{locale}.json", {"votes": "own {{count}}", "votes_one": "own one"})
+    assert tree.command("--locale", locale, "--sync") == 0
+    assert tree.read(f"app/{locale}.json") == {
+        f"votes_{form}": "own one" if form == "one" else "own {{count}}" for form in forms
+    }
+    # With no text of its own but `_other`, that one is taken.
+    tree.write(f"app/{locale}.json", {"votes_other": "own {{count}}"})
+    assert tree.command("--locale", locale, "--sync") == 0
+    assert tree.read(f"app/{locale}.json") == {f"votes_{form}": "own {{count}}" for form in forms}
+    # With both, the one without a form is what its readers saw.
+    tree.write(f"app/{locale}.json", {"votes": "bare {{count}}", "votes_other": "own {{count}}"})
+    assert tree.command("--locale", locale, "--sync") == 0
+    assert tree.read(f"app/{locale}.json") == {
+        f"votes_{form}": "own {{count}}" if form == "other" else "bare {{count}}" for form in forms
+    }
+
+
+@pytest.mark.parametrize(
+    ("english", "held", "stands"),
+    [
+        ("Hello {{name}}", "やあ {{user}}", False),
+        ("Hello", "やあ {{user}}", False),
+        ("Hello {{name}}", "やあ {{ name }}", True),
+        # What it lacks shows no placeholder's name, so it stands meanwhile.
+        ("Hello {{name}}", "やあ", True),
+        ("{% if new %}Hello{% endif %}", "{% if old %}やあ{% endif %}", False),
+    ],
+)
+def test_sync_keeps_no_text_with_a_placeholder_the_english_has_not(
+    tree: Tree, english: str, held: str, stands: bool
+) -> None:
+    tree.write("app/en.json", {"hello": "An older text"})
+    tree.settle()
+    tree.write("app/en.json", {"hello": english})
+    tree.write("app/ja.json", {"hello": held})
+    assert tree.command("--sync") == 0
+    assert tree.read("app/ja.json") == {"hello": held if stands else english}
+    language = tool.Language("ja", tool.Project())
+    assert [v.key for v in language.pending()] == ["hello"]
+
+
+def test_sync_fills_no_form_from_a_text_with_an_old_placeholder(tree: Tree) -> None:
+    tree.write("app/en.json", {"echoes_one": "One Echo of {{name}}", "echoes_other": "{{count}} Echoes of {{name}}"})
+    # Its text without a form is from before the name changed; `_other` is not.
+    tree.write("app/ru.json", {"echoes": "{{count}} Эхо у {{user}}", "echoes_other": "{{count}} Эхо у {{name}}"})
+    assert tree.command("--sync") == 0
+    # Each form is given its count, though the English of one says "One".
+    assert set(tree.read("app/ru.json").values()) == {"{{count}} Эхо у {{name}}"}
+
+
+def test_a_form_english_has_not_is_asked_for_from_other_and_recorded_by_it(tree: Tree) -> None:
+    tree.write("app/en.json", {"votes_one": "{{count}} vote", "votes_other": "{{count}} votes"})
+    api = StandIn(
+        lambda x: x["english"].replace("vote", "голос").replace("Hello", "привет").replace("Nudge", "намёк")
+    )
+    assert tree.run(api, locale="ru") == 0
+    asked = [x for items in api.sent() for x in items if "plural" in x]
+    assert [(x["english"], x["keys"]) for x in asked] == [
+        ("{{count}} vote", ["app: votes_one"]),
+        ("{{count}} votes", ["app: votes_few"]),
+        ("{{count}} votes", ["app: votes_many"]),
+        ("{{count}} votes", ["app: votes_other"]),
+    ]
+    # Each is told which numbers take it in Russian, where 100 is not `other`.
+    assert [x["plural"].split(": ")[-1] for x in asked] == ["1, 21, 101", "2, 4, 22", "0, 5, 11, 100", "1.5"]
+    other = tool.digest("{{count}} votes")
+    assert tree.record("ru")["app"] == {
+        "votes_few": other,
+        "votes_many": other,
+        "votes_one": tool.digest("{{count}} vote"),
+        "votes_other": other,
+    }
+    assert tree.command("--locale", "ru", "--sync") == 0
+    assert tree.read("app/ru.json").keys() == {"votes_one", "votes_few", "votes_many", "votes_other"}
+
+
+def test_a_paragraph_the_english_moved_keeps_its_translation(tree: Tree) -> None:
+    tree.write("app/en.json", {"body": [{"type": "p", "text": "The first one"}, {"type": "p", "text": "The second"}]})
+    tree.settle()
+    tree.write("app/en.json", {"body": [
+        {"type": "p", "text": "A new beginning"},
+        {"type": "p", "text": "The first one"},
+        {"type": "p", "text": "The second"},
+    ]})
+    assert tree.command("--locale", "ja", "--sync") == 0
+    assert tree.read("app/ja.json") == {"body": [
+        {"type": "p", "text": "A new beginning"},
+        {"type": "p", "text": "訳 The first one"},
+        {"type": "p", "text": "訳 The second"},
+    ]}
+    api = StandIn()
+    assert tree.run(api) == 0
+    assert [x["english"] for items in api.sent() for x in items] == ["A new beginning"]
+
+
+# ---------------------------------------------------------------------------
+# The command line, and the summary a run shows
+# ---------------------------------------------------------------------------
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        ["--unknown"],
+        ["--locale", "xx"],
+        ["--locale", "en"],
+        ["--check", "--force"],
+        ["--sync", "--keys", "greeting"],
+        ["--sync", "--catalogue", "app"],
+        ["--check", "--keys", "no.such.key"],
+        ["--check", "--keys", ","],
+        ["--check", "--catalogue", "nothing"],
+        ["--check", "--catalogue", "mail", "--keys", "greeting"],
+    ],
+)
+def test_a_wrong_argument_is_code_1(tree: Tree, arguments: list[str]) -> None:
+    assert tree.command(*arguments) == 1
+
+
+def test_no_key_is_code_1_and_names_the_variable(tree: Tree, capsys: pytest.CaptureFixture[str]) -> None:
+    assert tree.command("--locale", "ja") == 1
+    assert "ANTHROPIC_API_KEY is not set" in capsys.readouterr().err
+    assert not (tree.root / "app/ja.json").exists()
+
+
+def test_each_language_has_a_line_in_the_runs_summary(tree: Tree, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tree.root / "summary.md"))
+    assert tree.run(StandIn(), "--keys", "greeting") == 0
+    said = (tree.root / "summary.md").read_text(encoding="utf-8")
+    # Four calls of 100 tokens each way: 2 × $0.0024 and 2 × $0.0012.
+    assert said == "- `ja`: 2 written, 0 left pending, $0.01\n"
+
+
+@pytest.mark.parametrize(
+    "path", [TOOL_PATH, THIS_DIR / "README.md", REPO / "docs/runbooks/translation-generation.md"], ids=lambda p: p.name
 )
 def test_no_text_shows_the_key_given_a_value(path: Path) -> None:
     lines = path.read_text(encoding="utf-8").splitlines()
     assert any("ANTHROPIC_API_KEY" in line for line in lines), f"{path.name} names no key"
-    shown = [f"{path.name}:{n}: {line}" for n, line in enumerate(lines, 1) if "ANTHROPIC_API_KEY=" in line]
-    assert shown == []
+    assert [f"{path.name}:{n}: {x}" for n, x in enumerate(lines, 1) if "ANTHROPIC_API_KEY=" in x] == []
+
+
+# ---------------------------------------------------------------------------
+# The repository's own files
+# ---------------------------------------------------------------------------
+def test_every_note_is_of_a_text_and_each_kept_word_is_in_it() -> None:
+    project = tool.Project()
+    english = {c.name: c.values("en", project.forms) for c in project.catalogues}
+    assert project.notes.keys() <= english.keys()
+    lost = []
+    for name, notes in project.notes.items():
+        for key, note in notes.items():
+            group = key.removesuffix("*")
+            of = [
+                v for v in english[name].values()
+                if key in (v.key, v.base) or (group != key and v.key.startswith(group))
+            ]
+            if not of:
+                lost.append(f"{name}: {key} is no text")
+            lost += [f"{v.key} has no {w}" for v in of for w in note.keep if tool.note_of(project.notes, v) == note
+                     and w not in v.english]
+    assert lost == []
+    # A text in a list has only its place for a key, so its note says which
+    # text it is of: a row put in before it would give the note to another.
+    listed = tool.read_json(tool.REPO / tool.SCRIPTS / "i18n-notes.json")
+    in_lists = {
+        (name, key): note.get("english") for name, notes in listed.items() for key, note in notes.items()
+        if re.search(r"(^|\.)\d+(\.|$)", key)
+    }
+    assert in_lists == {(name, key): english[name][key].english for name, key in in_lists}
+    # Every term of the glossary says what it means.
+    assert [v.key for v in english["glossary"].values() if not tool.note_of(project.notes, v).note] == []
+
+
+def test_every_file_it_writes_is_as_prettier_leaves_it() -> None:
+    """`dump_json` gives back every committed translation byte for byte, so a
+    run changes a file only where it changes a text."""
+    checked = 0
+    for catalogue in tool.load_catalogues():
+        if catalogue.kind != "json":
+            continue
+        for locale in tool.LOCALES:
+            path = REPO / catalogue.path.replace("{locale}", locale)
+            if path.exists():
+                text = path.read_text(encoding="utf-8")
+                assert tool.dump_json(json.loads(text)) == text, path
+                checked += 1
+    assert checked >= 4 * len(tool.LOCALES)
+
+
+@pytest.mark.parametrize(
+    ("node", "text"),
+    [
+        ({}, "{}\n"),
+        ({"a": []}, '{\n  "a": []\n}\n'),
+        ({"a": ["é", 1, None, True]}, '{\n  "a": ["é", 1, null, true]\n}\n'),
+        ({"a": ["x" * 69]}, '{\n  "a": ["' + "x" * 69 + '"]\n}\n'),
+        ({"a": ["x" * 70]}, '{\n  "a": [\n    "' + "x" * 70 + '"\n  ]\n}\n'),
+        # A Japanese letter is two columns wide, and a mark above one is none.
+        ({"a": ["訳" * 35]}, '{\n  "a": [\n    "' + "訳" * 35 + '"\n  ]\n}\n'),
+        ({"a": ["e\u0301" * 69]}, '{\n  "a": ["' + "e\u0301" * 69 + '"]\n}\n'),
+        ({"a": [["b", "c"], ["d", "e"]]}, '{\n  "a": [\n    ["b", "c"],\n    ["d", "e"]\n  ]\n}\n'),
+    ],
+)
+def test_the_form_of_a_json_file(node: Any, text: str) -> None:
+    assert tool.dump_json(node) == text
+
+
+def test_both_readers_make_the_same_of_a_catalogue(tree: Tree) -> None:
+    """`client/tests/i18n-catalogues.test.ts` reads the same fixture."""
+    fixture = json.loads((THIS_DIR / "fixtures" / "catalogues.json").read_text(encoding="utf-8"))
+    tree.write("app/en.json", fixture["english"])
+    catalogue = dataclasses.replace(tool.load_catalogues()[1], skip=("type", "size"))
+    for locale, record in fixture["record"].items():
+        values = catalogue.values(locale, tool.load_plural_forms())
+        assert {key: tool.digest(value.english) for key, value in values.items()} == record
+
+
+@pytest.mark.parametrize(
+    ("entries", "said"),
+    [
+        ([], "its first catalogue is not the glossary"),
+        ([{"name": "app", "kind": "json", "english": "a", "path": "{locale}"}], "is not the glossary"),
+        ([{"name": "glossary", "kind": "po", "english": "a", "path": "{locale}"}], "is in no form"),
+        ([{"name": "glossary", "kind": "json", "english": "a", "path": "b"}], "is in no form"),
+        ([{"name": "glossary", "kind": "template", "english": "a", "path": "{locale}/{text}"}], "is in no form"),
+        ([{"name": "glossary", "kind": "json", "english": "a", "path": "{locale}"}] * 2, "is listed twice"),
+    ],
+)
+def test_a_catalogue_in_no_known_form_is_refused(tree: Tree, entries: list[Any], said: str) -> None:
+    tree.write("client/scripts/i18n-catalogues.json", entries)
+    with pytest.raises(tool.ToolError, match=said):
+        tool.load_catalogues()
+
+
+@pytest.mark.parametrize(
+    ("change", "said"),
+    [
+        (lambda text: text.replace("\nms:\n", "\nxx:\n"), r"missing \['ms'\], not a language \['xx'\]"),
+        (lambda text: text.replace("  locale: ms\n", "  locale: id\n"), "ms's locale field is id"),
+        (lambda text: text.replace('  register: "formal_ui_desu_masu"\n', ""), "ja has no text for register"),
+    ],
+)
+def test_a_tone_file_that_lacks_something_is_refused(tree: Tree, change: Callable[[str], str], said: str) -> None:
+    path = tree.root / "client/scripts/i18n-tone.yaml"
+    assert tool.load_tone().keys() == {"en", *tool.LOCALES}
+    path.write_text(change(path.read_text(encoding="utf-8")), encoding="utf-8")
+    with pytest.raises(tool.ToolError, match=said):
+        tool.load_tone()
+
+
+# The word-list fixtures both readers' suites share (R266.3, R266.4):
+# client/tests/i18n-brand-words.test.ts reads the same ones with the check.
+FIXTURES = THIS_DIR / "fixtures" / "do-not-translate"
+VERDICTS = json.loads((FIXTURES / "verdicts.json").read_text(encoding="utf-8"))
+
+
+def _reads(name: str) -> str | set[str]:
+    """What the tool does with a fixture: "refuse", or the words it reads. Any
+    error but its own, such as a missing file, fails the test."""
+    try:
+        return set(tool.load_names(FIXTURES / name))
+    except tool.ToolError:
+        return "refuse"
+
+
+def test_the_fixture_files_are_the_ones_verdicts_lists() -> None:
+    assert sorted(p.name for p in FIXTURES.iterdir() if p.name != "verdicts.json") == sorted(VERDICTS["fixtures"])
+
+
+@pytest.mark.parametrize("name", sorted(VERDICTS["fixtures"]))
+def test_the_tools_verdict_on_each_fixture(name: str) -> None:
+    fixture = VERDICTS["fixtures"][name]
+    verdict = fixture["translate"]
+    assert _reads(name) == (verdict if verdict == "refuse" else set(verdict)), fixture["shape"]
+    if fixture["check"] != "refuse":
+        assert _reads(name) == set(fixture["check"])
+
+
+def test_the_word_list_holds_the_words_the_check_reads() -> None:
+    assert len(NAMES) == 15
+    assert set(NAMES) == set(VERDICTS["real"])
+
+
+def test_a_repeated_section_is_refused_and_named(tmp_path: Path) -> None:
+    path = tmp_path / "words.yaml"
+    path.write_text(
+        'product_nouns:\n  - "Echo"\nbrand_technical_terms:\n  - "Rust"\n'
+        'shard_proper_nouns:\n  - "Nomad Australia"\nproduct_nouns:\n  - "Shard"\n',
+        encoding="utf-8",
+    )
+    with pytest.raises(tool.ToolError, match="its sections are .*'product_nouns'.*'product_nouns'.* once each"):
+        tool.load_names(path)

@@ -26,6 +26,7 @@ import {
 } from '../hooks/useCurrentKey.ts';
 import { markers } from '../lib/inFlightMarkers.ts';
 import { intlLocale } from '../lib/formatDate.ts';
+import { formatNumber } from '../lib/format.ts';
 import { formatDuration } from '../lib/formatDuration.ts';
 import { ownValue } from '../lib/ownValue.ts';
 import { tierText } from '../lib/serverValueLabels.ts';
@@ -164,7 +165,7 @@ function ItemCard({
   onBuy,
   busy,
 }: CardProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const owned = ownedItemIds.has(item.item_id);
   const tierGate = userTier
     ? tierMeets(userTier, item.price_tier_required)
@@ -200,7 +201,10 @@ function ItemCard({
             </Badge>
           </div>
           <p className="mbs-1 text-xs text-text-secondary">
-            {t('marketplace.priceCoins', { count: item.price_coins })}
+            {t('marketplace.priceCoins', {
+              count: item.price_coins,
+              replace: { count: formatNumber(item.price_coins, i18n.language) },
+            })}
           </p>
           {item.price_tier_required !== 'Free' && (
             <p className="text-xs text-text-muted">

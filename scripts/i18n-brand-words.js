@@ -11,10 +11,11 @@
 
 import { readFileSync } from 'fs';
 import { basename } from 'path';
+import { expectedLeaves, flattenLeaves } from './i18n-catalogues.js';
 
 /**
  * The sections of `i18n-do-not-translate.yaml`: the names the translation
- * script's `load_do_not_translate` requires, and the only ones it accepts.
+ * script's `load_names` requires, and the only ones it accepts.
  */
 export const SECTIONS = [
   'product_nouns',
@@ -147,23 +148,6 @@ export function readDoNotTranslate(path) {
 }
 
 /**
- * Flattens a locale bundle to `{ "a.b.c": value }`, one entry per leaf. An
- * object is followed into; any other value, a list included, is a leaf, as
- * `check-i18n-keys.js`'s parity check reads the bundle.
- * @param {Record<string, unknown>} bundle
- * @returns {Map<string, unknown>}
- */
-export function flattenLeaves(bundle, prefix = '', out = new Map()) {
-  for (const [key, value] of Object.entries(bundle)) {
-    const full = prefix ? `${prefix}.${key}` : key;
-    if (value !== null && typeof value === 'object' && !Array.isArray(value))
-      flattenLeaves(/** @type {Record<string, unknown>} */ (value), full, out);
-    else out.set(full, value);
-  }
-  return out;
-}
-
-/**
  * The keys of a bundle whose leaf is not a string: `null`, a number, a
  * boolean or a list (R272.3). Every leaf of every locale file is a string.
  * @param {Record<string, unknown>} bundle
@@ -204,13 +188,16 @@ function containsWord(text, word) {
  * per word, as `"<locale> <key> <word>"`, sorted. Locales and keys hold no
  * space, so the word is everything after the second one. A locale value that
  * is missing, or is not a string, has lost every word (R272.4). An English
- * value that is not a string is an error, naming its key.
+ * value that is not a string is an error, naming its key. A plural form is
+ * held to the English form of its name, or to `_other` where there is none.
  * @param {string[]} words
  * @param {Record<string, unknown>} en
  * @param {Record<string, Record<string, unknown>>} locales by locale code
+ * @param {Record<string, string[]>} [forms] each locale's plural forms; one
+ *   left out has the English's
  * @returns {string[]}
  */
-export function brandWordFailures(words, en, locales) {
+export function brandWordFailures(words, en, locales, forms = {}) {
   const failures = [];
   const english = flattenLeaves(en);
   for (const [key, value] of english) {
@@ -220,7 +207,7 @@ export function brandWordFailures(words, en, locales) {
   }
   for (const [locale, bundle] of Object.entries(locales)) {
     const values = flattenLeaves(bundle);
-    for (const [key, value] of english) {
+    for (const [key, value] of expectedLeaves(english, forms[locale])) {
       const translated = values.get(key);
       for (const word of words) {
         if (

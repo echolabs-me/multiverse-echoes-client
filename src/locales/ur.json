@@ -8,7 +8,8 @@
     "generating": "گونج اپنی زندگیاں گزار رہی ہے، تعلقات استوار کر رہی ہے، اور اپنی ڈائریاں لکھ رہی ہے۔",
     "generatingShort": "گونج اپنی زندگیاں جی رہی ہے…",
     "arrived": "نئے اندراجات!",
-    "countdown": "اگلا ٹک {{seconds}} سیکنڈز میں"
+    "countdown_one": "اگلا ٹک {{seconds}} سیکنڈز میں",
+    "countdown_other": "اگلا ٹک {{seconds}} سیکنڈز میں"
   },
   "common": {
     "loading": "لوڈ ہو رہا ہے...",
@@ -28,6 +29,7 @@
     "checkStatusLink": "پلیٹ فارم کی صورتحال status.echolabsme.com پر دیکھیں",
     "checkStatusLinkShort": "اسٹیٹس",
     "next": "اگلا",
+    "previous": "پچھلا",
     "search": "تلاش کریں",
     "continue": "جاری رکھیں",
     "skip": "ابھی کے لیے چھوڑ دیں",
@@ -61,8 +63,7 @@
     "legalMetaDescTerms": "Terms of Service for Multiverse Echoes. Governs use of the platform, Echo creation, and community guidelines.",
     "openMenu": "مینو کھولیں",
     "closeMenu": "مینو بند کریں",
-    "fieldRequired": "براہ کرم یہ خانہ پُر کریں۔",
-    "previous": "پچھلا"
+    "fieldRequired": "براہ کرم یہ خانہ پُر کریں۔"
   },
   "auth": {
     "email": "ای میل",
@@ -71,6 +72,8 @@
     "inviteCode": "دعوتی کوڈ",
     "inviteCodeHint": "آپ کی دعوت نامہ ای میل سے",
     "invalidInviteCode": "رجسٹریشن کے لیے ایک درست انوائٹ کوڈ ضروری ہے۔ اپنی دعوت نامہ ای میل چیک کریں۔",
+    "closedBetaBanner": "Multiverse Echoes کلوزڈ بیٹا میں ہے۔ ارلی ایکسیس کے لیے انتظار کی فہرست میں شامل ہوں۔",
+    "joinWaitlist": "انتظار کی فہرست میں شامل ہوں",
     "createAccount": "اکاؤنٹ بنائیں",
     "alreadyHaveAccount": "پہلے سے اکاؤنٹ موجود ہے؟",
     "logIn": "لاگ ان کریں",
@@ -119,9 +122,7 @@
     "newPassword": "نیا پاس ورڈ",
     "passwordsMismatch": "پاس ورڈز آپس میں نہیں ملتے",
     "resetPassword": "پاس ورڈ ری سیٹ کریں",
-    "redirectingToLogin": "لاگ ان کی طرف بھیجا جا رہا ہے...",
-    "closedBetaBanner": "Multiverse Echoes کلوزڈ بیٹا میں ہے۔ ارلی ایکسیس کے لیے انتظار کی فہرست میں شامل ہوں۔",
-    "joinWaitlist": "انتظار کی فہرست میں شامل ہوں"
+    "redirectingToLogin": "لاگ ان کی طرف بھیجا جا رہا ہے..."
   },
   "onboarding": {
     "welcomeTitle": "ملٹی ورس ایکوز میں خوش آمدید",
@@ -338,10 +339,8 @@
     "onlyImages": "صرف امیج فائلز کی اجازت ہے۔",
     "voteCount_one": "{{count}} ووٹ",
     "voteCount_other": "{{count}} ووٹ",
-    "voteCount": "{{count}} ووٹ",
     "totalVotes_one": "کل {{count}} ووٹ",
     "totalVotes_other": "کل {{count}} ووٹ",
-    "totalVotes": "{{count}} کل ووٹ",
     "new": "نیا",
     "createPoll": "پول بنائیں",
     "createPollBtn": "تخلیق کریں",
@@ -425,7 +424,8 @@
     "deleteAccount": "اکاؤنٹ حذف کریں",
     "deleteAccountWarning": "یہ عمل 30 دنوں کی مہلت کے بعد آپ کے اکاؤنٹ اور تمام منسلک ڈیٹا کو مستقل طور پر حذف کر دے گا۔",
     "deleteAccountConfirm": "تصدیق کے لیے DELETE ٹائپ کریں",
-    "deleteAccountGrace": "آپ کا اکاؤنٹ حذف کرنے کا وقت مقرر ہے۔ آپ کے پاس اسے منسخ کرنے کے لیے {{days}} دن ہیں۔",
+    "deleteAccountGrace_one": "آپ کا اکاؤنٹ حذف کرنے کا وقت مقرر ہے۔ آپ کے پاس اسے منسخ کرنے کے لیے {{days}} دن ہیں۔",
+    "deleteAccountGrace_other": "آپ کا اکاؤنٹ حذف کرنے کا وقت مقرر ہے۔ آپ کے پاس اسے منسخ کرنے کے لیے {{days}} دن ہیں۔",
     "cancelDeletion": "حذف کرنے کی منسوخی",
     "deletionCancelled": "اکاؤنٹ کی ڈیلیشن منسوخ کر دی گئی",
     "soloMode": "سولو موڈ",
@@ -555,7 +555,6 @@
     "dateTo": "اب تک",
     "resultCount_one": "{{count}} نتیجہ",
     "resultCount_other": "{{count}} نتائج",
-    "resultCount": "{{count}} نتائج",
     "recentSearches": "حالیہ تلاشیں",
     "clearRecent": "حالیہ صاف کریں",
     "scopeEcho": "اس ایکو (Echo) کے اندر تلاش کرنا",
@@ -571,7 +570,8 @@
     "deepThought": "Oracle کو کچھ وقت لگ رہا ہے — وہ گہری سوچ میں ہیں۔ تھوڑا انتظار کریں، وہ جلد جواب دیں گے۔",
     "emptyAnswer": "Oracle گہری سوچ میں ہیں۔ براہِ کرم تھوڑی دیر بعد دوبارہ کوشش کریں۔",
     "clearHistory": "گفتگو صاف کریں",
-    "rateLimit": "فی منٹ {{limit}} سوالات",
+    "rateLimit_one": "فی منٹ {{limit}} سوالات",
+    "rateLimit_other": "فی منٹ {{limit}} سوالات",
     "error": "اوریکل جواب نہیں دے سکا۔ براہ کرم دوبارہ کوشش کریں۔",
     "conversation": "اوریکل گفتگو",
     "tagline": "ملٹی ورس کے لیے آپ کا ہمہ گیر رہنما",
@@ -597,6 +597,16 @@
     "tabAnalytics": "تجزیات",
     "tabFeedback": "تاثرات",
     "tabBilling": "بلنگ",
+    "tabModerators": "ماڈریٹرز",
+    "tabShareTokens": "شیئر ٹوکن",
+    "moderators": {
+      "headingCount": "موجودہ ماڈریٹرز ({{number}})",
+      "promote": "ترقی دیں",
+      "promotePlaceholder": "ماڈریٹر تک ترقی دینے کے لیے صارف ID",
+      "demote": "تنزیل کریں",
+      "empty": "ابھی تک کوئی ماڈریٹر نہیں۔ صارف ID کے ذریعے ایک معیاری صارف کو ترقی دیں۔",
+      "updatedAt": "اپ ڈیٹ ہوا"
+    },
     "feedbackQueue": "فیڈ بیک کیو",
     "noFeedback": "ابھی تک کوئی فیڈ بیک جمع نہیں کرایا گیا۔",
     "feedbackTypeAll": "قسم: تمام",
@@ -672,15 +682,6 @@
     "feedbackStatusResolved": "حل شدہ",
     "feedbackStatusWontfix": "ٹھیک نہیں کیا جائے گا",
     "resolutionValue": "حل: {{notes}}",
-    "tabModerators": "ماڈریٹرز",
-    "moderators": {
-      "headingCount": "موجودہ ماڈریٹرز ({{number}})",
-      "promote": "ترقی دیں",
-      "promotePlaceholder": "ماڈریٹر تک ترقی دینے کے لیے صارف ID",
-      "demote": "تنزیل کریں",
-      "empty": "ابھی تک کوئی ماڈریٹر نہیں۔ صارف ID کے ذریعے ایک معیاری صارف کو ترقی دیں۔",
-      "updatedAt": "اپ ڈیٹ ہوا"
-    },
     "billing": {
       "heading": "بلنگ کی صحت",
       "kpi": {
@@ -752,9 +753,6 @@
         "empty": "کوئی ڈننگ قطار نہیں ہے۔",
         "overrideAction": "نیا تعین کریں"
       },
-      "error": {
-        "loadFailed": "بلنگ ڈیٹا لوڈ کرنے میں ناکام۔"
-      },
       "override": {
         "title": "ڈننگ مرحلہ نیا تعین کریں",
         "targetPhaseLabel": "ہدف مرحلہ",
@@ -771,9 +769,11 @@
         "insertedToast": "آمدن کی سنیپ شاٹ تیار ہو گئی۔",
         "alreadyExistsToast": "{{period}} کے لیے سنیپ شاٹ پہلے سے موجود ہے۔",
         "errorPrefix": "سنیپ شاٹ شروع کرنا ناکام"
+      },
+      "error": {
+        "loadFailed": "بلنگ ڈیٹا لوڈ کرنے میں ناکام۔"
       }
     },
-    "tabShareTokens": "شیئر ٹوکن",
     "analyticsDau": "DAU (یومیہ فعال صارفین)",
     "analyticsRegistrations7d": "رجسٹریشنز (7 دن)",
     "analyticsEchoCreations7d": "Echo تخلیقات (7 دن)",
@@ -783,6 +783,37 @@
     "feedbackFilterStatus": "حیثیت کے لحاظ سے فلٹر کریں",
     "priorityShort": "P{{n}}",
     "reportReasonAnonymised": "ہٹا دیا گیا: جس شخص نے یہ رپورٹ کی تھی، اس نے اپنا اکاؤنٹ حذف کر دیا۔"
+  },
+  "adminShare": {
+    "tokens": {
+      "heading": "شیئر ٹوکن",
+      "creatorFilterLabel": "تخلیق کار کی صارف ID",
+      "creatorFilterPlaceholder": "مثال کے طور پر 0193f9b8-...",
+      "statusFilterLabel": "حالت",
+      "statusAny": "کوئی بھی",
+      "statusActive": "فعال",
+      "statusRevoked": "منسوخ",
+      "statusExpired": "ختم شدہ",
+      "applyFilters": "فلٹرز لاگو کریں",
+      "colToken": "ٹوکن",
+      "colCreatedBy": "بنایا گیا",
+      "colCreatedAt": "تخلیق کی تاریخ",
+      "colExpiresAt": "ختم ہونے کی تاریخ",
+      "colStatus": "حالت",
+      "neverExpires": "کبھی نہیں",
+      "alreadyRevoked": "پہلے سے منسوخ",
+      "revoke": "منسوخ کریں",
+      "revokeModalTitle": "شیئر ٹوکن منسوخ کریں",
+      "revokeModalBody": "یہ شیئر لنک کو فوری طور پر غیر فعال کر دے گا۔ موصول کنندگان شیئر نہ ملنے والا صفحہ دیکھیں گے۔",
+      "revokeReasonLabel": "منسوخی کی وجہ",
+      "revokeReasonPlaceholder": "آڈٹ قطار پر درج وجہ…",
+      "revokeConfirm": "منسوخی کی تصدیق کریں",
+      "revokeSuccess": "شیئر ٹوکن منسوخ کر دیا گیا۔",
+      "revokeError": "شیئر ٹوکن منسوخ کرنا ناکام۔ براہ کرم دوبارہ کوشش کریں۔",
+      "loadError": "شیئر ٹوکنز لوڈ کرنا ناکام۔ براہ کرم دوبارہ کوشش کریں۔",
+      "empty": "کوئی شیئر ٹوکنز موجودہ فلٹرز سے مماثل نہیں۔",
+      "paginationLabel": "{{from}}–{{to}} دکھا رہے ہیں {{total}} میں سے"
+    }
   },
   "nav": {
     "dashboard": "ڈیش بورڈ",
@@ -1288,6 +1319,39 @@
       }
     }
   },
+  "marketplace": {
+    "pageTitle": "Marketplace",
+    "tabs": {
+      "dashboardTheme": "ڈیش بورڈ تھیمز",
+      "portraitStyle": "پورٹریٹ اسٹائلز",
+      "exportTemplate": "ایکسپورٹ ٹیمپلیٹس",
+      "shardAesthetic": "Shard جمالیات",
+      "scenarioPack": "منظرنامہ پیکس",
+      "seasonalCosmetic": "موسمی",
+      "soundPack": "ساؤنڈ پیکس",
+      "myInventory": "میری انوینٹری"
+    },
+    "preview": "پیش منظر",
+    "buy": "خریدیں",
+    "owned": "ملکیت میں",
+    "upgradeToUnlock": "ان لاک کرنے کے لیے اپ گریڈ کریں",
+    "tierRequired": "مطلوبہ ٹیئر: {{tier}}",
+    "priceCoins_one": "{{count}} سکے",
+    "priceCoins_other": "{{count}} سکے",
+    "limitedTimeRemaining": "{{duration}} میں ختم",
+    "equip": "لیس کریں",
+    "unequip": "ہٹائیں",
+    "rarity": {
+      "common": "عام",
+      "rare": "نایاب",
+      "epic": "ایپک",
+      "legendary": "لیجنڈری"
+    },
+    "empty": "اس زمرے میں ابھی کوئی آئٹم نہیں ہے۔",
+    "emptyInventory": "آپ کا مجموعہ خالی ہے۔ اپنے تجربے کو ذاتی بنانے کے لیے Marketplace دیکھیں۔",
+    "loadError": "Marketplace لوڈ نہیں ہو سکا۔ براہِ کرم دوبارہ کوشش کریں۔",
+    "equipError": "وہ ٹوگل مکمل نہیں ہو سکا۔ براہِ کرم دوبارہ کوشش کریں۔"
+  },
   "website": {
     "hero": {
       "headline": "کاش آپ نے کوئی دوسرا راستہ چنا ہوتا؟",
@@ -1333,7 +1397,6 @@
       "florenceDesc": "میڈچی دور کی فنکاری، سیاست اور خفیہ کوڈز۔ سرپرستی، حریف ورکشاپس، حسن اور اقتدار کی ایک داستان۔"
     },
     "social": {
-      "waitlistCount": "{{count, number}} لوگ پہلے ہی انتظار کر رہے ہیں",
       "waitlistCountUnknown": "Many people are already waiting",
       "waitlistCount_one": "{{count, number}} لوگ پہلے ہی انتظار کر رہے ہیں",
       "waitlistCount_other": "{{count, number}} لوگ پہلے ہی انتظار کر رہے ہیں",
@@ -1529,7 +1592,6 @@
       "pickIncludedTitle": "آپ {{oldTier}} سے {{newTier}} پر منتقل ہو رہے ہیں۔",
       "pickIncludedSubtitle": "شامل کے طور پر برقرار رکھنے کے لیے ایک پرائیویٹ Shard منتخب کریں۔ باقی کے لیے اگلی اسکرین پر فیصلہ کرنا ہوگا۔",
       "shardDecisionTitle": "آپ {{oldTier}} سے {{newTier}} پر منتقل ہو رہے ہیں۔ ہر اُس پرائیویٹ Shard کے لیے فیصلہ کریں جس کی شامل جگہ ختم ہو چکی ہے۔",
-      "timeoutWarning": "آپ کے پاس تقریباً {{hours}} گھنٹے ہیں۔ وقت ختم ہونے پر غیر فیصلہ شدہ Shards خودکار طور پر آرکائیو کر دیے جائیں گے۔",
       "timeoutWarning_one": "آپ کے پاس تقریباً {{hours}} گھنٹے ہیں۔ وقت ختم ہونے پر غیر فیصلہ شدہ Shards خودکار طور پر آرکائیو کر دیے جائیں گے۔",
       "timeoutWarning_other": "آپ کے پاس تقریباً {{hours}} گھنٹے ہیں۔ وقت ختم ہونے پر غیر فیصلہ شدہ Shards خودکار طور پر آرکائیو کر دیے جائیں گے۔",
       "keepingIncluded": "{{shard}} شامل رہے گا۔",
@@ -1556,11 +1618,14 @@
         "errorGeneric": "آپ کی ڈاؤن گریڈ تفصیلات لوڈ کرنے میں کچھ غلط ہو گیا۔",
         "summary": "آپ {{oldTier}} سے {{newTier}} پر جا رہے ہیں۔ تصدیق کرنے پر درج ذیل ہوگا۔",
         "echoesHeader": "Echoes",
-        "echoesHibernateCount": "آپ کے {{total}} Echoes میں سے {{count}} ہائبرنیٹ ہو جائیں گے۔",
-        "echoesNoneHibernated": "کوئی Echo ہائبرنیٹ نہیں ہوگا۔ تمام {{total}} {{newTier}} کی {{cap}} کی حد کے اندر ہیں۔",
+        "echoesHibernateCount_one": "آپ کے {{total}} Echoes میں سے {{count}} ہائبرنیٹ ہو جائیں گے۔",
+        "echoesHibernateCount_other": "آپ کے {{total}} Echoes میں سے {{count}} ہائبرنیٹ ہو جائیں گے۔",
+        "echoesNoneHibernated_one": "کوئی Echo ہائبرنیٹ نہیں ہوگا۔ تمام {{total}} {{newTier}} کی {{cap}} کی حد کے اندر ہیں۔",
+        "echoesNoneHibernated_other": "کوئی Echo ہائبرنیٹ نہیں ہوگا۔ تمام {{total}} {{newTier}} کی {{cap}} کی حد کے اندر ہیں۔",
         "echoesDeletion": "ہائبرنیٹ کیے گئے Echoes تصدیق کے 90 دن بعد مستقل طور پر حذف ہو جاتے ہیں، جب تک کہ آپ سلاٹ خالی کر کے انہیں جگائیں یا اس سے پہلے دوبارہ اپ گریڈ نہ کریں۔",
         "shardsHeader": "نجی Shards",
-        "shardsDecisionCount": "{{count}} نجی Shard کو اگلے اسکرین پر فیصلہ درکار ہے: ایڈ-آن کے طور پر خریدیں، دوبارہ اپ گریڈ کریں، یا آرکائیو کریں۔",
+        "shardsDecisionCount_one": "{{count}} نجی Shard کو اگلے اسکرین پر فیصلہ درکار ہے: ایڈ-آن کے طور پر خریدیں، دوبارہ اپ گریڈ کریں، یا آرکائیو کریں۔",
+        "shardsDecisionCount_other": "{{count}} نجی Shard کو اگلے اسکرین پر فیصلہ درکار ہے: ایڈ-آن کے طور پر خریدیں، دوبارہ اپ گریڈ کریں، یا آرکائیو کریں۔",
         "shardsNoneToDecide": "اس ڈاؤن گریڈ پر کسی نجی Shard کے فیصلے کی ضرورت نہیں۔",
         "shardsDeletion": "جن Shards کو آپ آرکائیو کرنے کا انتخاب کرتے ہیں وہ تصدیق کے 90 دن بعد مستقل طور پر حذف ہو جاتے ہیں، جب تک کہ آپ ایڈ-آن خرید کر یا دوبارہ اپ گریڈ کر کے انہیں بحال نہ کریں۔",
         "checkboxLabel": "میں ان تبدیلیوں کو سمجھتا/سمجھتی ہوں اور یہ کہ ہائبرنیٹ کیے گئے Echoes اور آرکائیو کیے گئے Shards 90 دنوں کے بعد مستقل طور پر حذف ہو جائیں گے جب تک کہ میں اقدام نہ کروں۔",
@@ -1593,7 +1658,8 @@
     "subjectPress": "پریس/میڈیا",
     "subjectPartnership": "شراکت داری",
     "subjectOther": "دیگر",
-    "charsRemaining": "{{count}} حروف باقی",
+    "charsRemaining_one": "{{count}} حروف باقی",
+    "charsRemaining_other": "{{count}} حروف باقی",
     "sending": "بھیجا جا رہا ہے…",
     "sendMessage": "پیغام بھیجیں",
     "successTitle": "شکریہ — پیغام بھیج دیا گیا",
@@ -1605,7 +1671,8 @@
     "errorInvalidEmail": "درست ای میل درج کریں۔",
     "errorSelectSubject": "موضوع منتخب کریں۔",
     "errorMessageRequired": "پیغام ضروری۔",
-    "errorMessageTooLong": "پیغام بہت لمبا ({{max}} حروف)۔",
+    "errorMessageTooLong_one": "پیغام بہت لمبا ({{max}} حروف)۔",
+    "errorMessageTooLong_other": "پیغام بہت لمبا ({{max}} حروف)۔",
     "errorCaptcha": "کیپچا مکمل کریں۔",
     "errorRateLimit": "بہت زیادہ جمع۔ ایک گھنٹے بعد کوشش کریں۔",
     "errorBadRequest": "چیک کریں اور دوبارہ کوشش کریں۔",
@@ -1630,68 +1697,5 @@
     "errorLoading": "یہ پروفائل لوڈ نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔",
     "actionFailed": "یہ عمل مکمل نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
     "foundingEcho": "بانی Echo"
-  },
-  "marketplace": {
-    "pageTitle": "Marketplace",
-    "tabs": {
-      "dashboardTheme": "ڈیش بورڈ تھیمز",
-      "portraitStyle": "پورٹریٹ اسٹائلز",
-      "exportTemplate": "ایکسپورٹ ٹیمپلیٹس",
-      "shardAesthetic": "Shard جمالیات",
-      "scenarioPack": "منظرنامہ پیکس",
-      "seasonalCosmetic": "موسمی",
-      "soundPack": "ساؤنڈ پیکس",
-      "myInventory": "میری انوینٹری"
-    },
-    "preview": "پیش منظر",
-    "buy": "خریدیں",
-    "owned": "ملکیت میں",
-    "upgradeToUnlock": "ان لاک کرنے کے لیے اپ گریڈ کریں",
-    "tierRequired": "مطلوبہ ٹیئر: {{tier}}",
-    "priceCoins": "{{count}} سکے",
-    "limitedTimeRemaining": "{{duration}} میں ختم",
-    "equip": "لیس کریں",
-    "unequip": "ہٹائیں",
-    "rarity": {
-      "common": "عام",
-      "rare": "نایاب",
-      "epic": "ایپک",
-      "legendary": "لیجنڈری"
-    },
-    "empty": "اس زمرے میں ابھی کوئی آئٹم نہیں ہے۔",
-    "emptyInventory": "آپ کا مجموعہ خالی ہے۔ اپنے تجربے کو ذاتی بنانے کے لیے Marketplace دیکھیں۔",
-    "loadError": "Marketplace لوڈ نہیں ہو سکا۔ براہِ کرم دوبارہ کوشش کریں۔",
-    "equipError": "وہ ٹوگل مکمل نہیں ہو سکا۔ براہِ کرم دوبارہ کوشش کریں۔"
-  },
-  "adminShare": {
-    "tokens": {
-      "heading": "شیئر ٹوکن",
-      "creatorFilterLabel": "تخلیق کار کی صارف ID",
-      "creatorFilterPlaceholder": "مثال کے طور پر 0193f9b8-...",
-      "statusFilterLabel": "حالت",
-      "statusAny": "کوئی بھی",
-      "statusActive": "فعال",
-      "statusRevoked": "منسوخ",
-      "statusExpired": "ختم شدہ",
-      "applyFilters": "فلٹرز لاگو کریں",
-      "colToken": "ٹوکن",
-      "colCreatedBy": "بنایا گیا",
-      "colCreatedAt": "تخلیق کی تاریخ",
-      "colExpiresAt": "ختم ہونے کی تاریخ",
-      "colStatus": "حالت",
-      "neverExpires": "کبھی نہیں",
-      "alreadyRevoked": "پہلے سے منسوخ",
-      "revoke": "منسوخ کریں",
-      "revokeModalTitle": "شیئر ٹوکن منسوخ کریں",
-      "revokeModalBody": "یہ شیئر لنک کو فوری طور پر غیر فعال کر دے گا۔ موصول کنندگان شیئر نہ ملنے والا صفحہ دیکھیں گے۔",
-      "revokeReasonLabel": "منسوخی کی وجہ",
-      "revokeReasonPlaceholder": "آڈٹ قطار پر درج وجہ…",
-      "revokeConfirm": "منسوخی کی تصدیق کریں",
-      "revokeSuccess": "شیئر ٹوکن منسوخ کر دیا گیا۔",
-      "revokeError": "شیئر ٹوکن منسوخ کرنا ناکام۔ براہ کرم دوبارہ کوشش کریں۔",
-      "loadError": "شیئر ٹوکنز لوڈ کرنا ناکام۔ براہ کرم دوبارہ کوشش کریں۔",
-      "empty": "کوئی شیئر ٹوکنز موجودہ فلٹرز سے مماثل نہیں۔",
-      "paginationLabel": "{{from}}–{{to}} دکھا رہے ہیں {{total}} میں سے"
-    }
   }
 }

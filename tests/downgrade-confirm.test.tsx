@@ -154,15 +154,21 @@ void testI18n.use(initReactI18next).init({
         'tiers.deletion.consent.summary':
           "You're moving from {{oldTier}} to {{newTier}}. Here's what will happen when you commit.",
         'tiers.deletion.consent.echoesHeader': 'Echoes',
-        'tiers.deletion.consent.echoesHibernateCount':
-          '{{count}} of your {{total}} Echo(es) will be hibernated.',
-        'tiers.deletion.consent.echoesNoneHibernated':
+        'tiers.deletion.consent.echoesHibernateCount_one':
+          '{{count}} of your {{total}} Echoes will be hibernated.',
+        'tiers.deletion.consent.echoesHibernateCount_other':
+          '{{count}} of your {{total}} Echoes will be hibernated.',
+        'tiers.deletion.consent.echoesNoneHibernated_one':
+          'No Echoes will be hibernated. The {{total}} you have fits under the {{newTier}} cap of {{cap}}.',
+        'tiers.deletion.consent.echoesNoneHibernated_other':
           'No Echoes will be hibernated. All {{total}} fit under the {{newTier}} cap of {{cap}}.',
         'tiers.deletion.consent.echoesDeletion':
           'Hibernated Echoes are permanently deleted 90 days after commit unless you wake them by freeing a slot or upgrade back before then.',
         'tiers.deletion.consent.shardsHeader': 'Private Shards',
-        'tiers.deletion.consent.shardsDecisionCount':
-          '{{count}} Private Shard(s) need a decision on the next screen: Buy as add-on, upgrade back, or archive.',
+        'tiers.deletion.consent.shardsDecisionCount_one':
+          '{{count}} Private Shard needs a decision on the next screen: Buy as add-on, upgrade back, or archive.',
+        'tiers.deletion.consent.shardsDecisionCount_other':
+          '{{count}} Private Shards need a decision on the next screen: Buy as add-on, upgrade back, or archive.',
         'tiers.deletion.consent.shardsNoneToDecide':
           'No Private Shard decisions required on this downgrade.',
         'tiers.deletion.consent.shardsDeletion':
@@ -286,11 +292,11 @@ describe('DowngradeConfirmPage — ME-MIS-001 §5.2 Surface C', () => {
       await new Promise((r) => setTimeout(r, 0));
     });
     const echoesSection = await result.findByText(
-      /1 of your 4 Echo\(es\) will be hibernated/,
+      /1 of your 4 Echoes will be hibernated/,
     );
     expect(echoesSection).toBeInTheDocument();
     expect(
-      result.getByText(/2 Private Shard\(s\) need a decision/),
+      result.getByText(/2 Private Shards need a decision/),
     ).toBeInTheDocument();
   });
 
@@ -389,7 +395,7 @@ describe('DowngradeConfirmPage — ME-MIS-001 §5.2 Surface C', () => {
 
     // Now the real count renders — 4 active, Starter cap 3 → 1.
     expect(
-      await result.findByText(/1 of your 4 Echo\(es\) will be hibernated/),
+      await result.findByText(/1 of your 4 Echoes will be hibernated/),
     ).toBeInTheDocument();
 
     // Restore.
@@ -441,7 +447,7 @@ describe('DowngradeConfirmPage — ME-MIS-001 §5.2 Surface C', () => {
     });
     expect(result.queryByRole('alert')).not.toBeInTheDocument();
     expect(
-      await result.findByText(/1 of your 4 Echo\(es\) will be hibernated/),
+      await result.findByText(/1 of your 4 Echoes will be hibernated/),
     ).toBeInTheDocument();
   });
 });

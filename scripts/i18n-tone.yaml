@@ -1,11 +1,10 @@
-# Per-locale tone guidance. translate-i18n-anthropic.py puts a locale's
-# entry in its system prompt. The translation sidecar's requests do not
-# carry it: its API does not
-# accept tone fields; extending it is a separate future commit. If
-# register drift is observed in human review of translated output,
-# prioritize the sidecar extension then.
+# How each language is written: translate-i18n-anthropic.py gives a language's
+# entry to the model that translates and to the one that reads (R852.8). Each
+# entry names one form of address, since every text uses the same one. The
+# translation sidecar (services/translation/), which translates what people
+# write while the platform runs, does not read this file.
 #
-# Schema (validated by translate-i18n.py at startup):
+# Schema (validated by load_tone() of translate-i18n-anthropic.py, at each start):
 #   <locale>:
 #     locale: <ISO code, must equal the YAML key>
 #     register: <one-token register name e.g. "formal_ui_desu_masu">
@@ -28,7 +27,9 @@ ar:
   register: "formal_msa"
   dialect_variant: "Modern Standard Arabic (MSA), not regional dialect"
   notes: >
-    Use literary MSA. Avoid Egyptian, Levantine, or Gulf colloquialisms.
+    Address the reader in the second person masculine singular (أنت),
+    the usual form of Arabic interfaces, in every text. Use literary
+    MSA. Avoid Egyptian, Levantine, or Gulf colloquialisms.
     UI strings are RTL — do not embed LTR control characters unless
     the source itself contains placeholders that need explicit
     isolation (handled by the React layout, not this layer).
@@ -180,12 +181,11 @@ ur:
 
 vi:
   locale: vi
-  register: "formal_quy_vi"
+  register: "polite_ban"
   dialect_variant: "Standard Vietnamese"
   notes: >
-    Use "Quý vị" or "bạn" for general address — bạn is friendlier and
-    appropriate for consumer UI. Standard Hanoi-leaning Vietnamese
-    spelling. Tone marks must be preserved exactly.
+    Address the reader as "bạn" in every text, never "Quý vị": most of
+    the file does. Standard Hanoi-leaning Vietnamese spelling. Tone marks must be preserved exactly.
 
 zh-Hans:
   locale: zh-Hans
@@ -194,9 +194,8 @@ zh-Hans:
   notes: >
     Simplified characters (简体). Mainland China usage and vocabulary;
     avoid Taiwan / Hong Kong specific terms (those belong in
-    zh-Hant). Use 您 (nín) for direct address in formal UI contexts;
-    fall back to 你 (nǐ) for friendlier surfaces only when the source
-    is similarly informal.
+    zh-Hant). Address the reader as 您 in
+    every text, never 你.
 
 zh-Hant:
   locale: zh-Hant

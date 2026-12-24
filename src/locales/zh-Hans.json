@@ -8,7 +8,7 @@
     "generating": "回声们正在生活、建立关系、书写日记。",
     "generatingShort": "回声们正在生活……",
     "arrived": "新日记到了！",
-    "countdown": "下次脉动还有 {{seconds}} 秒"
+    "countdown_other": "下次脉动还有 {{seconds}} 秒"
   },
   "common": {
     "loading": "加载中…",
@@ -17,6 +17,7 @@
     "retry": "重试",
     "cancel": "取消",
     "save": "保存",
+    "edit": "编辑",
     "delete": "删除",
     "confirm": "确认",
     "close": "关闭",
@@ -27,10 +28,10 @@
     "checkStatusLink": "在 status.echolabsme.com 查看平台状态",
     "checkStatusLinkShort": "状态",
     "next": "下一步",
+    "previous": "上一步",
     "search": "搜索",
     "continue": "继续",
     "skip": "暂时跳过",
-    "edit": "编辑",
     "report": "举报",
     "copied": "已复制到剪贴板。",
     "saved": "更改已保存。",
@@ -61,8 +62,7 @@
     "legalMetaDescTerms": "Terms of Service for Multiverse Echoes. Governs use of the platform, Echo creation, and community guidelines.",
     "openMenu": "打开菜单",
     "closeMenu": "关闭菜单",
-    "fieldRequired": "请填写此字段。",
-    "previous": "上一步"
+    "fieldRequired": "请填写此字段。"
   },
   "auth": {
     "email": "邮箱",
@@ -71,6 +71,8 @@
     "inviteCode": "邀请码",
     "inviteCodeHint": "来自你的邀请邮件",
     "invalidInviteCode": "注册需要有效的邀请码。请查看你的邀请邮件。",
+    "closedBetaBanner": "Multiverse Echoes 目前处于封闭测试阶段。加入候补名单抢先体验。",
+    "joinWaitlist": "加入候补名单",
     "createAccount": "创建账号",
     "alreadyHaveAccount": "已经有账号?",
     "logIn": "登录",
@@ -119,9 +121,7 @@
     "newPassword": "新密码",
     "passwordsMismatch": "两次密码不一致",
     "resetPassword": "重置密码",
-    "redirectingToLogin": "正在跳转到登录页…",
-    "closedBetaBanner": "Multiverse Echoes 目前处于封闭测试阶段。加入候补名单抢先体验。",
-    "joinWaitlist": "加入候补名单"
+    "redirectingToLogin": "正在跳转到登录页…"
   },
   "onboarding": {
     "welcomeTitle": "欢迎来到 Multiverse Echoes",
@@ -336,12 +336,8 @@
     "closeImage": "关闭图片",
     "fileTooLarge": "文件过大。最大尺寸为 5MB。",
     "onlyImages": "仅允许图片文件。",
-    "voteCount_one": "{{count}} 票",
     "voteCount_other": "{{count}} 票",
-    "voteCount": "{{count}} 票",
-    "totalVotes_one": "共 {{count}} 票",
     "totalVotes_other": "共 {{count}} 票",
-    "totalVotes": "共 {{count}} 票",
     "new": "新",
     "createPoll": "创建投票",
     "createPollBtn": "创建",
@@ -425,7 +421,7 @@
     "deleteAccount": "删除账号",
     "deleteAccountWarning": "此操作将在 30 天宽限期之后永久删除你的账号及所有相关数据。",
     "deleteAccountConfirm": "输入 DELETE 以确认",
-    "deleteAccountGrace": "你的账号已安排删除,还有 {{days}} 天可以取消。",
+    "deleteAccountGrace_other": "你的账号已安排删除,还有 {{days}} 天可以取消。",
     "cancelDeletion": "取消删除",
     "deletionCancelled": "账号删除已取消",
     "soloMode": "独立模式",
@@ -553,9 +549,7 @@
     "groupCount": "（{{number}}）",
     "dateFrom": "起始日期",
     "dateTo": "结束日期",
-    "resultCount_one": "{{count}} 条结果",
     "resultCount_other": "{{count}} 条结果",
-    "resultCount": "{{count}} 条结果",
     "recentSearches": "最近搜索",
     "clearRecent": "清除最近",
     "scopeEcho": "在这个回声内搜索",
@@ -571,7 +565,7 @@
     "deepThought": "Oracle 需要更多时间——正在深度思考。请耐心等待，很快就会回复。",
     "emptyAnswer": "Oracle 正在深度思考。请稍后再试。",
     "clearHistory": "清除对话",
-    "rateLimit": "每分钟 {{limit}} 个问题",
+    "rateLimit_other": "每分钟 {{limit}} 个问题",
     "error": "神谕无法回应,请再试一次。",
     "conversation": "神谕对话",
     "tagline": "你在多元宇宙中的全知向导",
@@ -597,6 +591,16 @@
     "tabAnalytics": "分析",
     "tabFeedback": "反馈",
     "tabBilling": "账单",
+    "tabModerators": "版主",
+    "tabShareTokens": "分享令牌",
+    "moderators": {
+      "headingCount": "Current Moderators ({{number}})",
+      "promote": "提升",
+      "promotePlaceholder": "要提升为版主的用户 ID",
+      "demote": "降级",
+      "empty": "尚无版主。按用户 ID 提升一名标准用户。",
+      "updatedAt": "更新时间"
+    },
     "feedbackQueue": "反馈队列",
     "noFeedback": "尚未提交任何反馈。",
     "feedbackTypeAll": "类型：全部",
@@ -672,15 +676,6 @@
     "feedbackStatusResolved": "已解决",
     "feedbackStatusWontfix": "不予修复",
     "resolutionValue": "处理结果：{{notes}}",
-    "tabModerators": "版主",
-    "moderators": {
-      "headingCount": "Current Moderators ({{number}})",
-      "promote": "提升",
-      "promotePlaceholder": "要提升为版主的用户 ID",
-      "demote": "降级",
-      "empty": "尚无版主。按用户 ID 提升一名标准用户。",
-      "updatedAt": "更新时间"
-    },
     "billing": {
       "heading": "账单健康状况",
       "kpi": {
@@ -752,9 +747,6 @@
         "empty": "无催收记录。",
         "overrideAction": "覆盖"
       },
-      "error": {
-        "loadFailed": "加载账单数据失败。"
-      },
       "override": {
         "title": "覆盖催款阶段",
         "targetPhaseLabel": "目标阶段",
@@ -771,9 +763,11 @@
         "insertedToast": "收入快照已生成。",
         "alreadyExistsToast": "{{period}} 的快照已存在。",
         "errorPrefix": "快照生成失败"
+      },
+      "error": {
+        "loadFailed": "加载账单数据失败。"
       }
     },
-    "tabShareTokens": "分享令牌",
     "analyticsDau": "DAU（日活跃用户）",
     "analyticsRegistrations7d": "注册数（7 天）",
     "analyticsEchoCreations7d": "Echo 创建数（7 天）",
@@ -783,6 +777,37 @@
     "feedbackFilterStatus": "按状态筛选",
     "priorityShort": "P{{n}}",
     "reportReasonAnonymised": "已移除：举报此内容的用户已注销账号。"
+  },
+  "adminShare": {
+    "tokens": {
+      "heading": "分享令牌",
+      "creatorFilterLabel": "创建者用户 ID",
+      "creatorFilterPlaceholder": "例如 0193f9b8-...",
+      "statusFilterLabel": "状态",
+      "statusAny": "全部",
+      "statusActive": "有效",
+      "statusRevoked": "已撤销",
+      "statusExpired": "已过期",
+      "applyFilters": "应用筛选",
+      "colToken": "令牌",
+      "colCreatedBy": "创建者",
+      "colCreatedAt": "创建时间",
+      "colExpiresAt": "过期时间",
+      "colStatus": "状态",
+      "neverExpires": "永不过期",
+      "alreadyRevoked": "已撤销",
+      "revoke": "撤销",
+      "revokeModalTitle": "撤销分享令牌",
+      "revokeModalBody": "这将立即使分享链接失效。接收者将看到分享未找到页面。",
+      "revokeReasonLabel": "撤销原因",
+      "revokeReasonPlaceholder": "原因将记录在审计行中……",
+      "revokeConfirm": "确认撤销",
+      "revokeSuccess": "分享令牌已撤销。",
+      "revokeError": "撤销分享令牌失败。请重试。",
+      "loadError": "加载分享令牌失败。请重试。",
+      "empty": "没有分享令牌与当前筛选条件匹配。",
+      "paginationLabel": "显示 {{from}}–{{to}}，共 {{total}}"
+    }
   },
   "nav": {
     "dashboard": "仪表盘",
@@ -1077,6 +1102,8 @@
     "tapToStart": "点按开始对话",
     "micRefused": "麦克风访问被拒绝。请在浏览器设置中允许访问，然后重试。",
     "connecting": "正在连接回声…",
+    "listening": "正在聆听...",
+    "thinking": "正在思考...",
     "speaking": "说话中…",
     "error": "连接错误",
     "close": "关闭",
@@ -1084,10 +1111,8 @@
     "endCall": "结束通话",
     "mute": "静音",
     "unmute": "取消静音",
-    "connectingShort": "连接中…",
-    "listening": "正在聆听...",
-    "thinking": "正在思考...",
     "send": "发送",
+    "connectingShort": "连接中…",
     "durationWarning": "通话将在 {{time}} 后结束",
     "serverTimeout": "语音服务器不可用"
   },
@@ -1288,6 +1313,38 @@
       }
     }
   },
+  "marketplace": {
+    "pageTitle": "Marketplace",
+    "tabs": {
+      "dashboardTheme": "仪表盘主题",
+      "portraitStyle": "人像风格",
+      "exportTemplate": "导出模板",
+      "shardAesthetic": "Shard 美学",
+      "scenarioPack": "剧本包",
+      "seasonalCosmetic": "季节限定",
+      "soundPack": "音效包",
+      "myInventory": "我的库存"
+    },
+    "preview": "预览",
+    "buy": "购买",
+    "owned": "已拥有",
+    "upgradeToUnlock": "升级以解锁",
+    "tierRequired": "所需等级：{{tier}}",
+    "priceCoins_other": "{{count}} 金币",
+    "limitedTimeRemaining": "{{duration}} 后结束",
+    "equip": "装备",
+    "unequip": "卸下",
+    "rarity": {
+      "common": "普通",
+      "rare": "稀有",
+      "epic": "史诗",
+      "legendary": "传说"
+    },
+    "empty": "此类别暂无物品。",
+    "emptyInventory": "您的收藏为空。浏览 Marketplace，打造个性化体验。",
+    "loadError": "无法加载 Marketplace。请重试。",
+    "equipError": "切换未生效。请重试。"
+  },
   "website": {
     "hero": {
       "headline": "如果当时选择了另一条路，结果会怎样？",
@@ -1333,9 +1390,7 @@
       "florenceDesc": "美第奇时代的艺术、政治与代码秘密。权力与美学的交织，赞助人与工坊的博弈。"
     },
     "social": {
-      "waitlistCount": "已有 {{count, number}} 人在排队等候",
       "waitlistCountUnknown": "Many people are already waiting",
-      "waitlistCount_one": "已有 {{count, number}} 人在排队等候",
       "waitlistCount_other": "已有 {{count, number}} 人在排队等候",
       "builtBy": "由独立开发者打造。约 95,000 行代码。"
     },
@@ -1529,8 +1584,6 @@
       "pickIncludedTitle": "您正从 {{oldTier}} 降至 {{newTier}}。",
       "pickIncludedSubtitle": "选择一个私有 Shard 作为包含项保留,其余将在下一步中决定处置方式。",
       "shardDecisionTitle": "您正从 {{oldTier}} 降至 {{newTier}}。请为每个失去包含席位的私有 Shard 选择处置方式。",
-      "timeoutWarning": "您大约有 {{hours}} 小时作出决定。此窗口关闭后,未决定的 Shard 将自动归档。",
-      "timeoutWarning_one": "您大约有 {{hours}} 小时作出决定。此窗口关闭后,未决定的 Shard 将自动归档。",
       "timeoutWarning_other": "您大约有 {{hours}} 小时作出决定。此窗口关闭后,未决定的 Shard 将自动归档。",
       "keepingIncluded": "{{shard}} 将继续作为包含项保留。",
       "keepIncluded": "作为包含项保留",
@@ -1556,11 +1609,11 @@
         "errorGeneric": "加载您的降级详情时出错。",
         "summary": "您将从 {{oldTier}} 降级到 {{newTier}}。确认后将发生以下更改。",
         "echoesHeader": "回声",
-        "echoesHibernateCount": "您的 {{total}} 个回声中有 {{count}} 个将被休眠。",
-        "echoesNoneHibernated": "不会有任何回声被休眠。所有 {{total}} 个都在 {{newTier}} 的 {{cap}} 个上限之内。",
+        "echoesHibernateCount_other": "您的 {{total}} 个回声中有 {{count}} 个将被休眠。",
+        "echoesNoneHibernated_other": "不会有任何回声被休眠。所有 {{total}} 个都在 {{newTier}} 的 {{cap}} 个上限之内。",
         "echoesDeletion": "休眠的回声将在确认后 90 天永久删除，除非您通过腾出槽位将其唤醒或在此之前升级回原方案。",
         "shardsHeader": "私有 Shard",
-        "shardsDecisionCount": "有 {{count}} 个私有 Shard 需要在下一屏作出决定：作为附加组件购买、升级回原方案或归档。",
+        "shardsDecisionCount_other": "有 {{count}} 个私有 Shard 需要在下一屏作出决定：作为附加组件购买、升级回原方案或归档。",
         "shardsNoneToDecide": "此次降级无需对私有 Shard 作出决定。",
         "shardsDeletion": "您选择归档的 Shard 将在确认后 90 天永久删除，除非您通过购买附加组件或升级回原方案恢复它们。",
         "checkboxLabel": "我理解这些更改，并且休眠的回声和归档的 Shard 将在 90 天后永久删除，除非我采取行动。",
@@ -1593,7 +1646,7 @@
     "subjectPress": "媒体/新闻",
     "subjectPartnership": "合作",
     "subjectOther": "其他",
-    "charsRemaining": "还可输入 {{count}} 字符",
+    "charsRemaining_other": "还可输入 {{count}} 字符",
     "sending": "发送中…",
     "sendMessage": "发送消息",
     "successTitle": "谢谢 — 您的消息已发送",
@@ -1605,7 +1658,7 @@
     "errorInvalidEmail": "请输入有效邮箱。",
     "errorSelectSubject": "请选择主题。",
     "errorMessageRequired": "请输入消息。",
-    "errorMessageTooLong": "消息过长（最多 {{max}} 字符）。",
+    "errorMessageTooLong_other": "消息过长（最多 {{max}} 字符）。",
     "errorCaptcha": "请完成验证。",
     "errorRateLimit": "提交过多。请一小时后再试。",
     "errorBadRequest": "请检查提交内容并重试。",
@@ -1630,68 +1683,5 @@
     "errorLoading": "无法加载此个人主页,请重试。",
     "actionFailed": "操作未成功,请重试。",
     "foundingEcho": "创始 Echo"
-  },
-  "marketplace": {
-    "pageTitle": "Marketplace",
-    "tabs": {
-      "dashboardTheme": "仪表盘主题",
-      "portraitStyle": "人像风格",
-      "exportTemplate": "导出模板",
-      "shardAesthetic": "Shard 美学",
-      "scenarioPack": "剧本包",
-      "seasonalCosmetic": "季节限定",
-      "soundPack": "音效包",
-      "myInventory": "我的库存"
-    },
-    "preview": "预览",
-    "buy": "购买",
-    "owned": "已拥有",
-    "upgradeToUnlock": "升级以解锁",
-    "tierRequired": "所需等级：{{tier}}",
-    "priceCoins": "{{count}} 金币",
-    "limitedTimeRemaining": "{{duration}} 后结束",
-    "equip": "装备",
-    "unequip": "卸下",
-    "rarity": {
-      "common": "普通",
-      "rare": "稀有",
-      "epic": "史诗",
-      "legendary": "传说"
-    },
-    "empty": "此类别暂无物品。",
-    "emptyInventory": "您的收藏为空。浏览 Marketplace，打造个性化体验。",
-    "loadError": "无法加载 Marketplace。请重试。",
-    "equipError": "切换未生效。请重试。"
-  },
-  "adminShare": {
-    "tokens": {
-      "heading": "分享令牌",
-      "creatorFilterLabel": "创建者用户 ID",
-      "creatorFilterPlaceholder": "例如 0193f9b8-...",
-      "statusFilterLabel": "状态",
-      "statusAny": "全部",
-      "statusActive": "有效",
-      "statusRevoked": "已撤销",
-      "statusExpired": "已过期",
-      "applyFilters": "应用筛选",
-      "colToken": "令牌",
-      "colCreatedBy": "创建者",
-      "colCreatedAt": "创建时间",
-      "colExpiresAt": "过期时间",
-      "colStatus": "状态",
-      "neverExpires": "永不过期",
-      "alreadyRevoked": "已撤销",
-      "revoke": "撤销",
-      "revokeModalTitle": "撤销分享令牌",
-      "revokeModalBody": "这将立即使分享链接失效。接收者将看到分享未找到页面。",
-      "revokeReasonLabel": "撤销原因",
-      "revokeReasonPlaceholder": "原因将记录在审计行中……",
-      "revokeConfirm": "确认撤销",
-      "revokeSuccess": "分享令牌已撤销。",
-      "revokeError": "撤销分享令牌失败。请重试。",
-      "loadError": "加载分享令牌失败。请重试。",
-      "empty": "没有分享令牌与当前筛选条件匹配。",
-      "paginationLabel": "显示 {{from}}–{{to}}，共 {{total}}"
-    }
   }
 }

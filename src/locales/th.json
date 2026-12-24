@@ -8,7 +8,7 @@
     "generating": "เหล่าเอคโค่กำลังใช้ชีวิต สร้างความสัมพันธ์ และเขียนบันทึกประจำวันของพวกเขา",
     "generatingShort": "เสียงสะท้อนกำลังดำเนินชีวิตของพวกเขา...",
     "arrived": "รายการใหม่!",
-    "countdown": "ติ๊กถัดไปในอีก {{seconds}} วินาที"
+    "countdown_other": "ติ๊กถัดไปในอีก {{seconds}} วินาที"
   },
   "common": {
     "loading": "กำลังโหลด...",
@@ -28,6 +28,7 @@
     "checkStatusLink": "ตรวจสอบสถานะแพลตฟอร์มที่ status.echolabsme.com",
     "checkStatusLinkShort": "สถานะ",
     "next": "ถัดไป",
+    "previous": "ก่อนหน้า",
     "search": "ค้นหา",
     "continue": "ดำเนินการต่อ",
     "skip": "ข้ามไปก่อน",
@@ -61,8 +62,7 @@
     "legalMetaDescTerms": "Terms of Service for Multiverse Echoes. Governs use of the platform, Echo creation, and community guidelines.",
     "openMenu": "เปิดเมนู",
     "closeMenu": "ปิดเมนู",
-    "fieldRequired": "กรุณากรอกข้อมูลในช่องนี้",
-    "previous": "ก่อนหน้า"
+    "fieldRequired": "กรุณากรอกข้อมูลในช่องนี้"
   },
   "auth": {
     "email": "อีเมล",
@@ -71,6 +71,8 @@
     "inviteCode": "รหัสคำเชิญ",
     "inviteCodeHint": "จากอีเมลคำเชิญของคุณ",
     "invalidInviteCode": "ต้องใช้รหัสคำเชิญที่ถูกต้องในการลงทะเบียน โปรดตรวจสอบอีเมลคำเชิญของคุณ",
+    "closedBetaBanner": "Multiverse Echoes อยู่ในช่วงเบต้าแบบจำกัด เข้าร่วมรายชื่อรอเพื่อเข้าถึงก่อนใคร",
+    "joinWaitlist": "เข้าร่วมรายชื่อรอ",
     "createAccount": "สร้างบัญชี",
     "alreadyHaveAccount": "มีบัญชีอยู่แล้วใช่ไหม?",
     "logIn": "เข้าสู่ระบบ",
@@ -119,9 +121,7 @@
     "newPassword": "รหัสผ่านใหม่",
     "passwordsMismatch": "รหัสผ่านไม่ตรงกัน",
     "resetPassword": "รีเซ็ตรหัสผ่าน",
-    "redirectingToLogin": "กำลังเปลี่ยนเส้นทางไปยังหน้าเข้าสู่ระบบ...",
-    "closedBetaBanner": "Multiverse Echoes อยู่ในช่วงเบต้าแบบจำกัด เข้าร่วมรายชื่อรอเพื่อเข้าถึงก่อนใคร",
-    "joinWaitlist": "เข้าร่วมรายชื่อรอ"
+    "redirectingToLogin": "กำลังเปลี่ยนเส้นทางไปยังหน้าเข้าสู่ระบบ..."
   },
   "onboarding": {
     "welcomeTitle": "ยินดีต้อนรับสู่ Multiverse Echoes",
@@ -336,12 +336,8 @@
     "closeImage": "ปิดรูปภาพ",
     "fileTooLarge": "ไฟล์มีขนาดใหญ่เกินไป ขนาดสูงสุดคือ 5MB",
     "onlyImages": "อนุญาตเฉพาะไฟล์รูปภาพเท่านั้น",
-    "voteCount_one": "{{count}} โหวต",
     "voteCount_other": "{{count}} โหวต",
-    "voteCount": "{{count}} โหวต",
-    "totalVotes_one": "รวม {{count}} โหวต",
     "totalVotes_other": "รวม {{count}} โหวต",
-    "totalVotes": "คะแนนเสียงทั้งหมด {{count}} คะแนน",
     "new": "ใหม่",
     "createPoll": "สร้างโพลล์",
     "createPollBtn": "สร้าง",
@@ -425,7 +421,7 @@
     "deleteAccount": "ลบบัญชี",
     "deleteAccountWarning": "การดำเนินการนี้จะลบบัญชีของคุณและข้อมูลที่เกี่ยวข้องทั้งหมดอย่างถาวร หลังจากสิ้นสุดระยะเวลาผ่อนผัน 30 วัน",
     "deleteAccountConfirm": "พิมพ์ DELETE เพื่อยืนยัน",
-    "deleteAccountGrace": "บัญชีของคุณถูกกำหนดเวลาให้ลบ คุณมีเวลา {{days}} วันในการยกเลิก",
+    "deleteAccountGrace_other": "บัญชีของคุณถูกกำหนดเวลาให้ลบ คุณมีเวลา {{days}} วันในการยกเลิก",
     "cancelDeletion": "ยกเลิกการลบ",
     "deletionCancelled": "ยกเลิกการลบบัญชีแล้ว",
     "soloMode": "โหมดโซโล่",
@@ -553,9 +549,7 @@
     "groupCount": "({{number}})",
     "dateFrom": "จากวันที่",
     "dateTo": "จนถึงปัจจุบัน",
-    "resultCount_one": "{{count}} ผลลัพธ์",
     "resultCount_other": "{{count}} ผลลัพธ์",
-    "resultCount": "{{count}} ผลลัพธ์",
     "recentSearches": "การค้นหาล่าสุด",
     "clearRecent": "ล้างรายการล่าสุด",
     "scopeEcho": "ค้นหาภายใน Echo นี้",
@@ -571,7 +565,7 @@
     "deepThought": "Oracle ใช้เวลาสักครู่ — กำลังครุ่นคิดอย่างลึกซึ้ง โปรดรอสักครู่ แล้วจะตอบกลับในไม่ช้า",
     "emptyAnswer": "Oracle กำลังครุ่นคิดอย่างลึกซึ้ง โปรดลองอีกครั้งในอีกสักครู่",
     "clearHistory": "ล้างการสนทนา",
-    "rateLimit": "{{limit}} คำถามต่อนาที",
+    "rateLimit_other": "{{limit}} คำถามต่อนาที",
     "error": "ออราเคิลไม่สามารถตอบสนองได้ โปรดลองอีกครั้ง",
     "conversation": "การสนทนากับพยากรณ์",
     "tagline": "ไกด์ผู้รอบรู้ทุกสรรพสิ่งแห่งพหุจักรวาลของคุณ",
@@ -597,6 +591,16 @@
     "tabAnalytics": "การวิเคราะห์ข้อมูล",
     "tabFeedback": "ข้อเสนอแนะ",
     "tabBilling": "การเรียกเก็บเงิน",
+    "tabModerators": "ผู้ดูแล",
+    "tabShareTokens": "Share Tokens",
+    "moderators": {
+      "headingCount": "ผู้ดูแลปัจจุบัน ({{number}})",
+      "promote": "เลื่อนตำแหน่ง",
+      "promotePlaceholder": "รหัสผู้ใช้เพื่อเลื่อนเป็นผู้ดูแล",
+      "demote": "ลดตำแหน่ง",
+      "empty": "ยังไม่มีผู้ดูแล โปรดเลื่อนตำแหน่งผู้ใช้มาตรฐานโดยใช้รหัสผู้ใช้",
+      "updatedAt": "อัปเดตเมื่อ"
+    },
     "feedbackQueue": "คิวคำติชม",
     "noFeedback": "ยังไม่มีการส่งคำติชม",
     "feedbackTypeAll": "ประเภท: ทั้งหมด",
@@ -672,15 +676,6 @@
     "feedbackStatusResolved": "แก้ไขแล้ว",
     "feedbackStatusWontfix": "จะไม่แก้ไข",
     "resolutionValue": "การแก้ไข: {{notes}}",
-    "tabModerators": "ผู้ดูแล",
-    "moderators": {
-      "headingCount": "ผู้ดูแลปัจจุบัน ({{number}})",
-      "promote": "เลื่อนตำแหน่ง",
-      "promotePlaceholder": "รหัสผู้ใช้เพื่อเลื่อนเป็นผู้ดูแล",
-      "demote": "ลดตำแหน่ง",
-      "empty": "ยังไม่มีผู้ดูแล โปรดเลื่อนตำแหน่งผู้ใช้มาตรฐานโดยใช้รหัสผู้ใช้",
-      "updatedAt": "อัปเดตเมื่อ"
-    },
     "billing": {
       "heading": "สถานะการเรียกเก็บเงิน",
       "kpi": {
@@ -752,9 +747,6 @@
         "empty": "ไม่มีแถวการเรียกเก็บเงิน",
         "overrideAction": "แทนที่"
       },
-      "error": {
-        "loadFailed": "ไม่สามารถโหลดข้อมูลการเรียกเก็บเงิน"
-      },
       "override": {
         "title": "แทนที่ระยะ dunning",
         "targetPhaseLabel": "ระยะเป้าหมาย",
@@ -771,9 +763,11 @@
         "insertedToast": "สร้างภาพรวมรายได้เรียบร้อยแล้ว",
         "alreadyExistsToast": "มีภาพรวมอยู่แล้วสำหรับช่วง {{period}}",
         "errorPrefix": "การสร้างภาพรวมล้มเหลว"
+      },
+      "error": {
+        "loadFailed": "ไม่สามารถโหลดข้อมูลการเรียกเก็บเงิน"
       }
     },
-    "tabShareTokens": "Share Tokens",
     "analyticsDau": "DAU (ผู้ใช้งานรายวัน)",
     "analyticsRegistrations7d": "การลงทะเบียน (7 วัน)",
     "analyticsEchoCreations7d": "การสร้าง Echoes (7 วัน)",
@@ -783,6 +777,37 @@
     "feedbackFilterStatus": "กรองตามสถานะ",
     "priorityShort": "P{{n}}",
     "reportReasonAnonymised": "ถูกนำออก: ผู้ที่รายงานได้ลบบัญชีของตนเอง"
+  },
+  "adminShare": {
+    "tokens": {
+      "heading": "Share Tokens",
+      "creatorFilterLabel": "ID ผู้ใช้ของผู้สร้าง",
+      "creatorFilterPlaceholder": "เช่น 0193f9b8-...",
+      "statusFilterLabel": "สถานะ",
+      "statusAny": "ทั้งหมด",
+      "statusActive": "ใช้งาน",
+      "statusRevoked": "ถูกยกเลิก",
+      "statusExpired": "หมดอายุ",
+      "applyFilters": "ใช้ตัวกรอง",
+      "colToken": "Token",
+      "colCreatedBy": "สร้างโดย",
+      "colCreatedAt": "สร้างเมื่อ",
+      "colExpiresAt": "หมดอายุเมื่อ",
+      "colStatus": "สถานะ",
+      "neverExpires": "ไม่มีกำหนด",
+      "alreadyRevoked": "ถูกยกเลิกแล้ว",
+      "revoke": "ยกเลิก",
+      "revokeModalTitle": "ยกเลิก share token",
+      "revokeModalBody": "สิ่งนี้จะทำให้ลิงก์แชร์ไม่ถูกต้องทันที ผู้รับจะเห็นหน้าแชร์ไม่พบ",
+      "revokeReasonLabel": "เหตุผลในการยกเลิก",
+      "revokeReasonPlaceholder": "เหตุผลบันทึกไว้ในแถว audit…",
+      "revokeConfirm": "ยืนยันการยกเลิก",
+      "revokeSuccess": "Share token ถูกยกเลิกแล้ว",
+      "revokeError": "ไม่สามารถยกเลิก share token ได้ โปรดลองอีกครั้ง",
+      "loadError": "ไม่สามารถโหลด share tokens ได้ โปรดลองอีกครั้ง",
+      "empty": "ไม่มี share tokens ที่ตรงกับตัวกรองปัจจุบัน",
+      "paginationLabel": "แสดง {{from}}–{{to}} จาก {{total}}"
+    }
   },
   "nav": {
     "dashboard": "แผงควบคุม",
@@ -1288,6 +1313,38 @@
       }
     }
   },
+  "marketplace": {
+    "pageTitle": "Marketplace",
+    "tabs": {
+      "dashboardTheme": "ธีมแดชบอร์ด",
+      "portraitStyle": "สไตล์ภาพบุคคล",
+      "exportTemplate": "เทมเพลตการส่งออก",
+      "shardAesthetic": "สุนทรียะของ Shard",
+      "scenarioPack": "แพ็กสถานการณ์",
+      "seasonalCosmetic": "ตามฤดูกาล",
+      "soundPack": "แพ็กเสียง",
+      "myInventory": "คลังของฉัน"
+    },
+    "preview": "ดูตัวอย่าง",
+    "buy": "ซื้อ",
+    "owned": "เป็นเจ้าของแล้ว",
+    "upgradeToUnlock": "อัปเกรดเพื่อปลดล็อก",
+    "tierRequired": "ต้องใช้ระดับ: {{tier}}",
+    "priceCoins_other": "{{count}} เหรียญ",
+    "limitedTimeRemaining": "สิ้นสุดใน {{duration}}",
+    "equip": "สวมใส่",
+    "unequip": "ถอดออก",
+    "rarity": {
+      "common": "ทั่วไป",
+      "rare": "หายาก",
+      "epic": "เอพิก",
+      "legendary": "ตำนาน"
+    },
+    "empty": "ยังไม่มีไอเทมในหมวดนี้",
+    "emptyInventory": "คอลเลกชันของคุณว่างเปล่า เรียกดู Marketplace เพื่อปรับแต่งประสบการณ์ของคุณ",
+    "loadError": "ไม่สามารถโหลด Marketplace ได้ กรุณาลองใหม่อีกครั้ง",
+    "equipError": "การสลับไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"
+  },
   "website": {
     "hero": {
       "headline": "จะเป็นอย่างไร... ถ้าคุณเลือกเดินในเส้นทางที่ต่างออกไป?",
@@ -1333,9 +1390,7 @@
       "florenceDesc": "ศิลปะ การเมือง และรหัสลับแห่งยุคเมดิชี เรื่องราวของการอุปถัมภ์ การชิงดีชิงเด่นระหว่างสตูดิโอศิลป์ ความงาม และอำนาจที่ซ่อนอยู่"
     },
     "social": {
-      "waitlistCount": "มีผู้รอร่วมเป็นส่วนหนึ่งกับเราแล้ว {{count, number}} คน",
       "waitlistCountUnknown": "Many people are already waiting",
-      "waitlistCount_one": "มีผู้รอร่วมเป็นส่วนหนึ่งกับเราแล้ว {{count, number}} คน",
       "waitlistCount_other": "มีผู้รอร่วมเป็นส่วนหนึ่งกับเราแล้ว {{count, number}} คน",
       "builtBy": "Built by a solo founder. 95,000 lines of code."
     },
@@ -1529,8 +1584,6 @@
       "pickIncludedTitle": "คุณกำลังเปลี่ยนจาก {{oldTier}} ไปเป็น {{newTier}}",
       "pickIncludedSubtitle": "เลือก Private Shard หนึ่งรายการที่ต้องการคงไว้ในสิทธิ์รวม ส่วนที่เหลือจะตัดสินใจในหน้าถัดไป",
       "shardDecisionTitle": "คุณกำลังเปลี่ยนจาก {{oldTier}} ไปเป็น {{newTier}} โปรดตัดสินใจสำหรับ Private Shard ทุกแห่งที่สูญเสียสิทธิ์รวมไป",
-      "timeoutWarning": "คุณมีเวลาประมาณ {{hours}} ชั่วโมงในการตัดสินใจ Shard ที่ยังไม่ได้ตัดสินใจจะถูกเก็บถาวรอัตโนมัติเมื่อครบกำหนด",
-      "timeoutWarning_one": "คุณมีเวลาประมาณ {{hours}} ชั่วโมงในการตัดสินใจ Shard ที่ยังไม่ได้ตัดสินใจจะถูกเก็บถาวรอัตโนมัติเมื่อครบกำหนด",
       "timeoutWarning_other": "คุณมีเวลาประมาณ {{hours}} ชั่วโมงในการตัดสินใจ Shard ที่ยังไม่ได้ตัดสินใจจะถูกเก็บถาวรอัตโนมัติเมื่อครบกำหนด",
       "keepingIncluded": "{{shard}} จะยังคงเป็นสิทธิ์รวม",
       "keepIncluded": "คงไว้เป็นสิทธิ์รวม",
@@ -1556,11 +1609,11 @@
         "errorGeneric": "เกิดข้อผิดพลาดในการโหลดรายละเอียดการลดระดับของคุณ",
         "summary": "คุณกำลังย้ายจาก {{oldTier}} ไปยัง {{newTier}} นี่คือสิ่งที่จะเกิดขึ้นเมื่อคุณยืนยัน",
         "echoesHeader": "Echoes",
-        "echoesHibernateCount": "{{count}} จาก Echoes {{total}} ของคุณจะเข้าสู่โหมดไฮเบอร์เนต",
-        "echoesNoneHibernated": "จะไม่มี Echo ใดเข้าสู่โหมดไฮเบอร์เนต Echoes ทั้ง {{total}} พอดีกับขีดจำกัด {{cap}} ของ {{newTier}}",
+        "echoesHibernateCount_other": "{{count}} จาก Echoes {{total}} ของคุณจะเข้าสู่โหมดไฮเบอร์เนต",
+        "echoesNoneHibernated_other": "จะไม่มี Echo ใดเข้าสู่โหมดไฮเบอร์เนต Echoes ทั้ง {{total}} พอดีกับขีดจำกัด {{cap}} ของ {{newTier}}",
         "echoesDeletion": "Echoes ที่ไฮเบอร์เนตจะถูกลบอย่างถาวร 90 วันหลังจากการยืนยัน เว้นแต่คุณจะปลุกพวกเขาโดยเพิ่มช่องว่างหรืออัปเกรดกลับก่อนหน้านั้น",
         "shardsHeader": "Shards ส่วนตัว",
-        "shardsDecisionCount": "{{count}} Shard ส่วนตัวต้องการการตัดสินใจในหน้าจอถัดไป: ซื้อเป็นส่วนเสริม อัปเกรดกลับ หรือจัดเก็บ",
+        "shardsDecisionCount_other": "{{count}} Shard ส่วนตัวต้องการการตัดสินใจในหน้าจอถัดไป: ซื้อเป็นส่วนเสริม อัปเกรดกลับ หรือจัดเก็บ",
         "shardsNoneToDecide": "ไม่จำเป็นต้องตัดสินใจเกี่ยวกับ Shard ส่วนตัวในการลดระดับนี้",
         "shardsDeletion": "Shards ที่คุณเลือกจัดเก็บจะถูกลบอย่างถาวร 90 วันหลังจากการยืนยัน เว้นแต่คุณจะกู้คืนโดยการซื้อส่วนเสริมหรืออัปเกรดกลับ",
         "checkboxLabel": "ฉันเข้าใจการเปลี่ยนแปลงเหล่านี้และ Echoes ที่ไฮเบอร์เนตและ Shards ที่จัดเก็บจะถูกลบอย่างถาวรหลังจาก 90 วัน เว้นแต่ฉันจะดำเนินการ",
@@ -1593,7 +1646,7 @@
     "subjectPress": "สื่อ/มีเดีย",
     "subjectPartnership": "พาร์ทเนอร์ชิป",
     "subjectOther": "อื่นๆ",
-    "charsRemaining": "เหลือ {{count}} ตัวอักษร",
+    "charsRemaining_other": "เหลือ {{count}} ตัวอักษร",
     "sending": "กำลังส่ง…",
     "sendMessage": "ส่งข้อความ",
     "successTitle": "ขอบคุณ — ข้อความกำลังถูกส่ง",
@@ -1605,7 +1658,7 @@
     "errorInvalidEmail": "กรอกอีเมลที่ถูกต้อง",
     "errorSelectSubject": "เลือกหัวข้อ",
     "errorMessageRequired": "กรอกข้อความ",
-    "errorMessageTooLong": "ข้อความยาวเกิน ({{max}} ตัว)",
+    "errorMessageTooLong_other": "ข้อความยาวเกิน ({{max}} ตัว)",
     "errorCaptcha": "กรุณาทำ captcha",
     "errorRateLimit": "ส่งมากเกินไป ลองอีกครั้งในหนึ่งชั่วโมง",
     "errorBadRequest": "ตรวจสอบและลองอีกครั้ง",
@@ -1630,68 +1683,5 @@
     "errorLoading": "ไม่สามารถโหลดโปรไฟล์นี้ได้ กรุณาลองอีกครั้ง",
     "actionFailed": "ไม่สามารถดำเนินการได้ กรุณาลองอีกครั้ง",
     "foundingEcho": "Founding Echo"
-  },
-  "marketplace": {
-    "pageTitle": "Marketplace",
-    "tabs": {
-      "dashboardTheme": "ธีมแดชบอร์ด",
-      "portraitStyle": "สไตล์ภาพบุคคล",
-      "exportTemplate": "เทมเพลตการส่งออก",
-      "shardAesthetic": "สุนทรียะของ Shard",
-      "scenarioPack": "แพ็กสถานการณ์",
-      "seasonalCosmetic": "ตามฤดูกาล",
-      "soundPack": "แพ็กเสียง",
-      "myInventory": "คลังของฉัน"
-    },
-    "preview": "ดูตัวอย่าง",
-    "buy": "ซื้อ",
-    "owned": "เป็นเจ้าของแล้ว",
-    "upgradeToUnlock": "อัปเกรดเพื่อปลดล็อก",
-    "tierRequired": "ต้องใช้ระดับ: {{tier}}",
-    "priceCoins": "{{count}} เหรียญ",
-    "limitedTimeRemaining": "สิ้นสุดใน {{duration}}",
-    "equip": "สวมใส่",
-    "unequip": "ถอดออก",
-    "rarity": {
-      "common": "ทั่วไป",
-      "rare": "หายาก",
-      "epic": "เอพิก",
-      "legendary": "ตำนาน"
-    },
-    "empty": "ยังไม่มีไอเทมในหมวดนี้",
-    "emptyInventory": "คอลเลกชันของคุณว่างเปล่า เรียกดู Marketplace เพื่อปรับแต่งประสบการณ์ของคุณ",
-    "loadError": "ไม่สามารถโหลด Marketplace ได้ กรุณาลองใหม่อีกครั้ง",
-    "equipError": "การสลับไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"
-  },
-  "adminShare": {
-    "tokens": {
-      "heading": "Share Tokens",
-      "creatorFilterLabel": "ID ผู้ใช้ของผู้สร้าง",
-      "creatorFilterPlaceholder": "เช่น 0193f9b8-...",
-      "statusFilterLabel": "สถานะ",
-      "statusAny": "ทั้งหมด",
-      "statusActive": "ใช้งาน",
-      "statusRevoked": "ถูกยกเลิก",
-      "statusExpired": "หมดอายุ",
-      "applyFilters": "ใช้ตัวกรอง",
-      "colToken": "Token",
-      "colCreatedBy": "สร้างโดย",
-      "colCreatedAt": "สร้างเมื่อ",
-      "colExpiresAt": "หมดอายุเมื่อ",
-      "colStatus": "สถานะ",
-      "neverExpires": "ไม่มีกำหนด",
-      "alreadyRevoked": "ถูกยกเลิกแล้ว",
-      "revoke": "ยกเลิก",
-      "revokeModalTitle": "ยกเลิก share token",
-      "revokeModalBody": "สิ่งนี้จะทำให้ลิงก์แชร์ไม่ถูกต้องทันที ผู้รับจะเห็นหน้าแชร์ไม่พบ",
-      "revokeReasonLabel": "เหตุผลในการยกเลิก",
-      "revokeReasonPlaceholder": "เหตุผลบันทึกไว้ในแถว audit…",
-      "revokeConfirm": "ยืนยันการยกเลิก",
-      "revokeSuccess": "Share token ถูกยกเลิกแล้ว",
-      "revokeError": "ไม่สามารถยกเลิก share token ได้ โปรดลองอีกครั้ง",
-      "loadError": "ไม่สามารถโหลด share tokens ได้ โปรดลองอีกครั้ง",
-      "empty": "ไม่มี share tokens ที่ตรงกับตัวกรองปัจจุบัน",
-      "paginationLabel": "แสดง {{from}}–{{to}} จาก {{total}}"
-    }
   }
 }

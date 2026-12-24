@@ -189,7 +189,10 @@ void testI18n.use(initReactI18next).init({
         'settings.deleteAccount': 'Delete Account',
         'settings.deleteAccountConfirm': 'Type DELETE to confirm',
         'settings.cancelDeletion': 'Cancel Deletion',
-        'settings.deleteAccountGrace': '30-day grace period',
+        'settings.deleteAccountGrace_one':
+          'Your account is scheduled for deletion. You have {{days}} day to cancel.',
+        'settings.deleteAccountGrace_other':
+          'Your account is scheduled for deletion. You have {{days}} days to cancel.',
         'settings.sound': 'Sound',
         'settings.soundEnabled': 'Sound enabled',
         'settings.soundVolume': 'Volume',

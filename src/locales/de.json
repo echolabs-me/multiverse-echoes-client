@@ -8,7 +8,8 @@
     "generating": "Echos leben ihr Leben, bauen Beziehungen auf und schreiben ihre Tagebücher.",
     "generatingShort": "Echos leben ihr Leben…",
     "arrived": "Neue Einträge!",
-    "countdown": "Nächster Tick in {{seconds}} Sekunden"
+    "countdown_one": "Nächster Tick in {{seconds}} Sekunden",
+    "countdown_other": "Nächster Tick in {{seconds}} Sekunden"
   },
   "common": {
     "loading": "Laden...",
@@ -28,6 +29,7 @@
     "checkStatusLink": "Plattformstatus unter status.echolabsme.com prüfen",
     "checkStatusLinkShort": "Status",
     "next": "Weiter",
+    "previous": "Zurück",
     "search": "Suchen",
     "continue": "Fortfahren",
     "skip": "Jetzt überspringen",
@@ -61,8 +63,7 @@
     "legalMetaDescTerms": "Terms of Service for Multiverse Echoes. Governs use of the platform, Echo creation, and community guidelines.",
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
-    "fieldRequired": "Bitte fülle dieses Feld aus.",
-    "previous": "Zurück"
+    "fieldRequired": "Bitte fülle dieses Feld aus."
   },
   "auth": {
     "email": "E-Mail",
@@ -71,6 +72,8 @@
     "inviteCode": "Einladungscode",
     "inviteCodeHint": "Aus Ihrer Einladungs-E-Mail",
     "invalidInviteCode": "Zur Registrierung ist ein gültiger Einladungscode erforderlich. Überprüfen Sie Ihre Einladungs-E-Mail.",
+    "closedBetaBanner": "Multiverse Echoes befindet sich in der geschlossenen Beta. Treten Sie der Warteliste bei, um frühzeitig Zugang zu erhalten.",
+    "joinWaitlist": "Der Warteliste beitreten",
     "createAccount": "Konto erstellen",
     "alreadyHaveAccount": "Haben Sie bereits ein Konto?",
     "logIn": "Anmelden",
@@ -119,9 +122,7 @@
     "newPassword": "Neues Passwort",
     "passwordsMismatch": "Passwörter stimmen nicht überein",
     "resetPassword": "Passwort zurücksetzen",
-    "redirectingToLogin": "Weiterleitung zum Login...",
-    "closedBetaBanner": "Multiverse Echoes befindet sich in der geschlossenen Beta. Treten Sie der Warteliste bei, um frühzeitig Zugang zu erhalten.",
-    "joinWaitlist": "Der Warteliste beitreten"
+    "redirectingToLogin": "Weiterleitung zum Login..."
   },
   "onboarding": {
     "welcomeTitle": "Willkommen bei Multiverse Echoes",
@@ -338,10 +339,8 @@
     "onlyImages": "Nur Bilddateien sind erlaubt.",
     "voteCount_one": "{{count}} Stimme",
     "voteCount_other": "{{count}} Stimmen",
-    "voteCount": "{{count}} Stimmen",
     "totalVotes_one": "{{count}} Stimme insgesamt",
     "totalVotes_other": "{{count}} Stimmen insgesamt",
-    "totalVotes": "{{count}} Stimmen insgesamt",
     "new": "neu",
     "createPoll": "Umfrage erstellen",
     "createPollBtn": "Erstellen",
@@ -425,7 +424,8 @@
     "deleteAccount": "Konto löschen",
     "deleteAccountWarning": "Diese Aktion wird Ihr Konto und alle damit verbundenen Daten nach einer 30-tägigen Frist dauerhaft löschen.",
     "deleteAccountConfirm": "Geben Sie DELETE ein, um zu bestätigen",
-    "deleteAccountGrace": "Ihr Konto ist zur Löschung vorgemerkt. Sie haben noch {{days}} Tage Zeit, dies rückgängig zu machen.",
+    "deleteAccountGrace_one": "Ihr Konto ist zur Löschung vorgemerkt. Sie haben noch {{days}} Tage Zeit, dies rückgängig zu machen.",
+    "deleteAccountGrace_other": "Ihr Konto ist zur Löschung vorgemerkt. Sie haben noch {{days}} Tage Zeit, dies rückgängig zu machen.",
     "cancelDeletion": "Löschung abbrechen",
     "deletionCancelled": "Kontolöschung abgebrochen",
     "soloMode": "Solo-Modus",
@@ -555,7 +555,6 @@
     "dateTo": "Bisher",
     "resultCount_one": "{{count}} Ergebnis",
     "resultCount_other": "{{count}} Ergebnisse",
-    "resultCount": "{{count}} Ergebnisse",
     "recentSearches": "Kürzliche Suchanfragen",
     "clearRecent": "Zuletzt verwendet löschen",
     "scopeEcho": "Suche innerhalb dieses Echos",
@@ -571,7 +570,8 @@
     "deepThought": "Das Orakel braucht etwas länger – es ist tief in Gedanken versunken. Bitte haben Sie Geduld, es wird bald antworten.",
     "emptyAnswer": "Das Orakel ist tief in Gedanken versunken. Bitte versuchen Sie es in Kürze erneut.",
     "clearHistory": "Konversation löschen",
-    "rateLimit": "{{limit}} Fragen pro Minute",
+    "rateLimit_one": "{{limit}} Fragen pro Minute",
+    "rateLimit_other": "{{limit}} Fragen pro Minute",
     "error": "Das Orakel konnte nicht antworten. Bitte versuchen Sie es erneut.",
     "conversation": "Orakel-Gespräch",
     "tagline": "Ihr allwissender Wegweiser durch das Multiversum",
@@ -597,6 +597,16 @@
     "tabAnalytics": "Analysen",
     "tabFeedback": "Feedback",
     "tabBilling": "Abrechnung",
+    "tabModerators": "Moderatoren",
+    "tabShareTokens": "Share-Tokens",
+    "moderators": {
+      "headingCount": "Aktuelle Moderatoren ({{number}})",
+      "promote": "Befördern",
+      "promotePlaceholder": "Benutzer-ID zum Befördern zum Moderator",
+      "demote": "Herabstufen",
+      "empty": "Noch keine Moderatoren. Befördern Sie einen Standard-Benutzer per Benutzer-ID.",
+      "updatedAt": "Aktualisiert"
+    },
     "feedbackQueue": "Feedback-Warteschlange",
     "noFeedback": "Noch kein Feedback eingereicht.",
     "feedbackTypeAll": "Typ: Alle",
@@ -672,15 +682,6 @@
     "feedbackStatusResolved": "Gelöst",
     "feedbackStatusWontfix": "Wird nicht behoben",
     "resolutionValue": "Lösung: {{notes}}",
-    "tabModerators": "Moderatoren",
-    "moderators": {
-      "headingCount": "Aktuelle Moderatoren ({{number}})",
-      "promote": "Befördern",
-      "promotePlaceholder": "Benutzer-ID zum Befördern zum Moderator",
-      "demote": "Herabstufen",
-      "empty": "Noch keine Moderatoren. Befördern Sie einen Standard-Benutzer per Benutzer-ID.",
-      "updatedAt": "Aktualisiert"
-    },
     "billing": {
       "heading": "Abrechnungsstatus",
       "kpi": {
@@ -752,9 +753,6 @@
         "empty": "Keine Dunning-Einträge.",
         "overrideAction": "Überschreiben"
       },
-      "error": {
-        "loadFailed": "Abrechnungsdaten konnten nicht geladen werden."
-      },
       "override": {
         "title": "Dunning-Phase überschreiben",
         "targetPhaseLabel": "Zielphase",
@@ -771,9 +769,11 @@
         "insertedToast": "Revenue-Snapshot generiert.",
         "alreadyExistsToast": "Snapshot für {{period}} existiert bereits.",
         "errorPrefix": "Snapshot-Auslösung fehlgeschlagen"
+      },
+      "error": {
+        "loadFailed": "Abrechnungsdaten konnten nicht geladen werden."
       }
     },
-    "tabShareTokens": "Share-Tokens",
     "analyticsDau": "DAU (täglich aktive Nutzer)",
     "analyticsRegistrations7d": "Registrierungen (7 T.)",
     "analyticsEchoCreations7d": "Echoes-Erstellungen (7 T.)",
@@ -783,6 +783,37 @@
     "feedbackFilterStatus": "Nach Status filtern",
     "priorityShort": "P{{n}}",
     "reportReasonAnonymised": "Entfernt: Die Person, die dies gemeldet hat, hat ihr Konto gelöscht."
+  },
+  "adminShare": {
+    "tokens": {
+      "heading": "Share-Tokens",
+      "creatorFilterLabel": "Creator-Benutzer-ID",
+      "creatorFilterPlaceholder": "z. B. 0193f9b8-...",
+      "statusFilterLabel": "Status",
+      "statusAny": "Beliebig",
+      "statusActive": "Aktiv",
+      "statusRevoked": "Widerrufen",
+      "statusExpired": "Abgelaufen",
+      "applyFilters": "Filter anwenden",
+      "colToken": "Token",
+      "colCreatedBy": "Erstellt von",
+      "colCreatedAt": "Erstellt",
+      "colExpiresAt": "Verfällt",
+      "colStatus": "Status",
+      "neverExpires": "Nie",
+      "alreadyRevoked": "Bereits widerrufen",
+      "revoke": "Widerrufen",
+      "revokeModalTitle": "Share Token widerrufen",
+      "revokeModalBody": "Dies macht den Share-Link sofort ungültig. Empfänger sehen eine Fehlermeldung.",
+      "revokeReasonLabel": "Grund für Widerruf",
+      "revokeReasonPlaceholder": "Grund wird in der Audit-Zeile vermerkt…",
+      "revokeConfirm": "Widerruf bestätigen",
+      "revokeSuccess": "Share Token widerrufen.",
+      "revokeError": "Share Token konnte nicht widerrufen werden. Bitte versuchen Sie es erneut.",
+      "loadError": "Share Tokens konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+      "empty": "Keine Share Tokens entsprechen den aktuellen Filtern.",
+      "paginationLabel": "Zeige {{from}}–{{to}} von {{total}}"
+    }
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -1288,6 +1319,39 @@
       }
     }
   },
+  "marketplace": {
+    "pageTitle": "Marketplace",
+    "tabs": {
+      "dashboardTheme": "Dashboard-Designs",
+      "portraitStyle": "Porträtstile",
+      "exportTemplate": "Exportvorlagen",
+      "shardAesthetic": "Shard-Ästhetik",
+      "scenarioPack": "Szenario-Pakete",
+      "seasonalCosmetic": "Saisonal",
+      "soundPack": "Soundpakete",
+      "myInventory": "Mein Inventar"
+    },
+    "preview": "Vorschau",
+    "buy": "Kaufen",
+    "owned": "Im Besitz",
+    "upgradeToUnlock": "Für Freischaltung upgraden",
+    "tierRequired": "Erforderliche Stufe: {{tier}}",
+    "priceCoins_one": "{{count}} Münzen",
+    "priceCoins_other": "{{count}} Münzen",
+    "limitedTimeRemaining": "Endet in {{duration}}",
+    "equip": "Ausrüsten",
+    "unequip": "Ablegen",
+    "rarity": {
+      "common": "Gewöhnlich",
+      "rare": "Selten",
+      "epic": "Episch",
+      "legendary": "Legendär"
+    },
+    "empty": "Noch keine Artikel in dieser Kategorie.",
+    "emptyInventory": "Ihre Sammlung ist leer. Durchsuchen Sie den Marketplace, um Ihr Erlebnis zu personalisieren.",
+    "loadError": "Marketplace konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "equipError": "Diese Umschaltung ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+  },
   "website": {
     "hero": {
       "headline": "Was wäre passiert, wenn Sie sich für einen anderen Weg entschieden hätten?",
@@ -1333,7 +1397,6 @@
       "florenceDesc": "Kunst, Politik und verschlüsselte Geheimnisse der Medici-Ära. Mäzenatentum, konkurrierende Werkstätten, Schönheit und Macht."
     },
     "social": {
-      "waitlistCount": "Bereits {{count, number}} Personen warten gespannt",
       "waitlistCountUnknown": "Many people are already waiting",
       "waitlistCount_one": "Bereits {{count, number}} Personen warten gespannt",
       "waitlistCount_other": "Bereits {{count, number}} Personen warten gespannt",
@@ -1529,7 +1592,6 @@
       "pickIncludedTitle": "Du wechselst von {{oldTier}} zu {{newTier}}.",
       "pickIncludedSubtitle": "Wähle einen privaten Shard, der im Paket enthalten bleibt. Über die anderen wird im nächsten Schritt entschieden.",
       "shardDecisionTitle": "Du wechselst von {{oldTier}} zu {{newTier}}. Entscheide für jeden privaten Shard, der seinen Inklusivplatz verloren hat.",
-      "timeoutWarning": "Du hast noch etwa {{hours}} Stunden Zeit. Nicht entschiedene Shards werden nach Ablauf automatisch archiviert.",
       "timeoutWarning_one": "Du hast noch etwa {{hours}} Stunden Zeit. Nicht entschiedene Shards werden nach Ablauf automatisch archiviert.",
       "timeoutWarning_other": "Du hast noch etwa {{hours}} Stunden Zeit. Nicht entschiedene Shards werden nach Ablauf automatisch archiviert.",
       "keepingIncluded": "{{shard}} bleibt enthalten.",
@@ -1556,11 +1618,14 @@
         "errorGeneric": "Beim Laden der Downgrade-Details ist etwas schiefgelaufen.",
         "summary": "Du wechselst von {{oldTier}} zu {{newTier}}. Nach der Bestätigung passiert Folgendes.",
         "echoesHeader": "Echoes",
-        "echoesHibernateCount": "{{count}} von deinen {{total}} Echoes werden in den Ruhezustand versetzt.",
-        "echoesNoneHibernated": "Keine Echoes werden in den Ruhezustand versetzt. Alle {{total}} passen in das Limit von {{cap}} bei {{newTier}}.",
+        "echoesHibernateCount_one": "{{count}} von deinen {{total}} Echoes werden in den Ruhezustand versetzt.",
+        "echoesHibernateCount_other": "{{count}} von deinen {{total}} Echoes werden in den Ruhezustand versetzt.",
+        "echoesNoneHibernated_one": "Keine Echoes werden in den Ruhezustand versetzt. Alle {{total}} passen in das Limit von {{cap}} bei {{newTier}}.",
+        "echoesNoneHibernated_other": "Keine Echoes werden in den Ruhezustand versetzt. Alle {{total}} passen in das Limit von {{cap}} bei {{newTier}}.",
         "echoesDeletion": "Echoes im Ruhezustand werden 90 Tage nach der Bestätigung endgültig gelöscht, es sei denn, du weckst sie durch das Freigeben eines Platzes oder upgradest vorher zurück.",
         "shardsHeader": "Private Shards",
-        "shardsDecisionCount": "{{count}} private Shard(s) benötigen auf dem nächsten Bildschirm eine Entscheidung: als Add-on kaufen, zurück upgraden oder archivieren.",
+        "shardsDecisionCount_one": "{{count}} private Shard(s) benötigen auf dem nächsten Bildschirm eine Entscheidung: als Add-on kaufen, zurück upgraden oder archivieren.",
+        "shardsDecisionCount_other": "{{count}} private Shard(s) benötigen auf dem nächsten Bildschirm eine Entscheidung: als Add-on kaufen, zurück upgraden oder archivieren.",
         "shardsNoneToDecide": "Bei diesem Downgrade sind keine Entscheidungen zu privaten Shards nötig.",
         "shardsDeletion": "Shards, die du zum Archivieren auswählst, werden 90 Tage nach der Bestätigung endgültig gelöscht, es sei denn, du stellst sie durch den Kauf des Add-ons oder ein erneutes Upgrade wieder her.",
         "checkboxLabel": "Ich verstehe diese Änderungen und dass Echoes im Ruhezustand und archivierte Shards nach 90 Tagen endgültig gelöscht werden, wenn ich nicht handle.",
@@ -1593,7 +1658,8 @@
     "subjectPress": "Presse/Medien",
     "subjectPartnership": "Partnerschaft",
     "subjectOther": "Sonstiges",
-    "charsRemaining": "{{count}} Zeichen übrig",
+    "charsRemaining_one": "{{count}} Zeichen übrig",
+    "charsRemaining_other": "{{count}} Zeichen übrig",
     "sending": "Senden…",
     "sendMessage": "Nachricht senden",
     "successTitle": "Danke — Ihre Nachricht ist unterwegs",
@@ -1605,7 +1671,8 @@
     "errorInvalidEmail": "Gültige E-Mail eingeben.",
     "errorSelectSubject": "Betreff wählen.",
     "errorMessageRequired": "Nachricht erforderlich.",
-    "errorMessageTooLong": "Nachricht zu lang (max. {{max}}).",
+    "errorMessageTooLong_one": "Nachricht zu lang (max. {{max}}).",
+    "errorMessageTooLong_other": "Nachricht zu lang (max. {{max}}).",
     "errorCaptcha": "Captcha lösen.",
     "errorRateLimit": "Zu viele Einsendungen. In einer Stunde erneut versuchen.",
     "errorBadRequest": "Überprüfen und erneut versuchen.",
@@ -1630,68 +1697,5 @@
     "errorLoading": "Dieses Profil konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
     "actionFailed": "Diese Aktion wurde nicht ausgeführt. Bitte versuchen Sie es erneut.",
     "foundingEcho": "Gründungs-Echo"
-  },
-  "marketplace": {
-    "pageTitle": "Marketplace",
-    "tabs": {
-      "dashboardTheme": "Dashboard-Designs",
-      "portraitStyle": "Porträtstile",
-      "exportTemplate": "Exportvorlagen",
-      "shardAesthetic": "Shard-Ästhetik",
-      "scenarioPack": "Szenario-Pakete",
-      "seasonalCosmetic": "Saisonal",
-      "soundPack": "Soundpakete",
-      "myInventory": "Mein Inventar"
-    },
-    "preview": "Vorschau",
-    "buy": "Kaufen",
-    "owned": "Im Besitz",
-    "upgradeToUnlock": "Für Freischaltung upgraden",
-    "tierRequired": "Erforderliche Stufe: {{tier}}",
-    "priceCoins": "{{count}} Münzen",
-    "limitedTimeRemaining": "Endet in {{duration}}",
-    "equip": "Ausrüsten",
-    "unequip": "Ablegen",
-    "rarity": {
-      "common": "Gewöhnlich",
-      "rare": "Selten",
-      "epic": "Episch",
-      "legendary": "Legendär"
-    },
-    "empty": "Noch keine Artikel in dieser Kategorie.",
-    "emptyInventory": "Ihre Sammlung ist leer. Durchsuchen Sie den Marketplace, um Ihr Erlebnis zu personalisieren.",
-    "loadError": "Marketplace konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
-    "equipError": "Diese Umschaltung ist fehlgeschlagen. Bitte versuchen Sie es erneut."
-  },
-  "adminShare": {
-    "tokens": {
-      "heading": "Share-Tokens",
-      "creatorFilterLabel": "Creator-Benutzer-ID",
-      "creatorFilterPlaceholder": "z. B. 0193f9b8-...",
-      "statusFilterLabel": "Status",
-      "statusAny": "Beliebig",
-      "statusActive": "Aktiv",
-      "statusRevoked": "Widerrufen",
-      "statusExpired": "Abgelaufen",
-      "applyFilters": "Filter anwenden",
-      "colToken": "Token",
-      "colCreatedBy": "Erstellt von",
-      "colCreatedAt": "Erstellt",
-      "colExpiresAt": "Verfällt",
-      "colStatus": "Status",
-      "neverExpires": "Nie",
-      "alreadyRevoked": "Bereits widerrufen",
-      "revoke": "Widerrufen",
-      "revokeModalTitle": "Share Token widerrufen",
-      "revokeModalBody": "Dies macht den Share-Link sofort ungültig. Empfänger sehen eine Fehlermeldung.",
-      "revokeReasonLabel": "Grund für Widerruf",
-      "revokeReasonPlaceholder": "Grund wird in der Audit-Zeile vermerkt…",
-      "revokeConfirm": "Widerruf bestätigen",
-      "revokeSuccess": "Share Token widerrufen.",
-      "revokeError": "Share Token konnte nicht widerrufen werden. Bitte versuchen Sie es erneut.",
-      "loadError": "Share Tokens konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
-      "empty": "Keine Share Tokens entsprechen den aktuellen Filtern.",
-      "paginationLabel": "Zeige {{from}}–{{to}} von {{total}}"
-    }
   }
 }

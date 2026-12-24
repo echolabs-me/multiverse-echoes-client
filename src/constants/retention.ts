@@ -7,3 +7,6 @@
  * same 90-day window and the same daily sweep.
  */
 export const HIBERNATION_GRACE_DAYS = 90;
+
+/** Days a person has to cancel the deletion of their account. */
+export const ACCOUNT_DELETION_GRACE_DAYS = 30;

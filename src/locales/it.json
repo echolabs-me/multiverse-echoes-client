@@ -8,7 +8,9 @@
     "generating": "Gli echi vivono le loro vite, costruiscono relazioni e scrivono i loro diari.",
     "generatingShort": "Gli echi stanno vivendo le loro vite…",
     "arrived": "Nuovi inserimenti!",
-    "countdown": "Prossimo tick tra {{seconds}} secondi"
+    "countdown_one": "Prossimo tick tra {{seconds}} secondi",
+    "countdown_many": "Prossimo tick tra {{seconds}} secondi",
+    "countdown_other": "Prossimo tick tra {{seconds}} secondi"
   },
   "common": {
     "loading": "Caricamento...",
@@ -28,6 +30,7 @@
     "checkStatusLink": "Verifica lo stato della piattaforma su status.echolabsme.com",
     "checkStatusLinkShort": "Stato",
     "next": "Avanti",
+    "previous": "Precedente",
     "search": "Cerca",
     "continue": "Continua",
     "skip": "Salta per ora",
@@ -61,8 +64,7 @@
     "legalMetaDescTerms": "Terms of Service for Multiverse Echoes. Governs use of the platform, Echo creation, and community guidelines.",
     "openMenu": "Apri menu",
     "closeMenu": "Chiudi menu",
-    "fieldRequired": "Compila questo campo.",
-    "previous": "Precedente"
+    "fieldRequired": "Compila questo campo."
   },
   "auth": {
     "email": "Email",
@@ -71,6 +73,8 @@
     "inviteCode": "Codice invito",
     "inviteCodeHint": "Dalla tua email di invito",
     "invalidInviteCode": "È richiesto un codice di invito valido per registrarsi. Controlla l'email di invito.",
+    "closedBetaBanner": "Multiverse Echoes è in beta chiusa. Unisciti alla lista d'attesa per un accesso anticipato.",
+    "joinWaitlist": "Iscriviti alla lista d'attesa",
     "createAccount": "Crea account",
     "alreadyHaveAccount": "Hai già un account?",
     "logIn": "Accedi",
@@ -119,9 +123,7 @@
     "newPassword": "Nuova password",
     "passwordsMismatch": "Le password non corrispondono",
     "resetPassword": "Reimposta password",
-    "redirectingToLogin": "Reindirizzamento al login...",
-    "closedBetaBanner": "Multiverse Echoes è in beta chiusa. Unisciti alla lista d'attesa per un accesso anticipato.",
-    "joinWaitlist": "Iscriviti alla lista d'attesa"
+    "redirectingToLogin": "Reindirizzamento al login..."
   },
   "onboarding": {
     "welcomeTitle": "Benvenuti a Multiverse Echoes",
@@ -337,11 +339,11 @@
     "fileTooLarge": "Il file è troppo grande. La dimensione massima è 5MB.",
     "onlyImages": "Sono consentiti solo i file immagine.",
     "voteCount_one": "{{count}} voto",
+    "voteCount_many": "{{count}} voti",
     "voteCount_other": "{{count}} voti",
-    "voteCount": "{{count}} voti",
     "totalVotes_one": "{{count}} voto totale",
+    "totalVotes_many": "{{count}} voti totali",
     "totalVotes_other": "{{count}} voti totali",
-    "totalVotes": "{{count}} voti totali",
     "new": "nuovo",
     "createPoll": "Crea sondaggio",
     "createPollBtn": "Crea",
@@ -425,7 +427,9 @@
     "deleteAccount": "Elimina account",
     "deleteAccountWarning": "Questa azione eliminerà permanentemente il tuo account e tutti i dati associati dopo un periodo di grazia di 30 giorni.",
     "deleteAccountConfirm": "Digita DELETE per confermare",
-    "deleteAccountGrace": "Il tuo account è in coda per l'eliminazione. Hai {{days}} giorni per annullare l'operazione.",
+    "deleteAccountGrace_one": "Il tuo account è in coda per l'eliminazione. Hai {{days}} giorni per annullare l'operazione.",
+    "deleteAccountGrace_many": "Il tuo account è in coda per l'eliminazione. Hai {{days}} giorni per annullare l'operazione.",
+    "deleteAccountGrace_other": "Il tuo account è in coda per l'eliminazione. Hai {{days}} giorni per annullare l'operazione.",
     "cancelDeletion": "Annulla eliminazione",
     "deletionCancelled": "Eliminazione account annullata",
     "soloMode": "Modalità solo",
@@ -554,8 +558,8 @@
     "dateFrom": "Da data",
     "dateTo": "A oggi",
     "resultCount_one": "{{count}} risultati",
+    "resultCount_many": "{{count}} risultati",
     "resultCount_other": "{{count}} risultati",
-    "resultCount": "{{count}} risultati",
     "recentSearches": "Ricerche recenti",
     "clearRecent": "Cancella recenti",
     "scopeEcho": "Ricerca all'interno di questo Echo",
@@ -571,7 +575,9 @@
     "deepThought": "L'Oracolo sta impiegando un po' di tempo — è immerso nei suoi pensieri. Attenda, risponderà presto.",
     "emptyAnswer": "L'Oracolo è immerso nei suoi pensieri. Riprovi tra poco.",
     "clearHistory": "Cancella conversazione",
-    "rateLimit": "{{limit}} domande al minuto",
+    "rateLimit_one": "{{limit}} domande al minuto",
+    "rateLimit_many": "{{limit}} domande al minuto",
+    "rateLimit_other": "{{limit}} domande al minuto",
     "error": "L'Oracolo non ha potuto rispondere. Per favore, riprova.",
     "conversation": "Conversazione con l'oracolo",
     "tagline": "La tua guida onnisciente al Multiverso",
@@ -597,6 +603,16 @@
     "tabAnalytics": "Analisi",
     "tabFeedback": "Feedback",
     "tabBilling": "Fatturazione",
+    "tabModerators": "Moderatori",
+    "tabShareTokens": "Share Token",
+    "moderators": {
+      "headingCount": "Moderatori attuali ({{number}})",
+      "promote": "Promuovi",
+      "promotePlaceholder": "ID utente da promuovere a Moderatore",
+      "demote": "Degrada",
+      "empty": "Nessun moderatore ancora. Promuovi un utente Standard tramite ID utente.",
+      "updatedAt": "Aggiornato"
+    },
     "feedbackQueue": "Coda dei feedback",
     "noFeedback": "Nessun feedback inviato finora.",
     "feedbackTypeAll": "Tipo: Tutti",
@@ -672,15 +688,6 @@
     "feedbackStatusResolved": "Risolto",
     "feedbackStatusWontfix": "Non verrà risolto",
     "resolutionValue": "Risoluzione: {{notes}}",
-    "tabModerators": "Moderatori",
-    "moderators": {
-      "headingCount": "Moderatori attuali ({{number}})",
-      "promote": "Promuovi",
-      "promotePlaceholder": "ID utente da promuovere a Moderatore",
-      "demote": "Degrada",
-      "empty": "Nessun moderatore ancora. Promuovi un utente Standard tramite ID utente.",
-      "updatedAt": "Aggiornato"
-    },
     "billing": {
       "heading": "Stato della Fatturazione",
       "kpi": {
@@ -752,9 +759,6 @@
         "empty": "Nessuna riga di dunning.",
         "overrideAction": "Sovrascrivi"
       },
-      "error": {
-        "loadFailed": "Caricamento dati fatturazione non riuscito."
-      },
       "override": {
         "title": "Sovrascrivi fase di dunning",
         "targetPhaseLabel": "Fase di destinazione",
@@ -771,9 +775,11 @@
         "insertedToast": "Snapshot dei ricavi generato.",
         "alreadyExistsToast": "Snapshot già esistente per {{period}}.",
         "errorPrefix": "Generazione snapshot non riuscita"
+      },
+      "error": {
+        "loadFailed": "Caricamento dati fatturazione non riuscito."
       }
     },
-    "tabShareTokens": "Share Token",
     "analyticsDau": "DAU (utenti attivi giornalieri)",
     "analyticsRegistrations7d": "Registrazioni (7g)",
     "analyticsEchoCreations7d": "Creazioni di Echoes (7g)",
@@ -783,6 +789,37 @@
     "feedbackFilterStatus": "Filtra per stato",
     "priorityShort": "P{{n}}",
     "reportReasonAnonymised": "Rimosso: chi ha inviato la segnalazione ha eliminato il proprio account."
+  },
+  "adminShare": {
+    "tokens": {
+      "heading": "Share Token",
+      "creatorFilterLabel": "ID utente creatore",
+      "creatorFilterPlaceholder": "es. 0193f9b8-...",
+      "statusFilterLabel": "Stato",
+      "statusAny": "Qualsiasi",
+      "statusActive": "Attivo",
+      "statusRevoked": "Revocato",
+      "statusExpired": "Scaduto",
+      "applyFilters": "Applica filtri",
+      "colToken": "Token",
+      "colCreatedBy": "Creato da",
+      "colCreatedAt": "Creato",
+      "colExpiresAt": "Scade",
+      "colStatus": "Stato",
+      "neverExpires": "Mai",
+      "alreadyRevoked": "Già revocato",
+      "revoke": "Revoca",
+      "revokeModalTitle": "Revoca share token",
+      "revokeModalBody": "Questo invaliderà immediatamente il link di condivisione. I destinatari vedranno la pagina di condivisione non trovata.",
+      "revokeReasonLabel": "Motivo della revoca",
+      "revokeReasonPlaceholder": "Motivo registrato nella riga di audit…",
+      "revokeConfirm": "Conferma revoca",
+      "revokeSuccess": "Share token revocato.",
+      "revokeError": "Impossibile revocare lo share token. Prova di nuovo.",
+      "loadError": "Impossibile caricare gli share token. Prova di nuovo.",
+      "empty": "Nessuno share token corrisponde ai filtri attuali.",
+      "paginationLabel": "Visualizzazione {{from}}–{{to}} di {{total}}"
+    }
   },
   "nav": {
     "dashboard": "Cruscotto",
@@ -1288,6 +1325,40 @@
       }
     }
   },
+  "marketplace": {
+    "pageTitle": "Marketplace",
+    "tabs": {
+      "dashboardTheme": "Temi della dashboard",
+      "portraitStyle": "Stili ritratto",
+      "exportTemplate": "Modelli di esportazione",
+      "shardAesthetic": "Estetiche degli Shards",
+      "scenarioPack": "Pacchetti scenario",
+      "seasonalCosmetic": "Stagionale",
+      "soundPack": "Pacchetti audio",
+      "myInventory": "Il mio inventario"
+    },
+    "preview": "Anteprima",
+    "buy": "Acquista",
+    "owned": "Posseduto",
+    "upgradeToUnlock": "Esegui l'upgrade per sbloccare",
+    "tierRequired": "Livello richiesto: {{tier}}",
+    "priceCoins_one": "{{count}} monete",
+    "priceCoins_many": "{{count}} monete",
+    "priceCoins_other": "{{count}} monete",
+    "limitedTimeRemaining": "Termina tra {{duration}}",
+    "equip": "Equipaggia",
+    "unequip": "Rimuovi",
+    "rarity": {
+      "common": "Comune",
+      "rare": "Raro",
+      "epic": "Epico",
+      "legendary": "Leggendario"
+    },
+    "empty": "Nessun elemento in questa categoria.",
+    "emptyInventory": "La Sua collezione è vuota. Esplori il Marketplace per personalizzare la Sua esperienza.",
+    "loadError": "Impossibile caricare il Marketplace. Riprovi.",
+    "equipError": "L'attivazione non è andata a buon fine. Riprovi."
+  },
   "website": {
     "hero": {
       "headline": "E se avessi scelto una strada diversa?",
@@ -1333,9 +1404,9 @@
       "florenceDesc": "Arte, politica e segreti in codice nell'epoca dei Medici. Mecenatismo, botteghe rivali, bellezza e potere."
     },
     "social": {
-      "waitlistCount": "{{count, number}} persone sono già in lista d'attesa",
       "waitlistCountUnknown": "Many people are already waiting",
       "waitlistCount_one": "{{count, number}} persone sono già in lista d'attesa",
+      "waitlistCount_many": "{{count, number}} persone sono già in lista d'attesa",
       "waitlistCount_other": "{{count, number}} persone sono già in lista d'attesa",
       "builtBy": "Built by a solo founder. 95,000 lines of code."
     },
@@ -1529,8 +1600,8 @@
       "pickIncludedTitle": "Stai passando da {{oldTier}} a {{newTier}}.",
       "pickIncludedSubtitle": "Scegli uno Shard privato da mantenere come incluso. Sugli altri deciderai nella schermata successiva.",
       "shardDecisionTitle": "Stai passando da {{oldTier}} a {{newTier}}. Decidi cosa fare di ogni Shard privato che ha perso il suo posto incluso.",
-      "timeoutWarning": "Hai circa {{hours}} ore per decidere. Gli Shard senza decisione verranno archiviati automaticamente alla scadenza.",
       "timeoutWarning_one": "Hai circa {{hours}} ore per decidere. Gli Shard senza decisione verranno archiviati automaticamente alla scadenza.",
+      "timeoutWarning_many": "Hai circa {{hours}} ore per decidere. Gli Shard senza decisione verranno archiviati automaticamente alla scadenza.",
       "timeoutWarning_other": "Hai circa {{hours}} ore per decidere. Gli Shard senza decisione verranno archiviati automaticamente alla scadenza.",
       "keepingIncluded": "{{shard}} resta incluso.",
       "keepIncluded": "Mantieni come incluso",
@@ -1556,11 +1627,17 @@
         "errorGeneric": "Si è verificato un errore durante il caricamento dei dettagli del downgrade.",
         "summary": "Stai passando da {{oldTier}} a {{newTier}}. Ecco cosa accadrà alla conferma.",
         "echoesHeader": "Echoes",
-        "echoesHibernateCount": "{{count}} dei tuoi {{total}} Echo passeranno in ibernazione.",
-        "echoesNoneHibernated": "Nessun Echo passerà in ibernazione. Tutti i {{total}} rientrano nel limite di {{cap}} di {{newTier}}.",
+        "echoesHibernateCount_one": "{{count}} dei tuoi {{total}} Echo passeranno in ibernazione.",
+        "echoesHibernateCount_many": "{{count}} dei tuoi {{total}} Echo passeranno in ibernazione.",
+        "echoesHibernateCount_other": "{{count}} dei tuoi {{total}} Echo passeranno in ibernazione.",
+        "echoesNoneHibernated_one": "Nessun Echo passerà in ibernazione. Tutti i {{total}} rientrano nel limite di {{cap}} di {{newTier}}.",
+        "echoesNoneHibernated_many": "Nessun Echo passerà in ibernazione. Tutti i {{total}} rientrano nel limite di {{cap}} di {{newTier}}.",
+        "echoesNoneHibernated_other": "Nessun Echo passerà in ibernazione. Tutti i {{total}} rientrano nel limite di {{cap}} di {{newTier}}.",
         "echoesDeletion": "Gli Echo in ibernazione vengono eliminati in modo permanente 90 giorni dopo la conferma, a meno che tu non li risvegli liberando uno spazio o non torni al piano superiore prima di allora.",
         "shardsHeader": "Shard privati",
-        "shardsDecisionCount": "{{count}} Shard privato/i richiede una decisione nella schermata successiva: acquistare come add-on, tornare al piano superiore o archiviare.",
+        "shardsDecisionCount_one": "{{count}} Shard privato/i richiede una decisione nella schermata successiva: acquistare come add-on, tornare al piano superiore o archiviare.",
+        "shardsDecisionCount_many": "{{count}} Shard privato/i richiede una decisione nella schermata successiva: acquistare come add-on, tornare al piano superiore o archiviare.",
+        "shardsDecisionCount_other": "{{count}} Shard privato/i richiede una decisione nella schermata successiva: acquistare come add-on, tornare al piano superiore o archiviare.",
         "shardsNoneToDecide": "Nessuna decisione sugli Shard privati è richiesta per questo downgrade.",
         "shardsDeletion": "Gli Shard che scegli di archiviare vengono eliminati in modo permanente 90 giorni dopo la conferma, a meno che tu non li ripristini acquistando l’add-on o tornando al piano superiore.",
         "checkboxLabel": "Comprendo queste modifiche e che gli Echo in ibernazione e gli Shard archiviati verranno eliminati in modo permanente dopo 90 giorni, a meno che non agisca.",
@@ -1593,7 +1670,9 @@
     "subjectPress": "Stampa/Media",
     "subjectPartnership": "Partnership",
     "subjectOther": "Altro",
-    "charsRemaining": "{{count}} caratteri rimanenti",
+    "charsRemaining_one": "{{count}} caratteri rimanenti",
+    "charsRemaining_many": "{{count}} caratteri rimanenti",
+    "charsRemaining_other": "{{count}} caratteri rimanenti",
     "sending": "Invio…",
     "sendMessage": "Invia messaggio",
     "successTitle": "Grazie — il tuo messaggio è in arrivo",
@@ -1605,7 +1684,9 @@
     "errorInvalidEmail": "Inserisci un email valido.",
     "errorSelectSubject": "Seleziona un oggetto.",
     "errorMessageRequired": "Messaggio obbligatorio.",
-    "errorMessageTooLong": "Messaggio troppo lungo (max {{max}}).",
+    "errorMessageTooLong_one": "Messaggio troppo lungo (max {{max}}).",
+    "errorMessageTooLong_many": "Messaggio troppo lungo (max {{max}}).",
+    "errorMessageTooLong_other": "Messaggio troppo lungo (max {{max}}).",
     "errorCaptcha": "Completa il captcha.",
     "errorRateLimit": "Troppe richieste. Riprova tra un’ora.",
     "errorBadRequest": "Controlla e riprova.",
@@ -1630,68 +1711,5 @@
     "errorLoading": "Impossibile caricare questo profilo. Riprovi.",
     "actionFailed": "L'azione non è andata a buon fine. Riprovi.",
     "foundingEcho": "Echo Fondatore"
-  },
-  "marketplace": {
-    "pageTitle": "Marketplace",
-    "tabs": {
-      "dashboardTheme": "Temi della dashboard",
-      "portraitStyle": "Stili ritratto",
-      "exportTemplate": "Modelli di esportazione",
-      "shardAesthetic": "Estetiche degli Shards",
-      "scenarioPack": "Pacchetti scenario",
-      "seasonalCosmetic": "Stagionale",
-      "soundPack": "Pacchetti audio",
-      "myInventory": "Il mio inventario"
-    },
-    "preview": "Anteprima",
-    "buy": "Acquista",
-    "owned": "Posseduto",
-    "upgradeToUnlock": "Esegui l'upgrade per sbloccare",
-    "tierRequired": "Livello richiesto: {{tier}}",
-    "priceCoins": "{{count}} monete",
-    "limitedTimeRemaining": "Termina tra {{duration}}",
-    "equip": "Equipaggia",
-    "unequip": "Rimuovi",
-    "rarity": {
-      "common": "Comune",
-      "rare": "Raro",
-      "epic": "Epico",
-      "legendary": "Leggendario"
-    },
-    "empty": "Nessun elemento in questa categoria.",
-    "emptyInventory": "La Sua collezione è vuota. Esplori il Marketplace per personalizzare la Sua esperienza.",
-    "loadError": "Impossibile caricare il Marketplace. Riprovi.",
-    "equipError": "L'attivazione non è andata a buon fine. Riprovi."
-  },
-  "adminShare": {
-    "tokens": {
-      "heading": "Share Token",
-      "creatorFilterLabel": "ID utente creatore",
-      "creatorFilterPlaceholder": "es. 0193f9b8-...",
-      "statusFilterLabel": "Stato",
-      "statusAny": "Qualsiasi",
-      "statusActive": "Attivo",
-      "statusRevoked": "Revocato",
-      "statusExpired": "Scaduto",
-      "applyFilters": "Applica filtri",
-      "colToken": "Token",
-      "colCreatedBy": "Creato da",
-      "colCreatedAt": "Creato",
-      "colExpiresAt": "Scade",
-      "colStatus": "Stato",
-      "neverExpires": "Mai",
-      "alreadyRevoked": "Già revocato",
-      "revoke": "Revoca",
-      "revokeModalTitle": "Revoca share token",
-      "revokeModalBody": "Questo invaliderà immediatamente il link di condivisione. I destinatari vedranno la pagina di condivisione non trovata.",
-      "revokeReasonLabel": "Motivo della revoca",
-      "revokeReasonPlaceholder": "Motivo registrato nella riga di audit…",
-      "revokeConfirm": "Conferma revoca",
-      "revokeSuccess": "Share token revocato.",
-      "revokeError": "Impossibile revocare lo share token. Prova di nuovo.",
-      "loadError": "Impossibile caricare gli share token. Prova di nuovo.",
-      "empty": "Nessuno share token corrisponde ai filtri attuali.",
-      "paginationLabel": "Visualizzazione {{from}}–{{to}} di {{total}}"
-    }
   }
 }

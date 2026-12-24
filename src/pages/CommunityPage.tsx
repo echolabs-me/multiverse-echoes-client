@@ -29,6 +29,7 @@ import { useEchoWebSocket } from '../hooks/useEchoWebSocket.ts';
 import { useChannelMessages } from '../hooks/useChannelMessages.ts';
 import { trackEvent } from '../lib/analytics.ts';
 import { formatTime } from '../lib/formatDate.ts';
+import { formatNumber } from '../lib/format.ts';
 import { sameMessageAuthor } from '../lib/messageGrouping.ts';
 import { insertOnce, newestChannelMessages } from '../lib/channelMessages.ts';
 import type { Channel, ChannelMessage, WsEchoEvent } from '../types/api.ts';
@@ -38,7 +39,7 @@ import { firstGrapheme } from '../lib/firstGrapheme.ts';
 const MAX_MESSAGE_LENGTH = 2000;
 
 export function CommunityPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const addToast = useToastStore((s) => s.addToast);
 
@@ -655,6 +656,12 @@ export function CommunityPage() {
                                               <span className="ms-2 text-xs text-text-muted">
                                                 {t('community.voteCount', {
                                                   count: opt.votes,
+                                                  replace: {
+                                                    count: formatNumber(
+                                                      opt.votes,
+                                                      i18n.language,
+                                                    ),
+                                                  },
                                                 })}
                                               </span>
                                             </li>
@@ -663,6 +670,12 @@ export function CommunityPage() {
                                         <p className="mbs-1.5 text-xs text-text-secondary">
                                           {t('community.totalVotes', {
                                             count: totalVotes,
+                                            replace: {
+                                              count: formatNumber(
+                                                totalVotes,
+                                                i18n.language,
+                                              ),
+                                            },
                                           })}
                                         </p>
                                       </div>

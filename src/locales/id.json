@@ -8,7 +8,7 @@
     "generating": "Gema menjalani hidup mereka, membangun hubungan, dan menulis buku harian mereka.",
     "generatingShort": "Gema sedang menjalani hidup mereka…",
     "arrived": "Entri baru!",
-    "countdown": "Tik berikutnya dalam {{seconds}} detik"
+    "countdown_other": "Tik berikutnya dalam {{seconds}} detik"
   },
   "common": {
     "loading": "Memuat...",
@@ -28,6 +28,7 @@
     "checkStatusLink": "Periksa status platform di status.echolabsme.com",
     "checkStatusLinkShort": "Status",
     "next": "Berikutnya",
+    "previous": "Sebelumnya",
     "search": "Cari",
     "continue": "Lanjutkan",
     "skip": "Lewati untuk saat ini",
@@ -61,8 +62,7 @@
     "legalMetaDescTerms": "Terms of Service for Multiverse Echoes. Governs use of the platform, Echo creation, and community guidelines.",
     "openMenu": "Buka menu",
     "closeMenu": "Tutup menu",
-    "fieldRequired": "Harap isi kolom ini.",
-    "previous": "Sebelumnya"
+    "fieldRequired": "Harap isi kolom ini."
   },
   "auth": {
     "email": "Email",
@@ -71,6 +71,8 @@
     "inviteCode": "Kode Undangan",
     "inviteCodeHint": "Dari email undangan Anda",
     "invalidInviteCode": "Kode undangan yang valid diperlukan untuk mendaftar. Periksa email undangan Anda.",
+    "closedBetaBanner": "Multiverse Echoes sedang dalam beta tertutup. Bergabunglah dengan daftar tunggu untuk akses lebih awal.",
+    "joinWaitlist": "Bergabung dengan Daftar Tunggu",
     "createAccount": "Buat Akun",
     "alreadyHaveAccount": "Sudah punya akun?",
     "logIn": "Masuk",
@@ -119,9 +121,7 @@
     "newPassword": "Kata sandi baru",
     "passwordsMismatch": "Kata sandi tidak cocok",
     "resetPassword": "Atur ulang kata sandi",
-    "redirectingToLogin": "Mengalihkan ke halaman masuk...",
-    "closedBetaBanner": "Multiverse Echoes sedang dalam beta tertutup. Bergabunglah dengan daftar tunggu untuk akses lebih awal.",
-    "joinWaitlist": "Bergabung dengan Daftar Tunggu"
+    "redirectingToLogin": "Mengalihkan ke halaman masuk..."
   },
   "onboarding": {
     "welcomeTitle": "Selamat datang di Multiverse Echoes",
@@ -336,12 +336,8 @@
     "closeImage": "Tutup gambar",
     "fileTooLarge": "Berkas terlalu besar. Ukuran maksimum adalah 5MB.",
     "onlyImages": "Hanya file gambar yang diperbolehkan.",
-    "voteCount_one": "{{count}} suara",
     "voteCount_other": "{{count}} suara",
-    "voteCount": "{{count}} suara",
-    "totalVotes_one": "{{count}} total suara",
     "totalVotes_other": "{{count}} total suara",
-    "totalVotes": "{{count}} total suara",
     "new": "baru",
     "createPoll": "Buat jajak pendapat",
     "createPollBtn": "Buat",
@@ -425,7 +421,7 @@
     "deleteAccount": "Hapus Akun",
     "deleteAccountWarning": "Tindakan ini akan menghapus akun Anda dan semua data terkait secara permanen setelah masa tenggang 30 hari.",
     "deleteAccountConfirm": "Ketik DELETE untuk mengonfirmasi",
-    "deleteAccountGrace": "Akun Anda dijadwalkan untuk dihapus. Anda memiliki waktu {{days}} hari untuk membatalkannya.",
+    "deleteAccountGrace_other": "Akun Anda dijadwalkan untuk dihapus. Anda memiliki waktu {{days}} hari untuk membatalkannya.",
     "cancelDeletion": "Batalkan Penghapusan",
     "deletionCancelled": "Penghapusan akun dibatalkan",
     "soloMode": "Mode solo",
@@ -553,9 +549,7 @@
     "groupCount": "({{number}})",
     "dateFrom": "Dari tanggal",
     "dateTo": "Sampai saat ini",
-    "resultCount_one": "{{count}} hasil",
     "resultCount_other": "{{count}} hasil",
-    "resultCount": "{{count}} hasil",
     "recentSearches": "Pencarian terbaru",
     "clearRecent": "Hapus terbaru",
     "scopeEcho": "Mencari di dalam Echo ini",
@@ -571,7 +565,7 @@
     "deepThought": "The Oracle membutuhkan waktu lebih lama — mereka sedang berpikir mendalam. Harap bersabar, mereka akan segera merespons.",
     "emptyAnswer": "The Oracle sedang berpikir mendalam. Silakan coba lagi sebentar.",
     "clearHistory": "Hapus percakapan",
-    "rateLimit": "{{limit}} pertanyaan per menit",
+    "rateLimit_other": "{{limit}} pertanyaan per menit",
     "error": "Oracle tidak dapat merespons. Silakan coba lagi.",
     "conversation": "Percakapan Oracle",
     "tagline": "Panduan mahatahu Anda menuju Multiverse",
@@ -597,6 +591,16 @@
     "tabAnalytics": "Analitik",
     "tabFeedback": "Umpan balik",
     "tabBilling": "Tagihan",
+    "tabModerators": "Moderator",
+    "tabShareTokens": "Token Berbagi",
+    "moderators": {
+      "headingCount": "Moderator Saat Ini ({{number}})",
+      "promote": "Promosikan",
+      "promotePlaceholder": "ID Pengguna untuk dipromosikan menjadi Moderator",
+      "demote": "Turunkan",
+      "empty": "Belum ada Moderator. Promosikan pengguna Standar berdasarkan ID Pengguna.",
+      "updatedAt": "Diperbarui"
+    },
     "feedbackQueue": "Antrean Umpan Balik",
     "noFeedback": "Belum ada masukan yang dikirimkan.",
     "feedbackTypeAll": "Tipe: Semua",
@@ -672,15 +676,6 @@
     "feedbackStatusResolved": "Terselesaikan",
     "feedbackStatusWontfix": "Tidak Akan Diperbaiki",
     "resolutionValue": "Resolusi: {{notes}}",
-    "tabModerators": "Moderator",
-    "moderators": {
-      "headingCount": "Moderator Saat Ini ({{number}})",
-      "promote": "Promosikan",
-      "promotePlaceholder": "ID Pengguna untuk dipromosikan menjadi Moderator",
-      "demote": "Turunkan",
-      "empty": "Belum ada Moderator. Promosikan pengguna Standar berdasarkan ID Pengguna.",
-      "updatedAt": "Diperbarui"
-    },
     "billing": {
       "heading": "Kesehatan Penagihan",
       "kpi": {
@@ -752,9 +747,6 @@
         "empty": "Tidak ada baris dunning.",
         "overrideAction": "Ganti"
       },
-      "error": {
-        "loadFailed": "Gagal memuat data penagihan."
-      },
       "override": {
         "title": "Ganti fase dunning",
         "targetPhaseLabel": "Fase target",
@@ -771,9 +763,11 @@
         "insertedToast": "Snapshot pendapatan dibuat.",
         "alreadyExistsToast": "Snapshot sudah ada untuk {{period}}.",
         "errorPrefix": "Pembuatan snapshot gagal"
+      },
+      "error": {
+        "loadFailed": "Gagal memuat data penagihan."
       }
     },
-    "tabShareTokens": "Token Berbagi",
     "analyticsDau": "DAU (Pengguna Aktif Harian)",
     "analyticsRegistrations7d": "Pendaftaran (7h)",
     "analyticsEchoCreations7d": "Pembuatan Echo (7h)",
@@ -783,6 +777,37 @@
     "feedbackFilterStatus": "Filter berdasarkan status",
     "priorityShort": "P{{n}}",
     "reportReasonAnonymised": "Dihapus: orang yang melaporkan ini telah menghapus akunnya."
+  },
+  "adminShare": {
+    "tokens": {
+      "heading": "Token Berbagi",
+      "creatorFilterLabel": "ID pengguna pencipta",
+      "creatorFilterPlaceholder": "contoh: 0193f9b8-...",
+      "statusFilterLabel": "Status",
+      "statusAny": "Semua",
+      "statusActive": "Aktif",
+      "statusRevoked": "Dicabut",
+      "statusExpired": "Kadaluarsa",
+      "applyFilters": "Terapkan filter",
+      "colToken": "Token",
+      "colCreatedBy": "Dibuat oleh",
+      "colCreatedAt": "Dibuat",
+      "colExpiresAt": "Kadaluarsa",
+      "colStatus": "Status",
+      "neverExpires": "Tidak pernah",
+      "alreadyRevoked": "Sudah dicabut",
+      "revoke": "Cabut",
+      "revokeModalTitle": "Cabut token berbagi",
+      "revokeModalBody": "Ini akan segera membatalkan tautan berbagi. Penerima akan melihat halaman berbagi-tidak-ditemukan.",
+      "revokeReasonLabel": "Alasan pencabutan",
+      "revokeReasonPlaceholder": "Alasan dicatat pada baris audit…",
+      "revokeConfirm": "Konfirmasi pencabutan",
+      "revokeSuccess": "Token berbagi dicabut.",
+      "revokeError": "Gagal mencabut token berbagi. Silakan coba lagi.",
+      "loadError": "Gagal memuat token berbagi. Silakan coba lagi.",
+      "empty": "Tidak ada token berbagi yang cocok dengan filter saat ini.",
+      "paginationLabel": "Menampilkan {{from}}–{{to}} dari {{total}}"
+    }
   },
   "nav": {
     "dashboard": "Dasbor",
@@ -1288,6 +1313,38 @@
       }
     }
   },
+  "marketplace": {
+    "pageTitle": "Marketplace",
+    "tabs": {
+      "dashboardTheme": "Tema Dasbor",
+      "portraitStyle": "Gaya Potret",
+      "exportTemplate": "Templat Ekspor",
+      "shardAesthetic": "Estetika Shard",
+      "scenarioPack": "Paket Skenario",
+      "seasonalCosmetic": "Musiman",
+      "soundPack": "Paket Suara",
+      "myInventory": "Inventaris Saya"
+    },
+    "preview": "Pratinjau",
+    "buy": "Beli",
+    "owned": "Dimiliki",
+    "upgradeToUnlock": "Tingkatkan untuk membuka",
+    "tierRequired": "Tingkatan yang dibutuhkan: {{tier}}",
+    "priceCoins_other": "{{count}} koin",
+    "limitedTimeRemaining": "Berakhir dalam {{duration}}",
+    "equip": "Pasang",
+    "unequip": "Lepas",
+    "rarity": {
+      "common": "Umum",
+      "rare": "Langka",
+      "epic": "Epik",
+      "legendary": "Legendaris"
+    },
+    "empty": "Belum ada item dalam kategori ini.",
+    "emptyInventory": "Koleksi Anda kosong. Jelajahi Marketplace untuk mempersonalisasi pengalaman Anda.",
+    "loadError": "Tidak dapat memuat Marketplace. Silakan coba lagi.",
+    "equipError": "Peralihan tersebut gagal. Silakan coba lagi."
+  },
   "website": {
     "hero": {
       "headline": "Bagaimana jika Anda mengambil langkah yang berbeda?",
@@ -1333,9 +1390,7 @@
       "florenceDesc": "Seni, politik, dan rahasia tersembunyi di era Medici. Tentang dukungan bangsawan, persaingan antarstudio, serta perpaduan antara keindahan dan kekuasaan."
     },
     "social": {
-      "waitlistCount": "{{count, number}} orang sudah mengantre",
       "waitlistCountUnknown": "Many people are already waiting",
-      "waitlistCount_one": "{{count, number}} orang sudah mengantre",
       "waitlistCount_other": "{{count, number}} orang sudah mengantre",
       "builtBy": "Built by a solo founder. 95,000 lines of code."
     },
@@ -1529,8 +1584,6 @@
       "pickIncludedTitle": "Anda beralih dari {{oldTier}} ke {{newTier}}.",
       "pickIncludedSubtitle": "Pilih satu Shard privat untuk tetap menjadi Termasuk. Sisanya akan diputuskan di layar berikutnya.",
       "shardDecisionTitle": "Anda beralih dari {{oldTier}} ke {{newTier}}. Putuskan nasib setiap Shard privat yang kehilangan slot Termasuknya.",
-      "timeoutWarning": "Anda punya sekitar {{hours}} jam untuk memutuskan. Shard yang belum diputuskan akan diarsipkan otomatis saat tenggat berakhir.",
-      "timeoutWarning_one": "Anda punya sekitar {{hours}} jam untuk memutuskan. Shard yang belum diputuskan akan diarsipkan otomatis saat tenggat berakhir.",
       "timeoutWarning_other": "Anda punya sekitar {{hours}} jam untuk memutuskan. Shard yang belum diputuskan akan diarsipkan otomatis saat tenggat berakhir.",
       "keepingIncluded": "{{shard}} tetap Termasuk.",
       "keepIncluded": "Pertahankan sebagai Termasuk",
@@ -1556,11 +1609,11 @@
         "errorGeneric": "Terjadi kesalahan saat memuat detail penurunan paket Anda.",
         "summary": "Anda pindah dari {{oldTier}} ke {{newTier}}. Berikut yang akan terjadi saat Anda mengonfirmasi.",
         "echoesHeader": "Echoes",
-        "echoesHibernateCount": "{{count}} dari {{total}} Echo Anda akan masuk mode hibernasi.",
-        "echoesNoneHibernated": "Tidak ada Echo yang akan masuk mode hibernasi. Semua {{total}} muat dalam batas {{cap}} dari {{newTier}}.",
+        "echoesHibernateCount_other": "{{count}} dari {{total}} Echo Anda akan masuk mode hibernasi.",
+        "echoesNoneHibernated_other": "Tidak ada Echo yang akan masuk mode hibernasi. Semua {{total}} muat dalam batas {{cap}} dari {{newTier}}.",
         "echoesDeletion": "Echo yang hibernasi dihapus secara permanen 90 hari setelah konfirmasi, kecuali Anda membangunkannya dengan membebaskan slot atau melakukan upgrade kembali sebelumnya.",
         "shardsHeader": "Shards privat",
-        "shardsDecisionCount": "{{count}} Shard privat memerlukan keputusan di layar berikutnya: beli sebagai add-on, upgrade kembali, atau arsipkan.",
+        "shardsDecisionCount_other": "{{count}} Shard privat memerlukan keputusan di layar berikutnya: beli sebagai add-on, upgrade kembali, atau arsipkan.",
         "shardsNoneToDecide": "Tidak ada keputusan Shard privat yang diperlukan untuk penurunan paket ini.",
         "shardsDeletion": "Shard yang Anda pilih untuk diarsipkan akan dihapus secara permanen 90 hari setelah konfirmasi, kecuali Anda memulihkannya dengan membeli add-on atau melakukan upgrade kembali.",
         "checkboxLabel": "Saya memahami perubahan ini dan bahwa Echo yang hibernasi dan Shard yang diarsipkan akan dihapus secara permanen setelah 90 hari kecuali saya mengambil tindakan.",
@@ -1593,7 +1646,7 @@
     "subjectPress": "Pers/Media",
     "subjectPartnership": "Kemitraan",
     "subjectOther": "Lainnya",
-    "charsRemaining": "{{count}} karakter tersisa",
+    "charsRemaining_other": "{{count}} karakter tersisa",
     "sending": "Mengirim…",
     "sendMessage": "Kirim pesan",
     "successTitle": "Terima kasih — pesan Anda sedang dikirim",
@@ -1605,7 +1658,7 @@
     "errorInvalidEmail": "Masukkan email yang valid.",
     "errorSelectSubject": "Pilih subjek.",
     "errorMessageRequired": "Pesan wajib diisi.",
-    "errorMessageTooLong": "Pesan terlalu panjang (maks {{max}}).",
+    "errorMessageTooLong_other": "Pesan terlalu panjang (maks {{max}}).",
     "errorCaptcha": "Selesaikan captcha.",
     "errorRateLimit": "Terlalu banyak pengiriman. Coba dalam satu jam.",
     "errorBadRequest": "Periksa dan coba lagi.",
@@ -1630,68 +1683,5 @@
     "errorLoading": "Tidak dapat memuat profil ini. Silakan coba lagi.",
     "actionFailed": "Tindakan tersebut tidak berhasil. Silakan coba lagi.",
     "foundingEcho": "Founding Echo"
-  },
-  "marketplace": {
-    "pageTitle": "Marketplace",
-    "tabs": {
-      "dashboardTheme": "Tema Dasbor",
-      "portraitStyle": "Gaya Potret",
-      "exportTemplate": "Templat Ekspor",
-      "shardAesthetic": "Estetika Shard",
-      "scenarioPack": "Paket Skenario",
-      "seasonalCosmetic": "Musiman",
-      "soundPack": "Paket Suara",
-      "myInventory": "Inventaris Saya"
-    },
-    "preview": "Pratinjau",
-    "buy": "Beli",
-    "owned": "Dimiliki",
-    "upgradeToUnlock": "Tingkatkan untuk membuka",
-    "tierRequired": "Tingkatan yang dibutuhkan: {{tier}}",
-    "priceCoins": "{{count}} koin",
-    "limitedTimeRemaining": "Berakhir dalam {{duration}}",
-    "equip": "Pasang",
-    "unequip": "Lepas",
-    "rarity": {
-      "common": "Umum",
-      "rare": "Langka",
-      "epic": "Epik",
-      "legendary": "Legendaris"
-    },
-    "empty": "Belum ada item dalam kategori ini.",
-    "emptyInventory": "Koleksi Anda kosong. Jelajahi Marketplace untuk mempersonalisasi pengalaman Anda.",
-    "loadError": "Tidak dapat memuat Marketplace. Silakan coba lagi.",
-    "equipError": "Peralihan tersebut gagal. Silakan coba lagi."
-  },
-  "adminShare": {
-    "tokens": {
-      "heading": "Token Berbagi",
-      "creatorFilterLabel": "ID pengguna pencipta",
-      "creatorFilterPlaceholder": "contoh: 0193f9b8-...",
-      "statusFilterLabel": "Status",
-      "statusAny": "Semua",
-      "statusActive": "Aktif",
-      "statusRevoked": "Dicabut",
-      "statusExpired": "Kadaluarsa",
-      "applyFilters": "Terapkan filter",
-      "colToken": "Token",
-      "colCreatedBy": "Dibuat oleh",
-      "colCreatedAt": "Dibuat",
-      "colExpiresAt": "Kadaluarsa",
-      "colStatus": "Status",
-      "neverExpires": "Tidak pernah",
-      "alreadyRevoked": "Sudah dicabut",
-      "revoke": "Cabut",
-      "revokeModalTitle": "Cabut token berbagi",
-      "revokeModalBody": "Ini akan segera membatalkan tautan berbagi. Penerima akan melihat halaman berbagi-tidak-ditemukan.",
-      "revokeReasonLabel": "Alasan pencabutan",
-      "revokeReasonPlaceholder": "Alasan dicatat pada baris audit…",
-      "revokeConfirm": "Konfirmasi pencabutan",
-      "revokeSuccess": "Token berbagi dicabut.",
-      "revokeError": "Gagal mencabut token berbagi. Silakan coba lagi.",
-      "loadError": "Gagal memuat token berbagi. Silakan coba lagi.",
-      "empty": "Tidak ada token berbagi yang cocok dengan filter saat ini.",
-      "paginationLabel": "Menampilkan {{from}}–{{to}} dari {{total}}"
-    }
   }
 }

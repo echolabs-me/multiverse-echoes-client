@@ -12,6 +12,7 @@ import { useOracleStore } from '../stores/useOracleStore.ts';
 import { useAuthStore } from '../stores/useAuthStore.ts';
 import type { OracleMessage } from '../stores/useOracleStore.ts';
 import { scrollToEnd } from '../lib/scrollToEnd.ts';
+import { formatNumber } from '../lib/format.ts';
 import { ownValue } from '../lib/ownValue.ts';
 
 const RATE_LIMITS: Record<string, number> = {
@@ -29,7 +30,7 @@ const SUGGESTED_QUESTIONS = [
 ];
 
 export function OracleSidebar() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const params = useParams<{ echoId?: string; shardId?: string }>();
@@ -236,7 +237,10 @@ export function OracleSidebar() {
           </button>
         </form>
         <p className="px-3 pbe-2 text-[9px] text-text-secondary">
-          {t('oracle.rateLimit', { limit: String(rateLimit) })}
+          {t('oracle.rateLimit', {
+            count: rateLimit,
+            limit: formatNumber(rateLimit, i18n.language),
+          })}
         </p>
       </div>
     </div>

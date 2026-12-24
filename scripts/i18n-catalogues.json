@@ -1,0 +1,41 @@
+[
+  {
+    "name": "glossary",
+    "kind": "json",
+    "english": "client/scripts/i18n-glossary/en.json",
+    "path": "client/scripts/i18n-glossary/{locale}.json"
+  },
+  {
+    "name": "client",
+    "kind": "json",
+    "english": "client/src/locales/en.json",
+    "path": "client/src/locales/{locale}.json"
+  },
+  {
+    "name": "accessibility",
+    "kind": "json",
+    "english": "client/src/content/legal/accessibility.en.json",
+    "path": "client/src/content/legal/accessibility.{locale}.json",
+    "skip": ["type"]
+  },
+  {
+    "name": "privacy",
+    "kind": "json",
+    "english": "client/src/content/legal/privacy.en.json",
+    "path": "client/src/content/legal/privacy.{locale}.json",
+    "skip": ["type"]
+  },
+  {
+    "name": "terms",
+    "kind": "json",
+    "english": "client/src/content/legal/terms.en.json",
+    "path": "client/src/content/legal/terms.{locale}.json",
+    "skip": ["type"]
+  },
+  {
+    "name": "emails",
+    "kind": "template",
+    "english": "assets/emails/en/{text}.tera",
+    "path": "assets/emails/{locale}/{text}.tera"
+  }
+]

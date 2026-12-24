@@ -21,7 +21,7 @@ import {
 import { localeCodes } from '../scripts/i18n-locales.js';
 import { SUPPORTED_LOCALES } from '../src/i18n.ts';
 
-const WORDS = ['Echoes', 'Echo', 'Tick'];
+const WORDS = ['Echoes', 'Echo', 'Rust'];
 const SCRIPTS = join(__dirname, '../scripts');
 const FIXTURES = join(SCRIPTS, 'fixtures/do-not-translate');
 
@@ -78,6 +78,16 @@ describe('the brand-word check (R256, R260)', () => {
     });
   });
 
+  it("holds a plural form English has not to the English's last form (R852.12)", () => {
+    const lost = brandWordFailures(
+      WORDS,
+      { k_one: 'An Echo', k_other: 'Two Echoes' },
+      { fr: { k_one: 'Un Echo', k_many: 'Deux Échos', k_other: 'Echoes' } },
+      { fr: ['one', 'many', 'other'] },
+    );
+    expect(lost).toEqual(['fr k_many Echoes']);
+  });
+
   it('passes a failure the baseline lists', () => {
     expect(
       check('Your Echo is waiting', 'Votre Écho attend', ['fr k Echo']),
@@ -91,8 +101,8 @@ describe('the brand-word check (R256, R260)', () => {
   });
 
   it('asks only for the words the English value contains as whole words', () => {
-    // "Ticket" contains "Tick" but is not the word.
-    expect(check('Your Ticket is ready', 'Votre billet est prêt')).toEqual({
+    // "Rusty" contains "Rust" but is not the word.
+    expect(check('Your Rusty is ready', 'Votre Rouillé est prêt')).toEqual({
       unlisted: [],
       fixed: [],
     });
@@ -102,7 +112,7 @@ describe('the brand-word check (R256, R260)', () => {
     const words = readDoNotTranslate(
       join(SCRIPTS, 'i18n-do-not-translate.yaml'),
     );
-    expect(words).toHaveLength(18);
+    expect(words).toHaveLength(15);
     expect(asSet(words)).toEqual(asSet(VERDICTS.real));
   });
 
@@ -184,9 +194,9 @@ describe('the brand-word check (R256, R260)', () => {
   });
 
   it('refuses a word listed twice in one section, naming both lines (R272.2)', () => {
-    expect(() =>
-      parseDoNotTranslate(listOf('Echo', 'Shard', 'Echo')),
-    ).toThrow('i18n-do-not-translate.yaml:4: word Echo repeated, first at line 2');
+    expect(() => parseDoNotTranslate(listOf('Echo', 'Shard', 'Echo'))).toThrow(
+      'i18n-do-not-translate.yaml:4: word Echo repeated, first at line 2',
+    );
   });
 
   it('refuses a word listed again in another section, naming both lines (R272.2)', () => {
@@ -194,7 +204,9 @@ describe('the brand-word check (R256, R260)', () => {
       parseDoNotTranslate(
         'product_nouns:\n  - "Echo"\nbrand_technical_terms:\n  - "Rust"\nshard_proper_nouns:\n  - "Echo"\n',
       ),
-    ).toThrow('i18n-do-not-translate.yaml:6: word Echo repeated, first at line 2');
+    ).toThrow(
+      'i18n-do-not-translate.yaml:6: word Echo repeated, first at line 2',
+    );
   });
 
   it('reports a word as lost where the locale has no value for the key (R272.4)', () => {
@@ -226,16 +238,16 @@ describe('the brand-word check (R256, R260)', () => {
   });
 
   it('fails a second word lost from a value the baseline lists for one', () => {
-    // The baseline lists the Echo that "Écho" lost; the value now loses Tick.
-    expect(check('Echo Tick', 'Écho Tique', ['fr k Echo'])).toEqual({
-      unlisted: ['fr k Tick'],
+    // The baseline lists the Echo that "Écho" lost; the value now loses Rust.
+    expect(check('Echo Rust', 'Écho Rouille', ['fr k Echo'])).toEqual({
+      unlisted: ['fr k Rust'],
       fixed: [],
     });
   });
 
   it('reports the one word restored in a value the baseline lists for two', () => {
-    expect(check('Echo Tick', 'Écho Tick', ['fr k Echo', 'fr k Tick'])).toEqual(
-      { unlisted: [], fixed: ['fr k Tick'] },
+    expect(check('Echo Rust', 'Écho Rust', ['fr k Echo', 'fr k Rust'])).toEqual(
+      { unlisted: [], fixed: ['fr k Rust'] },
     );
   });
 
@@ -282,20 +294,34 @@ describe('the word-list fixtures both readers share (R266.4)', () => {
 /** Runs the real check-i18n-keys.js over a locale folder of these bundles,
  * with an empty baseline and no source files. */
 function runCheck(bundles: Record<string, Record<string, unknown>>) {
-  const root = mkdtempSync(join(tmpdir(), 'check-i18n-'));
+  // A folder of its own above the client too, since a catalogue may be there.
+  const top = mkdtempSync(join(tmpdir(), 'check-i18n-'));
+  const root = join(top, 'client');
   try {
-    mkdirSync(join(root, 'scripts'));
+    mkdirSync(join(root, 'scripts'), { recursive: true });
     mkdirSync(join(root, 'src/locales'), { recursive: true });
     writeFileSync(join(root, 'package.json'), '{ "type": "module" }');
     for (const file of [
       'check-i18n-keys.js',
       'i18n-brand-words.js',
+      'i18n-catalogues.js',
+      'i18n-catalogues.json',
       'i18n-locales.js',
       'i18n-do-not-translate.yaml',
     ]) {
       copyFileSync(join(SCRIPTS, file), join(root, 'scripts', file));
     }
     writeFileSync(join(root, 'scripts/i18n-brand-baseline.json'), '[]');
+    writeFileSync(
+      join(root, 'scripts/i18n-plural-forms.json'),
+      JSON.stringify({
+        forms: Object.fromEntries(
+          Object.keys(bundles).map((code) => [code, ['one', 'other']]),
+        ),
+        placeholders: {},
+        uncounted: {},
+      }),
+    );
     for (const [code, bundle] of Object.entries(bundles)) {
       writeFileSync(
         join(root, 'src/locales', `${code}.json`),
@@ -309,7 +335,7 @@ function runCheck(bundles: Record<string, Record<string, unknown>>) {
     );
     return { status: run.status, output: run.stdout + run.stderr };
   } finally {
-    rmSync(root, { recursive: true, force: true });
+    rmSync(top, { recursive: true, force: true });
   }
 }
 
@@ -375,7 +401,9 @@ describe('every locale value is a string (R272.3)', () => {
         en: { a: { k: 'Your Echo' }, j: 'Your Echo' },
         xx: { a: { k: value }, j: 'Votre Écho' },
       });
-      expect(run.output).toContain('ERROR: src/locales/xx.json: a.k is not a string');
+      expect(run.output).toContain(
+        'ERROR: src/locales/xx.json: a.k is not a string',
+      );
       expect(run.output).not.toContain('brand word translated');
       expect(run.status).toBe(1);
     });
@@ -390,7 +418,9 @@ describe('every locale value is a string (R272.3)', () => {
         en: { a: { k: 'Buy' }, j: 'Your Echo' },
         xx: { a: { k: value }, j: 'Votre Echo' },
       });
-      expect(run.output).toContain('ERROR: src/locales/xx.json: a.k has no text');
+      expect(run.output).toContain(
+        'ERROR: src/locales/xx.json: a.k has no text',
+      );
       expect(run.status).toBe(1);
     });
 
@@ -399,7 +429,9 @@ describe('every locale value is a string (R272.3)', () => {
         en: { a: { k: value }, j: 'Your Echo' },
         xx: { a: { k: 'Acheter' }, j: 'Votre Echo' },
       });
-      expect(run.output).toContain('ERROR: src/locales/en.json: a.k has no text');
+      expect(run.output).toContain(
+        'ERROR: src/locales/en.json: a.k has no text',
+      );
       expect(run.status).toBe(1);
     });
   }
@@ -418,8 +450,12 @@ describe('every locale value is a string (R272.3)', () => {
       en: { a: { k: ['Your Echo'] } },
       xx: { a: { k: ['Your Echo'] } },
     });
-    expect(run.output).toContain('ERROR: src/locales/en.json: a.k is not a string');
-    expect(run.output).toContain('ERROR: src/locales/xx.json: a.k is not a string');
+    expect(run.output).toContain(
+      'ERROR: src/locales/en.json: a.k is not a string',
+    );
+    expect(run.output).toContain(
+      'ERROR: src/locales/xx.json: a.k is not a string',
+    );
     expect(run.status).toBe(1);
   });
 });

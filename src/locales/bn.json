@@ -8,7 +8,8 @@
     "generating": "প্রতিধ্বনিরা তাদের জীবন অতিবাহিত করছে, সম্পর্ক গড়ে তুলছে এবং তাদের ডায়েরি লিখছে।",
     "generatingShort": "প্রতিধ্বনিগুলো তাদের জীবন অতিবাহিত করছে…",
     "arrived": "নতুন এন্ট্রি!",
-    "countdown": "পরবর্তী টিক {{seconds}} সেকেন্ডের মধ্যে"
+    "countdown_one": "পরবর্তী টিক {{seconds}} সেকেন্ডের মধ্যে",
+    "countdown_other": "পরবর্তী টিক {{seconds}} সেকেন্ডের মধ্যে"
   },
   "common": {
     "loading": "লোড হচ্ছে...",
@@ -28,6 +29,7 @@
     "checkStatusLink": "status.echolabsme.com-এ প্ল্যাটফর্মের অবস্থা দেখুন",
     "checkStatusLinkShort": "স্ট্যাটাস",
     "next": "পরবর্তী",
+    "previous": "পূর্ববর্তী",
     "search": "খুঁজুন",
     "continue": "চালিয়ে যান",
     "skip": "আপাতত বাদ দিন",
@@ -61,8 +63,7 @@
     "legalMetaDescTerms": "Terms of Service for Multiverse Echoes. Governs use of the platform, Echo creation, and community guidelines.",
     "openMenu": "মেনু খুলুন",
     "closeMenu": "মেনু বন্ধ করুন",
-    "fieldRequired": "অনুগ্রহ করে এই ঘরটি পূরণ করুন।",
-    "previous": "পূর্ববর্তী"
+    "fieldRequired": "অনুগ্রহ করে এই ঘরটি পূরণ করুন।"
   },
   "auth": {
     "email": "ইমেল",
@@ -71,6 +72,8 @@
     "inviteCode": "আমন্ত্রণ কোড",
     "inviteCodeHint": "আপনার আমন্ত্রণ ইমেল থেকে",
     "invalidInviteCode": "নিবন্ধনের জন্য একটি বৈধ ইনভাইট কোড প্রয়োজন। আপনার আমন্ত্রণ ইমেলটি পরীক্ষা করুন।",
+    "closedBetaBanner": "Multiverse Echoes ক্লোজড বেটায় আছে। আর্লি অ্যাক্সেসের জন্য প্রতীক্ষা তালিকায় যোগ দিন।",
+    "joinWaitlist": "প্রতীক্ষা তালিকায় যোগ দিন",
     "createAccount": "অ্যাকাউন্ট তৈরি করুন",
     "alreadyHaveAccount": "ইতিমধ্যেই একটি অ্যাকাউন্ট আছে?",
     "logIn": "লগ ইন করুন",
@@ -119,9 +122,7 @@
     "newPassword": "নতুন পাসওয়ার্ড",
     "passwordsMismatch": "পাসওয়ার্ড মিলছে না",
     "resetPassword": "পাসওয়ার্ড রিসেট করুন",
-    "redirectingToLogin": "লগইন পেজে নিয়ে যাওয়া হচ্ছে...",
-    "closedBetaBanner": "Multiverse Echoes ক্লোজড বেটায় আছে। আর্লি অ্যাক্সেসের জন্য প্রতীক্ষা তালিকায় যোগ দিন।",
-    "joinWaitlist": "প্রতীক্ষা তালিকায় যোগ দিন"
+    "redirectingToLogin": "লগইন পেজে নিয়ে যাওয়া হচ্ছে..."
   },
   "onboarding": {
     "welcomeTitle": "মাল্টিভার্স ইকোজে স্বাগতম",
@@ -338,10 +339,8 @@
     "onlyImages": "শুধুমাত্র ইমেজ ফাইল অনুমোদিত।",
     "voteCount_one": "{{count}} ভোট",
     "voteCount_other": "{{count}} ভোট",
-    "voteCount": "{{count}} ভোট",
     "totalVotes_one": "মোট {{count}} ভোট",
     "totalVotes_other": "মোট {{count}} ভোট",
-    "totalVotes": "মোট {{count}} ভোট",
     "new": "নতুন",
     "createPoll": "পোল তৈরি করুন",
     "createPollBtn": "তৈরি করুন",
@@ -425,7 +424,8 @@
     "deleteAccount": "অ্যাকাউন্ট মুছে ফেলুন",
     "deleteAccountWarning": "এই পদক্ষেপটি ৩০ দিনের গ্রেস পিরিয়ডের পর আপনার অ্যাকাউন্ট এবং সমস্ত সংশ্লিষ্ট ডেটা স্থায়ীভাবে মুছে ফেলবে।",
     "deleteAccountConfirm": "নিশ্চিত করতে DELETE লিখুন",
-    "deleteAccountGrace": "আপনার অ্যাকাউন্টটি মুছে ফেলার জন্য নির্ধারিত করা হয়েছে। এটি বাতিল করার জন্য আপনার কাছে {{days}} দিন সময় আছে।",
+    "deleteAccountGrace_one": "আপনার অ্যাকাউন্টটি মুছে ফেলার জন্য নির্ধারিত করা হয়েছে। এটি বাতিল করার জন্য আপনার কাছে {{days}} দিন সময় আছে।",
+    "deleteAccountGrace_other": "আপনার অ্যাকাউন্টটি মুছে ফেলার জন্য নির্ধারিত করা হয়েছে। এটি বাতিল করার জন্য আপনার কাছে {{days}} দিন সময় আছে।",
     "cancelDeletion": "মুছে ফেলা বাতিল করুন",
     "deletionCancelled": "অ্যাকাউন্ট মুছে ফেলা বাতিল করা হয়েছে",
     "soloMode": "সলো মোড",
@@ -555,7 +555,6 @@
     "dateTo": "আজ পর্যন্ত",
     "resultCount_one": "{{count}}টি ফলাফল",
     "resultCount_other": "{{count}} টি ফলাফল",
-    "resultCount": "{{count}} টি ফলাফল",
     "recentSearches": "সাম্প্রতিক অনুসন্ধানসমূহ",
     "clearRecent": "সাম্প্রতিক মুছে ফেলুন",
     "scopeEcho": "এই ইকো-র মধ্যে অনুসন্ধান করা হচ্ছে",
@@ -571,7 +570,8 @@
     "deepThought": "Oracle সময় নিচ্ছেন — তিনি গভীর চিন্তায় মগ্ন। অপেক্ষা করুন, তিনি শীঘ্রই উত্তর দেবেন।",
     "emptyAnswer": "Oracle গভীর চিন্তায় মগ্ন। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।",
     "clearHistory": "কথোপকথন মুছে ফেলুন",
-    "rateLimit": "প্রতি মিনিটে {{limit}} টি প্রশ্ন",
+    "rateLimit_one": "প্রতি মিনিটে {{limit}} টি প্রশ্ন",
+    "rateLimit_other": "প্রতি মিনিটে {{limit}} টি প্রশ্ন",
     "error": "ওরাকল উত্তর দিতে পারেনি। দয়া করে আবার চেষ্টা করুন।",
     "conversation": "ওরাকল কথোপকথন",
     "tagline": "মাল্টিভার্সের জন্য আপনার সর্বজ্ঞ নির্দেশিকা",
@@ -597,6 +597,16 @@
     "tabAnalytics": "বিশ্লেষণ (Analytics)",
     "tabFeedback": "মতামত",
     "tabBilling": "বিলিং",
+    "tabModerators": "মডারেটর",
+    "tabShareTokens": "শেয়ার টোকেন",
+    "moderators": {
+      "headingCount": "বর্তমান মডারেটর ({{number}})",
+      "promote": "প্রমোট করুন",
+      "promotePlaceholder": "মডারেটরে প্রমোট করার জন্য ব্যবহারকারী আইডি",
+      "demote": "ডিমোট করুন",
+      "empty": "এখনও কোনো মডারেটর নেই। ব্যবহারকারী আইডি দিয়ে একজন স্ট্যান্ডার্ড ব্যবহারকারীকে প্রমোট করুন।",
+      "updatedAt": "আপডেট হয়েছে"
+    },
     "feedbackQueue": "ফিডব্যাক কিউ",
     "noFeedback": "এখন পর্যন্ত কোনো প্রতিক্রিয়া জমা দেওয়া হয়নি।",
     "feedbackTypeAll": "ধরন: সব",
@@ -672,15 +682,6 @@
     "feedbackStatusResolved": "নিষ্পত্তি করা হয়েছে",
     "feedbackStatusWontfix": "ঠিক করা হবে না",
     "resolutionValue": "সমাধান: {{notes}}",
-    "tabModerators": "মডারেটর",
-    "moderators": {
-      "headingCount": "বর্তমান মডারেটর ({{number}})",
-      "promote": "প্রমোট করুন",
-      "promotePlaceholder": "মডারেটরে প্রমোট করার জন্য ব্যবহারকারী আইডি",
-      "demote": "ডিমোট করুন",
-      "empty": "এখনও কোনো মডারেটর নেই। ব্যবহারকারী আইডি দিয়ে একজন স্ট্যান্ডার্ড ব্যবহারকারীকে প্রমোট করুন।",
-      "updatedAt": "আপডেট হয়েছে"
-    },
     "billing": {
       "heading": "বিলিং স্বাস্থ্য",
       "kpi": {
@@ -752,9 +753,6 @@
         "empty": "কোনো ডানিং সারি নেই।",
         "overrideAction": "ওভাররাইড করুন"
       },
-      "error": {
-        "loadFailed": "বিলিং ডেটা লোড করতে ব্যর্থ হয়েছে।"
-      },
       "override": {
         "title": "ডানিং পর্যায় ওভাররাইড করুন",
         "targetPhaseLabel": "লক্ষ্য পর্যায়",
@@ -771,9 +769,11 @@
         "insertedToast": "রাজস্ব স্ন্যাপশট তৈরি করা হয়েছে।",
         "alreadyExistsToast": "{{period}} এর জন্য স্ন্যাপশট ইতিমধ্যে বিদ্যমান।",
         "errorPrefix": "স্ন্যাপশট ট্রিগার ব্যর্থ"
+      },
+      "error": {
+        "loadFailed": "বিলিং ডেটা লোড করতে ব্যর্থ হয়েছে।"
       }
     },
-    "tabShareTokens": "শেয়ার টোকেন",
     "analyticsDau": "DAU (দৈনিক সক্রিয় ব্যবহারকারী)",
     "analyticsRegistrations7d": "নিবন্ধন (৭ দিন)",
     "analyticsEchoCreations7d": "Echo তৈরি (৭ দিন)",
@@ -783,6 +783,37 @@
     "feedbackFilterStatus": "স্ট্যাটাস অনুযায়ী ফিল্টার",
     "priorityShort": "P{{n}}",
     "reportReasonAnonymised": "সরানো হয়েছে: যিনি এটি রিপোর্ট করেছিলেন, তিনি তার অ্যাকাউন্ট মুছে ফেলেছেন।"
+  },
+  "adminShare": {
+    "tokens": {
+      "heading": "শেয়ার টোকেন",
+      "creatorFilterLabel": "স্রষ্টা ব্যবহারকারী আইডি",
+      "creatorFilterPlaceholder": "যেমন 0193f9b8-...",
+      "statusFilterLabel": "অবস্থা",
+      "statusAny": "সকল",
+      "statusActive": "সক্রিয়",
+      "statusRevoked": "বাতিল করা হয়েছে",
+      "statusExpired": "মেয়াদ উত্তীর্ণ",
+      "applyFilters": "ফিল্টার প্রয়োগ করুন",
+      "colToken": "টোকেন",
+      "colCreatedBy": "তৈরি করেছেন",
+      "colCreatedAt": "তৈরির তারিখ",
+      "colExpiresAt": "মেয়াদ শেষ হওয়ার তারিখ",
+      "colStatus": "অবস্থা",
+      "neverExpires": "কখনো না",
+      "alreadyRevoked": "ইতিমধ্যে বাতিল করা হয়েছে",
+      "revoke": "বাতিল করুন",
+      "revokeModalTitle": "শেয়ার টোকেন বাতিল করুন",
+      "revokeModalBody": "এটি শেয়ার লিঙ্কটি অবিলম্বে অবৈধ করবে। প্রাপকরা শেয়ার-পাওয়া যায়নি পৃষ্ঠা দেখতে পাবেন।",
+      "revokeReasonLabel": "বাতিলের কারণ",
+      "revokeReasonPlaceholder": "অডিট সারিতে রেকর্ড করা কারণ…",
+      "revokeConfirm": "বাতিল নিশ্চিত করুন",
+      "revokeSuccess": "শেয়ার টোকেন বাতিল করা হয়েছে।",
+      "revokeError": "শেয়ার টোকেন বাতিল করতে ব্যর্থ। পুনরায় চেষ্টা করুন।",
+      "loadError": "শেয়ার টোকেন লোড করতে ব্যর্থ। পুনরায় চেষ্টা করুন।",
+      "empty": "বর্তমান ফিল্টারগুলির সাথে কোনও শেয়ার টোকেন মিলে না।",
+      "paginationLabel": "{{from}}–{{to}} প্রদর্শিত হচ্ছে {{total}} এর মধ্যে"
+    }
   },
   "nav": {
     "dashboard": "ড্যাশবোর্ড",
@@ -1288,6 +1319,39 @@
       }
     }
   },
+  "marketplace": {
+    "pageTitle": "Marketplace",
+    "tabs": {
+      "dashboardTheme": "ড্যাশবোর্ড থিম",
+      "portraitStyle": "পোর্ট্রেট স্টাইল",
+      "exportTemplate": "এক্সপোর্ট টেমপ্লেট",
+      "shardAesthetic": "Shard নান্দনিকতা",
+      "scenarioPack": "দৃশ্যপট প্যাক",
+      "seasonalCosmetic": "মৌসুমী",
+      "soundPack": "সাউন্ড প্যাক",
+      "myInventory": "আমার ইনভেন্টরি"
+    },
+    "preview": "প্রিভিউ",
+    "buy": "কিনুন",
+    "owned": "মালিকানাধীন",
+    "upgradeToUnlock": "আনলক করতে আপগ্রেড করুন",
+    "tierRequired": "প্রয়োজনীয় স্তর: {{tier}}",
+    "priceCoins_one": "{{count}} কয়েন",
+    "priceCoins_other": "{{count}} কয়েন",
+    "limitedTimeRemaining": "{{duration}} এ শেষ হবে",
+    "equip": "সজ্জিত করুন",
+    "unequip": "অপসারণ করুন",
+    "rarity": {
+      "common": "সাধারণ",
+      "rare": "দুর্লভ",
+      "epic": "এপিক",
+      "legendary": "কিংবদন্তি"
+    },
+    "empty": "এই বিভাগে এখনও কোনো আইটেম নেই।",
+    "emptyInventory": "আপনার সংগ্রহ খালি। আপনার অভিজ্ঞতা ব্যক্তিগতকৃত করতে Marketplace ব্রাউজ করুন।",
+    "loadError": "Marketplace লোড করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+    "equipError": "সেই টগল সম্পন্ন হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+  },
   "website": {
     "hero": {
       "headline": "যদি আপনি অন্য কোনো পথ বেছে নিতেন, তবে কেমন হতো?",
@@ -1333,7 +1397,6 @@
       "florenceDesc": "মেডিচি যুগের শিল্প, রাজনীতি আর রহস্যময় সংকেত। পৃষ্ঠপোষকতা, প্রতিদ্বন্দ্বী কারুশিল্প এবং সৌন্দর্য ও ক্ষমতার এক অনন্য মেলবন্ধন।"
     },
     "social": {
-      "waitlistCount": "ইতিমধ্যেই {{count, number}} জন অপেক্ষায় আছেন",
       "waitlistCountUnknown": "Many people are already waiting",
       "waitlistCount_one": "ইতিমধ্যেই {{count, number}} জন অপেক্ষায় আছেন",
       "waitlistCount_other": "ইতিমধ্যেই {{count, number}} জন অপেক্ষায় আছেন",
@@ -1529,7 +1592,6 @@
       "pickIncludedTitle": "আপনি {{oldTier}} থেকে {{newTier}}-এ যাচ্ছেন।",
       "pickIncludedSubtitle": "অন্তর্ভুক্ত হিসেবে রাখার জন্য একটি প্রাইভেট Shard বেছে নিন। বাকিগুলোর জন্য পরের স্ক্রিনে সিদ্ধান্ত নিতে হবে।",
       "shardDecisionTitle": "আপনি {{oldTier}} থেকে {{newTier}}-এ যাচ্ছেন। যেসব প্রাইভেট Shard অন্তর্ভুক্ত জায়গা হারিয়েছে তাদের প্রতিটির জন্য সিদ্ধান্ত নিন।",
-      "timeoutWarning": "সিদ্ধান্ত নিতে আপনার প্রায় {{hours}} ঘণ্টা আছে। সময় শেষ হলে অনির্ধারিত Shard স্বয়ংক্রিয়ভাবে আর্কাইভ হয়ে যাবে।",
       "timeoutWarning_one": "সিদ্ধান্ত নিতে আপনার প্রায় {{hours}} ঘণ্টা আছে। সময় শেষ হলে অনির্ধারিত Shard স্বয়ংক্রিয়ভাবে আর্কাইভ হয়ে যাবে।",
       "timeoutWarning_other": "সিদ্ধান্ত নিতে আপনার প্রায় {{hours}} ঘণ্টা আছে। সময় শেষ হলে অনির্ধারিত Shard স্বয়ংক্রিয়ভাবে আর্কাইভ হয়ে যাবে।",
       "keepingIncluded": "{{shard}} অন্তর্ভুক্ত থাকবে।",
@@ -1556,11 +1618,14 @@
         "errorGeneric": "আপনার ডাউনগ্রেড বিবরণ লোড করতে কিছু ভুল হয়েছে।",
         "summary": "আপনি {{oldTier}} থেকে {{newTier}}-এ যাচ্ছেন। নিশ্চিত করার পর যা ঘটবে তা এখানে।",
         "echoesHeader": "Echoes",
-        "echoesHibernateCount": "আপনার {{total}} Echo-এর মধ্যে {{count}}টি হাইবারনেট হবে।",
-        "echoesNoneHibernated": "কোনো Echo হাইবারনেট হবে না। সব {{total}}টি {{newTier}}-এর {{cap}} সীমার মধ্যে।",
+        "echoesHibernateCount_one": "আপনার {{total}} Echo-এর মধ্যে {{count}}টি হাইবারনেট হবে।",
+        "echoesHibernateCount_other": "আপনার {{total}} Echo-এর মধ্যে {{count}}টি হাইবারনেট হবে।",
+        "echoesNoneHibernated_one": "কোনো Echo হাইবারনেট হবে না। সব {{total}}টি {{newTier}}-এর {{cap}} সীমার মধ্যে।",
+        "echoesNoneHibernated_other": "কোনো Echo হাইবারনেট হবে না। সব {{total}}টি {{newTier}}-এর {{cap}} সীমার মধ্যে।",
         "echoesDeletion": "হাইবারনেট করা Echoes নিশ্চিতকরণের 90 দিন পর স্থায়ীভাবে মুছে যায়, যদি না আপনি একটি স্লট খালি করে সেগুলিকে জাগান বা তার আগে আবার আপগ্রেড করেন।",
         "shardsHeader": "ব্যক্তিগত Shards",
-        "shardsDecisionCount": "{{count}}টি ব্যক্তিগত Shard-এর পরবর্তী স্ক্রিনে সিদ্ধান্ত প্রয়োজন: অ্যাড-অন হিসেবে কিনুন, আবার আপগ্রেড করুন, বা আর্কাইভ করুন।",
+        "shardsDecisionCount_one": "{{count}}টি ব্যক্তিগত Shard-এর পরবর্তী স্ক্রিনে সিদ্ধান্ত প্রয়োজন: অ্যাড-অন হিসেবে কিনুন, আবার আপগ্রেড করুন, বা আর্কাইভ করুন।",
+        "shardsDecisionCount_other": "{{count}}টি ব্যক্তিগত Shard-এর পরবর্তী স্ক্রিনে সিদ্ধান্ত প্রয়োজন: অ্যাড-অন হিসেবে কিনুন, আবার আপগ্রেড করুন, বা আর্কাইভ করুন।",
         "shardsNoneToDecide": "এই ডাউনগ্রেডে কোনো ব্যক্তিগত Shard সিদ্ধান্তের প্রয়োজন নেই।",
         "shardsDeletion": "আপনি যে Shards আর্কাইভ করার সিদ্ধান্ত নেন সেগুলি নিশ্চিতকরণের 90 দিন পর স্থায়ীভাবে মুছে যায়, যদি না আপনি অ্যাড-অন কিনে বা আবার আপগ্রেড করে সেগুলি পুনরুদ্ধার করেন।",
         "checkboxLabel": "আমি এই পরিবর্তনগুলি বুঝি এবং যে হাইবারনেট Echoes এবং আর্কাইভ Shards 90 দিন পর স্থায়ীভাবে মুছে যাবে যদি না আমি ব্যবস্থা নিই।",
@@ -1593,7 +1658,8 @@
     "subjectPress": "প্রেস/মিডিয়া",
     "subjectPartnership": "অংশীদারিত্ব",
     "subjectOther": "অন্যান্য",
-    "charsRemaining": "{{count}} অক্ষর বাকি",
+    "charsRemaining_one": "{{count}} অক্ষর বাকি",
+    "charsRemaining_other": "{{count}} অক্ষর বাকি",
     "sending": "পাঠানো হচ্ছে…",
     "sendMessage": "বার্তা পাঠান",
     "successTitle": "ধন্যবাদ — বার্তা পাঠানো হয়েছে",
@@ -1605,7 +1671,8 @@
     "errorInvalidEmail": "বৈধ ইমেইল লিখুন।",
     "errorSelectSubject": "বিষয় নির্বাচন করুন।",
     "errorMessageRequired": "বার্তা আবশ্যক।",
-    "errorMessageTooLong": "বার্তা খুব দীর্ঘ ({{max}} অক্ষর)।",
+    "errorMessageTooLong_one": "বার্তা খুব দীর্ঘ ({{max}} অক্ষর)।",
+    "errorMessageTooLong_other": "বার্তা খুব দীর্ঘ ({{max}} অক্ষর)।",
     "errorCaptcha": "ক্যাপচা সম্পূর্ণ করুন।",
     "errorRateLimit": "অনেক জমা। এক ঘণ্টা পর চেষ্টা করুন।",
     "errorBadRequest": "পরীক্ষা করে আবার চেষ্টা করুন।",
@@ -1630,68 +1697,5 @@
     "errorLoading": "এই প্রোফাইলটি লোড করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
     "actionFailed": "সেই কাজটি সম্পন্ন হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
     "foundingEcho": "ফাউন্ডিং Echo"
-  },
-  "marketplace": {
-    "pageTitle": "Marketplace",
-    "tabs": {
-      "dashboardTheme": "ড্যাশবোর্ড থিম",
-      "portraitStyle": "পোর্ট্রেট স্টাইল",
-      "exportTemplate": "এক্সপোর্ট টেমপ্লেট",
-      "shardAesthetic": "Shard নান্দনিকতা",
-      "scenarioPack": "দৃশ্যপট প্যাক",
-      "seasonalCosmetic": "মৌসুমী",
-      "soundPack": "সাউন্ড প্যাক",
-      "myInventory": "আমার ইনভেন্টরি"
-    },
-    "preview": "প্রিভিউ",
-    "buy": "কিনুন",
-    "owned": "মালিকানাধীন",
-    "upgradeToUnlock": "আনলক করতে আপগ্রেড করুন",
-    "tierRequired": "প্রয়োজনীয় স্তর: {{tier}}",
-    "priceCoins": "{{count}} কয়েন",
-    "limitedTimeRemaining": "{{duration}} এ শেষ হবে",
-    "equip": "সজ্জিত করুন",
-    "unequip": "অপসারণ করুন",
-    "rarity": {
-      "common": "সাধারণ",
-      "rare": "দুর্লভ",
-      "epic": "এপিক",
-      "legendary": "কিংবদন্তি"
-    },
-    "empty": "এই বিভাগে এখনও কোনো আইটেম নেই।",
-    "emptyInventory": "আপনার সংগ্রহ খালি। আপনার অভিজ্ঞতা ব্যক্তিগতকৃত করতে Marketplace ব্রাউজ করুন।",
-    "loadError": "Marketplace লোড করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
-    "equipError": "সেই টগল সম্পন্ন হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
-  },
-  "adminShare": {
-    "tokens": {
-      "heading": "শেয়ার টোকেন",
-      "creatorFilterLabel": "স্রষ্টা ব্যবহারকারী আইডি",
-      "creatorFilterPlaceholder": "যেমন 0193f9b8-...",
-      "statusFilterLabel": "অবস্থা",
-      "statusAny": "সকল",
-      "statusActive": "সক্রিয়",
-      "statusRevoked": "বাতিল করা হয়েছে",
-      "statusExpired": "মেয়াদ উত্তীর্ণ",
-      "applyFilters": "ফিল্টার প্রয়োগ করুন",
-      "colToken": "টোকেন",
-      "colCreatedBy": "তৈরি করেছেন",
-      "colCreatedAt": "তৈরির তারিখ",
-      "colExpiresAt": "মেয়াদ শেষ হওয়ার তারিখ",
-      "colStatus": "অবস্থা",
-      "neverExpires": "কখনো না",
-      "alreadyRevoked": "ইতিমধ্যে বাতিল করা হয়েছে",
-      "revoke": "বাতিল করুন",
-      "revokeModalTitle": "শেয়ার টোকেন বাতিল করুন",
-      "revokeModalBody": "এটি শেয়ার লিঙ্কটি অবিলম্বে অবৈধ করবে। প্রাপকরা শেয়ার-পাওয়া যায়নি পৃষ্ঠা দেখতে পাবেন।",
-      "revokeReasonLabel": "বাতিলের কারণ",
-      "revokeReasonPlaceholder": "অডিট সারিতে রেকর্ড করা কারণ…",
-      "revokeConfirm": "বাতিল নিশ্চিত করুন",
-      "revokeSuccess": "শেয়ার টোকেন বাতিল করা হয়েছে।",
-      "revokeError": "শেয়ার টোকেন বাতিল করতে ব্যর্থ। পুনরায় চেষ্টা করুন।",
-      "loadError": "শেয়ার টোকেন লোড করতে ব্যর্থ। পুনরায় চেষ্টা করুন।",
-      "empty": "বর্তমান ফিল্টারগুলির সাথে কোনও শেয়ার টোকেন মিলে না।",
-      "paginationLabel": "{{from}}–{{to}} প্রদর্শিত হচ্ছে {{total}} এর মধ্যে"
-    }
   }
 }

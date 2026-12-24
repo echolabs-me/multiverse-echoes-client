@@ -1,0 +1,75 @@
+{
+  "about": "What two readers have to make of one English file: i18n-catalogues.js, which the check uses, and translate-i18n-anthropic.py. `record` holds, for each language, every key it has to hold and the first eight hex digits of the SHA-256 of the English that key is made from: a language whose record says this has nothing pending. A value under the key `type` or `size` is no text, but an object under one is read.",
+  "english": {
+    "greeting": "Hello, {{name}}",
+    "votes_one": "{{count}} vote",
+    "votes_other": "{{count}} votes",
+    "step_one": "Step one",
+    "group": {
+      "left_one": "{{count}} day left",
+      "left_other": "{{count}} days left",
+      "plain": "Marché, 你好"
+    },
+    "list": [
+      {
+        "type": "p",
+        "text": "First"
+      },
+      {
+        "type": { "type": "ul", "size": 2, "label": "Kind" },
+        "items": ["One", "Two"]
+      }
+    ]
+  },
+  "record": {
+    "ar": {
+      "greeting": "ddd244c6",
+      "votes_zero": "8ce57030",
+      "votes_one": "4c672249",
+      "votes_two": "8ce57030",
+      "votes_few": "8ce57030",
+      "votes_many": "8ce57030",
+      "votes_other": "8ce57030",
+      "step_one": "6020c6d2",
+      "group.left_zero": "878bdbf1",
+      "group.left_one": "35e2d9bb",
+      "group.left_two": "878bdbf1",
+      "group.left_few": "878bdbf1",
+      "group.left_many": "878bdbf1",
+      "group.left_other": "878bdbf1",
+      "group.plain": "aa286c68",
+      "list.0.text": "a151ceb1",
+      "list.1.type.label": "f5387f9b",
+      "list.1.items.0": "8b125077",
+      "list.1.items.1": "94a72c07"
+    },
+    "ru": {
+      "greeting": "ddd244c6",
+      "votes_one": "4c672249",
+      "votes_few": "8ce57030",
+      "votes_many": "8ce57030",
+      "votes_other": "8ce57030",
+      "step_one": "6020c6d2",
+      "group.left_one": "35e2d9bb",
+      "group.left_few": "878bdbf1",
+      "group.left_many": "878bdbf1",
+      "group.left_other": "878bdbf1",
+      "group.plain": "aa286c68",
+      "list.0.text": "a151ceb1",
+      "list.1.type.label": "f5387f9b",
+      "list.1.items.0": "8b125077",
+      "list.1.items.1": "94a72c07"
+    },
+    "ja": {
+      "greeting": "ddd244c6",
+      "votes_other": "8ce57030",
+      "step_one": "6020c6d2",
+      "group.left_other": "878bdbf1",
+      "group.plain": "aa286c68",
+      "list.0.text": "a151ceb1",
+      "list.1.type.label": "f5387f9b",
+      "list.1.items.0": "8b125077",
+      "list.1.items.1": "94a72c07"
+    }
+  }
+}

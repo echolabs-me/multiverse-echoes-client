@@ -1,0 +1,1253 @@
+{
+  "glossary": {
+    "platform": {
+      "note": "The platform. Its name.",
+      "keep": ["Multiverse Echoes"]
+    },
+    "echo": {
+      "note": "The AI version of a person, which lives on its own. The platform’s name for it.",
+      "keep": ["Echo"]
+    },
+    "echoes": {
+      "note": "More than one Echo.",
+      "keep": ["Echoes"]
+    },
+    "shard": {
+      "note": "A themed world Echoes live in. The platform’s name for it.",
+      "keep": ["Shard"]
+    },
+    "shards": {
+      "note": "More than one Shard.",
+      "keep": ["Shards"]
+    },
+    "marketplace": {
+      "note": "The page where themes, styles and packs are bought with coins. Its name.",
+      "keep": ["Marketplace"]
+    },
+    "starter": {
+      "note": "The name of a paid plan.",
+      "keep": ["Starter"]
+    },
+    "core": {
+      "note": "The name of a paid plan.",
+      "keep": ["Core"]
+    },
+    "creator": {
+      "note": "The name of a paid plan.",
+      "keep": ["Creator"]
+    },
+    "godMode": {
+      "note": "The name of the highest paid plan for one person.",
+      "keep": ["God Mode"]
+    },
+    "enterprise": {
+      "note": "The name of the plan for organisations.",
+      "keep": ["Enterprise"]
+    },
+    "free": {
+      "note": "The plan that costs nothing. Not freedom, and not a name."
+    },
+    "tier": {
+      "note": "A level of subscription, such as Core. One word for it everywhere, with “plan”."
+    },
+    "subscription": {
+      "note": "What a person pays for each month."
+    },
+    "addon": {
+      "note": "An extra bought on top of a plan."
+    },
+    "tick": {
+      "note": "One step of the simulation’s time, in which every Echo lives a little further. Not a check mark, a clock’s sound or an insect."
+    },
+    "heartbeat": {
+      "note": "How often an Echo’s life moves forward: the time from one tick to the next."
+    },
+    "diary": {
+      "note": "The entries an Echo writes about its own life."
+    },
+    "diaryEntry": {
+      "note": "One text in an Echo’s diary."
+    },
+    "lifeEvent": {
+      "note": "Something notable that happens in an Echo’s life."
+    },
+    "memory": {
+      "note": "Something an Echo remembers. Not a computer’s memory."
+    },
+    "mood": {
+      "note": "What an Echo feels now."
+    },
+    "persona": {
+      "note": "Who an Echo is: the character, history and manner a person gives it."
+    },
+    "whatIf": {
+      "note": "The question an Echo’s life starts from, such as “What if I had moved to Tokyo?”"
+    },
+    "nudge": {
+      "note": "A gentle suggestion a person gives an Echo. It may or may not follow it. Not a physical push."
+    },
+    "influence": {
+      "note": "A person’s limited power to sway an Echo, never to control it."
+    },
+    "influencePoint": {
+      "note": "What a nudge costs. A person has some each day."
+    },
+    "hibernate": {
+      "note": "To put an Echo’s life on pause until it is woken. Said of a creature in winter, not of a computer."
+    },
+    "wake": {
+      "note": "To end an Echo’s hibernation.",
+      "forms": ["woke"]
+    },
+    "travel": {
+      "note": "To move from one Shard to another."
+    },
+    "relationship": {
+      "note": "What there is between two Echoes: friendship, love, rivalry."
+    },
+    "portrait": {
+      "note": "The picture of an Echo."
+    },
+    "feed": {
+      "note": "A list of what happened lately, newest first. Not food."
+    },
+    "community": {
+      "note": "The people who use the platform, and the place they talk."
+    },
+    "channel": {
+      "note": "A place in the community for one subject’s messages."
+    },
+    "oracle": {
+      "note": "The platform’s assistant, which answers a person’s questions. A character’s name, translated as the word for a seer."
+    },
+    "soloMode": {
+      "note": "The setting that keeps a person’s Echoes from meeting other people’s."
+    },
+    "waitlist": {
+      "note": "The list of people who wait for a place on the platform."
+    },
+    "quarantine": {
+      "note": "To take an Echo out of sight while moderators look at it."
+    },
+    "moderation": {
+      "note": "The work of keeping what people write and Echoes do within the rules."
+    },
+    "coin": {
+      "note": "What the Marketplace is paid with. Not real money."
+    },
+    "downgrade": {
+      "note": "To move to a cheaper plan."
+    },
+    "account": {
+      "note": "A person’s account on the platform. Not a bank account."
+    }
+  },
+  "client": {
+    "tickTimer.untilNextHeartbeat": {
+      "note": "Stands after a countdown, as in “4m 10s until next heartbeat”."
+    },
+    "common.back": {
+      "note": "A button: go to the page before. Not a part of the body."
+    },
+    "common.next": {
+      "note": "A button: go to the next page or step."
+    },
+    "common.previous": {
+      "note": "A button: go to the previous page or step."
+    },
+    "common.close": {
+      "note": "A button: close a window. Not near."
+    },
+    "voice.close": {
+      "note": "A button: close a window. Not near."
+    },
+    "common.continue": {
+      "note": "A button: go on to the next step."
+    },
+    "common.save": {
+      "note": "A button: keep the changes. Not rescue, and not spend less."
+    },
+    "common.search": {
+      "note": "A button and a page’s name: look for something."
+    },
+    "common.report": {
+      "note": "A button: tell the moderators about something harmful. A verb."
+    },
+    "common.dismiss": {
+      "note": "A button: hide this message."
+    },
+    "common.profile": {
+      "note": "A person’s own page on the platform."
+    },
+    "common.edited": {
+      "note": "Stands after a message that its writer changed."
+    },
+    "common.checkStatusLinkShort": {
+      "note": "A link to the page that says whether the service is running."
+    },
+    "common.confirm": {
+      "note": "A button: yes, do this."
+    },
+    "auth.createOne": {
+      "note": "A link after “Don’t have an account?”: create an account."
+    },
+    "auth.verifyTitle": {
+      "note": "A heading that asks a person to look for our email."
+    },
+    "auth.verifiedTitle": {
+      "note": "A welcome after the email address is verified: the person now has an account."
+    },
+    "onboarding.card2Title": {
+      "note": "A heading: things happen in an Echo’s life by themselves. Not a sigh about bad luck."
+    },
+    "onboarding.bio": {
+      "note": "A few lines a person writes about themselves."
+    },
+    "echo.whatIfLabel": {
+      "note": "A form field’s label. The asterisk says that it is required and stays at the end."
+    },
+    "echo.limitTitle": {
+      "note": "A heading: this person has as many Echoes as their plan allows."
+    },
+    "echo.viewPlans": {
+      "note": "A button: see the subscription plans."
+    },
+    "conversation.upgrade": {
+      "note": "A button: see the subscription plans."
+    },
+    "echoDetail.whatIf": {
+      "note": "A heading over the question an Echo’s life started from."
+    },
+    "echoDetail.events": {
+      "note": "A heading over the things that happened in an Echo’s life."
+    },
+    "echoDetail.relationshipsEmpty": {
+      "note": "This Echo knows no other Echo yet. Not a network connection."
+    },
+    "echoDetail.influenceNudge": {
+      "note": "A kind of influence, the mildest, chosen from a list with Suggest and Inspire. A verb."
+    },
+    "echoDetail.influenceSuggest": {
+      "note": "A kind of influence, chosen from a list with Nudge and Inspire: propose something. A verb."
+    },
+    "echoDetail.influenceInspire": {
+      "note": "A kind of influence, chosen from a list with Nudge and Suggest: give an idea or courage. A verb."
+    },
+    "echoDetail.wake": {
+      "note": "A button: end this Echo’s hibernation. Not a funeral wake."
+    },
+    "echoDetail.hibernate": {
+      "note": "A button: put this Echo’s life on pause."
+    },
+    "echoDetail.sentiment": {
+      "note": "How warm or cold a relationship is, beside a value."
+    },
+    "echoDetail.strength": {
+      "note": "How strong a relationship is, beside a value. Not physical strength."
+    },
+    "echoDetail.crossUser": {
+      "note": "A relationship between Echoes of two different people."
+    },
+    "echoDetail.moodJourney": {
+      "note": "A heading over a chart of an Echo’s moods through time."
+    },
+    "echoDetail.moodDateRange": {
+      "note": "Two dates, the first and the last of a chart."
+    },
+    "echoDetail.simulatedDay": {
+      "note": "Which day of an Echo’s simulated life it is, counted from its first."
+    },
+    "echoStatus.*": {
+      "note": "The state of an Echo: an adjective or a participle that fits it."
+    },
+    "shardView.statusActive": {
+      "note": "The state of a Shard, a world: an adjective that fits it."
+    },
+    "shardView.statusPaused": {
+      "note": "The state of a Shard, a world: an adjective that fits it."
+    },
+    "shardView.statusArchived": {
+      "note": "The state of a Shard, a world: an adjective that fits it."
+    },
+    "shardView.statusPendingDeletion": {
+      "note": "The state of a Shard, a world: an adjective that fits it."
+    },
+    "shardView.typePublic": {
+      "note": "Who may enter a Shard, a world: an adjective that fits it."
+    },
+    "shardView.typePersonal": {
+      "note": "Who may enter a Shard, a world: an adjective that fits it."
+    },
+    "shardView.typePrivate": {
+      "note": "Who may enter a Shard, a world: an adjective that fits it."
+    },
+    "shardBrowser.statusActive": {
+      "note": "The state of a Shard, a world: an adjective that fits it."
+    },
+    "shardBrowser.statusPaused": {
+      "note": "The state of a Shard, a world: an adjective that fits it."
+    },
+    "shardBrowser.statusArchived": {
+      "note": "The state of a Shard, a world: an adjective that fits it."
+    },
+    "shardBrowser.statusPendingDeletion": {
+      "note": "The state of a Shard, a world: an adjective that fits it."
+    },
+    "shardBrowser.typePublic": {
+      "note": "Who may enter a Shard, a world: an adjective that fits it."
+    },
+    "shardBrowser.typePersonal": {
+      "note": "Who may enter a Shard, a world: an adjective that fits it."
+    },
+    "shardBrowser.typePrivate": {
+      "note": "Who may enter a Shard, a world: an adjective that fits it."
+    },
+    "shardView.travelHere": {
+      "note": "A button: send an Echo to this Shard."
+    },
+    "shardBrowser.title": {
+      "note": "A page’s heading: look through the worlds there are. An invitation, not a web browser."
+    },
+    "nav.browseShards": {
+      "note": "A menu entry that opens the page where one looks through the worlds there are."
+    },
+    "feeds.personalTitle": {
+      "note": "A heading: what happened to this person’s own Echoes."
+    },
+    "feeds.socialTitle": {
+      "note": "A heading: what happened among other people’s Echoes."
+    },
+    "feeds.significanceValue": {
+      "note": "How important an event was, as a number."
+    },
+    "nav.feeds": {
+      "note": "A menu entry: the lists of what happened lately."
+    },
+    "nav.more": {
+      "note": "A menu entry that opens the entries that did not fit."
+    },
+    "nav.community": {
+      "note": "A menu entry that opens the community’s Discord server.",
+      "keep": ["Discord"]
+    },
+    "community.poweredByDiscord": {
+      "note": "Says that the messages here are also shown on Discord, and the other way round.",
+      "keep": ["Discord"]
+    },
+    "community.discordConnected": {
+      "note": "The Discord account a person has linked."
+    },
+    "community.viaDiscord": {
+      "note": "Stands beside a message that was written on Discord.",
+      "keep": ["Discord"]
+    },
+    "community.reportReason": {
+      "note": "A form field: why the message is reported."
+    },
+    "community.new": {
+      "note": "A mark beside messages not yet read."
+    },
+    "community.createPollBtn": {
+      "note": "A button: publish the poll. A verb."
+    },
+    "community.pollOption": {
+      "note": "The label of one answer in a poll, with its number."
+    },
+    "community.voteCount": {
+      "note": "How many people chose one answer of a poll."
+    },
+    "community.totalVotes": {
+      "note": "How many people voted in a poll in all."
+    },
+    "communitySidebar.poweredBy": {
+      "note": "Says which service carries the messages.",
+      "keep": ["Discord"]
+    },
+    "communitySidebar.joinDiscord": {
+      "note": "A link that invites a person to our Discord server.",
+      "keep": ["Discord"]
+    },
+    "communitySidebar.linkAccount": {
+      "note": "A button: connect a person’s Discord account to this one.",
+      "keep": ["Discord"]
+    },
+    "settings.linkDiscord": {
+      "note": "A button: connect a person’s Discord account to this one.",
+      "keep": ["Discord"]
+    },
+    "settings.unlinkDiscord": {
+      "note": "A button: end the connection to a person’s Discord account.",
+      "keep": ["Discord"]
+    },
+    "settings.discordLinked": {
+      "note": "Said once the accounts are connected.",
+      "keep": ["Discord"]
+    },
+    "settings.discordUnlinked": {
+      "note": "Said once the accounts are no longer connected.",
+      "keep": ["Discord"]
+    },
+    "settings.discord": {
+      "note": "The service’s name, as a heading.",
+      "keep": ["Discord"]
+    },
+    "notifications.unread": {
+      "note": "Read aloud before one notification that has not been read: an adjective that fits it."
+    },
+    "notifications.empty": {
+      "note": "Said when every notification has been read."
+    },
+    "settings.appearance": {
+      "note": "A heading over how the app looks: colours and theme."
+    },
+    "settings.dangerZone": {
+      "note": "A heading over actions that cannot be undone, such as deleting the account."
+    },
+    "settings.sessions": {
+      "note": "A heading over the devices a person is signed in on now."
+    },
+    "settings.currentSession": {
+      "note": "Marks the sign-in this person is using now."
+    },
+    "settings.sessionName": {
+      "note": "One device a person is signed in on, with its number."
+    },
+    "settings.revokeSession": {
+      "note": "A button: sign this device out."
+    },
+    "settings.sessionRevoked": {
+      "note": "Said once a device is signed out."
+    },
+    "settings.theme": {
+      "note": "The app’s look, dark or light. Not a subject."
+    },
+    "settings.darkMode": {
+      "note": "The dark look of the app."
+    },
+    "settings.lightMode": {
+      "note": "The light look of the app: bright, not light in weight."
+    },
+    "settings.sound": {
+      "note": "A heading over the settings of what one hears."
+    },
+    "settings.soundVolume": {
+      "note": "How loud the sound is. Not a cubic volume, and not a book."
+    },
+    "settings.off": {
+      "note": "A choice of where notifications go: nowhere, switched off."
+    },
+    "settings.alwaysOn": {
+      "note": "Stands beside notifications that cannot be switched off."
+    },
+    "settings.notSet": {
+      "note": "Stands where a person has given no value."
+    },
+    "settings.feedbackResolutionValue": {
+      "note": "What was done about a person’s feedback."
+    },
+    "settings.subscriptionTier": {
+      "note": "A heading over the plan a person has."
+    },
+    "settings.communityOptOut": {
+      "note": "A setting: this person takes no part in the community."
+    },
+    "settings.prefTravel": {
+      "note": "A kind of notification: an Echo has arrived in another Shard."
+    },
+    "settings.prefInfluence": {
+      "note": "A kind of notification: a nudge was used."
+    },
+    "settings.prefDigest": {
+      "note": "A kind of notification: one summary a day."
+    },
+    "settings.prefBilling": {
+      "note": "A kind of notification: payments and the subscription."
+    },
+    "settings.prefModeration": {
+      "note": "A kind of notification: decisions of the moderators."
+    },
+    "settings.prefSystem": {
+      "note": "A kind of notification: news about the platform itself."
+    },
+    "settings.prefSelectLabel": {
+      "note": "Read aloud for the choice beside a kind of notification, whose name is the label."
+    },
+    "settings.deleteAccountConfirm": {
+      "note": "The person has to type this word, which the page compares letter for letter.",
+      "keep": ["DELETE"]
+    },
+    "dashboard.tick": {
+      "note": "Which step of simulated time this is, with its number."
+    },
+    "echoSidebar.tick": {
+      "note": "Which step of simulated time this is, with its number."
+    },
+    "communityFeed.title": {
+      "note": "A heading over what is happening across the platform now. A heartbeat, as a figure of speech."
+    },
+    "communityFeed.minutesAgo": {
+      "note": "How long ago something happened, in minutes, as short as it can be."
+    },
+    "communityFeed.hoursAgo": {
+      "note": "How long ago something happened, in hours, as short as it can be."
+    },
+    "communityFeed.daysAgo": {
+      "note": "How long ago something happened, in days, as short as it can be."
+    },
+    "communityFeed.exploringShard": {
+      "note": "What an Echo is doing now: getting to know this Shard."
+    },
+    "share.title": {
+      "note": "A button and a heading: show this to other people. A verb. Not a share of a company."
+    },
+    "export.formatText": {
+      "note": "A file format: text without layout."
+    },
+    "export.formatJson": {
+      "note": "A file format’s name.",
+      "keep": ["JSON"]
+    },
+    "export.formatPdf": {
+      "note": "A file format’s name.",
+      "keep": ["PDF"]
+    },
+    "export.formatVideo": {
+      "note": "A file format.",
+      "keep": ["MP4"]
+    },
+    "export.request": {
+      "note": "A button: make the file. A verb."
+    },
+    "export.dateFrom": {
+      "note": "The first day of a range, beside a date field."
+    },
+    "export.dateTo": {
+      "note": "The last day of a range, beside a date field."
+    },
+    "export.download": {
+      "note": "A button. A verb."
+    },
+    "export.statusPending": {
+      "note": "The file waits for its turn to be made."
+    },
+    "export.tierRequired": {
+      "note": "Core is a plan’s name.",
+      "keep": ["Core"]
+    },
+    "conversation.tierGateDesc": {
+      "note": "Core is a plan’s name.",
+      "keep": ["Core"]
+    },
+    "conversation.tierGateTitle": {
+      "note": "A heading: a higher plan is needed to talk with an Echo."
+    },
+    "conversation.mood": {
+      "note": "What the Echo feels as it talks. The mood is an adjective."
+    },
+    "conversation.echo": {
+      "note": "Stands over what the Echo said."
+    },
+    "conversation.saved": {
+      "note": "Marks a conversation that is kept."
+    },
+    "search.shortcut": {
+      "note": "The keys that open the search.",
+      "keep": ["Ctrl+K"]
+    },
+    "search.allTypes": {
+      "note": "A filter: results of every kind."
+    },
+    "search.dateFrom": {
+      "note": "A filter’s field: the first day."
+    },
+    "search.dateTo": {
+      "note": "A filter’s field: the last day."
+    },
+    "search.clearRecent": {
+      "note": "A button: empty the list of recent searches. A verb."
+    },
+    "oracle.clearHistory": {
+      "note": "A button: empty this conversation. A verb."
+    },
+    "oracle.rateLimit": {
+      "note": "How many questions a person may ask in a minute."
+    },
+    "admin.accountStatusActive": {
+      "note": "The state of a person’s account: it can be used."
+    },
+    "admin.accountStatusDeleted": {
+      "note": "The state of a person’s account: it was deleted."
+    },
+    "admin.tabControls": {
+      "note": "A tab for steering the simulation: pausing it, and running a tick."
+    },
+    "admin.tabReports": {
+      "note": "A tab with what people reported to the moderators. Not business reports."
+    },
+    "admin.tabShareTokens": {
+      "note": "A tab with the links people made to share an Echo’s story."
+    },
+    "admin.reportQueueCount": {
+      "note": "The reports that wait for a moderator, and how many."
+    },
+    "admin.feedbackTypeAll": {
+      "note": "A filter that shows every kind of feedback."
+    },
+    "admin.feedbackStatusAll": {
+      "note": "A filter that shows feedback of every state."
+    },
+    "admin.feedbackCreateIssue": {
+      "note": "A button: open an issue on GitHub for this feedback."
+    },
+    "admin.feedbackGithubIssue": {
+      "note": "A link to the issue on GitHub.",
+      "keep": ["GitHub"]
+    },
+    "admin.feedbackAcknowledge": {
+      "note": "A button: mark that this feedback was seen. A verb."
+    },
+    "admin.feedbackResolve": {
+      "note": "A button: mark this as dealt with. A verb."
+    },
+    "admin.resolve": {
+      "note": "A button: mark this as dealt with. A verb."
+    },
+    "admin.feedbackStatusNew": {
+      "note": "A state of feedback: nobody has seen it yet."
+    },
+    "admin.feedbackStatusAcknowledged": {
+      "note": "A state of feedback: it was seen."
+    },
+    "admin.feedbackStatusResolved": {
+      "note": "A state of feedback: it was dealt with."
+    },
+    "admin.feedbackStatusWontfix": {
+      "note": "A state of feedback: nothing will be done about it."
+    },
+    "admin.feedbackTypeBug": {
+      "note": "A kind of feedback: something in the software does not work. Not an insect."
+    },
+    "admin.feedbackTypePraise": {
+      "note": "A kind of feedback: the person likes something."
+    },
+    "admin.feedbackTypeGeneral": {
+      "note": "A kind of feedback: none of the others."
+    },
+    "admin.feedbackScreenValue": {
+      "note": "The page of the app that the feedback is about."
+    },
+    "admin.tickNumber": {
+      "note": "Which step of simulated time this is. The sign stands for “number”."
+    },
+    "admin.manualTick": {
+      "note": "A heading over the button that runs one tick now."
+    },
+    "admin.triggerTick": {
+      "note": "A button: run one step of simulated time now."
+    },
+    "admin.tickBadgePaused": {
+      "note": "The state of the engine that runs the simulation."
+    },
+    "admin.tickBadgeRunning": {
+      "note": "The state of the engine that runs the simulation: it is working. Not running on foot."
+    },
+    "admin.reportTargetContent": {
+      "note": "What a report is about: a text or picture. A noun."
+    },
+    "admin.reportTargetValue": {
+      "note": "What a report is about, and its number."
+    },
+    "admin.slaDeadline": {
+      "note": "The time by which a report has to be dealt with."
+    },
+    "admin.actionQuarantine": {
+      "note": "What a moderator does to an Echo: take it out of sight. A verb."
+    },
+    "admin.actionWarn": {
+      "note": "What a moderator does to a person. A verb."
+    },
+    "admin.actionSuspend": {
+      "note": "What a moderator does to a person’s account: close it for a time. A verb."
+    },
+    "admin.actionDismiss": {
+      "note": "What a moderator does to a report: find it groundless. A verb."
+    },
+    "admin.actionRestore": {
+      "note": "What a moderator does to an Echo: bring it back from quarantine. A verb."
+    },
+    "admin.suspend": {
+      "note": "What a moderator does to a person’s account: close it for a time. A verb."
+    },
+    "admin.unsuspend": {
+      "note": "What a moderator does to a person’s account: open it again. A verb."
+    },
+    "admin.actions": {
+      "note": "A table’s column with the buttons for each row."
+    },
+    "admin.userTier": {
+      "note": "A table’s column: which plan the person has."
+    },
+    "admin.userName": {
+      "note": "A table’s column: a person’s name."
+    },
+    "admin.shardName": {
+      "note": "A table’s column: a Shard’s name."
+    },
+    "admin.shardPopulation": {
+      "note": "A table’s column: how many Echoes live in a Shard."
+    },
+    "admin.priorityShort": {
+      "note": "How urgent something is, P1 the most. The letter stays.",
+      "keep": ["P"]
+    },
+    "admin.analyticsDau": {
+      "note": "A figure with its abbreviation.",
+      "keep": ["DAU"]
+    },
+    "admin.ramUsage": {
+      "note": "How much of the machine’s memory is used.",
+      "keep": ["RAM"]
+    },
+    "admin.vramUsage": {
+      "note": "How much of the graphics card’s memory is used.",
+      "keep": ["VRAM"]
+    },
+    "admin.analyticsContentFlagged7d": {
+      "note": "How many texts were marked as possibly harmful in seven days."
+    },
+    "admin.moderators.promote": {
+      "note": "A button: make this person a moderator. A verb."
+    },
+    "admin.moderators.demote": {
+      "note": "A button: this person is no longer a moderator. A verb."
+    },
+    "admin.billing.kpi.mrr": {
+      "note": "Monthly recurring revenue, by its abbreviation.",
+      "keep": ["MRR"]
+    },
+    "admin.billing.charts.mrrTrend": {
+      "note": "How monthly recurring revenue changes.",
+      "keep": ["MRR"]
+    },
+    "admin.billing.charts.legend.mrr": {
+      "note": "Monthly recurring revenue, by its abbreviation, in US dollars.",
+      "keep": ["MRR", "USD"]
+    },
+    "admin.billing.snapshots.col.mrr": {
+      "note": "Monthly recurring revenue, by its abbreviation.",
+      "keep": ["MRR"]
+    },
+    "admin.billing.snapshots.exportCsv": {
+      "note": "A button: save the table as a file.",
+      "keep": ["CSV"]
+    },
+    "admin.billing.kpi.churnDelta": {
+      "note": "How many subscribers left."
+    },
+    "admin.billing.charts.churnOverTime": {
+      "note": "How many subscribers left."
+    },
+    "admin.billing.charts.legend.churn": {
+      "note": "How many subscribers left."
+    },
+    "admin.billing.snapshots.col.churned": {
+      "note": "How many subscribers left."
+    },
+    "admin.billing.kpi.newSubs": {
+      "note": "How many subscribers joined."
+    },
+    "admin.billing.snapshots.col.newSubs": {
+      "note": "How many subscribers joined."
+    },
+    "admin.billing.kpi.dunningActive": {
+      "note": "How many subscribers have a payment that failed and are being reminded."
+    },
+    "admin.billing.snapshots.col.dunningActive": {
+      "note": "How many subscribers have a payment that failed and are being reminded."
+    },
+    "admin.billing.snapshots.heading": {
+      "note": "A heading over the revenue as it stood on past days."
+    },
+    "admin.billing.snapshots.col.period": {
+      "note": "A table’s column: which stretch of time."
+    },
+    "admin.billing.dunning.*": {
+      "note": "About subscribers whose payment failed and who are being reminded. A phase says how far that has gone, and the provider is who takes the payment."
+    },
+    "admin.billing.dunning.phase.*": {
+      "note": "How far the reminders to a subscriber have gone: the state of the subscription."
+    },
+    "admin.billing.override.*": {
+      "note": "An administrator sets by hand how far the reminders to a subscriber have gone."
+    },
+    "admin.billing.heading": {
+      "note": "A heading: how well payments are going."
+    },
+    "admin.billing.tier.starterSubscribers": {
+      "note": "The name of a plan, which stays in English.",
+      "keep": ["Starter"]
+    },
+    "admin.billing.tier.coreSubscribers": {
+      "note": "The name of a plan, which stays in English.",
+      "keep": ["Core"]
+    },
+    "admin.billing.tier.creatorSubscribers": {
+      "note": "The name of a plan, which stays in English.",
+      "keep": ["Creator"]
+    },
+    "admin.billing.tier.godModeSubscribers": {
+      "note": "The name of a plan, which stays in English.",
+      "keep": ["God Mode"]
+    },
+    "adminShare.tokens.creatorFilterLabel": {
+      "note": "A filter: the number of the person who made the link. Not the plan named Creator."
+    },
+    "adminShare.tokens.statusAny": {
+      "note": "A filter that shows links in every state."
+    },
+    "adminShare.tokens.statusActive": {
+      "note": "The state of a link made to share an Echo’s story."
+    },
+    "adminShare.tokens.statusRevoked": {
+      "note": "The state of a link made to share an Echo’s story."
+    },
+    "adminShare.tokens.statusExpired": {
+      "note": "The state of a link made to share an Echo’s story."
+    },
+    "adminShare.tokens.alreadyRevoked": {
+      "note": "The state of a link made to share an Echo’s story."
+    },
+    "adminShare.tokens.neverExpires": {
+      "note": "When the link stops working: never."
+    },
+    "adminShare.tokens.colToken": {
+      "note": "A table’s column: the code in a link made to share an Echo’s story."
+    },
+    "adminShare.tokens.revoke": {
+      "note": "A button: make the link stop working. A verb."
+    },
+    "adminShare.tokens.creatorFilterPlaceholder": {
+      "note": "An example of a person’s number, which stays as it is."
+    },
+    "echoSidebar.moodLegend": {
+      "note": "A heading over what each mood’s colour means."
+    },
+    "echoSidebar.unknownShard": {
+      "note": "Stands where a Shard’s name could not be found."
+    },
+    "payment.title": {
+      "note": "A page’s heading: the subscription plans. Not intentions."
+    },
+    "payment.free": {
+      "note": "The price: it costs nothing."
+    },
+    "payment.current": {
+      "note": "Marks the plan the person has now."
+    },
+    "payment.perMonth": {
+      "note": "Stands right after a price, as in “$9/month”."
+    },
+    "payment.payWithXRP": {
+      "note": "XRP is a cryptocurrency’s name.",
+      "keep": ["XRP"]
+    },
+    "payment.payWithXRPAmount": {
+      "note": "XRP is a cryptocurrency’s name.",
+      "keep": ["XRP"]
+    },
+    "payment.tipTitle": {
+      "note": "A heading over a gift of money to the people who build the platform."
+    },
+    "payment.tipSend": {
+      "note": "A button: give this money. Not a piece of advice."
+    },
+    "waitlist.heroSubtitle": {
+      "note": "God Mode is a plan’s name.",
+      "keep": ["God Mode"]
+    },
+    "waitlist.alreadyWaiting": {
+      "note": "Stands after a number of people, as in “1,204 people already waiting”."
+    },
+    "legal.tosUpdatedAcceptButton": {
+      "note": "A button: agree to the new terms. A verb."
+    },
+    "voice.speaking": {
+      "note": "What the Echo is doing in a call."
+    },
+    "voice.listening": {
+      "note": "What the Echo is doing in a call."
+    },
+    "voice.thinking": {
+      "note": "What the Echo is doing in a call."
+    },
+    "voice.mute": {
+      "note": "A button: switch one’s own microphone off in a call. A verb."
+    },
+    "voice.unmute": {
+      "note": "A button: switch one’s own microphone on again in a call. A verb."
+    },
+    "moods.*": {
+      "note": "What an Echo feels: an adjective, as in “feeling …”."
+    },
+    "moods.content": {
+      "note": "What an Echo feels: satisfied and at peace. An adjective, not the contents of something."
+    },
+    "moods.neutral": {
+      "note": "What an Echo feels: neither good nor bad. An adjective."
+    },
+    "relationships.*": {
+      "note": "What another Echo is to this one, or the state of what is between them."
+    },
+    "relationships.unknownEcho": {
+      "note": "Stands where an Echo’s name would, when the name is not known."
+    },
+    "relationships.Active": {
+      "note": "The state of a relationship between two Echoes: it goes on."
+    },
+    "relationships.Faded": {
+      "note": "The state of a relationship between two Echoes: it grew weak with time."
+    },
+    "relationships.Ended": {
+      "note": "The state of a relationship between two Echoes: it is over."
+    },
+    "relationships.Severed": {
+      "note": "The state of a relationship between two Echoes: one of them cut it off."
+    },
+    "relationships.ownedBy": {
+      "note": "Stands after an Echo’s name: whose Echo it is."
+    },
+    "feedTypes.*": {
+      "note": "The kind of an entry in a list of what happened."
+    },
+    "activityHints.*": {
+      "note": "What an Echo is doing now, seen from outside. A short phrase about a being of any gender."
+    },
+    "diary.watch": {
+      "note": "A button: play the diary entry as a video. A verb. Not a wristwatch."
+    },
+    "diary.paused": {
+      "note": "The state of a video."
+    },
+    "marketplace.pageTitle": {
+      "note": "The page’s name, which stays in English.",
+      "keep": ["Marketplace"]
+    },
+    "marketplace.owned": {
+      "note": "Marks an item this person has already bought."
+    },
+    "marketplace.preview": {
+      "note": "A button: see how the item looks before buying it. A verb."
+    },
+    "marketplace.buy": {
+      "note": "A button. A verb."
+    },
+    "tiers.addOns.buyAddon": {
+      "note": "A button. A verb."
+    },
+    "marketplace.equip": {
+      "note": "A button: start using an item one owns, such as a theme. A verb."
+    },
+    "marketplace.unequip": {
+      "note": "A button: stop using an item one owns, such as a theme. A verb."
+    },
+    "marketplace.priceCoins": {
+      "note": "A price in the coins the Marketplace is paid with."
+    },
+    "marketplace.limitedTimeRemaining": {
+      "note": "How long an item is still on sale."
+    },
+    "marketplace.tabs.*": {
+      "note": "A kind of item on sale, as a tab’s name."
+    },
+    "marketplace.tabs.myInventory": {
+      "note": "A tab with the items this person has bought."
+    },
+    "marketplace.rarity.*": {
+      "note": "How rare an item on sale is: an adjective that fits it."
+    },
+    "website.hero.cta": {
+      "note": "A button. An invitation."
+    },
+    "website.finalCta.cta": {
+      "note": "A button. An invitation."
+    },
+    "website.howItWorks.step4Title": {
+      "note": "A step of how it works: give an Echo a gentle suggestion, and talk with it. Verbs."
+    },
+    "website.howItWorks.step3Title": {
+      "note": "A step of how it works: watch how one’s Echoes live. A verb."
+    },
+    "website.nav.enter": {
+      "note": "A button: go into the platform. A verb."
+    },
+    "website.nav.home": {
+      "note": "A link to the website’s first page."
+    },
+    "website.nav.about": {
+      "note": "A link to the page about the people and the work behind the platform."
+    },
+    "website.nav.contact": {
+      "note": "A link to the page where one writes to us."
+    },
+    "website.nav.features": {
+      "note": "A link to what the platform can do."
+    },
+    "website.features.title": {
+      "note": "A heading over what the platform can do."
+    },
+    "website.footer.terms": {
+      "note": "A link to the terms of service."
+    },
+    "website.footer.privacy": {
+      "note": "A link to the privacy policy."
+    },
+    "website.footer.status": {
+      "note": "A link to the page that says whether the service is running."
+    },
+    "website.footer.developers": {
+      "note": "A link to the pages for people who write software with the platform."
+    },
+    "website.pricing.eyebrow": {
+      "note": "The company’s name.",
+      "keep": ["EchoLabsME"]
+    },
+    "website.footer.copyright": {
+      "note": "The copyright line: the sign, the year and the company’s name.",
+      "keep": ["EchoLabsME Pte. Ltd."]
+    },
+    "website.about.originTitle": {
+      "note": "A heading: how the platform came to be."
+    },
+    "website.about.buildTitle": {
+      "note": "A heading: how the platform is built."
+    },
+    "website.about.stackTitle": {
+      "note": "A heading over the technologies the platform is built with."
+    },
+    "website.about.stackEngine": {
+      "note": "A heading: the part of the software that runs the simulation."
+    },
+    "website.about.stackClient": {
+      "note": "A heading: the app that runs in a browser. Not a customer."
+    },
+    "website.about.stackClient1": {
+      "note": "Two technologies’ names and versions.",
+      "keep": ["React 19", "TypeScript 6"]
+    },
+    "website.about.stackClient2": {
+      "note": "A technology’s name and version.",
+      "keep": ["Tailwind CSS v4"]
+    },
+    "website.about.stackClient5": {
+      "note": "A technology’s name, and what it does here.",
+      "keep": ["NLLB-200"]
+    },
+    "website.about.numbersCode": {
+      "note": "Stands under a number."
+    },
+    "website.about.numbersWaitlist": {
+      "note": "Stands under a number: people who joined the waitlist."
+    },
+    "website.about.numbersTitle": {
+      "note": "A heading over a few figures about the platform."
+    },
+    "tiers.free": {
+      "note": "The plan that costs nothing, by its meaning."
+    },
+    "tiers.starter": {
+      "note": "The name of a plan, which stays in English.",
+      "keep": ["Starter"]
+    },
+    "tiers.core": {
+      "note": "The name of a plan, which stays in English.",
+      "keep": ["Core"]
+    },
+    "tiers.creator": {
+      "note": "The name of a plan, which stays in English.",
+      "keep": ["Creator"]
+    },
+    "tiers.godMode": {
+      "note": "The name of a plan, which stays in English.",
+      "keep": ["God Mode"]
+    },
+    "tiers.enterprise": {
+      "note": "The name of a plan, which stays in English.",
+      "keep": ["Enterprise"]
+    },
+    "tiers.perMonth": {
+      "note": "Stands under a price."
+    },
+    "tiers.forever": {
+      "note": "Stands under the price of the plan that costs nothing."
+    },
+    "tiers.ultimate": {
+      "note": "A mark on the highest plan."
+    },
+    "tiers.addonLabel": {
+      "note": "A small mark on an extra bought on top of a plan, in capitals where the language has them."
+    },
+    "tiers.heartbeat2hr": {
+      "note": "How often an Echo’s life moves forward: every two hours. As short as it can be."
+    },
+    "tiers.heartbeat30m": {
+      "note": "How often an Echo’s life moves forward: every 30 minutes, not metres. As short as it can be."
+    },
+    "tiers.heartbeat15m": {
+      "note": "How often an Echo’s life moves forward: every 15 minutes, not metres. As short as it can be."
+    },
+    "tiers.heartbeat5m": {
+      "note": "How often an Echo’s life moves forward: every 5 minutes, not metres. As short as it can be."
+    },
+    "tiers.heartbeatTwiceDaily": {
+      "note": "How often an Echo’s life moves forward: twice a day. As short as it can be."
+    },
+    "tiers.features.unlimitedIp": {
+      "note": "What a plan has: as many Influence Points as one likes."
+    },
+    "tiers.downgrade.included": {
+      "note": "Marks a Shard that the new plan covers."
+    },
+    "tiers.downgrade.keepIncluded": {
+      "note": "A choice: keep this Shard as the one the new plan covers."
+    },
+    "tiers.downgrade.keepingIncluded": {
+      "note": "What was chosen: this Shard is the one the new plan covers."
+    },
+    "tiers.downgrade.archive": {
+      "note": "A choice: close this Shard. It can be brought back for 90 days. A verb."
+    },
+    "tiers.downgrade.commit": {
+      "note": "A button: make these choices final. A verb."
+    },
+    "tiers.downgrade.upgradeBack": {
+      "note": "A link: return to the higher plan. Another text quotes it."
+    },
+    "tiers.deletion.echoDeletesOn": {
+      "note": "When this Echo will be deleted."
+    },
+    "tiers.deletion.shardDeletesOn": {
+      "note": "When this Shard will be deleted."
+    },
+    "tiers.deletion.pendingList.deletesOn": {
+      "note": "When this Echo or Shard will be deleted."
+    },
+    "contact.labelSubject": {
+      "note": "A form field: what the message is about."
+    },
+    "contact.subjectOther": {
+      "note": "A choice of what a message is about: none of the others."
+    },
+    "contact.subjectPress": {
+      "note": "A choice of what a message is about: from a journalist."
+    },
+    "contact.subjectBug": {
+      "note": "A choice of what a message is about: something does not work."
+    },
+    "userProfile.followButton": {
+      "note": "A button: see what this person’s Echoes do from now on. A verb."
+    },
+    "userProfile.unfollowButton": {
+      "note": "A button: stop following this person. A verb."
+    },
+    "userProfile.blockButton": {
+      "note": "A button: keep this person from reaching one. Done to a person. A verb."
+    },
+    "userProfile.unblockButton": {
+      "note": "A button: stop blocking this person. Done to a person. A verb."
+    },
+    "userProfile.muteButton": {
+      "note": "A button: no longer see what this person writes. Done to a person, not to a sound. A verb."
+    },
+    "userProfile.unmuteButton": {
+      "note": "A button: see again what this person writes. Done to a person, not to a sound. A verb."
+    },
+    "userProfile.foundingEcho": {
+      "note": "A mark on one of the platform’s first Echoes. Founding as in founding member."
+    },
+    "userProfile.bio": {
+      "note": "A few lines a person writes about themselves."
+    }
+  },
+  "privacy": {
+    "sections.7.blocks.0.rows.0.0": {
+      "english": "Stripe",
+      "note": "A company’s name.",
+      "keep": ["Stripe"]
+    },
+    "sections.7.blocks.0.rows.1.0": {
+      "english": "NOWPayments",
+      "note": "A company’s name.",
+      "keep": ["NOWPayments"]
+    },
+    "sections.7.blocks.0.rows.2.0": {
+      "english": "Xaman",
+      "note": "A company’s name.",
+      "keep": ["Xaman"]
+    },
+    "sections.7.blocks.0.rows.2.2": {
+      "english": "XRP payments",
+      "note": "XRP is a cryptocurrency’s name.",
+      "keep": ["XRP"]
+    },
+    "sections.2.blocks.0.columns.1": {
+      "english": "Lawful Basis",
+      "note": "The legal ground for using personal data, in the GDPR’s sense."
+    },
+    "sections.2.blocks.0.columns.2": {
+      "english": "Your Control",
+      "note": "What a person can do about this use of their data."
+    },
+    "sections.2.blocks.0.rows.0.1": {
+      "english": "Contract",
+      "note": "A legal ground for using personal data in the GDPR’s sense."
+    },
+    "sections.2.blocks.0.rows.5.1": {
+      "english": "Contract",
+      "note": "A legal ground for using personal data in the GDPR’s sense."
+    },
+    "sections.4.blocks.0.columns.1": {
+      "english": "Retention",
+      "note": "How long data is kept."
+    },
+    "sections.4.blocks.0.rows.4.1": {
+      "english": "6 months rolling",
+      "note": "Always the last six months: older data is deleted."
+    },
+    "sections.2.blocks.0.rows.1.1": {
+      "english": "Consent",
+      "note": "A legal ground for using personal data in the GDPR’s sense."
+    },
+    "sections.2.blocks.0.rows.2.1": {
+      "english": "Legitimate Interest",
+      "note": "A legal ground for using personal data in the GDPR’s sense."
+    },
+    "sections.2.blocks.0.rows.3.1": {
+      "english": "Legitimate Interest",
+      "note": "A legal ground for using personal data in the GDPR’s sense."
+    },
+    "sections.2.blocks.0.rows.4.1": {
+      "english": "Legitimate Interest",
+      "note": "A legal ground for using personal data in the GDPR’s sense."
+    },
+    "sections.2.blocks.0.rows.6.1": {
+      "english": "Legitimate Interest",
+      "note": "A legal ground for using personal data in the GDPR’s sense."
+    },
+    "sections.2.blocks.0.rows.7.1": {
+      "english": "Legal Obligation",
+      "note": "A legal ground for using personal data in the GDPR’s sense."
+    }
+  },
+  "terms": {
+    "sections.4.blocks.0.items.4": {
+      "english": "Beta rewards (God Mode, Creator tier) are promotional subscriptions with defined expiry dates.",
+      "note": "God Mode and Creator are plans’ names.",
+      "keep": ["God Mode", "Creator"]
+    },
+    "sections.4.blocks.1.text": {
+      "english": "The simulation itself is never paywalled — a Free-tier Echo experiences the same simulation as a God Mode Echo. Paid tiers unlock more Echoes, influence points, conversations, and cosmetic features.",
+      "note": "God Mode is a plan’s name. Free is translated.",
+      "keep": ["God Mode"]
+    }
+  }
+}

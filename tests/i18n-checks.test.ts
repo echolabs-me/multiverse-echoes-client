@@ -15,13 +15,23 @@ import { SUPPORTED_LOCALES } from '../src/i18n.ts';
 
 const CLIENT = join(__dirname, '..');
 
+/** The plural table of the client the checks are run on. French has a form
+ *  English has not. */
+const PLURALS = {
+  forms: { en: ['one', 'other'], fr: ['one', 'many', 'other'] },
+  placeholders: {},
+  uncounted: {},
+};
+
 /** Runs the package's `script` as the hook and CI do, on a client that holds
  *  the scripts, two locale files and `files`. The checks print a path as the
  *  system writes it, so a test names it by `normalize`. */
 function run(script: string, files: Record<string, string>) {
-  const root = mkdtempSync(join(tmpdir(), 'i18n-checks-'));
+  // A folder of its own above the client too, since a catalogue may be there.
+  const top = mkdtempSync(join(tmpdir(), 'i18n-checks-'));
+  const root = join(top, 'client');
   try {
-    mkdirSync(join(root, 'scripts'));
+    mkdirSync(join(root, 'scripts'), { recursive: true });
     for (const file of readdirSync(join(CLIENT, 'scripts'))) {
       if (/\.(js|ya?ml)$/.test(file)) {
         copyFileSync(
@@ -30,10 +40,15 @@ function run(script: string, files: Record<string, string>) {
         );
       }
     }
+    copyFileSync(
+      join(CLIENT, 'scripts/i18n-catalogues.json'),
+      join(root, 'scripts/i18n-catalogues.json'),
+    );
     copyFileSync(join(CLIENT, 'package.json'), join(root, 'package.json'));
     const locale = JSON.stringify({ a: { known: 'Known' } });
     const tree = {
       'scripts/i18n-brand-baseline.json': '[]',
+      'scripts/i18n-plural-forms.json': JSON.stringify(PLURALS),
       'src/locales/en.json': locale,
       'src/locales/fr.json': locale,
       ...files,
@@ -49,7 +64,7 @@ function run(script: string, files: Record<string, string>) {
     });
     return { status: done.status, output: done.stdout + done.stderr };
   } finally {
-    rmSync(root, { recursive: true, force: true });
+    rmSync(top, { recursive: true, force: true });
   }
 }
 
@@ -461,23 +476,134 @@ describe('check-strings (R850.10)', () => {
   );
 });
 
-describe("the waitlist's sentence for one (R850.7)", () => {
-  it('is in the language its other forms are in', () => {
-    const social = (locale: string) =>
-      (
-        JSON.parse(
-          readFileSync(join(CLIENT, `src/locales/${locale}.json`), 'utf8'),
-        ) as { website: { social: Record<string, string> } }
-      ).website.social;
-    const english = social('en');
-    const mixed = SUPPORTED_LOCALES.filter((locale) => {
-      const { waitlistCount, waitlistCount_one } = social(locale);
-      return (
-        waitlistCount !== english.waitlistCount &&
-        waitlistCount_one === english.waitlistCount_one
-      );
+describe('check-i18n and a counted text (R852.12)', () => {
+  const table = { ...PLURALS, placeholders: { count: 'number' } };
+  const english = {
+    votes_one: '{{count}} vote',
+    votes_other: '{{count}} votes',
+  };
+  const french = {
+    votes_one: '{{count}} voix',
+    votes_many: '{{count}} de voix',
+    votes_other: '{{count}} voix',
+  };
+  const check = (files: Record<string, string>) =>
+    run('check-i18n', {
+      'scripts/i18n-plural-forms.json': JSON.stringify(table),
+      'src/locales/en.json': JSON.stringify({ a: english }),
+      'src/locales/fr.json': JSON.stringify({ a: french }),
+      ...files,
     });
-    expect(mixed).toEqual([]);
+  const page = (call: string) => ({
+    'src/Page.tsx': `const { t } = useTranslation();\nexport const x = ${call};\n`,
+  });
+
+  it("passes with each language's own forms, called by the text's key with its count", () => {
+    const done = check(page("t('a.votes', { count: n })"));
+    expect(done.output).toContain('fr: 3 keys OK');
+    expect(done.status).toBe(0);
+  });
+
+  it.each([
+    [
+      'a form too few',
+      { ...french, votes_many: undefined },
+      'MISSING in fr: a.votes_many',
+    ],
+    ['a form too many', { ...french, votes_two: 'x' }, 'a.votes_two'],
+    ['the text without a form', { ...french, votes: 'x' }, 'a.votes'],
+  ])('fails on %s, naming the key', (_, own, said) => {
+    const done = check({ 'src/locales/fr.json': JSON.stringify({ a: own }) });
+    expect(done.output).toContain(said);
+    expect(done.status).toBe(1);
+  });
+
+  it.each([
+    ['no count', "t('a.votes')"],
+    ['a count under another name', "t('a.votes', { total: n })"],
+    ['its count after another option', "t('a.votes', { total: m, count: n })"],
+    ['one of its forms', "t('a.votes_one', { count: n })"],
+  ])('fails on a call with %s', (_, call) => {
+    const done = check(page(call));
+    expect(done.output).toContain('a.votes');
+    expect(done.status).toBe(1);
+  });
+
+  it.each([
+    ['in a table', "{ up: 'a.votes' }"],
+    ['given to another function', 'pick("a.votes", { count: n })'],
+    ['by one of its forms', "{ up: 'a.votes_one' }"],
+    ['beside a call that counts it', "[t('a.votes', { count: n }), 'a.votes']"],
+    ['in a comment', '1; // draws a.votes.'],
+  ])('fails on its key %s, naming the line', (_, code) => {
+    const done = check(page(code));
+    expect(done.output).toContain(
+      `ERROR: 1 use(s) of a counted text that are no call with its count:\n  ${normalize('src/Page.tsx')}:2`,
+    );
+    expect(done.status).toBe(1);
+  });
+
+  it.each([
+    "'b.a.votes'",
+    "'a.votes.up'",
+    "'a.votesCast'",
+    "'a.votes_onerous'",
+  ])('passes another word that holds its key, as %s', (word) => {
+    expect(check(page(word)).status).toBe(0);
+  });
+
+  it('fails on a language the table has no forms for, naming it', () => {
+    const done = check({
+      'src/locales/xx.json': JSON.stringify({ a: french }),
+    });
+    expect(done.output).toContain(
+      "ERROR: i18n-plural-forms.json has no forms for 'xx'",
+    );
+    expect(done.status).toBe(1);
+  });
+
+  it('measures a form English has not against its last form', () => {
+    const root = mkdtempSync(join(tmpdir(), 'i18n-lengths-'));
+    try {
+      mkdirSync(join(root, 'src/locales'), { recursive: true });
+      mkdirSync(join(root, 'scripts'));
+      const write = (path: string, value: unknown) =>
+        writeFileSync(join(root, path), JSON.stringify(value));
+      write('scripts/i18n-plural-forms.json', table);
+      write('src/locales/en.json', english);
+      write('src/locales/fr.json', {
+        ...french,
+        votes_many: '{{count}} de très nombreuses voix',
+      });
+      const done = spawnSync(
+        'node',
+        [join(CLIENT, 'scripts/check-locale-lengths.js')],
+        { cwd: root, encoding: 'utf8' },
+      );
+      expect(done.stdout).toContain('::warning::1 translation keys exceed');
+      expect(done.stdout).toContain('fr votes_many length=33 > en×1.5=22.5');
+      expect(done.status).toBe(0);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('fails on a text with a number that is neither counted nor explained', () => {
+    const left = '{{count}} days left';
+    const done = check({
+      'src/locales/en.json': JSON.stringify({ a: english, b: left }),
+      'src/locales/fr.json': JSON.stringify({ a: french, b: left }),
+    });
+    expect(done.output).toContain('en.json: b has a number');
+    expect(done.status).toBe(1);
+  });
+
+  it('says how many texts wait for a translation, and passes', () => {
+    const done = check({});
+    expect(done.output).toContain(
+      'INFO: texts that wait for a translation: fr 3',
+    );
+    expect(done.status).toBe(0);
   });
 });
 

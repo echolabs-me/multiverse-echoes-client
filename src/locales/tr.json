@@ -8,7 +8,8 @@
     "generating": "Yankılar hayatlarını yaşıyor, ilişkiler kuruyor ve günlüklerini yazıyorlar.",
     "generatingShort": "Yankılar hayatlarını yaşıyorlar…",
     "arrived": "Yeni girişler!",
-    "countdown": "Sıradaki tik {{seconds}} saniye içinde"
+    "countdown_one": "Sıradaki tik {{seconds}} saniye içinde",
+    "countdown_other": "Sıradaki tik {{seconds}} saniye içinde"
   },
   "common": {
     "loading": "Yükleniyor...",
@@ -28,6 +29,7 @@
     "checkStatusLink": "Platform durumunu status.echolabsme.com adresinde kontrol edin",
     "checkStatusLinkShort": "Durum",
     "next": "Sonraki",
+    "previous": "Önceki",
     "search": "Ara",
     "continue": "Devam et",
     "skip": "Şimdilik geç",
@@ -61,8 +63,7 @@
     "legalMetaDescTerms": "Terms of Service for Multiverse Echoes. Governs use of the platform, Echo creation, and community guidelines.",
     "openMenu": "Menüyü aç",
     "closeMenu": "Menüyü kapat",
-    "fieldRequired": "Lütfen bu alanı doldurun.",
-    "previous": "Önceki"
+    "fieldRequired": "Lütfen bu alanı doldurun."
   },
   "auth": {
     "email": "E-posta",
@@ -71,6 +72,8 @@
     "inviteCode": "Davet Kodu",
     "inviteCodeHint": "Davet e-postanızdan",
     "invalidInviteCode": "Kayıt olmak için geçerli bir davet kodu gereklidir. Davet e-postanızı kontrol edin.",
+    "closedBetaBanner": "Multiverse Echoes kapalı beta aşamasındadır. Erken erişim için bekleme listesine katılın.",
+    "joinWaitlist": "Bekleme Listesine Katıl",
     "createAccount": "Hesap Oluştur",
     "alreadyHaveAccount": "Zaten bir hesabınız var mı?",
     "logIn": "Giriş yap",
@@ -119,9 +122,7 @@
     "newPassword": "Yeni şifre",
     "passwordsMismatch": "Şifreler eşleşmiyor",
     "resetPassword": "Şifreyi sıfırla",
-    "redirectingToLogin": "Giriş sayfasına yönlendiriliyorsunuz...",
-    "closedBetaBanner": "Multiverse Echoes kapalı beta aşamasındadır. Erken erişim için bekleme listesine katılın.",
-    "joinWaitlist": "Bekleme Listesine Katıl"
+    "redirectingToLogin": "Giriş sayfasına yönlendiriliyorsunuz..."
   },
   "onboarding": {
     "welcomeTitle": "Multiverse Echoes'a Hoş Geldiniz",
@@ -338,10 +339,8 @@
     "onlyImages": "Sadece resim dosyalarına izin verilir.",
     "voteCount_one": "{{count}} oy",
     "voteCount_other": "{{count}} oy",
-    "voteCount": "{{count}} oy",
     "totalVotes_one": "toplam {{count}} oy",
     "totalVotes_other": "toplam {{count}} oy",
-    "totalVotes": "Toplam {{count}} oy",
     "new": "yeni",
     "createPoll": "Anket oluştur",
     "createPollBtn": "Oluştur",
@@ -425,7 +424,8 @@
     "deleteAccount": "Hesabı Sil",
     "deleteAccountWarning": "Bu işlem, 30 günlük bir ön süre sonunda hesabınızı ve ilgili tüm verileri kalıcı olarak silecektir.",
     "deleteAccountConfirm": "Onaylamak için DELETE yazın",
-    "deleteAccountGrace": "Hesabınızın silinmesi planlandı. İptal etmek için {{days}} gününüz var.",
+    "deleteAccountGrace_one": "Hesabınızın silinmesi planlandı. İptal etmek için {{days}} gününüz var.",
+    "deleteAccountGrace_other": "Hesabınızın silinmesi planlandı. İptal etmek için {{days}} gününüz var.",
     "cancelDeletion": "Silme İşlemini İptal Et",
     "deletionCancelled": "Hesap silme işlemi iptal edildi",
     "soloMode": "Tekli mod",
@@ -555,7 +555,6 @@
     "dateTo": "Bugüne kadar",
     "resultCount_one": "{{count}} sonuç",
     "resultCount_other": "{{count}} sonuç",
-    "resultCount": "{{count}} sonuç",
     "recentSearches": "Son aramalar",
     "clearRecent": "Sonları temizle",
     "scopeEcho": "Bu Echo içinde aranıyor",
@@ -571,7 +570,8 @@
     "deepThought": "Oracle biraz uzun sürüyor — derin düşüncelere dalmış durumda. Sabırlı olun, yakında yanıt verecek.",
     "emptyAnswer": "Oracle derin düşüncelere dalmış durumda. Lütfen kısa süre sonra tekrar deneyin.",
     "clearHistory": "Sohbeti temizle",
-    "rateLimit": "dakika başına {{limit}} soru",
+    "rateLimit_one": "dakika başına {{limit}} soru",
+    "rateLimit_other": "dakika başına {{limit}} soru",
     "error": "Kahin yanıt veremedi. Lütfen tekrar deneyin.",
     "conversation": "Kahinle sohbet",
     "tagline": "Çoklu Evren'e dair her şeyi bilen rehberiniz",
@@ -597,6 +597,16 @@
     "tabAnalytics": "Analizler",
     "tabFeedback": "Geri bildirim",
     "tabBilling": "Faturalandırma",
+    "tabModerators": "Moderatörler",
+    "tabShareTokens": "Paylaşım Tokenleri",
+    "moderators": {
+      "headingCount": "Mevcut Moderatörler ({{number}})",
+      "promote": "Yükselt",
+      "promotePlaceholder": "Moderatörlüğe yükseltilecek Kullanıcı Kimliği",
+      "demote": "İndir",
+      "empty": "Henüz moderatör yok. Standart bir kullanıcıyı Kullanıcı Kimliği ile yükseltin.",
+      "updatedAt": "Güncellendi"
+    },
     "feedbackQueue": "Geri Bildirim Kuyruğu",
     "noFeedback": "Henüz geri bildirim gönderilmedi.",
     "feedbackTypeAll": "Tür: Tümü",
@@ -672,15 +682,6 @@
     "feedbackStatusResolved": "Çözüldü",
     "feedbackStatusWontfix": "Düzeltilmeyecek",
     "resolutionValue": "Çözüm: {{notes}}",
-    "tabModerators": "Moderatörler",
-    "moderators": {
-      "headingCount": "Mevcut Moderatörler ({{number}})",
-      "promote": "Yükselt",
-      "promotePlaceholder": "Moderatörlüğe yükseltilecek Kullanıcı Kimliği",
-      "demote": "İndir",
-      "empty": "Henüz moderatör yok. Standart bir kullanıcıyı Kullanıcı Kimliği ile yükseltin.",
-      "updatedAt": "Güncellendi"
-    },
     "billing": {
       "heading": "Faturalandırma Durumu",
       "kpi": {
@@ -752,9 +753,6 @@
         "empty": "Dunning satırı yok.",
         "overrideAction": "Geçersiz Kıl"
       },
-      "error": {
-        "loadFailed": "Faturalandırma verileri yüklenemedi."
-      },
       "override": {
         "title": "Dunning aşamasını geçersiz kıl",
         "targetPhaseLabel": "Hedef aşama",
@@ -771,9 +769,11 @@
         "insertedToast": "Gelir anlık görüntüsü oluşturuldu.",
         "alreadyExistsToast": "{{period}} için anlık görüntü zaten var.",
         "errorPrefix": "Anlık görüntü oluşturma başarısız oldu"
+      },
+      "error": {
+        "loadFailed": "Faturalandırma verileri yüklenemedi."
       }
     },
-    "tabShareTokens": "Paylaşım Tokenleri",
     "analyticsDau": "DAU (Günlük Aktif Kullanıcı)",
     "analyticsRegistrations7d": "Kayıtlar (7g)",
     "analyticsEchoCreations7d": "Echo Oluşturmaları (7g)",
@@ -783,6 +783,37 @@
     "feedbackFilterStatus": "Duruma göre filtrele",
     "priorityShort": "P{{n}}",
     "reportReasonAnonymised": "Kaldırıldı: bunu bildiren kişi hesabını sildi."
+  },
+  "adminShare": {
+    "tokens": {
+      "heading": "Paylaşım Tokenleri",
+      "creatorFilterLabel": "Oluşturan kullanıcı ID",
+      "creatorFilterPlaceholder": "örn. 0193f9b8-...",
+      "statusFilterLabel": "Durum",
+      "statusAny": "Herhangi",
+      "statusActive": "Aktif",
+      "statusRevoked": "İptal Edildi",
+      "statusExpired": "Süresi Doldu",
+      "applyFilters": "Filtreleri uygula",
+      "colToken": "Jeton",
+      "colCreatedBy": "Oluşturan",
+      "colCreatedAt": "Oluşturulma Tarihi",
+      "colExpiresAt": "Bitiş Tarihi",
+      "colStatus": "Durum",
+      "neverExpires": "Asla",
+      "alreadyRevoked": "Zaten iptal edildi",
+      "revoke": "İptal Et",
+      "revokeModalTitle": "Paylaşım tokenini iptal et",
+      "revokeModalBody": "Bu, paylaşım bağlantısını hemen geçersiz kılacak. Alıcılar paylaşım-bulunamadı sayfasını görecek.",
+      "revokeReasonLabel": "İptal nedeni",
+      "revokeReasonPlaceholder": "Denetim satırında kaydedilen neden…",
+      "revokeConfirm": "İptal işlemini onayla",
+      "revokeSuccess": "Paylaşım tokeni iptal edildi.",
+      "revokeError": "Paylaşım tokeni iptal edilemedi. Lütfen tekrar deneyin.",
+      "loadError": "Paylaşım tokenleri yüklenemedi. Lütfen tekrar deneyin.",
+      "empty": "Geçerli filtrelere uygun paylaşım tokeni yok.",
+      "paginationLabel": "{{from}}–{{to}} / {{total}} gösteriliyor"
+    }
   },
   "nav": {
     "dashboard": "Kontrol Paneli",
@@ -1288,6 +1319,39 @@
       }
     }
   },
+  "marketplace": {
+    "pageTitle": "Marketplace",
+    "tabs": {
+      "dashboardTheme": "Pano Temaları",
+      "portraitStyle": "Portre Stilleri",
+      "exportTemplate": "Dışa Aktarma Şablonları",
+      "shardAesthetic": "Shard Estetikleri",
+      "scenarioPack": "Senaryo Paketleri",
+      "seasonalCosmetic": "Sezonluk",
+      "soundPack": "Ses Paketleri",
+      "myInventory": "Envanterim"
+    },
+    "preview": "Önizleme",
+    "buy": "Satın Al",
+    "owned": "Sahip Olunan",
+    "upgradeToUnlock": "Açmak için yükseltin",
+    "tierRequired": "Gerekli kademe: {{tier}}",
+    "priceCoins_one": "{{count}} jeton",
+    "priceCoins_other": "{{count}} jeton",
+    "limitedTimeRemaining": "{{duration}} içinde sona eriyor",
+    "equip": "Kuşan",
+    "unequip": "Çıkar",
+    "rarity": {
+      "common": "Yaygın",
+      "rare": "Nadir",
+      "epic": "Epik",
+      "legendary": "Efsanevi"
+    },
+    "empty": "Bu kategoride henüz öğe yok.",
+    "emptyInventory": "Koleksiyonunuz boş. Deneyiminizi kişiselleştirmek için Marketplace'e göz atın.",
+    "loadError": "Marketplace yüklenemedi. Lütfen tekrar deneyin.",
+    "equipError": "Bu geçiş işlemi tamamlanamadı. Lütfen tekrar deneyin."
+  },
   "website": {
     "hero": {
       "headline": "Ya farklı bir yol seçseydiniz?",
@@ -1333,7 +1397,6 @@
       "florenceDesc": "Medici döneminde sanat, siyaset ve şifreli sırlar. Hamilik, rakip atölyeler, güzellik ve güç."
     },
     "social": {
-      "waitlistCount": "{{count, number}} kişi şimdiden sırada",
       "waitlistCountUnknown": "Many people are already waiting",
       "waitlistCount_one": "{{count, number}} kişi şimdiden sırada",
       "waitlistCount_other": "{{count, number}} kişi şimdiden sırada",
@@ -1529,7 +1592,6 @@
       "pickIncludedTitle": "{{oldTier}} kademesinden {{newTier}} kademesine geçiyorsunuz.",
       "pickIncludedSubtitle": "Dahil olarak kalmasını istediğiniz bir özel Shard seçin. Diğerleri için bir sonraki ekranda karar vereceksiniz.",
       "shardDecisionTitle": "{{oldTier}} kademesinden {{newTier}} kademesine geçiyorsunuz. Dahil yerini kaybeden her özel Shard için ne yapılacağına karar verin.",
-      "timeoutWarning": "Karar vermek için yaklaşık {{hours}} saatiniz var. Süre dolduğunda karar verilmeyen Shard'lar otomatik olarak arşivlenir.",
       "timeoutWarning_one": "Karar vermek için yaklaşık {{hours}} saatiniz var. Süre dolduğunda karar verilmeyen Shard'lar otomatik olarak arşivlenir.",
       "timeoutWarning_other": "Karar vermek için yaklaşık {{hours}} saatiniz var. Süre dolduğunda karar verilmeyen Shard'lar otomatik olarak arşivlenir.",
       "keepingIncluded": "{{shard}} dahil kalmaya devam edecek.",
@@ -1556,11 +1618,14 @@
         "errorGeneric": "Plan düşürme ayrıntıları yüklenirken bir hata oluştu.",
         "summary": "{{oldTier}} planından {{newTier}} planına geçiyorsunuz. Onayladığınızda gerçekleşecekler aşağıdadır.",
         "echoesHeader": "Echoes",
-        "echoesHibernateCount": "{{total}} Echo’dan {{count}} tanesi uyku moduna alınacak.",
-        "echoesNoneHibernated": "Hiçbir Echo uyku moduna alınmayacak. {{total}} tanesi de {{newTier}} planının {{cap}} sınırı içinde.",
+        "echoesHibernateCount_one": "{{total}} Echo’dan {{count}} tanesi uyku moduna alınacak.",
+        "echoesHibernateCount_other": "{{total}} Echo’dan {{count}} tanesi uyku moduna alınacak.",
+        "echoesNoneHibernated_one": "Hiçbir Echo uyku moduna alınmayacak. {{total}} tanesi de {{newTier}} planının {{cap}} sınırı içinde.",
+        "echoesNoneHibernated_other": "Hiçbir Echo uyku moduna alınmayacak. {{total}} tanesi de {{newTier}} planının {{cap}} sınırı içinde.",
         "echoesDeletion": "Uykuda olan Echo'lar, onaydan 90 gün sonra kalıcı olarak silinir; bir yuva açıp onları uyandırmadıkça veya daha önce planı geri yükseltmedikçe.",
         "shardsHeader": "Özel Shard’lar",
-        "shardsDecisionCount": "{{count}} özel Shard, bir sonraki ekranda karar gerektiriyor: eklenti olarak satın al, planı geri yükselt veya arşivle.",
+        "shardsDecisionCount_one": "{{count}} özel Shard, bir sonraki ekranda karar gerektiriyor: eklenti olarak satın al, planı geri yükselt veya arşivle.",
+        "shardsDecisionCount_other": "{{count}} özel Shard, bir sonraki ekranda karar gerektiriyor: eklenti olarak satın al, planı geri yükselt veya arşivle.",
         "shardsNoneToDecide": "Bu plan düşürme için özel Shard kararı gerekmez.",
         "shardsDeletion": "Arşivlemeyi seçtiğiniz Shard’lar onaydan 90 gün sonra kalıcı olarak silinir; eklentiyi satın alıp veya planı geri yükseltip onları geri yüklemediğiniz sürece.",
         "checkboxLabel": "Bu değişiklikleri ve harekete geçmezsem uykudaki Echo'ların ve arşivlenen Shard'ların 90 gün sonra kalıcı olarak silineceğini anlıyorum.",
@@ -1593,7 +1658,8 @@
     "subjectPress": "Basın/Medya",
     "subjectPartnership": "Ortaklık",
     "subjectOther": "Diğer",
-    "charsRemaining": "{{count}} karakter kaldı",
+    "charsRemaining_one": "{{count}} karakter kaldı",
+    "charsRemaining_other": "{{count}} karakter kaldı",
     "sending": "Gönderiliyor…",
     "sendMessage": "Mesaj gönder",
     "successTitle": "Teşekkürler — mesajınız yolda",
@@ -1605,7 +1671,8 @@
     "errorInvalidEmail": "Geçerli e-posta girin.",
     "errorSelectSubject": "Konu seçin.",
     "errorMessageRequired": "Mesaj gereklidir.",
-    "errorMessageTooLong": "Mesaj çok uzun (maks. {{max}}).",
+    "errorMessageTooLong_one": "Mesaj çok uzun (maks. {{max}}).",
+    "errorMessageTooLong_other": "Mesaj çok uzun (maks. {{max}}).",
     "errorCaptcha": "Captcha’yı tamamlayın.",
     "errorRateLimit": "Çok fazla gönderim. Bir saat sonra deneyin.",
     "errorBadRequest": "Kontrol edip tekrar deneyin.",
@@ -1630,68 +1697,5 @@
     "errorLoading": "Bu profil yüklenemedi. Lütfen tekrar deneyin.",
     "actionFailed": "Bu işlem gerçekleştirilemedi. Lütfen tekrar deneyin.",
     "foundingEcho": "Kurucu Echo"
-  },
-  "marketplace": {
-    "pageTitle": "Marketplace",
-    "tabs": {
-      "dashboardTheme": "Pano Temaları",
-      "portraitStyle": "Portre Stilleri",
-      "exportTemplate": "Dışa Aktarma Şablonları",
-      "shardAesthetic": "Shard Estetikleri",
-      "scenarioPack": "Senaryo Paketleri",
-      "seasonalCosmetic": "Sezonluk",
-      "soundPack": "Ses Paketleri",
-      "myInventory": "Envanterim"
-    },
-    "preview": "Önizleme",
-    "buy": "Satın Al",
-    "owned": "Sahip Olunan",
-    "upgradeToUnlock": "Açmak için yükseltin",
-    "tierRequired": "Gerekli kademe: {{tier}}",
-    "priceCoins": "{{count}} jeton",
-    "limitedTimeRemaining": "{{duration}} içinde sona eriyor",
-    "equip": "Kuşan",
-    "unequip": "Çıkar",
-    "rarity": {
-      "common": "Yaygın",
-      "rare": "Nadir",
-      "epic": "Epik",
-      "legendary": "Efsanevi"
-    },
-    "empty": "Bu kategoride henüz öğe yok.",
-    "emptyInventory": "Koleksiyonunuz boş. Deneyiminizi kişiselleştirmek için Marketplace'e göz atın.",
-    "loadError": "Marketplace yüklenemedi. Lütfen tekrar deneyin.",
-    "equipError": "Bu geçiş işlemi tamamlanamadı. Lütfen tekrar deneyin."
-  },
-  "adminShare": {
-    "tokens": {
-      "heading": "Paylaşım Tokenleri",
-      "creatorFilterLabel": "Oluşturan kullanıcı ID",
-      "creatorFilterPlaceholder": "örn. 0193f9b8-...",
-      "statusFilterLabel": "Durum",
-      "statusAny": "Herhangi",
-      "statusActive": "Aktif",
-      "statusRevoked": "İptal Edildi",
-      "statusExpired": "Süresi Doldu",
-      "applyFilters": "Filtreleri uygula",
-      "colToken": "Jeton",
-      "colCreatedBy": "Oluşturan",
-      "colCreatedAt": "Oluşturulma Tarihi",
-      "colExpiresAt": "Bitiş Tarihi",
-      "colStatus": "Durum",
-      "neverExpires": "Asla",
-      "alreadyRevoked": "Zaten iptal edildi",
-      "revoke": "İptal Et",
-      "revokeModalTitle": "Paylaşım tokenini iptal et",
-      "revokeModalBody": "Bu, paylaşım bağlantısını hemen geçersiz kılacak. Alıcılar paylaşım-bulunamadı sayfasını görecek.",
-      "revokeReasonLabel": "İptal nedeni",
-      "revokeReasonPlaceholder": "Denetim satırında kaydedilen neden…",
-      "revokeConfirm": "İptal işlemini onayla",
-      "revokeSuccess": "Paylaşım tokeni iptal edildi.",
-      "revokeError": "Paylaşım tokeni iptal edilemedi. Lütfen tekrar deneyin.",
-      "loadError": "Paylaşım tokenleri yüklenemedi. Lütfen tekrar deneyin.",
-      "empty": "Geçerli filtrelere uygun paylaşım tokeni yok.",
-      "paginationLabel": "{{from}}–{{to}} / {{total}} gösteriliyor"
-    }
   }
 }

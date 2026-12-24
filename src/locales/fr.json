@@ -8,7 +8,9 @@
     "generating": "Les Échos vivent, tissent des liens et écrivent leurs journaux.",
     "generatingShort": "Les Échos vivent…",
     "arrived": "Nouvelles entrées !",
-    "countdown": "Prochaine pulsation dans {{seconds}} secondes"
+    "countdown_one": "Prochaine pulsation dans {{seconds}} secondes",
+    "countdown_many": "Prochaine pulsation dans {{seconds}} secondes",
+    "countdown_other": "Prochaine pulsation dans {{seconds}} secondes"
   },
   "common": {
     "loading": "Chargement…",
@@ -17,6 +19,7 @@
     "retry": "Réessayer",
     "cancel": "Annuler",
     "save": "Enregistrer",
+    "edit": "Modifier",
     "delete": "Supprimer",
     "confirm": "Confirmer",
     "close": "Fermer",
@@ -27,10 +30,10 @@
     "checkStatusLink": "Consulter l’état de la plateforme sur status.echolabsme.com",
     "checkStatusLinkShort": "Statut",
     "next": "Suivant",
+    "previous": "Précédent",
     "search": "Rechercher",
     "continue": "Continuer",
     "skip": "Passer pour l'instant",
-    "edit": "Modifier",
     "report": "Signaler",
     "copied": "Copié dans le presse-papiers.",
     "saved": "Modifications enregistrées.",
@@ -61,8 +64,7 @@
     "legalMetaDescTerms": "Terms of Service for Multiverse Echoes. Governs use of the platform, Echo creation, and community guidelines.",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
-    "fieldRequired": "Veuillez remplir ce champ.",
-    "previous": "Précédent"
+    "fieldRequired": "Veuillez remplir ce champ."
   },
   "auth": {
     "email": "E-mail",
@@ -71,6 +73,8 @@
     "inviteCode": "Code d'invitation",
     "inviteCodeHint": "Depuis ton e-mail d'invitation",
     "invalidInviteCode": "Un code d'invitation valide est requis pour s'inscrire. Vérifie ton e-mail d'invitation.",
+    "closedBetaBanner": "Multiverse Echoes est en version bêta fermée. Rejoignez la liste d'attente pour un accès anticipé.",
+    "joinWaitlist": "Rejoindre la liste d'attente",
     "createAccount": "Créer un compte",
     "alreadyHaveAccount": "Tu as déjà un compte ?",
     "logIn": "Se connecter",
@@ -119,9 +123,7 @@
     "newPassword": "Nouveau mot de passe",
     "passwordsMismatch": "Les mots de passe ne correspondent pas",
     "resetPassword": "Réinitialiser le mot de passe",
-    "redirectingToLogin": "Redirection vers la connexion…",
-    "closedBetaBanner": "Multiverse Echoes est en version bêta fermée. Rejoignez la liste d'attente pour un accès anticipé.",
-    "joinWaitlist": "Rejoindre la liste d'attente"
+    "redirectingToLogin": "Redirection vers la connexion…"
   },
   "onboarding": {
     "welcomeTitle": "Bienvenue sur Multiverse Echoes",
@@ -337,11 +339,11 @@
     "fileTooLarge": "Le fichier est trop volumineux. Taille maximale : 5 Mo.",
     "onlyImages": "Seuls les fichiers image sont autorisés.",
     "voteCount_one": "{{count}} vote",
+    "voteCount_many": "{{count}} votes",
     "voteCount_other": "{{count}} votes",
-    "voteCount": "{{count}} votes",
     "totalVotes_one": "{{count}} vote au total",
+    "totalVotes_many": "{{count}} votes au total",
     "totalVotes_other": "{{count}} votes au total",
-    "totalVotes": "{{count}} votes au total",
     "new": "nouveau",
     "createPoll": "Créer un sondage",
     "createPollBtn": "Créer",
@@ -425,7 +427,9 @@
     "deleteAccount": "Supprimer le compte",
     "deleteAccountWarning": "Cette action supprimera définitivement ton compte et toutes les données associées après une période de grâce de 30 jours.",
     "deleteAccountConfirm": "Tape DELETE pour confirmer",
-    "deleteAccountGrace": "Ton compte est programmé pour suppression. Il te reste {{days}} jours pour annuler.",
+    "deleteAccountGrace_one": "Ton compte est programmé pour suppression. Il te reste {{days}} jours pour annuler.",
+    "deleteAccountGrace_many": "Ton compte est programmé pour suppression. Il te reste {{days}} jours pour annuler.",
+    "deleteAccountGrace_other": "Ton compte est programmé pour suppression. Il te reste {{days}} jours pour annuler.",
     "cancelDeletion": "Annuler la suppression",
     "deletionCancelled": "Suppression du compte annulée",
     "soloMode": "Mode solo",
@@ -554,8 +558,8 @@
     "dateFrom": "Du",
     "dateTo": "Au",
     "resultCount_one": "{{count}} résultat",
+    "resultCount_many": "{{count}} résultats",
     "resultCount_other": "{{count}} résultats",
-    "resultCount": "{{count}} résultats",
     "recentSearches": "Recherches récentes",
     "clearRecent": "Effacer les récentes",
     "scopeEcho": "Recherche au sein de cet Écho",
@@ -571,7 +575,9 @@
     "deepThought": "L'Oracle prend son temps — il est plongé dans ses pensées. Patientez, il répondra bientôt.",
     "emptyAnswer": "L'Oracle est plongé dans ses pensées. Veuillez réessayer sous peu.",
     "clearHistory": "Effacer la conversation",
-    "rateLimit": "{{limit}} questions par minute",
+    "rateLimit_one": "{{limit}} questions par minute",
+    "rateLimit_many": "{{limit}} questions par minute",
+    "rateLimit_other": "{{limit}} questions par minute",
     "error": "L'Oracle n'a pas pu répondre. Réessaie.",
     "conversation": "Conversation avec l'Oracle",
     "tagline": "Ton guide omniscient du multivers",
@@ -597,6 +603,16 @@
     "tabAnalytics": "Analyse",
     "tabFeedback": "Retours",
     "tabBilling": "Facturation",
+    "tabModerators": "Modérateurs",
+    "tabShareTokens": "Tokens de partage",
+    "moderators": {
+      "headingCount": "Modérateurs actuels ({{number}})",
+      "promote": "Promouvoir",
+      "promotePlaceholder": "ID utilisateur à promouvoir comme Modérateur",
+      "demote": "Rétrograder",
+      "empty": "Aucun modérateur pour l'instant. Promouvez un utilisateur Standard par son ID.",
+      "updatedAt": "Mis à jour"
+    },
     "feedbackQueue": "File des retours",
     "noFeedback": "Aucun retour envoyé pour l'instant.",
     "feedbackTypeAll": "Type : Tous",
@@ -672,15 +688,6 @@
     "feedbackStatusResolved": "Résolu",
     "feedbackStatusWontfix": "Ne sera pas corrigé",
     "resolutionValue": "Résolution : {{notes}}",
-    "tabModerators": "Modérateurs",
-    "moderators": {
-      "headingCount": "Modérateurs actuels ({{number}})",
-      "promote": "Promouvoir",
-      "promotePlaceholder": "ID utilisateur à promouvoir comme Modérateur",
-      "demote": "Rétrograder",
-      "empty": "Aucun modérateur pour l'instant. Promouvez un utilisateur Standard par son ID.",
-      "updatedAt": "Mis à jour"
-    },
     "billing": {
       "heading": "Santé de la facturation",
       "kpi": {
@@ -752,9 +759,6 @@
         "empty": "Aucune ligne de relance.",
         "overrideAction": "Remplacer"
       },
-      "error": {
-        "loadFailed": "Impossible de charger les données de facturation."
-      },
       "override": {
         "title": "Remplacer la phase de relance",
         "targetPhaseLabel": "Phase cible",
@@ -771,9 +775,11 @@
         "insertedToast": "Snapshot de revenu généré.",
         "alreadyExistsToast": "Un snapshot existe déjà pour {{period}}.",
         "errorPrefix": "Échec de la génération du snapshot"
+      },
+      "error": {
+        "loadFailed": "Impossible de charger les données de facturation."
       }
     },
-    "tabShareTokens": "Tokens de partage",
     "analyticsDau": "DAU (utilisateurs actifs quotidiens)",
     "analyticsRegistrations7d": "Inscriptions (7 j)",
     "analyticsEchoCreations7d": "Créations d'Echoes (7 j)",
@@ -783,6 +789,37 @@
     "feedbackFilterStatus": "Filtrer par statut",
     "priorityShort": "P{{n}}",
     "reportReasonAnonymised": "Supprimé : la personne qui a effectué ce signalement a supprimé son compte."
+  },
+  "adminShare": {
+    "tokens": {
+      "heading": "Tokens de partage",
+      "creatorFilterLabel": "ID utilisateur du créateur",
+      "creatorFilterPlaceholder": "p. ex. 0193f9b8-...",
+      "statusFilterLabel": "Statut",
+      "statusAny": "Tous",
+      "statusActive": "Actif",
+      "statusRevoked": "Révoqué",
+      "statusExpired": "Expiré",
+      "applyFilters": "Appliquer les filtres",
+      "colToken": "Jeton",
+      "colCreatedBy": "Créé par",
+      "colCreatedAt": "Création",
+      "colExpiresAt": "Expire",
+      "colStatus": "Statut",
+      "neverExpires": "Jamais",
+      "alreadyRevoked": "Déjà révoqué",
+      "revoke": "Révoquer",
+      "revokeModalTitle": "Révoquer le token de partage",
+      "revokeModalBody": "Cela invalidera immédiatement le lien de partage. Les destinataires verront la page de lien non trouvé.",
+      "revokeReasonLabel": "Raison de la révocation",
+      "revokeReasonPlaceholder": "Raison enregistrée dans la ligne d'audit…",
+      "revokeConfirm": "Confirmer la révocation",
+      "revokeSuccess": "Token de partage révoqué.",
+      "revokeError": "Impossible de révoquer le token de partage. Veuillez réessayer.",
+      "loadError": "Impossible de charger les tokens de partage. Veuillez réessayer.",
+      "empty": "Aucun token de partage ne correspond aux filtres actuels.",
+      "paginationLabel": "Affichage {{from}}–{{to}} sur {{total}}"
+    }
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -1077,6 +1114,8 @@
     "tapToStart": "Appuie pour démarrer la conversation",
     "micRefused": "L'accès au microphone a été refusé. Autorisez-le dans les paramètres de votre navigateur et réessayez.",
     "connecting": "Connexion à l'Écho…",
+    "listening": "Écoute...",
+    "thinking": "Réflexion...",
     "speaking": "Parle…",
     "error": "Erreur de connexion",
     "close": "Fermer",
@@ -1084,10 +1123,8 @@
     "endCall": "Terminer l'appel",
     "mute": "Muet",
     "unmute": "Réactiver le son",
-    "connectingShort": "Connexion…",
-    "listening": "Écoute...",
-    "thinking": "Réflexion...",
     "send": "Envoyer",
+    "connectingShort": "Connexion…",
     "durationWarning": "L'appel se termine dans {{time}}",
     "serverTimeout": "Serveur vocal indisponible"
   },
@@ -1288,6 +1325,40 @@
       }
     }
   },
+  "marketplace": {
+    "pageTitle": "Marketplace",
+    "tabs": {
+      "dashboardTheme": "Thèmes de tableau de bord",
+      "portraitStyle": "Styles de portrait",
+      "exportTemplate": "Modèles d'exportation",
+      "shardAesthetic": "Esthétiques de Shard",
+      "scenarioPack": "Packs de scénarios",
+      "seasonalCosmetic": "Saisonnier",
+      "soundPack": "Packs sonores",
+      "myInventory": "Mon inventaire"
+    },
+    "preview": "Aperçu",
+    "buy": "Acheter",
+    "owned": "Possédé",
+    "upgradeToUnlock": "Améliorer pour débloquer",
+    "tierRequired": "Palier requis : {{tier}}",
+    "priceCoins_one": "{{count}} pièces",
+    "priceCoins_many": "{{count}} pièces",
+    "priceCoins_other": "{{count}} pièces",
+    "limitedTimeRemaining": "Se termine dans {{duration}}",
+    "equip": "Équiper",
+    "unequip": "Déséquiper",
+    "rarity": {
+      "common": "Commun",
+      "rare": "Rare",
+      "epic": "Épique",
+      "legendary": "Légendaire"
+    },
+    "empty": "Aucun article dans cette catégorie pour le moment.",
+    "emptyInventory": "Votre collection est vide. Parcourez le marketplace pour personnaliser votre expérience.",
+    "loadError": "Impossible de charger le marketplace. Veuillez réessayer.",
+    "equipError": "Cette action n'a pas abouti. Veuillez réessayer."
+  },
   "website": {
     "hero": {
       "headline": "Et si vous aviez pris un autre chemin ?",
@@ -1333,9 +1404,9 @@
       "florenceDesc": "L'art, la politique et les secrets cryptés de l'ère Médicis. Entre mécénat, rivalités d'ateliers, beauté et pouvoir."
     },
     "social": {
-      "waitlistCount": "Déjà {{count, number}} personnes sur la liste d'attente",
       "waitlistCountUnknown": "Many people are already waiting",
       "waitlistCount_one": "Déjà {{count, number}} personnes sur la liste d'attente",
+      "waitlistCount_many": "Déjà {{count, number}} personnes sur la liste d'attente",
       "waitlistCount_other": "Déjà {{count, number}} personnes sur la liste d'attente",
       "builtBy": "Built by a solo founder. 95,000 lines of code."
     },
@@ -1529,8 +1600,8 @@
       "pickIncludedTitle": "Vous passez de {{oldTier}} à {{newTier}}.",
       "pickIncludedSubtitle": "Choisissez un Shard privé à conserver comme inclus. Les autres feront l'objet d'une décision à l'écran suivant.",
       "shardDecisionTitle": "Vous passez de {{oldTier}} à {{newTier}}. Décidez du sort de chaque Shard privé ayant perdu sa place incluse.",
-      "timeoutWarning": "Il vous reste environ {{hours}} heures pour décider. Les Shards sans décision seront archivés automatiquement à la fin de ce délai.",
       "timeoutWarning_one": "Il vous reste environ {{hours}} heures pour décider. Les Shards sans décision seront archivés automatiquement à la fin de ce délai.",
+      "timeoutWarning_many": "Il vous reste environ {{hours}} heures pour décider. Les Shards sans décision seront archivés automatiquement à la fin de ce délai.",
       "timeoutWarning_other": "Il vous reste environ {{hours}} heures pour décider. Les Shards sans décision seront archivés automatiquement à la fin de ce délai.",
       "keepingIncluded": "{{shard}} reste inclus.",
       "keepIncluded": "Conserver comme inclus",
@@ -1556,11 +1627,17 @@
         "errorGeneric": "Une erreur est survenue lors du chargement des détails de ta rétrogradation.",
         "summary": "Tu passes de {{oldTier}} à {{newTier}}. Voici ce qui se passera au moment de valider.",
         "echoesHeader": "Echoes",
-        "echoesHibernateCount": "{{count}} de tes {{total}} Echo(s) passeront en hibernation.",
-        "echoesNoneHibernated": "Aucun Echo ne passera en hibernation. Les {{total}} rentrent dans la limite de {{cap}} de {{newTier}}.",
+        "echoesHibernateCount_one": "{{count}} de tes {{total}} Echo(s) passeront en hibernation.",
+        "echoesHibernateCount_many": "{{count}} de tes {{total}} Echo(s) passeront en hibernation.",
+        "echoesHibernateCount_other": "{{count}} de tes {{total}} Echo(s) passeront en hibernation.",
+        "echoesNoneHibernated_one": "Aucun Echo ne passera en hibernation. Les {{total}} rentrent dans la limite de {{cap}} de {{newTier}}.",
+        "echoesNoneHibernated_many": "Aucun Echo ne passera en hibernation. Les {{total}} rentrent dans la limite de {{cap}} de {{newTier}}.",
+        "echoesNoneHibernated_other": "Aucun Echo ne passera en hibernation. Les {{total}} rentrent dans la limite de {{cap}} de {{newTier}}.",
         "echoesDeletion": "Les Echoes en hibernation sont définitivement supprimés 90 jours après la validation, sauf si tu les réveilles en libérant un emplacement ou remontes de niveau avant.",
         "shardsHeader": "Shards privés",
-        "shardsDecisionCount": "{{count}} Shard(s) privé(s) nécessitent une décision à l’écran suivant : acheter en option, remonter de niveau, ou archiver.",
+        "shardsDecisionCount_one": "{{count}} Shard(s) privé(s) nécessitent une décision à l’écran suivant : acheter en option, remonter de niveau, ou archiver.",
+        "shardsDecisionCount_many": "{{count}} Shard(s) privé(s) nécessitent une décision à l’écran suivant : acheter en option, remonter de niveau, ou archiver.",
+        "shardsDecisionCount_other": "{{count}} Shard(s) privé(s) nécessitent une décision à l’écran suivant : acheter en option, remonter de niveau, ou archiver.",
         "shardsNoneToDecide": "Aucune décision sur les Shards privés n’est requise pour cette rétrogradation.",
         "shardsDeletion": "Les Shards que tu choisis d’archiver sont définitivement supprimés 90 jours après la validation, sauf si tu les restaures en achetant l’option ou en remontant de niveau.",
         "checkboxLabel": "Je comprends ces changements et que les Echoes en hibernation et les Shards archivés seront définitivement supprimés après 90 jours sauf si j’agis.",
@@ -1593,7 +1670,9 @@
     "subjectPress": "Presse/Médias",
     "subjectPartnership": "Partenariat",
     "subjectOther": "Autre",
-    "charsRemaining": "{{count}} caractères restants",
+    "charsRemaining_one": "{{count}} caractères restants",
+    "charsRemaining_many": "{{count}} caractères restants",
+    "charsRemaining_other": "{{count}} caractères restants",
     "sending": "Envoi…",
     "sendMessage": "Envoyer",
     "successTitle": "Merci — votre message est en route",
@@ -1605,7 +1684,9 @@
     "errorInvalidEmail": "Entrez un e-mail valide.",
     "errorSelectSubject": "Choisissez un objet.",
     "errorMessageRequired": "Message requis.",
-    "errorMessageTooLong": "Message trop long ({{max}} max).",
+    "errorMessageTooLong_one": "Message trop long ({{max}} max).",
+    "errorMessageTooLong_many": "Message trop long ({{max}} max).",
+    "errorMessageTooLong_other": "Message trop long ({{max}} max).",
     "errorCaptcha": "Complétez le captcha.",
     "errorRateLimit": "Trop de soumissions. Réessayez dans une heure.",
     "errorBadRequest": "Vérifiez et réessayez.",
@@ -1630,68 +1711,5 @@
     "errorLoading": "Impossible de charger ce profil. Veuillez réessayer.",
     "actionFailed": "Cette action n’a pas abouti. Veuillez réessayer.",
     "foundingEcho": "Echo fondateur"
-  },
-  "marketplace": {
-    "pageTitle": "Marketplace",
-    "tabs": {
-      "dashboardTheme": "Thèmes de tableau de bord",
-      "portraitStyle": "Styles de portrait",
-      "exportTemplate": "Modèles d'exportation",
-      "shardAesthetic": "Esthétiques de Shard",
-      "scenarioPack": "Packs de scénarios",
-      "seasonalCosmetic": "Saisonnier",
-      "soundPack": "Packs sonores",
-      "myInventory": "Mon inventaire"
-    },
-    "preview": "Aperçu",
-    "buy": "Acheter",
-    "owned": "Possédé",
-    "upgradeToUnlock": "Améliorer pour débloquer",
-    "tierRequired": "Palier requis : {{tier}}",
-    "priceCoins": "{{count}} pièces",
-    "limitedTimeRemaining": "Se termine dans {{duration}}",
-    "equip": "Équiper",
-    "unequip": "Déséquiper",
-    "rarity": {
-      "common": "Commun",
-      "rare": "Rare",
-      "epic": "Épique",
-      "legendary": "Légendaire"
-    },
-    "empty": "Aucun article dans cette catégorie pour le moment.",
-    "emptyInventory": "Votre collection est vide. Parcourez le marketplace pour personnaliser votre expérience.",
-    "loadError": "Impossible de charger le marketplace. Veuillez réessayer.",
-    "equipError": "Cette action n'a pas abouti. Veuillez réessayer."
-  },
-  "adminShare": {
-    "tokens": {
-      "heading": "Tokens de partage",
-      "creatorFilterLabel": "ID utilisateur du créateur",
-      "creatorFilterPlaceholder": "p. ex. 0193f9b8-...",
-      "statusFilterLabel": "Statut",
-      "statusAny": "Tous",
-      "statusActive": "Actif",
-      "statusRevoked": "Révoqué",
-      "statusExpired": "Expiré",
-      "applyFilters": "Appliquer les filtres",
-      "colToken": "Jeton",
-      "colCreatedBy": "Créé par",
-      "colCreatedAt": "Création",
-      "colExpiresAt": "Expire",
-      "colStatus": "Statut",
-      "neverExpires": "Jamais",
-      "alreadyRevoked": "Déjà révoqué",
-      "revoke": "Révoquer",
-      "revokeModalTitle": "Révoquer le token de partage",
-      "revokeModalBody": "Cela invalidera immédiatement le lien de partage. Les destinataires verront la page de lien non trouvé.",
-      "revokeReasonLabel": "Raison de la révocation",
-      "revokeReasonPlaceholder": "Raison enregistrée dans la ligne d'audit…",
-      "revokeConfirm": "Confirmer la révocation",
-      "revokeSuccess": "Token de partage révoqué.",
-      "revokeError": "Impossible de révoquer le token de partage. Veuillez réessayer.",
-      "loadError": "Impossible de charger les tokens de partage. Veuillez réessayer.",
-      "empty": "Aucun token de partage ne correspond aux filtres actuels.",
-      "paginationLabel": "Affichage {{from}}–{{to}} sur {{total}}"
-    }
   }
 }

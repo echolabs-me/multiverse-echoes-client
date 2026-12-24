@@ -8,7 +8,7 @@
     "generating": "에코들은 그들의 삶을 살아가고, 관계를 맺으며, 일기를 쓰고 있습니다.",
     "generatingShort": "메아리들이 그들의 삶을 살아가고 있다…",
     "arrived": "새 항목!",
-    "countdown": "{{seconds}}초 후 다음 틱"
+    "countdown_other": "{{seconds}}초 후 다음 틱"
   },
   "common": {
     "loading": "로딩 중...",
@@ -28,6 +28,7 @@
     "checkStatusLink": "status.echolabsme.com에서 플랫폼 상태 확인",
     "checkStatusLinkShort": "상태",
     "next": "다음",
+    "previous": "이전",
     "search": "검색",
     "continue": "계속하세요",
     "skip": "지금은 건너뛰기",
@@ -61,8 +62,7 @@
     "legalMetaDescTerms": "Terms of Service for Multiverse Echoes. Governs use of the platform, Echo creation, and community guidelines.",
     "openMenu": "메뉴 열기",
     "closeMenu": "메뉴 닫기",
-    "fieldRequired": "이 필드를 입력해 주세요.",
-    "previous": "이전"
+    "fieldRequired": "이 필드를 입력해 주세요."
   },
   "auth": {
     "email": "이메일",
@@ -71,6 +71,8 @@
     "inviteCode": "초대 코드",
     "inviteCodeHint": "초대 이메일에서",
     "invalidInviteCode": "등록하려면 유효한 초대 코드가 필요합니다. 초대 이메일을 확인해 주세요.",
+    "closedBetaBanner": "Multiverse Echoes는 비공개 베타 중이에요. 대기자 명단에 등록하고 조기 액세스를 받으세요.",
+    "joinWaitlist": "대기자 명단 등록",
     "createAccount": "계정 만들기",
     "alreadyHaveAccount": "이미 계정이 있으신가요?",
     "logIn": "로그인",
@@ -119,9 +121,7 @@
     "newPassword": "새 비밀번호",
     "passwordsMismatch": "비밀번호가 일치하지 않습니다",
     "resetPassword": "비밀번호 재설정",
-    "redirectingToLogin": "로그인 페이지로 이동 중...",
-    "closedBetaBanner": "Multiverse Echoes는 비공개 베타 중이에요. 대기자 명단에 등록하고 조기 액세스를 받으세요.",
-    "joinWaitlist": "대기자 명단 등록"
+    "redirectingToLogin": "로그인 페이지로 이동 중..."
   },
   "onboarding": {
     "welcomeTitle": "멀티버스 에코즈에 오신 것을 환영합니다",
@@ -336,12 +336,8 @@
     "closeImage": "이미지 닫기",
     "fileTooLarge": "파일이 너무 큽니다. 최대 크기는 5MB입니다.",
     "onlyImages": "이미지 파일만 허용됩니다.",
-    "voteCount_one": "투표 {{count}}표",
     "voteCount_other": "투표 {{count}}표",
-    "voteCount": "투표 {{count}}표",
-    "totalVotes_one": "총 투표 {{count}}표",
     "totalVotes_other": "총 투표 {{count}}표",
-    "totalVotes": "총 {{count}}표",
     "new": "새로운",
     "createPoll": "투표 만들기",
     "createPollBtn": "생성하기",
@@ -425,7 +421,7 @@
     "deleteAccount": "계정 삭제",
     "deleteAccountWarning": "이 작업은 30일의 유예 기간 후 귀하의 계정과 모든 관련 데이터를 영구적으로 삭제합니다.",
     "deleteAccountConfirm": "확인하시려면 DELETE를 입력하세요",
-    "deleteAccountGrace": "계정이 삭제될 예정입니다. 취소할 수 있는 기간은 {{days}}일 남았습니다.",
+    "deleteAccountGrace_other": "계정이 삭제될 예정입니다. 취소할 수 있는 기간은 {{days}}일 남았습니다.",
     "cancelDeletion": "삭제 취소",
     "deletionCancelled": "계정 삭제 취소됨",
     "soloMode": "솔로 모드",
@@ -553,9 +549,7 @@
     "groupCount": "({{number}})",
     "dateFrom": "시작일",
     "dateTo": "현재까지",
-    "resultCount_one": "{{count}}개의 결과",
     "resultCount_other": "{{count}}개의 결과",
-    "resultCount": "{{count}}개의 결과",
     "recentSearches": "최근 검색어",
     "clearRecent": "최근 기록 삭제",
     "scopeEcho": "이 에코 내에서 검색 중",
@@ -571,7 +565,7 @@
     "deepThought": "오라클의 답변이 늦어지고 있어요 — 깊이 생각 중이에요. 잠시만 기다려 주세요. 곧 응답할 거예요.",
     "emptyAnswer": "오라클이 깊이 생각 중이에요. 잠시 후 다시 시도해 주세요.",
     "clearHistory": "대화 내용 지우기",
-    "rateLimit": "분당 {{limit}}개 질문",
+    "rateLimit_other": "분당 {{limit}}개 질문",
     "error": "오라클이 응답할 수 없습니다. 다시 시도해 주세요.",
     "conversation": "오라클과의 대화",
     "tagline": "멀티버스를 위한 당신의 전지전능한 가이드",
@@ -597,6 +591,16 @@
     "tabAnalytics": "분석",
     "tabFeedback": "피드백",
     "tabBilling": "결제",
+    "tabModerators": "중재자",
+    "tabShareTokens": "공유 토큰",
+    "moderators": {
+      "headingCount": "현재 모더레이터 ({{number}})",
+      "promote": "승격",
+      "promotePlaceholder": "중재자로 승격할 사용자 ID",
+      "demote": "강등",
+      "empty": "아직 중재자가 없습니다. 사용자 ID로 표준 사용자를 승격하세요.",
+      "updatedAt": "업데이트됨"
+    },
     "feedbackQueue": "피드백 대기열",
     "noFeedback": "아직 제출된 피드백이 없습니다.",
     "feedbackTypeAll": "유형: 전체",
@@ -672,15 +676,6 @@
     "feedbackStatusResolved": "해결됨",
     "feedbackStatusWontfix": "수정하지 않음",
     "resolutionValue": "처리 결과: {{notes}}",
-    "tabModerators": "중재자",
-    "moderators": {
-      "headingCount": "현재 모더레이터 ({{number}})",
-      "promote": "승격",
-      "promotePlaceholder": "중재자로 승격할 사용자 ID",
-      "demote": "강등",
-      "empty": "아직 중재자가 없습니다. 사용자 ID로 표준 사용자를 승격하세요.",
-      "updatedAt": "업데이트됨"
-    },
     "billing": {
       "heading": "결제 상태",
       "kpi": {
@@ -752,9 +747,6 @@
         "empty": "회수 행이 없습니다.",
         "overrideAction": "재정의"
       },
-      "error": {
-        "loadFailed": "결제 데이터를 불러올 수 없습니다."
-      },
       "override": {
         "title": "회수 단계 재정의",
         "targetPhaseLabel": "대상 단계",
@@ -771,9 +763,11 @@
         "insertedToast": "수익 스냅샷이 생성되었습니다.",
         "alreadyExistsToast": "{{period}}에 대한 스냅샷이 이미 존재합니다.",
         "errorPrefix": "스냅샷 생성 실패"
+      },
+      "error": {
+        "loadFailed": "결제 데이터를 불러올 수 없습니다."
       }
     },
-    "tabShareTokens": "공유 토큰",
     "analyticsDau": "DAU (일일 활성 사용자)",
     "analyticsRegistrations7d": "가입 (7일)",
     "analyticsEchoCreations7d": "Echo 생성 (7일)",
@@ -783,6 +777,37 @@
     "feedbackFilterStatus": "상태로 필터",
     "priorityShort": "P{{n}}",
     "reportReasonAnonymised": "제거됨: 이 항목을 신고한 사용자가 계정을 삭제했어요."
+  },
+  "adminShare": {
+    "tokens": {
+      "heading": "공유 토큰",
+      "creatorFilterLabel": "생성자 사용자 ID",
+      "creatorFilterPlaceholder": "예: 0193f9b8-...",
+      "statusFilterLabel": "상태",
+      "statusAny": "모두",
+      "statusActive": "활성",
+      "statusRevoked": "취소됨",
+      "statusExpired": "만료됨",
+      "applyFilters": "필터 적용",
+      "colToken": "토큰",
+      "colCreatedBy": "생성자",
+      "colCreatedAt": "생성일",
+      "colExpiresAt": "만료일",
+      "colStatus": "상태",
+      "neverExpires": "없음",
+      "alreadyRevoked": "이미 취소됨",
+      "revoke": "취소",
+      "revokeModalTitle": "공유 토큰 취소",
+      "revokeModalBody": "공유 링크가 즉시 무효화됩니다. 받는 사람은 공유 찾을 수 없음 페이지를 보게 됩니다.",
+      "revokeReasonLabel": "취소 사유",
+      "revokeReasonPlaceholder": "감사 로그에 기록되는 사유…",
+      "revokeConfirm": "취소 확인",
+      "revokeSuccess": "공유 토큰이 취소되었습니다.",
+      "revokeError": "공유 토큰 취소에 실패했습니다. 다시 시도하세요.",
+      "loadError": "공유 토큰을 불러올 수 없습니다. 다시 시도하세요.",
+      "empty": "현재 필터와 일치하는 공유 토큰이 없습니다.",
+      "paginationLabel": "{{from}}–{{to}} / {{total}}"
+    }
   },
   "nav": {
     "dashboard": "대시보드",
@@ -1288,6 +1313,38 @@
       }
     }
   },
+  "marketplace": {
+    "pageTitle": "Marketplace",
+    "tabs": {
+      "dashboardTheme": "대시보드 테마",
+      "portraitStyle": "포트레이트 스타일",
+      "exportTemplate": "내보내기 템플릿",
+      "shardAesthetic": "Shard 디자인",
+      "scenarioPack": "시나리오 팩",
+      "seasonalCosmetic": "시즌 한정",
+      "soundPack": "사운드 팩",
+      "myInventory": "내 인벤토리"
+    },
+    "preview": "미리보기",
+    "buy": "구매",
+    "owned": "보유 중",
+    "upgradeToUnlock": "잠금 해제하려면 업그레이드하세요",
+    "tierRequired": "필요 등급: {{tier}}",
+    "priceCoins_other": "{{count}} 코인",
+    "limitedTimeRemaining": "{{duration}} 후 종료",
+    "equip": "장착",
+    "unequip": "장착 해제",
+    "rarity": {
+      "common": "커먼",
+      "rare": "레어",
+      "epic": "에픽",
+      "legendary": "레전더리"
+    },
+    "empty": "이 카테고리에는 아직 아이템이 없어요.",
+    "emptyInventory": "컬렉션이 비어 있어요. Marketplace를 둘러보고 나만의 경험을 꾸며 보세요.",
+    "loadError": "Marketplace를 불러오지 못했어요. 다시 시도해 주세요.",
+    "equipError": "설정 변경이 적용되지 않았어요. 다시 시도해 주세요."
+  },
   "website": {
     "hero": {
       "headline": "만약 다른 선택을 했다면, 지금 무엇이 달라졌을까요?",
@@ -1333,9 +1390,7 @@
       "florenceDesc": "메디치 시대의 예술과 정치, 그리고 그 속에 숨겨진 암호들. 후원과 경쟁, 아름다움과 권력이 얽힌 세계."
     },
     "social": {
-      "waitlistCount": "이미 {{count, number}}명이 기다리고 있습니다",
       "waitlistCountUnknown": "Many people are already waiting",
-      "waitlistCount_one": "이미 {{count, number}}명이 기다리고 있습니다",
       "waitlistCount_other": "이미 {{count, number}}명이 기다리고 있습니다",
       "builtBy": "Built by a solo founder. 95,000 lines of code."
     },
@@ -1529,8 +1584,6 @@
       "pickIncludedTitle": "{{oldTier}}에서 {{newTier}}(으)로 변경됩니다.",
       "pickIncludedSubtitle": "포함으로 유지할 프라이빗 샤드를 하나 선택하세요. 나머지는 다음 화면에서 결정합니다.",
       "shardDecisionTitle": "{{oldTier}}에서 {{newTier}}(으)로 변경됩니다. 포함 자리를 잃은 각 프라이빗 샤드의 처리를 선택하세요.",
-      "timeoutWarning": "결정까지 약 {{hours}}시간이 남았습니다. 이 기간이 끝나면 미결정 샤드는 자동으로 보관됩니다.",
-      "timeoutWarning_one": "결정까지 약 {{hours}}시간이 남았습니다. 이 기간이 끝나면 미결정 샤드는 자동으로 보관됩니다.",
       "timeoutWarning_other": "결정까지 약 {{hours}}시간이 남았습니다. 이 기간이 끝나면 미결정 샤드는 자동으로 보관됩니다.",
       "keepingIncluded": "{{shard}}은(는) 포함으로 유지됩니다.",
       "keepIncluded": "포함으로 유지",
@@ -1556,11 +1609,11 @@
         "errorGeneric": "다운그레이드 세부 정보를 불러오는 중 오류가 발생했습니다.",
         "summary": "{{oldTier}}에서 {{newTier}}로 변경합니다. 확정 시 다음과 같이 진행됩니다.",
         "echoesHeader": "Echoes",
-        "echoesHibernateCount": "{{total}}개의 Echo 중 {{count}}개가 휴면 상태가 됩니다.",
-        "echoesNoneHibernated": "휴면 상태가 되는 Echo는 없습니다. 모든 {{total}}개가 {{newTier}}의 {{cap}} 한도 내에 있습니다.",
+        "echoesHibernateCount_other": "{{total}}개의 Echo 중 {{count}}개가 휴면 상태가 됩니다.",
+        "echoesNoneHibernated_other": "휴면 상태가 되는 Echo는 없습니다. 모든 {{total}}개가 {{newTier}}의 {{cap}} 한도 내에 있습니다.",
         "echoesDeletion": "휴면 중인 Echo는 확정 후 90일이 지나면 영구 삭제됩니다. 슬롯을 비워 깨우거나 그 전에 플랜을 다시 업그레이드하지 않는 한.",
         "shardsHeader": "비공개 Shards",
-        "shardsDecisionCount": "{{count}}개의 비공개 Shard에 다음 화면에서 결정이 필요합니다: 애드온으로 구매, 플랜 다시 업그레이드, 또는 보관.",
+        "shardsDecisionCount_other": "{{count}}개의 비공개 Shard에 다음 화면에서 결정이 필요합니다: 애드온으로 구매, 플랜 다시 업그레이드, 또는 보관.",
         "shardsNoneToDecide": "이번 다운그레이드에는 비공개 Shard에 대한 결정이 필요하지 않습니다.",
         "shardsDeletion": "보관하기로 선택한 Shard는 확정 후 90일이 지나면 영구 삭제됩니다. 애드온을 구매하거나 플랜을 다시 업그레이드하여 복원하지 않는 한.",
         "checkboxLabel": "이러한 변경 사항과 제가 조치를 취하지 않으면 휴면 Echo와 보관된 Shard가 90일 후에 영구 삭제된다는 점을 이해합니다.",
@@ -1593,7 +1646,7 @@
     "subjectPress": "보도/미디어",
     "subjectPartnership": "파트너십",
     "subjectOther": "기타",
-    "charsRemaining": "{{count}}자 남음",
+    "charsRemaining_other": "{{count}}자 남음",
     "sending": "전송 중…",
     "sendMessage": "메시지 보내기",
     "successTitle": "감사합니다 — 메시지가 전송되었습니다",
@@ -1605,7 +1658,7 @@
     "errorInvalidEmail": "유효한 이메일을 입력해 주세요.",
     "errorSelectSubject": "제목을 선택해 주세요.",
     "errorMessageRequired": "메시지는 필수입니다.",
-    "errorMessageTooLong": "메시지가 너무 깁니다 (최대 {{max}}자).",
+    "errorMessageTooLong_other": "메시지가 너무 깁니다 (최대 {{max}}자).",
     "errorCaptcha": "캡차를 완료해 주세요.",
     "errorRateLimit": "제출 횟수 초과. 1시간 후 다시 시도.",
     "errorBadRequest": "제출 내용 확인 후 다시 시도.",
@@ -1630,68 +1683,5 @@
     "errorLoading": "프로필을 불러올 수 없어요. 다시 시도해 주세요.",
     "actionFailed": "요청을 처리하지 못했어요. 다시 시도해 주세요.",
     "foundingEcho": "창립 Echo"
-  },
-  "marketplace": {
-    "pageTitle": "Marketplace",
-    "tabs": {
-      "dashboardTheme": "대시보드 테마",
-      "portraitStyle": "포트레이트 스타일",
-      "exportTemplate": "내보내기 템플릿",
-      "shardAesthetic": "Shard 디자인",
-      "scenarioPack": "시나리오 팩",
-      "seasonalCosmetic": "시즌 한정",
-      "soundPack": "사운드 팩",
-      "myInventory": "내 인벤토리"
-    },
-    "preview": "미리보기",
-    "buy": "구매",
-    "owned": "보유 중",
-    "upgradeToUnlock": "잠금 해제하려면 업그레이드하세요",
-    "tierRequired": "필요 등급: {{tier}}",
-    "priceCoins": "{{count}} 코인",
-    "limitedTimeRemaining": "{{duration}} 후 종료",
-    "equip": "장착",
-    "unequip": "장착 해제",
-    "rarity": {
-      "common": "커먼",
-      "rare": "레어",
-      "epic": "에픽",
-      "legendary": "레전더리"
-    },
-    "empty": "이 카테고리에는 아직 아이템이 없어요.",
-    "emptyInventory": "컬렉션이 비어 있어요. Marketplace를 둘러보고 나만의 경험을 꾸며 보세요.",
-    "loadError": "Marketplace를 불러오지 못했어요. 다시 시도해 주세요.",
-    "equipError": "설정 변경이 적용되지 않았어요. 다시 시도해 주세요."
-  },
-  "adminShare": {
-    "tokens": {
-      "heading": "공유 토큰",
-      "creatorFilterLabel": "생성자 사용자 ID",
-      "creatorFilterPlaceholder": "예: 0193f9b8-...",
-      "statusFilterLabel": "상태",
-      "statusAny": "모두",
-      "statusActive": "활성",
-      "statusRevoked": "취소됨",
-      "statusExpired": "만료됨",
-      "applyFilters": "필터 적용",
-      "colToken": "토큰",
-      "colCreatedBy": "생성자",
-      "colCreatedAt": "생성일",
-      "colExpiresAt": "만료일",
-      "colStatus": "상태",
-      "neverExpires": "없음",
-      "alreadyRevoked": "이미 취소됨",
-      "revoke": "취소",
-      "revokeModalTitle": "공유 토큰 취소",
-      "revokeModalBody": "공유 링크가 즉시 무효화됩니다. 받는 사람은 공유 찾을 수 없음 페이지를 보게 됩니다.",
-      "revokeReasonLabel": "취소 사유",
-      "revokeReasonPlaceholder": "감사 로그에 기록되는 사유…",
-      "revokeConfirm": "취소 확인",
-      "revokeSuccess": "공유 토큰이 취소되었습니다.",
-      "revokeError": "공유 토큰 취소에 실패했습니다. 다시 시도하세요.",
-      "loadError": "공유 토큰을 불러올 수 없습니다. 다시 시도하세요.",
-      "empty": "현재 필터와 일치하는 공유 토큰이 없습니다.",
-      "paginationLabel": "{{from}}–{{to}} / {{total}}"
-    }
   }
 }

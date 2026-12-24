@@ -6,7 +6,7 @@
  * en.json equivalent by more than 50% characters. This catches gross
  * translation explosion (a sanity floor). Visual layout verification at the
  * 40% UI-expansion threshold is delegated to translator review per spec
- * §7.6 v1.1.
+ * §7.6 v1.1. A plural form the English lacks is measured against `_other`.
  *
  * Run from `client/` (it reads `src/locales`), as the step "Per-locale
  * string-length sanity check" in `client/.github/workflows/ci.yml` runs it.
@@ -17,6 +17,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { expectedLeaves } from './i18n-catalogues.js';
 
 const localesDir = 'src/locales';
 const en = JSON.parse(
@@ -34,7 +35,10 @@ const flatten = (obj, prefix = '') => {
   }
   return out;
 };
-const enFlat = flatten(en);
+const enFlat = new Map(Object.entries(flatten(en)));
+const { forms } = JSON.parse(
+  fs.readFileSync('scripts/i18n-plural-forms.json', 'utf8'),
+);
 const violations = [];
 for (const file of fs.readdirSync(localesDir)) {
   if (!file.endsWith('.json') || file === 'en.json') continue;
@@ -42,8 +46,9 @@ for (const file of fs.readdirSync(localesDir)) {
   const data = flatten(
     JSON.parse(fs.readFileSync(path.join(localesDir, file), 'utf8')),
   );
+  const expected = expectedLeaves(enFlat, forms[locale]);
   for (const [key, val] of Object.entries(data)) {
-    const enVal = enFlat[key];
+    const enVal = expected.get(key);
     if (!enVal || !val) continue;
     if (val.length > enVal.length * 1.5 && enVal.length > 4) {
       violations.push(

@@ -2,11 +2,14 @@
 /**
  * i18n key sync checker.
  *
- * Verifies six things:
+ * Verifies seven things:
  *   1. Every `t('key')` call in the source tree resolves to a key in en.json
- *      (the primary check from CC-066).
- *   2. Every non-English locale bundle has the same flattened key set as
- *      en.json — no missing keys, no extra keys (added in CC TASK 4 Part B).
+ *      (the primary check from CC-066). A counted text, which en.json holds as
+ *      `key_one` and `key_other`, stands nowhere but in a call by `key`, with
+ *      `count` as the first of its options.
+ *   2. Every non-English locale bundle has the keys of en.json and no others
+ *      (added in CC TASK 4 Part B), a counted text in exactly the plural forms
+ *      i18n-plural-forms.json gives the language (R852).
  *   3. Every leaf of en.json and of every other locale bundle is a string,
  *      not null, a number, a boolean or a list (R272.3).
  *   4. No such string is blank: empty, or white space only (R301).
@@ -16,8 +19,13 @@
  *   6. No t() call carries English of its own: each takes a key and at most
  *      an object of options, whose `defaultValue` is a value the code holds
  *      (R850).
+ *   7. Every text of en.json with a number in it is counted, or
+ *      i18n-plural-forms.json says why it needs no forms (R852).
  *
- * Exit code 1 if any of the six fails.
+ * It also prints how many texts each language still waits for, and never
+ * fails on that: `translate-i18n-anthropic.py` translates them.
+ *
+ * Exit code 1 if any of the seven fails.
  * Usage: node scripts/check-i18n-keys.js
  */
 
@@ -33,6 +41,13 @@ import {
   nonStringLeaves,
   readDoNotTranslate,
 } from './i18n-brand-words.js';
+import {
+  countedKeys,
+  expectedLeaves,
+  flattenLeaves,
+  pendingCounts,
+  pluralFaults,
+} from './i18n-catalogues.js';
 import { localeCodes } from './i18n-locales.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -44,25 +59,25 @@ const ROOT = join(__dirname, '..');
 // folder to client/src/i18n.ts's SUPPORTED_LOCALES.
 const NON_EN_LOCALES = localeCodes(join(ROOT, 'src/locales'));
 
+/** @type {import('./i18n-catalogues.js').PluralForms} */
+const pluralForms = JSON.parse(
+  readFileSync(join(__dirname, 'i18n-plural-forms.json'), 'utf8'),
+);
+
 // 1. Parse en.json — flatten to dot-notation keys
 const enJson = JSON.parse(
   readFileSync(join(ROOT, 'src/locales/en.json'), 'utf8'),
 );
 
-function flattenKeys(obj, prefix = '') {
-  const keys = new Set();
-  for (const [key, value] of Object.entries(obj)) {
-    const fullKey = prefix ? `${prefix}.${key}` : key;
-    if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
-      for (const k of flattenKeys(value, fullKey)) keys.add(k);
-    } else {
-      keys.add(fullKey);
-    }
-  }
-  return keys;
-}
-
-const availableKeys = flattenKeys(enJson);
+const english = flattenLeaves(enJson);
+const counted = countedKeys(english);
+// What a t() call may name: a counted text by its key without a form.
+const availableKeys = new Set([
+  ...[...english.keys()].filter(
+    (key) => !counted.has(key.replace(/_(?:one|other)$/, '')),
+  ),
+  ...counted,
+]);
 
 // 2. Scan .ts/.tsx files for t('...') calls
 function collectFiles(dir, extensions) {
@@ -140,6 +155,7 @@ const allowedDefaultValue =
 const dynamicKeyRegex = /\bt\(\s*`[^`]*\$\{/g;
 
 const missingKeys = [];
+const uncountedCalls = [];
 const englishInCode = [];
 const dynamicKeys = [];
 
@@ -160,6 +176,31 @@ for (const file of srcFiles) {
     if (!availableKeys.has(key)) {
       const lineNum = content.substring(0, match.index).split('\n').length;
       missingKeys.push({ file: relPath, line: lineNum, key });
+    }
+  }
+
+  // Check each place a counted text's key stands, one in a table, a variable
+  // or a comment included (SR57)
+  for (const key of counted) {
+    for (
+      let at = content.indexOf(key);
+      at !== -1;
+      at = content.indexOf(key, at + 1)
+    ) {
+      const before = content.substring(0, at);
+      const after = content.substring(at + key.length);
+      if (
+        /[\w.-]$/.test(before) ||
+        /^(?:(?!_(?:one|other)\b)[\w-]|\.\w)/.test(after)
+      )
+        continue;
+      if (
+        /\bt\(\s*['"]$/.test(before) &&
+        /^['"]\s*,\s*\{\s*count\b/.test(after)
+      )
+        continue;
+      const lineNum = before.split('\n').length;
+      uncountedCalls.push({ file: relPath, line: lineNum, key });
     }
   }
 
@@ -209,6 +250,17 @@ if (missingKeys.length > 0) {
   }
 }
 
+if (uncountedCalls.length > 0) {
+  console.error(
+    `ERROR: ${uncountedCalls.length} use(s) of a counted text that are no call with its count:`,
+  );
+  for (const { file, line, key } of uncountedCalls) {
+    console.error(
+      `  ${file}:${line} — write t('${key}', { count: <the number>, … }), the key in the call and count first`,
+    );
+  }
+}
+
 if (englishInCode.length > 0) {
   console.error(
     `ERROR: ${englishInCode.length} use(s) of t, of what gives it, or of a default in a form this check does not know:`,
@@ -221,11 +273,17 @@ if (englishInCode.length > 0) {
   );
 }
 
-if (missingKeys.length > 0 || englishInCode.length > 0) process.exit(1);
+if (missingKeys.length + uncountedCalls.length + englishInCode.length > 0)
+  process.exit(1);
 
-// 4. Multi-locale parity — every non-English bundle must have the same flattened
-//    key set as en.json. Enforces that translations stay in lockstep as en.json
-//    gains or loses keys. Reference: CC TASK 4 Part B Step 21.
+const faults = pluralFaults(english, pluralForms);
+for (const fault of faults) console.error(`ERROR: ${fault}`);
+if (faults.length > 0) process.exit(1);
+
+// 4. Multi-locale parity — every non-English bundle must have the keys of
+//    en.json, a counted text in the language's own forms. Enforces that
+//    translations stay in lockstep as en.json gains or loses keys. Reference:
+//    CC TASK 4 Part B Step 21.
 let parityFailed = false;
 const bundles = {};
 for (const locale of NON_EN_LOCALES) {
@@ -241,10 +299,16 @@ for (const locale of NON_EN_LOCALES) {
     continue;
   }
   bundles[locale] = json;
-  const localeKeys = flattenKeys(json);
+  if (!pluralForms.forms[locale]) {
+    parityFailed = true;
+    console.error(`ERROR: i18n-plural-forms.json has no forms for '${locale}'`);
+    continue;
+  }
+  const localeKeys = new Set(flattenLeaves(json).keys());
+  const expected = expectedLeaves(english, pluralForms.forms[locale]);
 
-  const missing = [...availableKeys].filter((k) => !localeKeys.has(k));
-  const extra = [...localeKeys].filter((k) => !availableKeys.has(k));
+  const missing = [...expected.keys()].filter((k) => !localeKeys.has(k));
+  const extra = [...localeKeys].filter((k) => !expected.has(k));
 
   if (missing.length || extra.length) {
     parityFailed = true;
@@ -296,7 +360,7 @@ const baseline = JSON.parse(
   readFileSync(join(__dirname, 'i18n-brand-baseline.json'), 'utf8'),
 );
 const { unlisted, fixed } = compareToBaseline(
-  brandWordFailures(words, enJson, bundles),
+  brandWordFailures(words, enJson, bundles, pluralForms.forms),
   baseline,
 );
 if (unlisted.length || fixed.length) {
@@ -313,8 +377,17 @@ if (unlisted.length || fixed.length) {
   process.exit(1);
 }
 
+const pending = [...pendingCounts(ROOT, NON_EN_LOCALES)].filter(
+  ([, count]) => count > 0,
+);
+if (pending.length > 0) {
+  console.log(
+    `INFO: texts that wait for a translation: ${pending.map(([locale, count]) => `${locale} ${count}`).join(', ')}`,
+  );
+}
+
 console.log(
-  `i18n key check passed. ${availableKeys.size} keys in en.json, all t() calls resolved, ` +
+  `i18n key check passed. ${english.size} keys in en.json, all t() calls resolved, ` +
     `${NON_EN_LOCALES.length} non-en locales in sync, every value a string with text, ` +
     `brand words kept outside ${baseline.length} baseline entries.`,
 );

@@ -8,7 +8,7 @@
     "generating": "Những tiếng vang đang sống cuộc đời của họ, xây dựng các mối quan hệ và viết nhật ký của mình.",
     "generatingShort": "Những tiếng vang đang sống cuộc đời của chính mình…",
     "arrived": "Các mục mới!",
-    "countdown": "Lần tick tiếp theo sau {{seconds}} giây"
+    "countdown_other": "Lần tick tiếp theo sau {{seconds}} giây"
   },
   "common": {
     "loading": "Đang tải...",
@@ -28,6 +28,7 @@
     "checkStatusLink": "Kiểm tra trạng thái nền tảng tại status.echolabsme.com",
     "checkStatusLinkShort": "Trạng thái",
     "next": "Tiếp theo",
+    "previous": "Trước đó",
     "search": "Tìm kiếm",
     "continue": "Tiếp tục",
     "skip": "Bỏ qua lúc này",
@@ -61,8 +62,7 @@
     "legalMetaDescTerms": "Terms of Service for Multiverse Echoes. Governs use of the platform, Echo creation, and community guidelines.",
     "openMenu": "Mở menu",
     "closeMenu": "Đóng menu",
-    "fieldRequired": "Vui lòng điền vào trường này.",
-    "previous": "Trước đó"
+    "fieldRequired": "Vui lòng điền vào trường này."
   },
   "auth": {
     "email": "Thư điện tử",
@@ -71,6 +71,8 @@
     "inviteCode": "Mã mời",
     "inviteCodeHint": "Từ email mời của bạn",
     "invalidInviteCode": "Cần có mã mời hợp lệ để đăng ký. Vui lòng kiểm tra email mời của bạn.",
+    "closedBetaBanner": "Multiverse Echoes đang trong giai đoạn beta giới hạn. Tham gia danh sách chờ để được truy cập sớm.",
+    "joinWaitlist": "Tham gia Danh sách Chờ",
     "createAccount": "Tạo tài khoản",
     "alreadyHaveAccount": "Bạn đã có tài khoản?",
     "logIn": "Đăng nhập",
@@ -119,9 +121,7 @@
     "newPassword": "Mật khẩu mới",
     "passwordsMismatch": "Mật khẩu không khớp",
     "resetPassword": "Đặt lại mật khẩu",
-    "redirectingToLogin": "Đang chuyển hướng đến trang đăng nhập...",
-    "closedBetaBanner": "Multiverse Echoes đang trong giai đoạn beta giới hạn. Tham gia danh sách chờ để được truy cập sớm.",
-    "joinWaitlist": "Tham gia Danh sách Chờ"
+    "redirectingToLogin": "Đang chuyển hướng đến trang đăng nhập..."
   },
   "onboarding": {
     "welcomeTitle": "Chào mừng bạn đến với Multiverse Echoes",
@@ -336,12 +336,8 @@
     "closeImage": "Đóng hình ảnh",
     "fileTooLarge": "Tệp quá lớn. Kích thước tối đa là 5MB.",
     "onlyImages": "Chỉ cho phép các tệp hình ảnh.",
-    "voteCount_one": "{{count}} phiếu bầu",
     "voteCount_other": "{{count}} phiếu bầu",
-    "voteCount": "{{count}} phiếu bầu",
-    "totalVotes_one": "Tổng cộng {{count}} phiếu bầu",
     "totalVotes_other": "Tổng cộng {{count}} phiếu bầu",
-    "totalVotes": "Tổng cộng {{count}} lượt bình chọn",
     "new": "mới",
     "createPoll": "Tạo cuộc thăm dò",
     "createPollBtn": "Tạo",
@@ -425,7 +421,7 @@
     "deleteAccount": "Xóa tài khoản",
     "deleteAccountWarning": "Hành động này sẽ xóa vĩnh viễn tài khoản của bạn và tất cả dữ liệu liên quan sau thời gian ân hạn 30 ngày.",
     "deleteAccountConfirm": "Nhập DELETE để xác nhận",
-    "deleteAccountGrace": "Tài khoản của bạn đã được lên lịch xóa. Bạn có {{days}} ngày để hủy yêu cầu này.",
+    "deleteAccountGrace_other": "Tài khoản của bạn đã được lên lịch xóa. Bạn có {{days}} ngày để hủy yêu cầu này.",
     "cancelDeletion": "Hủy xóa",
     "deletionCancelled": "Hủy bỏ xóa tài khoản",
     "soloMode": "Chế độ đơn độc",
@@ -553,9 +549,7 @@
     "groupCount": "({{number}})",
     "dateFrom": "Từ ngày",
     "dateTo": "Cho đến nay",
-    "resultCount_one": "{{count}} kết quả",
     "resultCount_other": "{{count}} kết quả",
-    "resultCount": "{{count}} kết quả",
     "recentSearches": "Tìm kiếm gần đây",
     "clearRecent": "Xóa gần đây",
     "scopeEcho": "Tìm kiếm trong Echo này",
@@ -571,7 +565,7 @@
     "deepThought": "Oracle đang mất chút thời gian — họ đang suy ngẫm sâu. Hãy chờ chút, họ sẽ sớm phản hồi.",
     "emptyAnswer": "Oracle đang suy ngẫm sâu. Vui lòng thử lại sau giây lát.",
     "clearHistory": "Xóa cuộc hội thoại",
-    "rateLimit": "{{limit}} câu hỏi mỗi phút",
+    "rateLimit_other": "{{limit}} câu hỏi mỗi phút",
     "error": "Oracle không thể phản hồi. Vui lòng thử lại.",
     "conversation": "Cuộc hội thoại với nhà tiên tri",
     "tagline": "Hướng dẫn toàn năng về Đa vũ trụ của bạn",
@@ -597,6 +591,16 @@
     "tabAnalytics": "Phân tích",
     "tabFeedback": "Phản hồi",
     "tabBilling": "Thanh toán",
+    "tabModerators": "Quản trị viên",
+    "tabShareTokens": "Chia sẻ Tokens",
+    "moderators": {
+      "headingCount": "Người kiểm duyệt hiện tại ({{number}})",
+      "promote": "Thăng chức",
+      "promotePlaceholder": "ID người dùng để thăng chức Quản trị viên",
+      "demote": "Giáng chức",
+      "empty": "Chưa có Quản trị viên. Thăng chức một người dùng Tiêu chuẩn bằng ID.",
+      "updatedAt": "Đã cập nhật"
+    },
     "feedbackQueue": "Hàng đợi phản hồi",
     "noFeedback": "Chưa có phản hồi nào được gửi.",
     "feedbackTypeAll": "Loại: Tất cả",
@@ -672,15 +676,6 @@
     "feedbackStatusResolved": "Đã giải quyết",
     "feedbackStatusWontfix": "Sẽ không sửa",
     "resolutionValue": "Giải quyết: {{notes}}",
-    "tabModerators": "Quản trị viên",
-    "moderators": {
-      "headingCount": "Người kiểm duyệt hiện tại ({{number}})",
-      "promote": "Thăng chức",
-      "promotePlaceholder": "ID người dùng để thăng chức Quản trị viên",
-      "demote": "Giáng chức",
-      "empty": "Chưa có Quản trị viên. Thăng chức một người dùng Tiêu chuẩn bằng ID.",
-      "updatedAt": "Đã cập nhật"
-    },
     "billing": {
       "heading": "Tình trạng thanh toán",
       "kpi": {
@@ -752,9 +747,6 @@
         "empty": "Không có hàng dunning nào.",
         "overrideAction": "Ghi đè"
       },
-      "error": {
-        "loadFailed": "Không thể tải dữ liệu thanh toán."
-      },
       "override": {
         "title": "Ghi đè giai đoạn thu hồi",
         "targetPhaseLabel": "Giai đoạn đích",
@@ -771,9 +763,11 @@
         "insertedToast": "Ảnh chụp doanh thu đã được tạo.",
         "alreadyExistsToast": "Ảnh chụp đã tồn tại cho {{period}}.",
         "errorPrefix": "Tạo ảnh chụp thất bại"
+      },
+      "error": {
+        "loadFailed": "Không thể tải dữ liệu thanh toán."
       }
     },
-    "tabShareTokens": "Chia sẻ Tokens",
     "analyticsDau": "DAU (Người dùng hoạt động hàng ngày)",
     "analyticsRegistrations7d": "Đăng ký (7 ngày)",
     "analyticsEchoCreations7d": "Tạo Echoes (7 ngày)",
@@ -783,6 +777,37 @@
     "feedbackFilterStatus": "Lọc theo trạng thái",
     "priorityShort": "P{{n}}",
     "reportReasonAnonymised": "Đã gỡ: người báo cáo nội dung này đã xóa tài khoản của họ."
+  },
+  "adminShare": {
+    "tokens": {
+      "heading": "Chia sẻ Tokens",
+      "creatorFilterLabel": "ID người tạo",
+      "creatorFilterPlaceholder": "ví dụ: 0193f9b8-...",
+      "statusFilterLabel": "Trạng thái",
+      "statusAny": "Tất cả",
+      "statusActive": "Hoạt động",
+      "statusRevoked": "Đã thu hồi",
+      "statusExpired": "Đã hết hạn",
+      "applyFilters": "Áp dụng bộ lọc",
+      "colToken": "Token",
+      "colCreatedBy": "Được tạo bởi",
+      "colCreatedAt": "Ngày tạo",
+      "colExpiresAt": "Hết hạn",
+      "colStatus": "Trạng thái",
+      "neverExpires": "Không bao giờ",
+      "alreadyRevoked": "Đã được thu hồi",
+      "revoke": "Thu hồi",
+      "revokeModalTitle": "Thu hồi share token",
+      "revokeModalBody": "Hành động này sẽ ngay lập tức vô hiệu hóa liên kết chia sẻ. Người nhận sẽ thấy trang chia sẻ không tìm thấy.",
+      "revokeReasonLabel": "Lý do thu hồi",
+      "revokeReasonPlaceholder": "Lý do được ghi lại trong hàng kiểm tra…",
+      "revokeConfirm": "Xác nhận thu hồi",
+      "revokeSuccess": "Share token đã được thu hồi.",
+      "revokeError": "Không thể thu hồi share token. Vui lòng thử lại.",
+      "loadError": "Không thể tải share tokens. Vui lòng thử lại.",
+      "empty": "Không có share tokens nào phù hợp với bộ lọc hiện tại.",
+      "paginationLabel": "Hiển thị {{from}}–{{to}} của {{total}}"
+    }
   },
   "nav": {
     "dashboard": "Bảng điều khiển",
@@ -1288,6 +1313,38 @@
       }
     }
   },
+  "marketplace": {
+    "pageTitle": "Marketplace",
+    "tabs": {
+      "dashboardTheme": "Chủ đề Bảng điều khiển",
+      "portraitStyle": "Phong cách Chân dung",
+      "exportTemplate": "Mẫu Xuất",
+      "shardAesthetic": "Thẩm mỹ Shard",
+      "scenarioPack": "Gói Kịch bản",
+      "seasonalCosmetic": "Theo mùa",
+      "soundPack": "Gói Âm thanh",
+      "myInventory": "Kho của tôi"
+    },
+    "preview": "Xem trước",
+    "buy": "Mua",
+    "owned": "Đã sở hữu",
+    "upgradeToUnlock": "Nâng cấp để mở khóa",
+    "tierRequired": "Cần cấp độ: {{tier}}",
+    "priceCoins_other": "{{count}} xu",
+    "limitedTimeRemaining": "Kết thúc sau {{duration}}",
+    "equip": "Trang bị",
+    "unequip": "Tháo trang bị",
+    "rarity": {
+      "common": "Thường",
+      "rare": "Hiếm",
+      "epic": "Sử thi",
+      "legendary": "Huyền thoại"
+    },
+    "empty": "Chưa có vật phẩm nào trong danh mục này.",
+    "emptyInventory": "Bộ sưu tập của bạn đang trống. Hãy duyệt Marketplace để cá nhân hóa trải nghiệm của bạn.",
+    "loadError": "Không thể tải Marketplace. Vui lòng thử lại.",
+    "equipError": "Thao tác bật/tắt không thành công. Vui lòng thử lại."
+  },
   "website": {
     "hero": {
       "headline": "Điều gì sẽ xảy ra nếu bạn chọn một hướng đi khác?",
@@ -1333,9 +1390,7 @@
       "florenceDesc": "Nghệ thuật, chính trị và những mật mã ẩn giấu thời kỳ Medici. Nơi quyền lực giao thoa cùng vẻ đẹp, những cuộc đối đầu giữa các xưởng chế tác và sự bảo trợ của giới thượng lưu."
     },
     "social": {
-      "waitlistCount": "Đã có {{count, number}} người đang chờ đón",
       "waitlistCountUnknown": "Many people are already waiting",
-      "waitlistCount_one": "Đã có {{count, number}} người đang chờ đón",
       "waitlistCount_other": "Đã có {{count, number}} người đang chờ đón",
       "builtBy": "Built by a solo founder. 95,000 lines of code."
     },
@@ -1529,8 +1584,6 @@
       "pickIncludedTitle": "Bạn đang chuyển từ {{oldTier}} sang {{newTier}}.",
       "pickIncludedSubtitle": "Chọn một Shard riêng tư để giữ ở trạng thái Đi kèm. Các Shard còn lại sẽ được quyết định ở màn hình tiếp theo.",
       "shardDecisionTitle": "Bạn đang chuyển từ {{oldTier}} sang {{newTier}}. Hãy quyết định cho từng Shard riêng tư đã mất suất Đi kèm.",
-      "timeoutWarning": "Bạn còn khoảng {{hours}} giờ để quyết định. Các Shard chưa quyết định sẽ được tự động lưu trữ khi hết hạn.",
-      "timeoutWarning_one": "Bạn còn khoảng {{hours}} giờ để quyết định. Các Shard chưa quyết định sẽ được tự động lưu trữ khi hết hạn.",
       "timeoutWarning_other": "Bạn còn khoảng {{hours}} giờ để quyết định. Các Shard chưa quyết định sẽ được tự động lưu trữ khi hết hạn.",
       "keepingIncluded": "{{shard}} sẽ tiếp tục Đi kèm.",
       "keepIncluded": "Giữ làm Đi kèm",
@@ -1556,11 +1609,11 @@
         "errorGeneric": "Đã xảy ra lỗi khi tải chi tiết hạ cấp của bạn.",
         "summary": "Bạn đang chuyển từ {{oldTier}} sang {{newTier}}. Đây là những gì sẽ xảy ra khi bạn xác nhận.",
         "echoesHeader": "Echoes",
-        "echoesHibernateCount": "{{count}} trong số {{total}} Echo của bạn sẽ vào chế độ ngủ đông.",
-        "echoesNoneHibernated": "Không có Echo nào vào chế độ ngủ đông. Tất cả {{total}} đều nằm trong giới hạn {{cap}} của {{newTier}}.",
+        "echoesHibernateCount_other": "{{count}} trong số {{total}} Echo của bạn sẽ vào chế độ ngủ đông.",
+        "echoesNoneHibernated_other": "Không có Echo nào vào chế độ ngủ đông. Tất cả {{total}} đều nằm trong giới hạn {{cap}} của {{newTier}}.",
         "echoesDeletion": "Các Echo đang ngủ đông sẽ bị xóa vĩnh viễn 90 ngày sau khi xác nhận, trừ khi bạn đánh thức chúng bằng cách giải phóng một slot hoặc nâng cấp lại trước đó.",
         "shardsHeader": "Shards riêng tư",
-        "shardsDecisionCount": "{{count}} Shard riêng tư cần một quyết định trên màn hình tiếp theo: mua dưới dạng tiện ích bổ sung, nâng cấp lại, hoặc lưu trữ.",
+        "shardsDecisionCount_other": "{{count}} Shard riêng tư cần một quyết định trên màn hình tiếp theo: mua dưới dạng tiện ích bổ sung, nâng cấp lại, hoặc lưu trữ.",
         "shardsNoneToDecide": "Không cần quyết định nào về Shard riêng tư trong lần hạ cấp này.",
         "shardsDeletion": "Các Shard bạn chọn lưu trữ sẽ bị xóa vĩnh viễn 90 ngày sau khi xác nhận, trừ khi bạn khôi phục chúng bằng cách mua tiện ích bổ sung hoặc nâng cấp lại.",
         "checkboxLabel": "Tôi hiểu những thay đổi này và rằng các Echo ngủ đông và Shard lưu trữ sẽ bị xóa vĩnh viễn sau 90 ngày trừ khi tôi hành động.",
@@ -1593,7 +1646,7 @@
     "subjectPress": "Báo chí",
     "subjectPartnership": "Hợp tác",
     "subjectOther": "Khác",
-    "charsRemaining": "Còn {{count}} ký tự",
+    "charsRemaining_other": "Còn {{count}} ký tự",
     "sending": "Đang gửi…",
     "sendMessage": "Gửi tin nhắn",
     "successTitle": "Cảm ơn — tin nhắn đang được gửi",
@@ -1605,7 +1658,7 @@
     "errorInvalidEmail": "Nhập email hợp lệ.",
     "errorSelectSubject": "Chọn chủ đề.",
     "errorMessageRequired": "Vui lòng nhập tin nhắn.",
-    "errorMessageTooLong": "Tin nhắn quá dài (tối đa {{max}}).",
+    "errorMessageTooLong_other": "Tin nhắn quá dài (tối đa {{max}}).",
     "errorCaptcha": "Vui lòng hoàn thành captcha.",
     "errorRateLimit": "Gửi quá nhiều. Thử lại sau một giờ.",
     "errorBadRequest": "Kiểm tra và thử lại.",
@@ -1630,68 +1683,5 @@
     "errorLoading": "Không thể tải hồ sơ này. Vui lòng thử lại.",
     "actionFailed": "Hành động không thành công. Vui lòng thử lại.",
     "foundingEcho": "Echo Sáng Lập"
-  },
-  "marketplace": {
-    "pageTitle": "Marketplace",
-    "tabs": {
-      "dashboardTheme": "Chủ đề Bảng điều khiển",
-      "portraitStyle": "Phong cách Chân dung",
-      "exportTemplate": "Mẫu Xuất",
-      "shardAesthetic": "Thẩm mỹ Shard",
-      "scenarioPack": "Gói Kịch bản",
-      "seasonalCosmetic": "Theo mùa",
-      "soundPack": "Gói Âm thanh",
-      "myInventory": "Kho của tôi"
-    },
-    "preview": "Xem trước",
-    "buy": "Mua",
-    "owned": "Đã sở hữu",
-    "upgradeToUnlock": "Nâng cấp để mở khóa",
-    "tierRequired": "Cần cấp độ: {{tier}}",
-    "priceCoins": "{{count}} xu",
-    "limitedTimeRemaining": "Kết thúc sau {{duration}}",
-    "equip": "Trang bị",
-    "unequip": "Tháo trang bị",
-    "rarity": {
-      "common": "Thường",
-      "rare": "Hiếm",
-      "epic": "Sử thi",
-      "legendary": "Huyền thoại"
-    },
-    "empty": "Chưa có vật phẩm nào trong danh mục này.",
-    "emptyInventory": "Bộ sưu tập của bạn đang trống. Hãy duyệt Marketplace để cá nhân hóa trải nghiệm của bạn.",
-    "loadError": "Không thể tải Marketplace. Vui lòng thử lại.",
-    "equipError": "Thao tác bật/tắt không thành công. Vui lòng thử lại."
-  },
-  "adminShare": {
-    "tokens": {
-      "heading": "Chia sẻ Tokens",
-      "creatorFilterLabel": "ID người tạo",
-      "creatorFilterPlaceholder": "ví dụ: 0193f9b8-...",
-      "statusFilterLabel": "Trạng thái",
-      "statusAny": "Tất cả",
-      "statusActive": "Hoạt động",
-      "statusRevoked": "Đã thu hồi",
-      "statusExpired": "Đã hết hạn",
-      "applyFilters": "Áp dụng bộ lọc",
-      "colToken": "Token",
-      "colCreatedBy": "Được tạo bởi",
-      "colCreatedAt": "Ngày tạo",
-      "colExpiresAt": "Hết hạn",
-      "colStatus": "Trạng thái",
-      "neverExpires": "Không bao giờ",
-      "alreadyRevoked": "Đã được thu hồi",
-      "revoke": "Thu hồi",
-      "revokeModalTitle": "Thu hồi share token",
-      "revokeModalBody": "Hành động này sẽ ngay lập tức vô hiệu hóa liên kết chia sẻ. Người nhận sẽ thấy trang chia sẻ không tìm thấy.",
-      "revokeReasonLabel": "Lý do thu hồi",
-      "revokeReasonPlaceholder": "Lý do được ghi lại trong hàng kiểm tra…",
-      "revokeConfirm": "Xác nhận thu hồi",
-      "revokeSuccess": "Share token đã được thu hồi.",
-      "revokeError": "Không thể thu hồi share token. Vui lòng thử lại.",
-      "loadError": "Không thể tải share tokens. Vui lòng thử lại.",
-      "empty": "Không có share tokens nào phù hợp với bộ lọc hiện tại.",
-      "paginationLabel": "Hiển thị {{from}}–{{to}} của {{total}}"
-    }
   }
 }

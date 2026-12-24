@@ -37,10 +37,14 @@ void testI18n.use(initReactI18next).init({
     en: {
       translation: {
         'settings.deleteAccount': 'Delete Account',
-        'settings.deleteAccountWarning': 'This will permanently delete your account',
+        'settings.deleteAccountWarning':
+          'This will permanently delete your account',
         'settings.deleteAccountConfirm': 'Type DELETE to confirm',
         'settings.cancelDeletion': 'Cancel',
-        'settings.deleteAccountGrace': '30-day grace period',
+        'settings.deleteAccountGrace_one':
+          'Your account is scheduled for deletion. You have {{days}} day to cancel.',
+        'settings.deleteAccountGrace_other':
+          'Your account is scheduled for deletion. You have {{days}} days to cancel.',
         'common.back': 'Back',
         'common.error': 'Error',
       },
@@ -74,9 +78,7 @@ describe('DeleteAccountPage', () => {
     await act(async () => {
       renderPage();
     });
-    expect(
-      screen.getByText('Type DELETE to confirm'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Type DELETE to confirm')).toBeInTheDocument();
   });
 
   it('two clicks on Delete send one deletion (R296.2)', async () => {

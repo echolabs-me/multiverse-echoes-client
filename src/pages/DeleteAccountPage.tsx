@@ -11,12 +11,14 @@ import { useToastStore } from '../stores/useToastStore.ts';
 import { useAuthStore } from '../stores/useAuthStore.ts';
 import { account as accountApi } from '../lib/api/endpoints.ts';
 import { trackEvent } from '../lib/analytics.ts';
+import { formatNumber } from '../lib/format.ts';
+import { ACCOUNT_DELETION_GRACE_DAYS } from '../constants/retention.ts';
 import { useInFlight } from '../hooks/useInFlight.ts';
 import { markers } from '../lib/inFlightMarkers.ts';
 
 export function DeleteAccountPage() {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const logout = useAuthStore((s) => s.logout);
   const inFlight = useInFlight();
   const addToast = useToastStore((s) => s.addToast);
@@ -29,7 +31,13 @@ export function DeleteAccountPage() {
     try {
       await accountApi.deleteAccount();
       trackEvent('account.deletion_initiated', { tier: 'Free' });
-      addToast(t('settings.deleteAccountGrace', { days: 30 }), 'info');
+      addToast(
+        t('settings.deleteAccountGrace', {
+          count: ACCOUNT_DELETION_GRACE_DAYS,
+          days: formatNumber(ACCOUNT_DELETION_GRACE_DAYS, i18n.language),
+        }),
+        'info',
+      );
       // The sidebar's Log out sends the same write, so both hold one marker
       // (R288.5). If it is held, this page sends nothing and leaves the
       // navigation to the logout in flight (R294.3).

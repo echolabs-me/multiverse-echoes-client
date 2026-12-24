@@ -2,9 +2,9 @@
  * Generic renderer for the /legal JSON docs (Terms, Privacy, Accessibility).
  *
  * Source files live in `src/content/legal/{doc}.{locale}.json` and follow
- * a block-typed schema (see types below). Non-English bodies are generated
- * by `scripts/translate-legal.py` via the Gemma 4 sidecar; zh-Hant is
- * derived from zh-Hans via OpenCC s2hk.
+ * a block-typed schema (see types below). Non-English bodies are written by
+ * `scripts/translate-i18n-anthropic.py`, as every catalogue of
+ * `scripts/i18n-catalogues.json` is.
  *
  * Loading is lazy per (doc, locale) pair via `import.meta.glob` so each
  * document × locale gets its own Vite code-split chunk, matching the
@@ -17,7 +17,7 @@
  *   `code`           -> <code>
  *
  * For prerender: the component sets `window.__legalDocReady = "{doc}-{locale}"`
- * after the target JSON has applied, and renders `data-legal-loaded="true"`
+ * after the target JSON has applied, and renders the same text as `data-legal-loaded`
  * on the outer `<article>` so Playwright's `waitForSelector` can confirm
  * content is present before capture.
  */
@@ -88,8 +88,7 @@ async function loadLegalDoc(
 }
 
 /** Parse the tiny inline subset (**bold**, [text](url), `code`) and return
- *  a React fragment. Translators reliably preserve this syntax per
- *  pre-run Gemma 4 validation (ES / JA / AR spot-checked). */
+ *  a React fragment. A translation keeps this syntax as the English has it. */
 function renderInline(text: string): ReactNode {
   // Pattern matches any of the three inline forms.
   const pattern = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|`[^`]+`)/g;

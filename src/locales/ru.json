@@ -8,7 +8,10 @@
     "generating": "Эхо живут своей жизнью, строят отношения и пишут свои дневники.",
     "generatingShort": "Эхо живут своей жизнью…",
     "arrived": "Новые записи!",
-    "countdown": "Следующий тик через {{seconds}} сек."
+    "countdown_one": "Следующий тик через {{seconds}} сек.",
+    "countdown_few": "Следующий тик через {{seconds}} сек.",
+    "countdown_many": "Следующий тик через {{seconds}} сек.",
+    "countdown_other": "Следующий тик через {{seconds}} сек."
   },
   "common": {
     "loading": "Загрузка...",
@@ -28,6 +31,7 @@
     "checkStatusLink": "Проверить статус платформы на status.echolabsme.com",
     "checkStatusLinkShort": "Статус",
     "next": "Далее",
+    "previous": "Назад",
     "search": "Поиск",
     "continue": "Продолжить",
     "skip": "Пропустить пока что",
@@ -61,8 +65,7 @@
     "legalMetaDescTerms": "Terms of Service for Multiverse Echoes. Governs use of the platform, Echo creation, and community guidelines.",
     "openMenu": "Открыть меню",
     "closeMenu": "Закрыть меню",
-    "fieldRequired": "Заполните это поле.",
-    "previous": "Назад"
+    "fieldRequired": "Заполните это поле."
   },
   "auth": {
     "email": "Электронная почта",
@@ -71,6 +74,8 @@
     "inviteCode": "Инвайт-код",
     "inviteCodeHint": "Из вашего письма-приглашения",
     "invalidInviteCode": "Для регистрации требуется действующий инвайт-код. Проверьте письмо с приглашением.",
+    "closedBetaBanner": "Multiverse Echoes находится в стадии закрытого бета-тестирования. Запишитесь в список ожидания, чтобы получить ранний доступ.",
+    "joinWaitlist": "Записаться в список ожидания",
     "createAccount": "Создать аккаунт",
     "alreadyHaveAccount": "Уже есть аккаунт?",
     "logIn": "Войти",
@@ -119,9 +124,7 @@
     "newPassword": "Новый пароль",
     "passwordsMismatch": "Пароли не совпадают",
     "resetPassword": "Сбросить пароль",
-    "redirectingToLogin": "Перенаправление на страницу входа...",
-    "closedBetaBanner": "Multiverse Echoes находится в стадии закрытого бета-тестирования. Запишитесь в список ожидания, чтобы получить ранний доступ.",
-    "joinWaitlist": "Записаться в список ожидания"
+    "redirectingToLogin": "Перенаправление на страницу входа..."
   },
   "onboarding": {
     "welcomeTitle": "Добро пожаловать в Multiverse Echoes",
@@ -337,11 +340,13 @@
     "fileTooLarge": "Файл слишком большой. Максимальный размер — 5 МБ.",
     "onlyImages": "Разрешены только файлы изображений.",
     "voteCount_one": "{{count}} голос",
+    "voteCount_few": "{{count}} голосов",
+    "voteCount_many": "{{count}} голосов",
     "voteCount_other": "{{count}} голоса",
-    "voteCount": "{{count}} голосов",
     "totalVotes_one": "всего голосов: {{count}}",
+    "totalVotes_few": "Всего голосов: {{count}}",
+    "totalVotes_many": "Всего голосов: {{count}}",
     "totalVotes_other": "всего голосов: {{count}}",
-    "totalVotes": "Всего голосов: {{count}}",
     "new": "новый",
     "createPoll": "Создать опрос",
     "createPollBtn": "Создать",
@@ -425,7 +430,10 @@
     "deleteAccount": "Удалить аккаунт",
     "deleteAccountWarning": "Это действие приведет к безвозвратному удалению вашего аккаунта и всех связанных с ним данных по истечении 30-дневного льготного периода.",
     "deleteAccountConfirm": "Введите DELETE для подтверждения",
-    "deleteAccountGrace": "Ваш аккаунт запланирован к удалению. У вас есть {{days}} дней, чтобы отменить это действие.",
+    "deleteAccountGrace_one": "Ваш аккаунт запланирован к удалению. У вас есть {{days}} дней, чтобы отменить это действие.",
+    "deleteAccountGrace_few": "Ваш аккаунт запланирован к удалению. У вас есть {{days}} дней, чтобы отменить это действие.",
+    "deleteAccountGrace_many": "Ваш аккаунт запланирован к удалению. У вас есть {{days}} дней, чтобы отменить это действие.",
+    "deleteAccountGrace_other": "Ваш аккаунт запланирован к удалению. У вас есть {{days}} дней, чтобы отменить это действие.",
     "cancelDeletion": "Отменить удаление",
     "deletionCancelled": "Удаление аккаунта отменено",
     "soloMode": "Одиночный режим",
@@ -554,8 +562,9 @@
     "dateFrom": "С даты",
     "dateTo": "На сегодняшний день",
     "resultCount_one": "{{count}} результат",
+    "resultCount_few": "{{count}} результатов",
+    "resultCount_many": "{{count}} результатов",
     "resultCount_other": "{{count}} результатов",
-    "resultCount": "{{count}} результатов",
     "recentSearches": "Недавние запросы",
     "clearRecent": "Очистить последние",
     "scopeEcho": "Поиск внутри этого Эха",
@@ -571,7 +580,10 @@
     "deepThought": "Оракул задерживается — он глубоко задумался. Подождите немного, он скоро ответит.",
     "emptyAnswer": "Оракул погружён в раздумья. Пожалуйста, попробуйте снова чуть позже.",
     "clearHistory": "Очистить переписку",
-    "rateLimit": "{{limit}} вопросов в минуту",
+    "rateLimit_one": "{{limit}} вопросов в минуту",
+    "rateLimit_few": "{{limit}} вопросов в минуту",
+    "rateLimit_many": "{{limit}} вопросов в минуту",
+    "rateLimit_other": "{{limit}} вопросов в минуту",
     "error": "Оракул не смог ответить. Пожалуйста, попробуйте еще раз.",
     "conversation": "Разговор с оракулом",
     "tagline": "Ваш всезнающий гид по Мультивселенной",
@@ -597,6 +609,16 @@
     "tabAnalytics": "Аналитика",
     "tabFeedback": "Обратная связь",
     "tabBilling": "Биллинг",
+    "tabModerators": "Модераторы",
+    "tabShareTokens": "Токены обмена",
+    "moderators": {
+      "headingCount": "Текущие модераторы ({{number}})",
+      "promote": "Повысить",
+      "promotePlaceholder": "ID пользователя для повышения до модератора",
+      "demote": "Понизить",
+      "empty": "Модераторов пока нет. Повысьте обычного пользователя по его ID.",
+      "updatedAt": "Обновлено"
+    },
     "feedbackQueue": "Очередь отзывов",
     "noFeedback": "Отзывы еще не отправлены.",
     "feedbackTypeAll": "Тип: все",
@@ -672,15 +694,6 @@
     "feedbackStatusResolved": "Решено",
     "feedbackStatusWontfix": "Не будет исправлено",
     "resolutionValue": "Решение: {{notes}}",
-    "tabModerators": "Модераторы",
-    "moderators": {
-      "headingCount": "Текущие модераторы ({{number}})",
-      "promote": "Повысить",
-      "promotePlaceholder": "ID пользователя для повышения до модератора",
-      "demote": "Понизить",
-      "empty": "Модераторов пока нет. Повысьте обычного пользователя по его ID.",
-      "updatedAt": "Обновлено"
-    },
     "billing": {
       "heading": "Состояние биллинга",
       "kpi": {
@@ -752,9 +765,6 @@
         "empty": "Нет строк дннинга.",
         "overrideAction": "Переопределить"
       },
-      "error": {
-        "loadFailed": "Ошибка загрузки данных биллинга."
-      },
       "override": {
         "title": "Переопределить этап взыскания",
         "targetPhaseLabel": "Целевой этап",
@@ -771,9 +781,11 @@
         "insertedToast": "Снимок выручки создан.",
         "alreadyExistsToast": "Снимок уже существует за период {{period}}.",
         "errorPrefix": "Ошибка создания снимка"
+      },
+      "error": {
+        "loadFailed": "Ошибка загрузки данных биллинга."
       }
     },
-    "tabShareTokens": "Токены обмена",
     "analyticsDau": "DAU (активные пользователи за день)",
     "analyticsRegistrations7d": "Регистрации (7 дн.)",
     "analyticsEchoCreations7d": "Создано Echoes (7 дн.)",
@@ -783,6 +795,37 @@
     "feedbackFilterStatus": "Фильтр по статусу",
     "priorityShort": "P{{n}}",
     "reportReasonAnonymised": "Удалено: пользователь, подавший жалобу, удалил свой аккаунт."
+  },
+  "adminShare": {
+    "tokens": {
+      "heading": "Токены обмена",
+      "creatorFilterLabel": "ID создателя",
+      "creatorFilterPlaceholder": "например, 0193f9b8-...",
+      "statusFilterLabel": "Статус",
+      "statusAny": "Любой",
+      "statusActive": "Активен",
+      "statusRevoked": "Отозван",
+      "statusExpired": "Истёк",
+      "applyFilters": "Применить фильтры",
+      "colToken": "Токен",
+      "colCreatedBy": "Создал",
+      "colCreatedAt": "Создан",
+      "colExpiresAt": "Истекает",
+      "colStatus": "Статус",
+      "neverExpires": "Никогда",
+      "alreadyRevoked": "Уже отозван",
+      "revoke": "Отозвать",
+      "revokeModalTitle": "Отозвать токен обмена",
+      "revokeModalBody": "Это немедленно деактивирует ссылку обмена. Получатели увидят страницу об ошибке.",
+      "revokeReasonLabel": "Причина отозвания",
+      "revokeReasonPlaceholder": "Причина будет записана в журнал аудита…",
+      "revokeConfirm": "Подтвердить отозвание",
+      "revokeSuccess": "Токен обмена отозван.",
+      "revokeError": "Не удалось отозвать токен обмена. Попробуйте ещё раз.",
+      "loadError": "Не удалось загрузить токены обмена. Попробуйте ещё раз.",
+      "empty": "Токены обмена, соответствующие текущим фильтрам, не найдены.",
+      "paginationLabel": "Показано {{from}}–{{to}} из {{total}}"
+    }
   },
   "nav": {
     "dashboard": "Панель управления",
@@ -1288,6 +1331,41 @@
       }
     }
   },
+  "marketplace": {
+    "pageTitle": "Marketplace",
+    "tabs": {
+      "dashboardTheme": "Темы панели",
+      "portraitStyle": "Стили портретов",
+      "exportTemplate": "Шаблоны экспорта",
+      "shardAesthetic": "Эстетика Shards",
+      "scenarioPack": "Наборы сценариев",
+      "seasonalCosmetic": "Сезонное",
+      "soundPack": "Звуковые наборы",
+      "myInventory": "Мой инвентарь"
+    },
+    "preview": "Предпросмотр",
+    "buy": "Купить",
+    "owned": "В собственности",
+    "upgradeToUnlock": "Улучшите подписку, чтобы разблокировать",
+    "tierRequired": "Требуемый уровень: {{tier}}",
+    "priceCoins_one": "{{count}} монет",
+    "priceCoins_few": "{{count}} монет",
+    "priceCoins_many": "{{count}} монет",
+    "priceCoins_other": "{{count}} монет",
+    "limitedTimeRemaining": "Заканчивается через {{duration}}",
+    "equip": "Экипировать",
+    "unequip": "Снять",
+    "rarity": {
+      "common": "Обычный",
+      "rare": "Редкий",
+      "epic": "Эпический",
+      "legendary": "Легендарный"
+    },
+    "empty": "В этой категории пока нет предметов.",
+    "emptyInventory": "Ваша коллекция пуста. Загляните в Marketplace, чтобы персонализировать свой опыт.",
+    "loadError": "Не удалось загрузить Marketplace. Повторите попытку.",
+    "equipError": "Переключение не удалось. Повторите попытку."
+  },
   "website": {
     "hero": {
       "headline": "А что, если бы вы выбрали другой путь?",
@@ -1333,9 +1411,10 @@
       "florenceDesc": "Искусство, политика и зашифрованные тайны эпохи Медичи. Меценатство, борьба мастерских, торжество красоты и жажда власти."
     },
     "social": {
-      "waitlistCount": "{{count, number}} человек уже в очереди",
       "waitlistCountUnknown": "Many people are already waiting",
       "waitlistCount_one": "{{count, number}} человек уже в очереди",
+      "waitlistCount_few": "{{count, number}} человек уже в очереди",
+      "waitlistCount_many": "{{count, number}} человек уже в очереди",
       "waitlistCount_other": "{{count, number}} человек уже в очереди",
       "builtBy": "Built by a solo founder. 95,000 lines of code."
     },
@@ -1529,8 +1608,9 @@
       "pickIncludedTitle": "Вы переходите с {{oldTier}} на {{newTier}}.",
       "pickIncludedSubtitle": "Выберите один приватный Шард, который останется включённым. По остальным решение будет принято на следующем экране.",
       "shardDecisionTitle": "Вы переходите с {{oldTier}} на {{newTier}}. Решите, что делать с каждым приватным Шардом, потерявшим включённое место.",
-      "timeoutWarning": "У вас около {{hours}} часов на решение. По истечении срока неопределённые Шарды будут автоматически архивированы.",
       "timeoutWarning_one": "У вас около {{hours}} часов на решение. По истечении срока неопределённые Шарды будут автоматически архивированы.",
+      "timeoutWarning_few": "У вас около {{hours}} часов на решение. По истечении срока неопределённые Шарды будут автоматически архивированы.",
+      "timeoutWarning_many": "У вас около {{hours}} часов на решение. По истечении срока неопределённые Шарды будут автоматически архивированы.",
       "timeoutWarning_other": "У вас около {{hours}} часов на решение. По истечении срока неопределённые Шарды будут автоматически архивированы.",
       "keepingIncluded": "{{shard}} остаётся включённым.",
       "keepIncluded": "Оставить как включённый",
@@ -1556,11 +1636,20 @@
         "errorGeneric": "Произошла ошибка при загрузке деталей понижения тарифа.",
         "summary": "Вы переходите с {{oldTier}} на {{newTier}}. Вот что произойдёт после подтверждения.",
         "echoesHeader": "Echoes",
-        "echoesHibernateCount": "{{count}} из ваших {{total}} Echo перейдут в спящий режим.",
-        "echoesNoneHibernated": "Ни один Echo не перейдёт в спящий режим. Все {{total}} помещаются в лимит {{cap}} для {{newTier}}.",
+        "echoesHibernateCount_one": "{{count}} из ваших {{total}} Echo перейдут в спящий режим.",
+        "echoesHibernateCount_few": "{{count}} из ваших {{total}} Echo перейдут в спящий режим.",
+        "echoesHibernateCount_many": "{{count}} из ваших {{total}} Echo перейдут в спящий режим.",
+        "echoesHibernateCount_other": "{{count}} из ваших {{total}} Echo перейдут в спящий режим.",
+        "echoesNoneHibernated_one": "Ни один Echo не перейдёт в спящий режим. Все {{total}} помещаются в лимит {{cap}} для {{newTier}}.",
+        "echoesNoneHibernated_few": "Ни один Echo не перейдёт в спящий режим. Все {{total}} помещаются в лимит {{cap}} для {{newTier}}.",
+        "echoesNoneHibernated_many": "Ни один Echo не перейдёт в спящий режим. Все {{total}} помещаются в лимит {{cap}} для {{newTier}}.",
+        "echoesNoneHibernated_other": "Ни один Echo не перейдёт в спящий режим. Все {{total}} помещаются в лимит {{cap}} для {{newTier}}.",
         "echoesDeletion": "Echo в спящем режиме удаляются безвозвратно через 90 дней после подтверждения, если только вы не разбудите их, освободив слот, или не повысите тариф обратно до этого срока.",
         "shardsHeader": "Приватные Shards",
-        "shardsDecisionCount": "{{count}} приватных Shard требуют решения на следующем экране: купить как дополнение, повысить тариф обратно или архивировать.",
+        "shardsDecisionCount_one": "{{count}} приватных Shard требуют решения на следующем экране: купить как дополнение, повысить тариф обратно или архивировать.",
+        "shardsDecisionCount_few": "{{count}} приватных Shard требуют решения на следующем экране: купить как дополнение, повысить тариф обратно или архивировать.",
+        "shardsDecisionCount_many": "{{count}} приватных Shard требуют решения на следующем экране: купить как дополнение, повысить тариф обратно или архивировать.",
+        "shardsDecisionCount_other": "{{count}} приватных Shard требуют решения на следующем экране: купить как дополнение, повысить тариф обратно или архивировать.",
         "shardsNoneToDecide": "При этом понижении тарифа решений по приватным Shards не требуется.",
         "shardsDeletion": "Shards, которые вы выберете для архивации, удаляются безвозвратно через 90 дней после подтверждения, если только вы не восстановите их, купив дополнение, или не повысите тариф обратно.",
         "checkboxLabel": "Я понимаю эти изменения и то, что Echo в спящем режиме и архивированные Shards будут безвозвратно удалены через 90 дней, если я не приму меры.",
@@ -1593,7 +1682,10 @@
     "subjectPress": "Пресса/СМИ",
     "subjectPartnership": "Партнёрство",
     "subjectOther": "Другое",
-    "charsRemaining": "Осталось {{count}} символов",
+    "charsRemaining_one": "Осталось {{count}} символов",
+    "charsRemaining_few": "Осталось {{count}} символов",
+    "charsRemaining_many": "Осталось {{count}} символов",
+    "charsRemaining_other": "Осталось {{count}} символов",
     "sending": "Отправка…",
     "sendMessage": "Отправить",
     "successTitle": "Спасибо — сообщение отправлено",
@@ -1605,7 +1697,10 @@
     "errorInvalidEmail": "Введите корректный адрес.",
     "errorSelectSubject": "Выберите тему.",
     "errorMessageRequired": "Сообщение обязательно.",
-    "errorMessageTooLong": "Сообщение слишком длинное (макс. {{max}}).",
+    "errorMessageTooLong_one": "Сообщение слишком длинное (макс. {{max}}).",
+    "errorMessageTooLong_few": "Сообщение слишком длинное (макс. {{max}}).",
+    "errorMessageTooLong_many": "Сообщение слишком длинное (макс. {{max}}).",
+    "errorMessageTooLong_other": "Сообщение слишком длинное (макс. {{max}}).",
     "errorCaptcha": "Пройдите капчу.",
     "errorRateLimit": "Слишком много отправок. Попробуйте через час.",
     "errorBadRequest": "Проверьте и попробуйте снова.",
@@ -1630,68 +1725,5 @@
     "errorLoading": "Не удалось загрузить профиль. Пожалуйста, попробуйте ещё раз.",
     "actionFailed": "Действие не выполнено. Пожалуйста, попробуйте ещё раз.",
     "foundingEcho": "Основополагающий Echo"
-  },
-  "marketplace": {
-    "pageTitle": "Marketplace",
-    "tabs": {
-      "dashboardTheme": "Темы панели",
-      "portraitStyle": "Стили портретов",
-      "exportTemplate": "Шаблоны экспорта",
-      "shardAesthetic": "Эстетика Shards",
-      "scenarioPack": "Наборы сценариев",
-      "seasonalCosmetic": "Сезонное",
-      "soundPack": "Звуковые наборы",
-      "myInventory": "Мой инвентарь"
-    },
-    "preview": "Предпросмотр",
-    "buy": "Купить",
-    "owned": "В собственности",
-    "upgradeToUnlock": "Улучшите подписку, чтобы разблокировать",
-    "tierRequired": "Требуемый уровень: {{tier}}",
-    "priceCoins": "{{count}} монет",
-    "limitedTimeRemaining": "Заканчивается через {{duration}}",
-    "equip": "Экипировать",
-    "unequip": "Снять",
-    "rarity": {
-      "common": "Обычный",
-      "rare": "Редкий",
-      "epic": "Эпический",
-      "legendary": "Легендарный"
-    },
-    "empty": "В этой категории пока нет предметов.",
-    "emptyInventory": "Ваша коллекция пуста. Загляните в Marketplace, чтобы персонализировать свой опыт.",
-    "loadError": "Не удалось загрузить Marketplace. Повторите попытку.",
-    "equipError": "Переключение не удалось. Повторите попытку."
-  },
-  "adminShare": {
-    "tokens": {
-      "heading": "Токены обмена",
-      "creatorFilterLabel": "ID создателя",
-      "creatorFilterPlaceholder": "например, 0193f9b8-...",
-      "statusFilterLabel": "Статус",
-      "statusAny": "Любой",
-      "statusActive": "Активен",
-      "statusRevoked": "Отозван",
-      "statusExpired": "Истёк",
-      "applyFilters": "Применить фильтры",
-      "colToken": "Токен",
-      "colCreatedBy": "Создал",
-      "colCreatedAt": "Создан",
-      "colExpiresAt": "Истекает",
-      "colStatus": "Статус",
-      "neverExpires": "Никогда",
-      "alreadyRevoked": "Уже отозван",
-      "revoke": "Отозвать",
-      "revokeModalTitle": "Отозвать токен обмена",
-      "revokeModalBody": "Это немедленно деактивирует ссылку обмена. Получатели увидят страницу об ошибке.",
-      "revokeReasonLabel": "Причина отозвания",
-      "revokeReasonPlaceholder": "Причина будет записана в журнал аудита…",
-      "revokeConfirm": "Подтвердить отозвание",
-      "revokeSuccess": "Токен обмена отозван.",
-      "revokeError": "Не удалось отозвать токен обмена. Попробуйте ещё раз.",
-      "loadError": "Не удалось загрузить токены обмена. Попробуйте ещё раз.",
-      "empty": "Токены обмена, соответствующие текущим фильтрам, не найдены.",
-      "paginationLabel": "Показано {{from}}–{{to}} из {{total}}"
-    }
   }
 }

@@ -10,6 +10,7 @@ import { Button, Card, Spinner, EmptyState } from '../components/index.ts';
 import { subscription, shards as shardsApi } from '../lib/api/endpoints.ts';
 import { ApiRequestError } from '../lib/api/client.ts';
 import { tierText } from '../lib/serverValueLabels.ts';
+import { formatNumber } from '../lib/format.ts';
 import { useToastStore } from '../stores/useToastStore.ts';
 import { useCurrentKey, useLatestLoad } from '../hooks/useCurrentKey.ts';
 import type {
@@ -376,7 +377,7 @@ function ChoiceSurface({
   onCommit,
   onCancel,
 }: ChoiceSurfaceProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const hoursRemaining = computeHoursRemaining(session.expires_at);
 
@@ -403,7 +404,7 @@ function ChoiceSurface({
         <p className="mbe-4 text-xs text-text-muted">
           {t('tiers.downgrade.timeoutWarning', {
             count: hoursRemaining,
-            hours: hoursRemaining,
+            hours: formatNumber(hoursRemaining, i18n.language),
           })}
         </p>
 
@@ -453,7 +454,7 @@ function ChoiceSurface({
       <p className="mbe-4 text-xs text-text-muted">
         {t('tiers.downgrade.timeoutWarning', {
           count: hoursRemaining,
-          hours: hoursRemaining,
+          hours: formatNumber(hoursRemaining, i18n.language),
         })}
       </p>
 

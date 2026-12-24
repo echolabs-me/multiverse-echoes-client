@@ -15,6 +15,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { useTranslation } from 'react-i18next';
+import { formatNumber } from '../lib/format.ts';
 import { Input } from '../components/index.ts';
 
 const CONTACT_API = 'https://api.echolabs.me/contact';
@@ -33,7 +34,7 @@ const MESSAGE_MAX = 2000;
 const RESUBMIT_COOLDOWN_SECONDS = 60;
 
 export function ContactPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState<string>(SUBJECT_KEYS[0].value);
@@ -66,7 +67,10 @@ export function ContactPage() {
     const m = message.trim();
     if (m.length < 1) return t('contact.errorMessageRequired');
     if (m.length > MESSAGE_MAX) {
-      return t('contact.errorMessageTooLong', { max: MESSAGE_MAX });
+      return t('contact.errorMessageTooLong', {
+        count: MESSAGE_MAX,
+        max: formatNumber(MESSAGE_MAX, i18n.language),
+      });
     }
     if (TURNSTILE_SITE_KEY && !turnstileToken) {
       return t('contact.errorCaptcha');
@@ -240,7 +244,12 @@ export function ContactPage() {
                   }`}
                   aria-live="polite"
                 >
-                  {t('contact.charsRemaining', { count: messageRemaining })}
+                  {t('contact.charsRemaining', {
+                    count: messageRemaining,
+                    replace: {
+                      count: formatNumber(messageRemaining, i18n.language),
+                    },
+                  })}
                 </p>
               </div>
 

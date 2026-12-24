@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { translateCaughtError } from '../lib/translateError.ts';
+import { formatNumber } from '../lib/format.ts';
 import { ArrowLeft, AlertTriangle } from 'lucide-react';
 import { Button, Card, Spinner, EmptyState } from '../components/index.ts';
 import { echoes as echoesApi, subscription } from '../lib/api/endpoints.ts';
@@ -58,7 +59,7 @@ type LoadState =
     };
 
 export function DowngradeConfirmPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const [loadState, setLoadState] = useState<LoadState>({ kind: 'loading' });
   const [consented, setConsented] = useState<boolean>(false);
@@ -222,12 +223,25 @@ export function DowngradeConfirmPage() {
                 {loadState.excessEchoes > 0
                   ? t('tiers.deletion.consent.echoesHibernateCount', {
                       count: loadState.excessEchoes,
-                      total: loadState.activeEchoes,
+                      replace: {
+                        count: formatNumber(
+                          loadState.excessEchoes,
+                          i18n.language,
+                        ),
+                        total: formatNumber(
+                          loadState.activeEchoes,
+                          i18n.language,
+                        ),
+                      },
                     })
                   : t('tiers.deletion.consent.echoesNoneHibernated', {
-                      total: loadState.activeEchoes,
+                      count: loadState.activeEchoes,
+                      total: formatNumber(
+                        loadState.activeEchoes,
+                        i18n.language,
+                      ),
                       newTier: tierText(t, loadState.session.new_tier),
-                      cap: loadState.newTierCap,
+                      cap: formatNumber(loadState.newTierCap, i18n.language),
                     })}
               </p>
               <p className="mbs-2 text-xs text-text-muted">
@@ -244,6 +258,12 @@ export function DowngradeConfirmPage() {
                 {loadState.shardDecisionCount > 0
                   ? t('tiers.deletion.consent.shardsDecisionCount', {
                       count: loadState.shardDecisionCount,
+                      replace: {
+                        count: formatNumber(
+                          loadState.shardDecisionCount,
+                          i18n.language,
+                        ),
+                      },
                     })
                   : t('tiers.deletion.consent.shardsNoneToDecide')}
               </p>

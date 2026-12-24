@@ -17,6 +17,7 @@ import { search } from '../lib/api/endpoints.ts';
 import { trackEvent } from '../lib/analytics.ts';
 import { useLatestLoad, whenCurrent } from '../hooks/useCurrentKey.ts';
 import { formatDate } from '../lib/formatDate.ts';
+import { formatNumber } from '../lib/format.ts';
 import { ownValue } from '../lib/ownValue.ts';
 import type { SearchItemType, SearchResult } from '../types/api.ts';
 
@@ -88,7 +89,7 @@ function searchTypeText(t: TFunction, type: string): string {
 }
 
 export function SearchPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   // The query submitted, which the URL holds. `String` makes it a value the
@@ -492,7 +493,10 @@ export function SearchPage() {
         {!isLoading && hasSearched && (
           <>
             <p className="mbe-4 text-sm text-text-secondary">
-              {t('search.resultCount', { count: results.length })}
+              {t('search.resultCount', {
+                count: results.length,
+                replace: { count: formatNumber(results.length, i18n.language) },
+              })}
             </p>
 
             {results.length === 0 ? (

@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { formatNumber } from '../lib/format.ts';
 import { useTickTimer } from '../hooks/useTickTimer.ts';
 
 /**
@@ -15,7 +16,7 @@ import { useTickTimer } from '../hooks/useTickTimer.ts';
  * - ARRIVED: warm flash, bar resets
  */
 export function TickTimer() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { state, secondsRemaining, tickInterval } = useTickTimer();
 
   const progress = tickInterval > 0 ? 1 - secondsRemaining / tickInterval : 0;
@@ -67,7 +68,10 @@ export function TickTimer() {
             ? t('tickTimer.generating')
             : isArrived
               ? t('tickTimer.arrived')
-              : t('tickTimer.countdown', { seconds: secondsRemaining })
+              : t('tickTimer.countdown', {
+                  count: secondsRemaining,
+                  seconds: formatNumber(secondsRemaining, i18n.language),
+                })
         }
       >
         {/* Left marker */}

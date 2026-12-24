@@ -145,7 +145,10 @@ void testI18n.use(initReactI18next).init({
         'settings.deleteAccount': 'Delete Account',
         'settings.cancelling': 'Cancelling',
         'settings.cancelDeletion': 'Cancel',
-        'settings.deleteAccountGrace': '30 days',
+        'settings.deleteAccountGrace_one':
+          'Your account is scheduled for deletion. You have {{days}} day to cancel.',
+        'settings.deleteAccountGrace_other':
+          'Your account is scheduled for deletion. You have {{days}} days to cancel.',
         'settings.notSet': 'Not set',
         'auth.email': 'Email',
         'onboarding.timezone': 'Timezone',

@@ -8,7 +8,8 @@
     "generating": "Namumuhay ang mga echo, bumubuo ng mga relasyon, at nagsusulat ng kanilang mga talaarawan.",
     "generatingShort": "Namumuhay ang mga alingawngaw…",
     "arrived": "Mga bagong entry!",
-    "countdown": "Susunod na tick sa loob ng {{seconds}} segundo"
+    "countdown_one": "Susunod na tick sa loob ng {{seconds}} segundo",
+    "countdown_other": "Susunod na tick sa loob ng {{seconds}} segundo"
   },
   "common": {
     "loading": "Naglo-load...",
@@ -28,6 +29,7 @@
     "checkStatusLink": "Tingnan ang status ng platform sa status.echolabsme.com",
     "checkStatusLinkShort": "Katayuan",
     "next": "Susunod",
+    "previous": "Nakaraang",
     "search": "Maghanap",
     "continue": "Ipagpatuloy",
     "skip": "Laktawan muna",
@@ -61,8 +63,7 @@
     "legalMetaDescTerms": "Terms of Service for Multiverse Echoes. Governs use of the platform, Echo creation, and community guidelines.",
     "openMenu": "Buksan ang menu",
     "closeMenu": "Isara ang menu",
-    "fieldRequired": "Pakipuno ang patlang na ito.",
-    "previous": "Nakaraang"
+    "fieldRequired": "Pakipuno ang patlang na ito."
   },
   "auth": {
     "email": "Email",
@@ -71,6 +72,8 @@
     "inviteCode": "Code sa Pag-imbita",
     "inviteCodeHint": "Mula sa iyong email ng imbitasyon",
     "invalidInviteCode": "Kailangan ng valid na invite code para makapag-register. Tingnan ang iyong invitation email.",
+    "closedBetaBanner": "Ang Multiverse Echoes ay nasa closed beta. Sumali sa waitlist para sa maagang access.",
+    "joinWaitlist": "Sumali sa Waitlist",
     "createAccount": "Gumawa ng Account",
     "alreadyHaveAccount": "May account ka na ba?",
     "logIn": "Mag-log in",
@@ -119,9 +122,7 @@
     "newPassword": "Bagong password",
     "passwordsMismatch": "Hindi magkatugma ang mga password",
     "resetPassword": "I-reset ang password",
-    "redirectingToLogin": "Inililipat sa login...",
-    "closedBetaBanner": "Ang Multiverse Echoes ay nasa closed beta. Sumali sa waitlist para sa maagang access.",
-    "joinWaitlist": "Sumali sa Waitlist"
+    "redirectingToLogin": "Inililipat sa login..."
   },
   "onboarding": {
     "welcomeTitle": "Maligayang pagdating sa Multiverse Echoes",
@@ -338,10 +339,8 @@
     "onlyImages": "Mga image file lamang ang pinapayagan.",
     "voteCount_one": "{{count}} boto",
     "voteCount_other": "{{count}} boto",
-    "voteCount": "{{count}} boto",
     "totalVotes_one": "{{count}} kabuuang boto",
     "totalVotes_other": "{{count}} kabuuang boto",
-    "totalVotes": "{{count}} kabuuang boto",
     "new": "bago",
     "createPoll": "Gumawa ng poll",
     "createPollBtn": "Gumawa",
@@ -425,7 +424,8 @@
     "deleteAccount": "Burahin ang Account",
     "deleteAccountWarning": "Ang aksyong ito ay permanenteng magbubura ng iyong account at lahat ng kaugnay na data pagkatapos ng 30-araw na grace period.",
     "deleteAccountConfirm": "I-type ang DELETE upang kumpirmahin",
-    "deleteAccountGrace": "Nakatakdang burahin ang iyong account. Mayroon kang {{days}} araw para kanselahin ito.",
+    "deleteAccountGrace_one": "Nakatakdang burahin ang iyong account. Mayroon kang {{days}} araw para kanselahin ito.",
+    "deleteAccountGrace_other": "Nakatakdang burahin ang iyong account. Mayroon kang {{days}} araw para kanselahin ito.",
     "cancelDeletion": "Kanselahin ang Pagbura",
     "deletionCancelled": "Kinansela ang pagbura ng account",
     "soloMode": "Solo mode",
@@ -555,7 +555,6 @@
     "dateTo": "Hanggang ngayon",
     "resultCount_one": "{{count}} na resulta",
     "resultCount_other": "{{count}} na resulta",
-    "resultCount": "{{count}} na resulta",
     "recentSearches": "Kamakailang mga paghahanap",
     "clearRecent": "Burahin ang mga kamakailan",
     "scopeEcho": "Naghahanap sa loob ng Echo na ito",
@@ -571,7 +570,8 @@
     "deepThought": "Medyo matagal po ang Oracle — malalim ang kanilang pag-iisip. Maghintay lang po, malapit na silang sumagot.",
     "emptyAnswer": "Malalim ang pag-iisip ng Oracle. Pakisubukan muli mamaya po.",
     "clearHistory": "Linisin ang pag-uusap",
-    "rateLimit": "{{limit}} na mga tanong bawat minuto",
+    "rateLimit_one": "{{limit}} na mga tanong bawat minuto",
+    "rateLimit_other": "{{limit}} na mga tanong bawat minuto",
     "error": "Hindi nakatugon ang Oracle. Pakisubukan muli.",
     "conversation": "Pag-uusap sa Oracle",
     "tagline": "Ang iyong nakakaalam-sa-lahat na gabay sa Multiverse",
@@ -597,6 +597,16 @@
     "tabAnalytics": "Analitika",
     "tabFeedback": "Tugon",
     "tabBilling": "Pagbabayad",
+    "tabModerators": "Mga Tagapamagitan",
+    "tabShareTokens": "Share Tokens",
+    "moderators": {
+      "headingCount": "Mga Kasalukuyang Moderator ({{number}})",
+      "promote": "Itaas",
+      "promotePlaceholder": "User ID para itaas sa Tagapamagitan",
+      "demote": "Ibaba",
+      "empty": "Wala pang Tagapamagitan. Itaas ang isang Standard na user sa pamamagitan ng User ID.",
+      "updatedAt": "Na-update"
+    },
     "feedbackQueue": "Pila ng Feedback",
     "noFeedback": "Wala pang isinumiteng feedback.",
     "feedbackTypeAll": "Type: Lahat",
@@ -672,15 +682,6 @@
     "feedbackStatusResolved": "Naresolba",
     "feedbackStatusWontfix": "Hindi aayusin",
     "resolutionValue": "Resolusyon: {{notes}}",
-    "tabModerators": "Mga Tagapamagitan",
-    "moderators": {
-      "headingCount": "Mga Kasalukuyang Moderator ({{number}})",
-      "promote": "Itaas",
-      "promotePlaceholder": "User ID para itaas sa Tagapamagitan",
-      "demote": "Ibaba",
-      "empty": "Wala pang Tagapamagitan. Itaas ang isang Standard na user sa pamamagitan ng User ID.",
-      "updatedAt": "Na-update"
-    },
     "billing": {
       "heading": "Kalusugan ng Billing",
       "kpi": {
@@ -752,9 +753,6 @@
         "empty": "Walang dunning rows.",
         "overrideAction": "I-override"
       },
-      "error": {
-        "loadFailed": "Nabigo ang pagkuha ng billing data."
-      },
       "override": {
         "title": "I-override ang dunning phase",
         "targetPhaseLabel": "Target phase",
@@ -771,9 +769,11 @@
         "insertedToast": "Revenue snapshot na-generate.",
         "alreadyExistsToast": "Snapshot ay umiiral na para sa {{period}}.",
         "errorPrefix": "Nabigong mag-trigger ng snapshot"
+      },
+      "error": {
+        "loadFailed": "Nabigo ang pagkuha ng billing data."
       }
     },
-    "tabShareTokens": "Share Tokens",
     "analyticsDau": "DAU (Daily Active Users)",
     "analyticsRegistrations7d": "Mga Pagrehistro (7d)",
     "analyticsEchoCreations7d": "Mga Paglikha ng Echo (7d)",
@@ -783,6 +783,37 @@
     "feedbackFilterStatus": "I-filter ayon sa status",
     "priorityShort": "P{{n}}",
     "reportReasonAnonymised": "Tinanggal po: binura ng taong nag-report nito ang kanyang account."
+  },
+  "adminShare": {
+    "tokens": {
+      "heading": "Share Tokens",
+      "creatorFilterLabel": "Creator User ID",
+      "creatorFilterPlaceholder": "hal. 0193f9b8-...",
+      "statusFilterLabel": "Status",
+      "statusAny": "Kahit alin",
+      "statusActive": "Aktibo",
+      "statusRevoked": "Binawi",
+      "statusExpired": "Paso na",
+      "applyFilters": "I-apply ang filters",
+      "colToken": "Token",
+      "colCreatedBy": "Ginawa ng",
+      "colCreatedAt": "Ginawa",
+      "colExpiresAt": "Nag-expire",
+      "colStatus": "Status",
+      "neverExpires": "Hindi kailanman",
+      "alreadyRevoked": "Revoked na",
+      "revoke": "Bawiin",
+      "revokeModalTitle": "Bawiin ang share token",
+      "revokeModalBody": "Ito ay agad na gagawing invalid ang share link. Makikita ng mga recipients ang share-not-found page.",
+      "revokeReasonLabel": "Dahilan ng revocation",
+      "revokeReasonPlaceholder": "Dahilan na nakatala sa audit row…",
+      "revokeConfirm": "Kumpirmahin ang revoke",
+      "revokeSuccess": "Share token na-revoke.",
+      "revokeError": "Hindi na-revoke ang share token. Mangyaring subukan ulit.",
+      "loadError": "Hindi nai-load ang share tokens. Mangyaring subukan ulit.",
+      "empty": "Walang share tokens na tumutugma sa kasalukuyang filters.",
+      "paginationLabel": "Ipinapakita ang {{from}}–{{to}} ng {{total}}"
+    }
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -1288,6 +1319,39 @@
       }
     }
   },
+  "marketplace": {
+    "pageTitle": "Marketplace",
+    "tabs": {
+      "dashboardTheme": "Mga Dashboard Theme",
+      "portraitStyle": "Mga Portrait Style",
+      "exportTemplate": "Mga Export Template",
+      "shardAesthetic": "Shard Aesthetics",
+      "scenarioPack": "Mga Scenario Pack",
+      "seasonalCosmetic": "Panapanahon",
+      "soundPack": "Mga Sound Pack",
+      "myInventory": "Aking Imbentaryo"
+    },
+    "preview": "Preview",
+    "buy": "Bumili",
+    "owned": "Pag-aari",
+    "upgradeToUnlock": "Mag-upgrade upang ma-unlock",
+    "tierRequired": "Kinakailangang tier: {{tier}}",
+    "priceCoins_one": "{{count}} coins",
+    "priceCoins_other": "{{count}} coins",
+    "limitedTimeRemaining": "Magtatapos sa {{duration}}",
+    "equip": "I-equip",
+    "unequip": "I-unequip",
+    "rarity": {
+      "common": "Common",
+      "rare": "Rare",
+      "epic": "Epic",
+      "legendary": "Legendary"
+    },
+    "empty": "Wala pa pong items sa kategoryang ito.",
+    "emptyInventory": "Walang laman ang inyong koleksyon. Mag-browse po sa Marketplace upang i-personalise ang inyong karanasan.",
+    "loadError": "Hindi po ma-load ang Marketplace. Pakisubukan muli.",
+    "equipError": "Hindi po natuloy ang toggle na iyon. Pakisubukan muli."
+  },
   "website": {
     "hero": {
       "headline": "Paano kaya kung ibang landas ang pinili mo?",
@@ -1333,7 +1397,6 @@
       "florenceDesc": "Sining, politika, at mga lihim na koda sa panahon ng Medici. Pagtangkilik, tunggalian ng mga workshop, kagandahan, at kapangyarihan."
     },
     "social": {
-      "waitlistCount": "May {{count, number}} na nag-aabang na.",
       "waitlistCountUnknown": "Many people are already waiting",
       "waitlistCount_one": "May {{count, number}} na nag-aabang na.",
       "waitlistCount_other": "May {{count, number}} na nag-aabang na.",
@@ -1529,7 +1592,6 @@
       "pickIncludedTitle": "Lilipat ka mula {{oldTier}} papuntang {{newTier}}.",
       "pickIncludedSubtitle": "Pumili ng isang Private Shard na mananatiling Kasama. Ang iba ay papagdedesisyunan sa susunod na screen.",
       "shardDecisionTitle": "Lilipat ka mula {{oldTier}} papuntang {{newTier}}. Magdesisyon kung ano ang gagawin sa bawat Private Shard na nawalan ng Kasama slot.",
-      "timeoutWarning": "May humigit-kumulang {{hours}} oras ka para magdesisyon. Ang mga walang desisyong Shard ay kusang ia-archive pagkatapos ng panahong ito.",
       "timeoutWarning_one": "May humigit-kumulang {{hours}} oras ka para magdesisyon. Ang mga walang desisyong Shard ay kusang ia-archive pagkatapos ng panahong ito.",
       "timeoutWarning_other": "May humigit-kumulang {{hours}} oras ka para magdesisyon. Ang mga walang desisyong Shard ay kusang ia-archive pagkatapos ng panahong ito.",
       "keepingIncluded": "Mananatiling Kasama ang {{shard}}.",
@@ -1556,11 +1618,14 @@
         "errorGeneric": "Nagkaroon ng error sa paglo-load ng mga detalye ng iyong downgrade.",
         "summary": "Lumilipat ka mula {{oldTier}} patungong {{newTier}}. Narito ang mangyayari kapag nagkumpirma ka.",
         "echoesHeader": "Echoes",
-        "echoesHibernateCount": "Magiging nakahibernate ang {{count}} sa {{total}} mong Echo(es).",
-        "echoesNoneHibernated": "Walang Echo na magiging nakahibernate. Ang lahat ng {{total}} ay akma sa cap na {{cap}} ng {{newTier}}.",
+        "echoesHibernateCount_one": "Magiging nakahibernate ang {{count}} sa {{total}} mong Echo(es).",
+        "echoesHibernateCount_other": "Magiging nakahibernate ang {{count}} sa {{total}} mong Echo(es).",
+        "echoesNoneHibernated_one": "Walang Echo na magiging nakahibernate. Ang lahat ng {{total}} ay akma sa cap na {{cap}} ng {{newTier}}.",
+        "echoesNoneHibernated_other": "Walang Echo na magiging nakahibernate. Ang lahat ng {{total}} ay akma sa cap na {{cap}} ng {{newTier}}.",
         "echoesDeletion": "Ang mga nakahibernate na Echoes ay permanenteng made-delete 90 araw pagkatapos ng kumpirmasyon, maliban kung gisingin mo ang mga ito sa pamamagitan ng pagpapalaya ng slot o mag-upgrade ka pabalik bago iyon.",
         "shardsHeader": "Mga pribadong Shards",
-        "shardsDecisionCount": "Ang {{count}} pribadong Shard ay nangangailangan ng desisyon sa susunod na screen: bilhin bilang add-on, mag-upgrade pabalik, o i-archive.",
+        "shardsDecisionCount_one": "Ang {{count}} pribadong Shard ay nangangailangan ng desisyon sa susunod na screen: bilhin bilang add-on, mag-upgrade pabalik, o i-archive.",
+        "shardsDecisionCount_other": "Ang {{count}} pribadong Shard ay nangangailangan ng desisyon sa susunod na screen: bilhin bilang add-on, mag-upgrade pabalik, o i-archive.",
         "shardsNoneToDecide": "Walang kinakailangang mga desisyon ukol sa pribadong Shard sa downgrade na ito.",
         "shardsDeletion": "Ang mga Shard na pinili mong i-archive ay permanenteng made-delete 90 araw pagkatapos ng kumpirmasyon, maliban kung ibalik mo ang mga ito sa pamamagitan ng pagbili ng add-on o mag-upgrade pabalik.",
         "checkboxLabel": "Nauunawaan ko ang mga pagbabagong ito at na ang mga nakahibernate na Echoes at na-archive na mga Shards ay permanenteng made-delete pagkatapos ng 90 araw maliban kung may gagawin ako.",
@@ -1593,7 +1658,8 @@
     "subjectPress": "Press/Media",
     "subjectPartnership": "Pakikipagtulungan",
     "subjectOther": "Iba pa",
-    "charsRemaining": "{{count}} karakter natitira",
+    "charsRemaining_one": "{{count}} karakter natitira",
+    "charsRemaining_other": "{{count}} karakter natitira",
     "sending": "Ipinapadala…",
     "sendMessage": "Ipadala",
     "successTitle": "Salamat — ipinapadala na ang mensahe",
@@ -1605,7 +1671,8 @@
     "errorInvalidEmail": "Maglagay ng wastong email.",
     "errorSelectSubject": "Pumili ng paksa.",
     "errorMessageRequired": "Kinakailangan ang mensahe.",
-    "errorMessageTooLong": "Mensahe masyadong mahaba (max {{max}}).",
+    "errorMessageTooLong_one": "Mensahe masyadong mahaba (max {{max}}).",
+    "errorMessageTooLong_other": "Mensahe masyadong mahaba (max {{max}}).",
     "errorCaptcha": "Kumpletuhin ang captcha.",
     "errorRateLimit": "Maraming isinumite. Subukan pagkalipas ng isang oras.",
     "errorBadRequest": "Suriin at subukan muli.",
@@ -1630,68 +1697,5 @@
     "errorLoading": "Hindi po ma-load ang profile na ito. Pakisubukang muli.",
     "actionFailed": "Hindi po natuloy ang aksyong iyon. Pakisubukang muli.",
     "foundingEcho": "Founding Echo"
-  },
-  "marketplace": {
-    "pageTitle": "Marketplace",
-    "tabs": {
-      "dashboardTheme": "Mga Dashboard Theme",
-      "portraitStyle": "Mga Portrait Style",
-      "exportTemplate": "Mga Export Template",
-      "shardAesthetic": "Shard Aesthetics",
-      "scenarioPack": "Mga Scenario Pack",
-      "seasonalCosmetic": "Panapanahon",
-      "soundPack": "Mga Sound Pack",
-      "myInventory": "Aking Imbentaryo"
-    },
-    "preview": "Preview",
-    "buy": "Bumili",
-    "owned": "Pag-aari",
-    "upgradeToUnlock": "Mag-upgrade upang ma-unlock",
-    "tierRequired": "Kinakailangang tier: {{tier}}",
-    "priceCoins": "{{count}} coins",
-    "limitedTimeRemaining": "Magtatapos sa {{duration}}",
-    "equip": "I-equip",
-    "unequip": "I-unequip",
-    "rarity": {
-      "common": "Common",
-      "rare": "Rare",
-      "epic": "Epic",
-      "legendary": "Legendary"
-    },
-    "empty": "Wala pa pong items sa kategoryang ito.",
-    "emptyInventory": "Walang laman ang inyong koleksyon. Mag-browse po sa Marketplace upang i-personalise ang inyong karanasan.",
-    "loadError": "Hindi po ma-load ang Marketplace. Pakisubukan muli.",
-    "equipError": "Hindi po natuloy ang toggle na iyon. Pakisubukan muli."
-  },
-  "adminShare": {
-    "tokens": {
-      "heading": "Share Tokens",
-      "creatorFilterLabel": "Creator User ID",
-      "creatorFilterPlaceholder": "hal. 0193f9b8-...",
-      "statusFilterLabel": "Status",
-      "statusAny": "Kahit alin",
-      "statusActive": "Aktibo",
-      "statusRevoked": "Binawi",
-      "statusExpired": "Paso na",
-      "applyFilters": "I-apply ang filters",
-      "colToken": "Token",
-      "colCreatedBy": "Ginawa ng",
-      "colCreatedAt": "Ginawa",
-      "colExpiresAt": "Nag-expire",
-      "colStatus": "Status",
-      "neverExpires": "Hindi kailanman",
-      "alreadyRevoked": "Revoked na",
-      "revoke": "Bawiin",
-      "revokeModalTitle": "Bawiin ang share token",
-      "revokeModalBody": "Ito ay agad na gagawing invalid ang share link. Makikita ng mga recipients ang share-not-found page.",
-      "revokeReasonLabel": "Dahilan ng revocation",
-      "revokeReasonPlaceholder": "Dahilan na nakatala sa audit row…",
-      "revokeConfirm": "Kumpirmahin ang revoke",
-      "revokeSuccess": "Share token na-revoke.",
-      "revokeError": "Hindi na-revoke ang share token. Mangyaring subukan ulit.",
-      "loadError": "Hindi nai-load ang share tokens. Mangyaring subukan ulit.",
-      "empty": "Walang share tokens na tumutugma sa kasalukuyang filters.",
-      "paginationLabel": "Ipinapakita ang {{from}}–{{to}} ng {{total}}"
-    }
   }
 }
