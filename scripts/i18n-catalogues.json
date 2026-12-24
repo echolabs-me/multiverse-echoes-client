@@ -37,5 +37,11 @@
     "kind": "template",
     "english": "assets/emails/en/{text}.tera",
     "path": "assets/emails/{locale}/{text}.tera"
+  },
+  {
+    "name": "workers",
+    "kind": "json",
+    "english": "workers/text/en.json",
+    "path": "workers/text/{locale}.json"
   }
 ]

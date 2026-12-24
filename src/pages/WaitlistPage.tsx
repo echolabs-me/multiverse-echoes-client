@@ -26,8 +26,14 @@ interface CountResponse {
   invited: number;
 }
 
-interface WorkerErrorBody {
-  error?: string;
+/** A sign-up the service refused, with its `code` when the answer has one. */
+class SignupRefused extends Error {
+  readonly code: string | undefined;
+
+  constructor(code: string | undefined) {
+    super(`signup refused: ${code ?? 'no code'}`);
+    this.code = code;
+  }
 }
 
 async function fetchWaitlistCount(): Promise<CountResponse> {
@@ -38,23 +44,25 @@ async function fetchWaitlistCount(): Promise<CountResponse> {
 
 async function signupForWaitlist(
   email: string,
+  locale: string,
   source?: string,
 ): Promise<void> {
   const res = await fetch(`${WAITLIST_API}/waitlist`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, source: source ?? 'waitlist-page' }),
+    body: JSON.stringify({
+      email,
+      source: source ?? 'waitlist-page',
+      // The confirmation email, and the pages its link opens, are in it.
+      locale,
+    }),
   });
   if (res.ok) return;
-  let msg = `signup failed: ${res.status}`;
-  try {
-    const body = (await res.json()) as WorkerErrorBody;
-    if (body.error) msg = body.error;
-  } catch {
-    // non-JSON body — fall through with the status-only message
-  }
-  if (res.status === 409) throw new Error('ALREADY_REGISTERED');
-  throw new Error(msg);
+  const body = (await res.json().catch(() => null)) as { code?: string } | null;
+  // The service that was live before it sent codes says it by the status.
+  throw new SignupRefused(
+    body?.code ?? (res.status === 409 ? 'ALREADY_REGISTERED' : undefined),
+  );
 }
 
 export function WaitlistPage() {
@@ -96,17 +104,18 @@ export function WaitlistPage() {
 
     setIsSubmitting(true);
     try {
-      await signupForWaitlist(trimmed, source);
+      await signupForWaitlist(trimmed, i18n.language, source);
       setSubmittedEmail(trimmed);
       // Refresh count — don't block the success render on it.
       fetchWaitlistCount()
         .then((r) => setTotalCount(r.total))
         .catch(() => {});
     } catch (err: unknown) {
-      const message =
-        err instanceof Error ? err.message : t('waitlist.signupError');
-      if (message === 'ALREADY_REGISTERED') {
+      const code = err instanceof SignupRefused ? err.code : undefined;
+      if (code === 'ALREADY_REGISTERED') {
         setError(t('waitlist.alreadyRegistered'));
+      } else if (code === 'INVALID_EMAIL') {
+        setError(t('waitlist.invalidEmail'));
       } else {
         setError(t('waitlist.signupError'));
       }

@@ -69,6 +69,7 @@ void testI18n.use(initReactI18next).init({
     },
   },
   lng: 'en',
+  fallbackLng: 'en',
   interpolation: { escapeValue: false },
 });
 
@@ -183,6 +184,59 @@ describe('WaitlistPage', () => {
     expect(
       screen.getByText('Confirmation sent to test@example.com.'),
     ).toBeInTheDocument();
+  });
+
+  async function signUp(answer: Response) {
+    const calls = vi.fn<
+      (input: string, init?: RequestInit) => Promise<Response>
+    >(() => Promise.resolve(answer));
+    const others = globalThis.fetch;
+    globalThis.fetch = ((input: string, init?: RequestInit) =>
+      init?.method === 'POST'
+        ? calls(input, init)
+        : others(input, init)) as typeof fetch;
+    await act(async () => {
+      renderPage();
+    });
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText('Enter your email'), {
+        target: { value: 'test@example.com' },
+      });
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Join the waitlist' }),
+      );
+    });
+    return calls;
+  }
+
+  it('sends the language the page is in', async () => {
+    await testI18n.changeLanguage('ar');
+    try {
+      const calls = await signUp(new Response('{"ok":true}'));
+      expect(JSON.parse(calls.mock.calls[0]?.[1]?.body as string)).toEqual({
+        email: 'test@example.com',
+        source: 'waitlist-page',
+        locale: 'ar',
+      });
+    } finally {
+      await testI18n.changeLanguage('en');
+    }
+  });
+
+  it.each([
+    [409, '{"code":"ALREADY_REGISTERED","error":"x"}', 'Already on waitlist.'],
+    [409, '{"error":"Email already registered"}', 'Already on waitlist.'],
+    [
+      400,
+      '{"code":"INVALID_EMAIL","error":"x"}',
+      'Please enter a valid email address.',
+    ],
+    [500, '{"code":"FAILED","error":"x"}', 'Something went wrong.'],
+    [502, '<html>', 'Something went wrong.'],
+    [500, 'null', 'Something went wrong.'],
+  ])('shows its own text for a refusal: %s %s', async (status, body, text) => {
+    await signUp(new Response(body, { status }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(text);
   });
 
   // NOTE: The previous 'renders footer links' test asserted 'Privacy Policy'

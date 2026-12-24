@@ -1249,5 +1249,67 @@
       "note": "God Mode is a plan’s name. Free is translated.",
       "keep": ["God Mode"]
     }
+  },
+  "workers": {
+    "common.backToSite": {
+      "note": "A link to the website’s home page. The address stays as it is.",
+      "keep": ["echolabsme.com"]
+    },
+    "waitlist.email.subject": {
+      "note": "The subject of the email that confirms an address. A spot is a place on the waitlist.",
+      "keep": ["Multiverse Echoes"]
+    },
+    "waitlist.email.thanks": {
+      "note": "{{name}} is Multiverse Echoes, the platform’s name."
+    },
+    "waitlist.email.button": {
+      "note": "The button in the confirmation email. The reader confirms that the address is theirs."
+    },
+    "waitlist.form.title": {
+      "note": "The page’s title. The person’s sign-up to the waitlist is nearly done."
+    },
+    "waitlist.form.emailVerified": {
+      "note": "{{email}} is the address that was just confirmed."
+    },
+    "waitlist.form.nameLabel": {
+      "note": "The label of the field for the name the person wants to be addressed by."
+    },
+    "waitlist.form.namePlaceholder": {
+      "note": "The example inside that field: the name others see."
+    },
+    "waitlist.form.ageLabel": {
+      "note": "The label over the choices of age, such as 18–24."
+    },
+    "waitlist.form.under16": {
+      "note": "A choice of age: younger than 16."
+    },
+    "waitlist.form.referralPlaceholder": {
+      "note": "The first line of a drop-down list: choose one of these."
+    },
+    "waitlist.form.referralFriend": {
+      "note": "How the person heard about the platform: someone they know told them."
+    },
+    "waitlist.form.referralSearch": {
+      "note": "How the person heard about the platform: a search engine. A noun, not a command."
+    },
+    "waitlist.form.referralOther": {
+      "note": "How the person heard about the platform: in some other way."
+    },
+    "waitlist.form.submit": {
+      "note": "The button that sends the form. The same words as the page’s title."
+    },
+    "waitlist.form.sending": {
+      "note": "Shown on the button while the form is being sent."
+    },
+    "waitlist.page.invalidTitle": {
+      "note": "The title of a page: the link in the email is not valid."
+    },
+    "waitlist.page.underAgeTitle": {
+      "note": "The title of the page that tells someone under 16, kindly, that they cannot join."
+    },
+    "waitlist.page.underAgeMessage": {
+      "note": "Told to someone under 16, kindly.",
+      "keep": ["Multiverse Echoes"]
+    }
   }
 }
