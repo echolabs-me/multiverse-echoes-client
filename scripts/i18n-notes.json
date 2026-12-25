@@ -136,7 +136,7 @@
       "note": "What the Marketplace is paid with. Not real money."
     },
     "downgrade": {
-      "note": "To move to a cheaper plan."
+      "note": "To move to a cheaper plan. Where the language says “plan” in it, it is the word for a tier."
     },
     "account": {
       "note": "A person’s account on the platform. Not a bank account."
@@ -163,6 +163,54 @@
     },
     "snapshot": {
       "note": "The revenue’s figures for one period, kept as they stood. A record, not a photograph."
+    },
+    "gracePeriod": {
+      "note": "The days that are left before something is lost, in which a person can still pay or change their mind: after a payment failed, and before an account is deleted. One word for both, and the same everywhere.",
+      "forms": ["grace"]
+    },
+    "lifeSimulation": {
+      "note": "What the platform is. The life in it is autonomous: it goes on by itself, and nobody steers it. Life as a person lives it, not life in biology. The same words everywhere."
+    },
+    "moderator": {
+      "note": "A person who keeps what is written within the rules. Not an administrator, who has more power."
+    },
+    "dashboard": {
+      "note": "The first page after signing in, with an overview of what is one’s own. One word for it, in the menu and wherever a text leads back to it."
+    },
+    "mute": {
+      "note": "To silence a person, as a button on their page does: one no longer sees what they write. Not switching a sound off. A text’s own note says where it is something else: a moderator who bars a person from writing in a channel, or a microphone. Those may have other words.",
+      "forms": ["unmute"]
+    },
+    "block": {
+      "note": "To keep a person from reaching one. Another word than for mute.",
+      "forms": ["unblock"]
+    },
+    "dismiss": {
+      "note": "What a moderator does with a report that they find groundless. Another word where the text’s own note says that it hides a message."
+    },
+    "upgradeBack": {
+      "note": "To return to the higher plan one had. The name of a choice on the pages about a downgrade."
+    },
+    "sharedWorld": {
+      "note": "A Shard in which the Echoes of many people live together. Shared as in common to all, not as in divided or passed on."
+    },
+    "ageRange": {
+      "note": "A span of ages, such as 18–24. Not a limit on age."
+    },
+    "displayName": {
+      "note": "The name that others see. One word for it, on the field and in the messages about it."
+    },
+    "privacyPolicy": {
+      "note": "The title of the document that says what is done with people’s data. The same title wherever it is named."
+    },
+    "deleteAccount": {
+      "note": "The button that deletes one’s account for good. A text that leads to it names it as the button does."
+    },
+    "subject": {
+      "note": "What a message to the platform is about: the field’s name, and the same word in the message about that field."
+    },
+    "emailGreeting": {
+      "note": "The greeting that opens every email. Polite, right at any hour of the day, and right with a name after it and without one."
     }
   },
   "client": {
@@ -248,7 +296,7 @@
       "note": "This Echo knows no other Echo yet. Not a network connection."
     },
     "echoDetail.influenceNudge": {
-      "note": "A kind of influence, the mildest, chosen from a list with Suggest and Inspire. A verb."
+      "note": "A kind of influence, the mildest, chosen from a list with Suggest and Inspire. A verb: to hint at something. Not a push, and not the same word as for Suggest."
     },
     "echoDetail.influenceSuggest": {
       "note": "A kind of influence, chosen from a list with Nudge and Inspire: propose something. A verb."
@@ -329,10 +377,10 @@
       "note": "A button: send an Echo to this Shard."
     },
     "shardBrowser.title": {
-      "note": "A page’s heading: look through the worlds there are. An invitation, not a web browser."
+      "note": "The page where one looks through the worlds there are: its heading, and the menu entry that opens it. Not a web browser."
     },
     "nav.browseShards": {
-      "note": "A menu entry that opens the page where one looks through the worlds there are."
+      "note": "The page where one looks through the worlds there are: its heading, and the menu entry that opens it. Not a web browser."
     },
     "feeds.personalTitle": {
       "note": "A heading: what happened to this person’s own Echoes."
@@ -427,19 +475,19 @@
       "note": "A heading over actions that cannot be undone, such as deleting the account."
     },
     "settings.sessions": {
-      "note": "A heading over the devices a person is signed in on now."
+      "note": "A heading over the devices a person is signed in on now. One word for a session in the whole list."
     },
     "settings.currentSession": {
-      "note": "Marks the sign-in this person is using now."
+      "note": "Marks the sign-in this person is using now. One word for a session in the whole list."
     },
     "settings.sessionName": {
-      "note": "One device a person is signed in on, with its number."
+      "note": "One device a person is signed in on, with its number. One word for a session in the whole list."
     },
     "settings.revokeSession": {
       "note": "A button: sign this device out."
     },
     "settings.sessionRevoked": {
-      "note": "Said once a device is signed out."
+      "note": "Said once a device is signed out. One word for a session in the whole list."
     },
     "settings.theme": {
       "note": "The app’s look, dark or light. Not a subject."
@@ -629,7 +677,7 @@
       "note": "“Share-not-found page” is not a title: say what the page tells, that the link leads to nothing shared."
     },
     "tiers.downgrade.pickIncludedSubtitle": {
-      "note": "“Included” means that the new plan covers this Private Shard at no extra cost. What becomes of the others is chosen on the next screen."
+      "note": "“Included” means that the new plan covers this Private Shard at no extra cost. Only one can be kept so, and the text says it. What becomes of the others is chosen on the next screen."
     },
     "tiers.downgrade.shardDecisionTitle": {
       "note": "“Included” means that the plan covers the Private Shard. The new plan covers fewer of them, or none."
@@ -644,10 +692,10 @@
       "note": "A filter that shows feedback of every state."
     },
     "admin.feedbackCreateIssue": {
-      "note": "A button: open an issue on GitHub for this feedback."
+      "note": "A button: open an issue on GitHub for this feedback. One word for an issue here and on the link to it."
     },
     "admin.feedbackGithubIssue": {
-      "note": "A link to the issue on GitHub.",
+      "note": "A link to the issue on GitHub. One word for an issue here and on the button that makes one.",
       "keep": ["GitHub"]
     },
     "admin.feedbackAcknowledge": {
@@ -760,13 +808,13 @@
       "keep": ["VRAM"]
     },
     "admin.analyticsContentFlagged7d": {
-      "note": "How many texts were marked as possibly harmful in seven days."
+      "note": "How many texts were marked as possibly harmful in the last seven days. “7d” is seven days, not hours: write the day out."
     },
     "admin.moderators.promote": {
-      "note": "A button: make this person a moderator. A verb."
+      "note": "A button: make this person a moderator, not an administrator. A verb, and the same one as in the texts about it."
     },
     "admin.moderators.demote": {
-      "note": "A button: this person is no longer a moderator. A verb."
+      "note": "A button: this person is no longer a moderator, which is not an administrator. A verb."
     },
     "admin.billing.kpi.mrr": {
       "note": "Monthly recurring revenue, by its abbreviation.",
@@ -819,13 +867,13 @@
       "note": "A table’s column: which stretch of time."
     },
     "admin.billing.dunning.*": {
-      "note": "About subscribers whose payment failed and who are being reminded. A phase says how far that has gone, and the provider is who takes the payment."
+      "note": "About subscribers whose payment failed and who are being reminded. A phase says how far that has gone. The provider is the company that takes the payment, such as Stripe, not the person who pays."
     },
     "admin.billing.dunning.phase.*": {
       "note": "How far the reminders to a subscriber have gone: the state of the subscription."
     },
     "admin.billing.override.*": {
-      "note": "An administrator sets by hand how far the reminders to a subscriber have gone."
+      "note": "An administrator sets by hand how far the reminders to a subscriber have gone. “Override” is said with one word in all of these: on the button, in the title and in what is said once it is done or has failed."
     },
     "admin.billing.heading": {
       "note": "A heading: how well payments are going."
@@ -883,7 +931,7 @@
       "note": "Stands where a Shard’s name could not be found."
     },
     "payment.title": {
-      "note": "A page’s heading: the subscription plans. Not intentions."
+      "note": "A page’s heading: the subscription plans, with the word for tiers. Not intentions."
     },
     "payment.free": {
       "note": "The price: it costs nothing."
@@ -895,7 +943,7 @@
       "note": "Stands right after a price, as in “$9/month”."
     },
     "payment.payWithXRP": {
-      "note": "XRP is a cryptocurrency’s name.",
+      "note": "A button. XRP is a cryptocurrency’s name. The same words as on the button that has the amount after them, in the same form of address.",
       "keep": ["XRP"]
     },
     "payment.payWithXRPAmount": {
@@ -970,7 +1018,7 @@
       "note": "What an Echo is doing now, seen from outside. A short phrase about a being of any gender."
     },
     "diary.watch": {
-      "note": "A button: play the diary entry as a video. A verb. Not a wristwatch."
+      "note": "A button: play the diary entry as a video. A verb, in the same form as in “Watch again”. Not a wristwatch."
     },
     "diary.paused": {
       "note": "The state of a video."
@@ -1034,7 +1082,7 @@
       "note": "A link to the page about the people and the work behind the platform."
     },
     "website.nav.contact": {
-      "note": "A link to the page where one writes to us."
+      "note": "The page where one writes to us, and the link that opens it."
     },
     "website.nav.features": {
       "note": "A link to what the platform can do."
@@ -1213,6 +1261,147 @@
     },
     "userProfile.bio": {
       "note": "A few lines a person writes about themselves."
+    },
+    "contact.title": {
+      "note": "The page where one writes to us, and the link that opens it."
+    },
+    "shardBrowser.empty": {
+      "note": "Said where the list is empty: there are none at all so far. Not that those there are aren’t public."
+    },
+    "userProfile.echoesEmpty": {
+      "note": "Said where the list is empty: there are none at all so far. Not that those there are aren’t public."
+    },
+    "echo.physicalDescriptionPlaceholder": {
+      "note": "An example of how a person describes a face. “Late 30s” is an age: about 37 to 39, close to the next ten. It is not a span of years such as the 1930s. The number 30 has to stand in it and no other number may, so say the nearness to the next ten in words, or name the thirties as the language names those years of a life."
+    },
+    "admin.tickPausedDesc": {
+      "note": "Every Echo’s life stands still until the engine runs again. Echoes may be said without “any” or “no”, as “Echoes are not processed until …”."
+    },
+    "payment.cryptoUnavailable": {
+      "note": "Crypto is cryptocurrency, not encryption. A card is a credit or debit card."
+    },
+    "payment.payWithCrypto": {
+      "note": "A button: pay with cryptocurrency, not something encrypted. The same words as on the button that has the amount after them, in the same form of address."
+    },
+    "payment.payWithCryptoAmount": {
+      "note": "A button: pay with cryptocurrency, not something encrypted. {{amount}} is what is paid."
+    },
+    "settings.3dEnvironments": {
+      "note": "A setting’s name: scenes with depth. The 3 has to stand in it as a digit; the D may be said as the language says “-dimensional”."
+    },
+    "errors.NOT_PRIVATE_SHARD": {
+      "note": "An access list says who may enter. “Private Shards” is said as the glossary says it, in the plural, whatever the grammar of the words around it asks."
+    },
+    "errors.PRIVATE_SHARD_LIMIT": {
+      "note": "The person can make no more. “Plan” is the word for a tier."
+    },
+    "tiers.features.*": {
+      "note": "A line in a plan’s list of what it has. Write each number as a digit, also where the language would say one or two in words. Echo, Echoes, Shard and Shards stand in it in Latin letters, in the English form that is used here, whatever the grammar asks after a number."
+    },
+    "tiers.features.1privateShard": {
+      "note": "A line in a plan’s list of what it has: a Private Shard. Write a number as a digit."
+    },
+    "tiers.features.privateShard": {
+      "note": "A line in a plan’s list of what it has: a Private Shard. Write a number as a digit."
+    },
+    "tiers.features.3privateShards": {
+      "note": "A line in a plan’s list of what it has: Private Shards. Write the number as a digit. “Shards” stands in it in Latin letters with its s, and only “Private” is translated."
+    },
+    "echoDetail.influenceBudgetInfo": {
+      "note": "How much of what a person may do each day is left, for all their Echoes together. “Echoes” stands in it in Latin letters."
+    },
+    "website.social.builtBy": {
+      "note": "95,000 is a number of lines: write it with the mark that the language puts between thousands. In French that is a no-break space (U+00A0), not a common one."
+    },
+    "website.founder.brief": {
+      "note": "95,000 is a number of lines: write it with the mark that the language puts between thousands. In French that is a no-break space (U+00A0), not a common one."
+    },
+    "website.about.metaDesc": {
+      "note": "95,000 is a number of lines: write it with the mark that the language puts between thousands. In French that is a no-break space (U+00A0), not a common one."
+    },
+    "website.about.buildP1": {
+      "note": "95,000 is a number of lines: write it with the mark that the language puts between thousands. In French that is a no-break space (U+00A0), not a common one."
+    },
+    "auth.verifiedDescription": {
+      "note": "Said once a person’s email is confirmed: they make their first Echo now. It is theirs."
+    },
+    "sharedShardNotice.body": {
+      "note": "Told once before a person’s Echo enters a shared world. “Your Echo’s name” is the name of the Echo, not of the person."
+    },
+    "export.subtitle": {
+      "note": "{{name}} is an Echo’s name. The story is the one of that Echo’s life."
+    },
+    "activityHints.sad.7": {
+      "english": "sitting on the edge of the bed...",
+      "note": "What an Echo is doing now, seen from outside. A short phrase about a being of any gender. Nothing is added. Where “sitting” has a gender, say it with both, as with a middle dot, or say the place alone."
+    },
+    "activityHints.shard.outback.3": {
+      "english": "sitting by the campfire embers...",
+      "note": "What an Echo is doing now, seen from outside. A short phrase about a being of any gender. Nothing is added. Where “sitting” has a gender, say it with both, as with a middle dot, or say the place alone."
+    },
+    "activityHints.shard.australia.3": {
+      "english": "sitting by the campfire embers...",
+      "note": "What an Echo is doing now, seen from outside. A short phrase about a being of any gender. Nothing is added. Where “sitting” has a gender, say it with both, as with a middle dot, or say the place alone."
+    },
+    "tiers.deletion.consent.echoesHibernateCount": {
+      "note": "How many of a person’s Echoes are put to sleep, as the glossary’s hibernate. “Echoes” stands in it in Latin letters in this English form, whatever the grammar asks after a number."
+    },
+    "tiers.deletion.consent.shardsDecisionCount": {
+      "note": "What has to be chosen on the next screen for each Private Shard. “Buy as add-on”, “upgrade back” and “archive” are the choices there. “Shards” stands in it in Latin letters where the English has it, whatever the grammar asks after a number, and only “Private” is translated."
+    },
+    "settings.createApiKey": {
+      "note": "A button. An API key is a secret code that a program signs in with: the same word as in the heading “API Keys”."
+    },
+    "settings.apiKeyComingSoon": {
+      "note": "An API key is a secret code that a program signs in with: the same word as in the heading “API Keys”."
+    },
+    "errors.PUBLIC_FIGURE_CONSENT_REQUIRED": {
+      "note": "A public figure is a person whom the public knows, such as a politician or an actor. Not an acquaintance."
+    },
+    "settings.confirmNewPassword": {
+      "note": "A field in the form that changes a password. The same word for a password in each of its fields."
+    },
+    "settings.newPassword": {
+      "note": "A field in the form that changes a password. The same word for a password in each of its fields."
+    },
+    "settings.currentPassword": {
+      "note": "A field in the form that changes a password. The same word for a password in each of its fields."
+    },
+    "settings.managePlan": {
+      "note": "A button: see or change one’s subscription. “Plan” is the word for a tier."
+    },
+    "community.upgradeToPost": {
+      "note": "“Plan” is the word for a tier."
+    },
+    "admin.tabFeedback": {
+      "note": "Feedback is what people wrote to the platform about it. One word for it on the tab, in its heading and where there is none."
+    },
+    "admin.feedbackQueue": {
+      "note": "Feedback is what people wrote to the platform about it. One word for it on the tab, in its heading and where there is none."
+    },
+    "admin.noFeedback": {
+      "note": "Feedback is what people wrote to the platform about it. One word for it on the tab, in its heading and where there is none."
+    },
+    "settings.noSessions": {
+      "note": "In the list of the devices a person is signed in on now. One word for a session in the whole list."
+    },
+    "admin.moderators.promotePlaceholder": {
+      "note": "“Promote” is said with the verb of the button that makes a person a moderator."
+    },
+    "admin.moderators.empty": {
+      "note": "“Promote” is said with the verb of the button that makes a person a moderator."
+    },
+    "export.upgradeCta": {
+      "note": "A button: see the plans. It speaks to the person as every other text does."
+    },
+    "errors.USER_MUTED": {
+      "note": "Told to a person who tries to write. Here “mute” is what a moderator does in a channel: for a time the person may not write there. Not a sound switched off. These two texts say it with one word: this one, and the one that says how long it lasts."
+    },
+    "errors.INVALID_DURATION": {
+      "note": "Told to a moderator. Here “mute” is what a moderator does in a channel: for a time the person may not write there. Not a sound switched off. These two texts say it with one word: this one, and the one that says that one is muted."
+    },
+    "errors.SELF_RELATIONSHIP": {
+      "note": "Follow, block and mute are the buttons on a person’s page: the same words as there."
     }
   },
   "privacy": {
@@ -1283,12 +1472,36 @@
     "sections.2.blocks.0.rows.7.1": {
       "english": "Legal Obligation",
       "note": "A legal ground for using personal data in the GDPR’s sense."
+    },
+    "sections.1.blocks.0.rows.5.1": {
+      "english": "Subscription tier, payment provider reference (we never store card numbers)",
+      "note": "The payment provider is the company that takes the payment, such as Stripe, not the person who pays."
+    },
+    "sections.4.blocks.0.rows.3.1": {
+      "english": "Access: 1 hour; Refresh: 30 days; Login logs: 90 days",
+      "note": "How long each kind of sign-in data is kept. Write each number once, as a digit."
+    },
+    "sections.5.blocks.1.items.1": {
+      "english": "**Erasure** — Delete your account and all associated data. Available via Settings → Privacy → Delete Account. A 30-day grace period allows cancellation.",
+      "note": "“Settings”, “Privacy” and “Delete Account” are the names of a page, a part of it and a button, as they are shown there."
+    },
+    "sections.5.blocks.1.items.0": {
+      "english": "**Access** — Request a copy of all your personal data. Available via Settings → Privacy → Export Data.",
+      "note": "“Settings” and “Privacy” are the names of a page and a part of it, as they are shown there. “Export Data” is the button that reads “Export My Data” there: the same word for exporting as on it."
+    },
+    "sections.5.blocks.1.items.2": {
+      "english": "**Portability** — Export your data in a structured, machine-readable format (JSON). Available via Settings → Privacy → Export Data.",
+      "note": "“Settings” and “Privacy” are the names of a page and a part of it, as they are shown there. “Export Data” is the button that reads “Export My Data” there: the same word for exporting as on it."
+    },
+    "sections.5.blocks.1.items.4": {
+      "english": "**Object** — Opt out of cross-user interactions (Solo Mode), community features, or analytics in Settings → Privacy.",
+      "note": "“Settings” and “Privacy” are the names of a page and a part of it, as they are shown there. Solo Mode is a setting’s name."
     }
   },
   "terms": {
     "sections.3.blocks.2.text": {
       "english": "Violations are handled through our enforcement ladder: first warning, then temporary suspension, then permanent ban. Severe violations (e.g., CSAM, real-world threats) result in immediate termination and reporting to authorities.",
-      "note": "“Reporting to authorities” is telling the police or a public body, not the platform’s moderators."
+      "note": "“Termination” is closing the account for good. “Reporting to authorities” is telling the police or a public body, not the platform’s moderators."
     },
     "sections.4.blocks.0.items.4": {
       "english": "Beta rewards (God Mode, Creator tier) are promotional subscriptions with defined expiry dates.",
@@ -1299,6 +1512,18 @@
       "english": "The simulation itself is never paywalled — a Free-tier Echo experiences the same simulation as a God Mode Echo. Paid tiers unlock more Echoes, influence points, conversations, and cosmetic features.",
       "note": "God Mode is a plan’s name. Free is translated.",
       "keep": ["God Mode"]
+    },
+    "sections.8.heading": {
+      "english": "9. Termination",
+      "note": "The closing of an account for good, by its owner or by the platform. Not the settling of a dispute."
+    },
+    "sections.8.blocks.0.text": {
+      "english": "You may delete your account at any time via Settings → Privacy → Delete Account. Account deletion follows a 30-day grace period during which you can cancel.",
+      "note": "“Settings”, “Privacy” and “Delete Account” are the names of a page, a part of it and a button, as they are shown there."
+    },
+    "sections.0.blocks.0.text": {
+      "english": "Multiverse Echoes is an Autonomous Life Simulation Platform (ALSP). You create AI Echo agents of yourself with “what-if” prompts. Echoes live autonomously in themed Shards. You observe, nudge, and converse — you never control.",
+      "note": "The terms’ first words. The form of address is the one of every other text. “Shards” stands in it in Latin letters."
     }
   },
   "workers": {
@@ -1395,6 +1620,9 @@
     "waitlist.page.underAgeMessage": {
       "note": "Told to someone under 16, kindly.",
       "keep": ["Multiverse Echoes"]
+    },
+    "waitlist.form.whatIfHint": {
+      "note": "Under a field: how much to write. Write 1–2 with digits."
     }
   },
   "server-text": {
@@ -1508,6 +1736,9 @@
     },
     "relationshipTypes.*": {
       "note": "What another Echo is to this one, or the state of what is between them."
+    },
+    "billing.refundProcessed.body": {
+      "note": "A refund can be of a part of what was paid: say that a refund was made for the payment, not that the payment or its whole sum was given back."
     }
   }
 }

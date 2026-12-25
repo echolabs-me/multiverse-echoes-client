@@ -87,8 +87,10 @@ describe('Toast platformLink rendering', () => {
     act(() => {
       useToastStore.getState().addToast('\u062e\u0637\u0623', 'danger', { platformLink: true });
     });
-    // Arabic for "Status": الحالة
-    const link = screen.getByRole('link', { name: /\u0627\u0644\u062d\u0627\u0644\u0629/ });
+    // The words are the locale file's, so a new translation needs no change here.
+    const words = arTranslations.common.checkStatusLinkShort;
+    expect(words).not.toBe(enTranslations.common.checkStatusLinkShort);
+    const link = screen.getByRole('link', { name: words });
     expect(link).toHaveAttribute('href', 'https://status.echolabsme.com');
   });
 

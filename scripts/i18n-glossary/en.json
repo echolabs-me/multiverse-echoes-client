@@ -48,5 +48,20 @@
   "report": "report",
   "suspend": "suspend",
   "subscriber": "subscriber",
-  "snapshot": "snapshot"
+  "snapshot": "snapshot",
+  "gracePeriod": "grace period",
+  "lifeSimulation": "autonomous life simulation",
+  "moderator": "moderator",
+  "dashboard": "dashboard",
+  "mute": "mute",
+  "block": "block",
+  "dismiss": "dismiss",
+  "upgradeBack": "upgrade back",
+  "sharedWorld": "shared world",
+  "ageRange": "age range",
+  "displayName": "display name",
+  "privacyPolicy": "Privacy Policy",
+  "deleteAccount": "Delete Account",
+  "subject": "subject",
+  "emailGreeting": "Hi{% if user_name %} {{ user_name }}{% endif %},"
 }

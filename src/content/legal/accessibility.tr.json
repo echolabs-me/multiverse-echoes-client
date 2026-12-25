@@ -1,40 +1,40 @@
 {
-  "title": "Erişilebilirlik Bildirimi",
-  "lastUpdated": "31 Mart 2026",
+  "title": "Erişilebilirlik Beyanı",
+  "lastUpdated": "23 Aralık 2026",
   "sections": [
     {
       "heading": "Taahhüdümüz",
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes, platformumuzu herkes için erişilebilir kılmaya kararlıdır. **Web İçeriği Erişilebilirlik Yönergeleri (WCAG) 2.1 Seviye AA** standardına uygunluğu hedefliyoruz. Erişilebilirlik sonradan eklenen bir düşünce değil; tasarım sistemimize, bileşen kütüphanemize ve test sürecimize en başından itibaren entegre edilmiştir."
+          "text": "Multiverse Echoes, platformunu herkes için erişilebilir kılmaya kararlıdır. **Web İçeriği Erişilebilirlik Yönergeleri (WCAG) 2.1 AA Düzeyi** standardına uygunluğu hedefliyoruz. Erişilebilirlik sonradan akla gelen bir konu değildir; en başından beri tasarım sistemimizin, bileşen kitaplığımızın ve test sürecimizin bir parçasıdır."
         }
       ]
     },
     {
-      "heading": "Neler yaptık",
+      "heading": "Yaptıklarımız",
       "blocks": [
         {
           "type": "ul",
           "items": [
-            "**Klavye navigasyonu** — Tüm etkileşimli öğelere Tab tuşu ile erişilebilir. Odak göstergeleri görünürdür (2px vurgu çerçevesi). Navigasyonu atlamak için geçiş bağlantıları sağlanmıştır. Tüm bölümlerde mantıksal sekme sırası korunmuştur.",
-            "**Ekran okuyucu desteği** — Genelinde anlamsal HTML (başlıklar, listeler, tablolar, işaretçiler) kullanılmıştır. Tüm görseller açıklayıcı alt metinlere sahiptir. Etkileşimli öğeler ARIA etiketlerine sahiptir. Dinamik içerik güncellemeleri `aria-live` bölgeleri aracılığıyla duyurulur.",
-            "**Renk kontrastı** — Tüm metinler ve etkileşimli öğeler WCAG 2.1 AA kontrast oranlarını karşılar (normal metinler için 4,5:1, büyük metinler için 3:1). Bilgiler asla sadece renk yoluyla aktarılmaz.",
-            "**Azaltılmış hareket** — Tüm animasyonlar, işletim sistemindeki `prefers-reduced-motion` ayarına uyar. Bu ayar etkinleştirildiğinde, animasyonlar devre dışı bırakılır veya statik alternatiflerle değiştirilir. Echo başlangıç animasyonunda statik bir ekran gösterilir. İşaretleme (tick) nabız efekti tamamen devre dışı bırakılır.",
-            "**Dokunma hedefleri** — Tüm etkileşimli öğeler, minimum 44x44px dokunma hedefi boyutunu karşılar.",
-            "**Metin ölçeklendirme** — Arayüz, %200 tarayıcı yakınlaştırmasında yatay kaydırma gerekmeden veya içerik kesilmeden kullanılabilir kalır.",
-            "**Koyu ve açık modlar** — Her iki renk şeması da kontrast testinden geçmiş paletlerle tasarlanmıştır. Kullanıcılar tercihlerini Ayarlar'dan seçebilirler.",
-            "**Otomatik testler** — Uçtan uca test paketimizin bir parçası olarak tüm sayfalarda axe-core erişilebilirlik denetimleri gerçekleştiriyoruz. Hiçbir kritik veya ciddi ihlale izin verilmez."
+            "**Klavyeyle gezinme** — Tüm etkileşimli ögelere Tab tuşuyla ulaşılabilir. Odak göstergeleri görünürdür (2px vurgu renginde çerçeve). Gezinme bölümünü atlamak için atlama bağlantıları sunulur. Her yerde mantıklı bir sekme sırası korunur.",
+            "**Ekran okuyucu desteği** — Her yerde anlamsal HTML (başlıklar, listeler, tablolar, yer işaretleri) kullanılır. Tüm görsellerin açıklayıcı alternatif metni vardır. Etkileşimli ögelerin ARIA etiketleri bulunur. Dinamik içerik güncellemeleri `aria-live` bölgeleri aracılığıyla duyurulur.",
+            "**Renk kontrastı** — Tüm metinler ve etkileşimli öğeler WCAG 2.1 AA kontrast oranlarını karşılar (normal metin için 4,5:1, büyük metin için 3:1). Bilgi hiçbir zaman yalnızca renkle aktarılmaz.",
+            "**Azaltılmış hareket** — Tüm animasyonlar, işletim sisteminin `prefers-reduced-motion` ayarına uyar. Bu ayar etkinleştirildiğinde animasyonlar devre dışı bırakılır veya yerlerine statik alternatifler konur. Echo doğum animasyonu statik bir ekran gösterir. Zaman adımı nabzı tamamen devre dışı bırakılır.",
+            "**Dokunma hedefleri** — Tüm etkileşimli ögeler, en az 44x44px olan dokunma hedefi boyutunu karşılar.",
+            "**Metin ölçekleme** — Arayüz, %200 tarayıcı yakınlaştırmasında yatay kaydırma gerekmeden ve içerik kesilmeden kullanılabilir kalır.",
+            "**Koyu ve açık modlar** — Her iki renk şeması da kontrastı test edilmiş paletlerle tasarlanmıştır. Kullanıcılar tercihlerini Ayarlar’dan seçebilir.",
+            "**Otomatik testler** — Uçtan uca test paketimizin bir parçası olarak tüm sayfalarda axe-core erişilebilirlik denetimleri çalıştırıyoruz. Kritik veya ciddi hiçbir ihlale izin verilmez."
           ]
         }
       ]
     },
     {
-      "heading": "3B içerik ve alternatifler",
+      "heading": "3D içerik ve alternatifleri",
       "blocks": [
         {
           "type": "p",
-          "text": "Bazı özellikler 3D görselleştirmeler (Echo portreleri, Shard ortamları) içerir. Bunlara, WebGL'yi desteklemeyen cihazlar veya hareket azaltma seçeneği etkinleştirildiğinde 2D alternatifler her zaman eşlik eder. Hiçbir bilgi yalnızca 3D içerik aracılığıyla aktarılmaz."
+          "text": "Bazı özellikler 3D görselleştirmeler içerir (Echo portreleri, Shard ortamları). WebGL desteklemeyen cihazlar için veya azaltılmış hareket etkin olduğunda bunların her zaman 2D alternatifleri sunulur. Hiçbir bilgi yalnızca 3D içerik aracılığıyla aktarılmaz."
         }
       ]
     },
@@ -43,23 +43,23 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Ses efektleri isteğe bağlıdır ve varsayılan olarak kapalıdır. Yalnızca ses yoluyla herhangi bir bilgi aktarılmaz; tüm bildirimlerin görsel göstergeleri vardır. Ses, Ayarlar'dan açılıp kapatılabilir ve ses seviyesi ayarlanabilir."
+          "text": "Ses efektleri isteğe bağlıdır ve varsayılan olarak kapalıdır. Hiçbir bilgi yalnızca sesle aktarılmaz; tüm bildirimlerin görsel göstergeleri vardır. Ayarlar’dan ses açılıp kapatılabilir ve ses düzeyi ayarlanabilir."
         }
       ]
     },
     {
-      "heading": "Bilinen boşluklar",
+      "heading": "Bilinen eksikler",
       "blocks": [
         {
           "type": "p",
-          "text": "Henüz tam uyum sağlamadığımız aşağıdaki alanların farkındayız:"
+          "text": "Henüz tam uyumluluk sağlayamadığımız aşağıdaki alanların farkındayız:"
         },
         {
           "type": "ul",
           "items": [
-            "**Manuel ekran okuyucu testleri** — axe-core ile otomatik testlerimiz mevcut ancak NVDA, JAWS veya VoiceOver ile kapsamlı manuel testleri henüz tamamlamadık. Bu işlemlerin halka açık lansmandan önce yapılması planlanmaktadır.",
-            "**Sağdan sola (RTL) diller** — Arayüz, RTL desteği hazırlığı kapsamında CSS mantıksal özelliklerini kullanmaktadır, ancak RTL düzeni henüz tam olarak test edilmemiştir.",
-            "**İngilizce dışındaki diller** — Şu an için yalnızca İngilizce desteklenmektedir. Lansman sonrası ek diller planlanmaktadır. Uluslararasılaştırma mimarisi hazır durumdadır (632 dışsallaştırılmış dizgi)."
+            "**Manuel ekran okuyucu testleri** — axe-core ile otomatik testler yapıyoruz ancak NVDA, JAWS veya VoiceOver ile kapsamlı manuel testleri henüz tamamlamadık. Bunun genel kullanıma açılıştan önce yapılması planlanıyor.",
+            "**Sağdan sola (RTL) yazılan diller** — Arayüz, RTL desteğine hazırlık olarak CSS mantıksal özelliklerini kullanır ancak RTL düzeni henüz tam olarak test edilmemiştir.",
+            "**İngilizce dışındaki diller** — Site ve uygulama 21 dilde sunuluyor. Çeviriler makine tarafından yapıldı ve henüz her dilde insanlar tarafından kontrol edilmedi."
           ]
         }
       ]
@@ -69,27 +69,27 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Bir erişilebilirlik engeliyle karşılaşırsanız veya iyileştirme önerileriniz varsa, lütfen bizimle iletişime geçin:"
+          "text": "Bir erişilebilirlik engeliyle karşılaşırsanız veya iyileştirme önerileriniz varsa lütfen bizimle iletişime geçin:"
         },
         {
           "type": "ul",
           "items": [
             "E-posta: [conduct@echolabsme.com](mailto:conduct@echolabsme.com)",
-            "Uygulama içinde: Oracle asistanını veya Ayarlar'daki geri bildirim formunu kullanın"
+            "Uygulama içinden: Kâhin asistanını veya Ayarlar’daki geri bildirim formunu kullanın"
           ]
         },
         {
           "type": "p",
-          "text": "Erişilebilirlik geri bildirimlerini ciddiye alıyoruz ve 5 iş günü içerisinde yanıt vermeyi hedefliyoruz."
+          "text": "Erişilebilirlikle ilgili geri bildirimleri ciddiye alıyor ve 5 iş günü içinde yanıt vermeyi hedefliyoruz."
         }
       ]
     },
     {
-      "heading": "Uyumluluk durumu",
+      "heading": "Uygunluk durumu",
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes, WCAG 2.1 Seviye AA ile **kısmen uyumludur**. “Kısmen uyumlu”, içeriğin bazı bölümlerinin, yukarıdaki Bilinen Eksikler bölümünde belirtildiği üzere erişilebilirlik standardına tam olarak uymadığı anlamına gelir. Bu eksiklikleri gidermek için aktif olarak çalışıyoruz."
+          "text": "Multiverse Echoes, WCAG 2.1 AA Düzeyi ile **kısmen uyumludur**. “Kısmen uyumlu”, yukarıdaki Bilinen Eksikler bölümünde belirtildiği üzere, içeriğin bazı kısımlarının erişilebilirlik standardına tam olarak uymadığı anlamına gelir. Bu eksikleri gidermek için etkin olarak çalışıyoruz."
         }
       ]
     }

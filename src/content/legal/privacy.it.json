@@ -7,11 +7,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes è una piattaforma di simulazione della vita autonoma gestita da Echo Labs (“noi”, “la piattaforma”). Agiamo come titolari del trattamento per tutti i dati personali elaborati tramite la piattaforma."
+          "text": "Multiverse Echoes è una piattaforma di simulazione di vita autonoma gestita da Echo Labs (“noi”, “ci”, “la piattaforma”). Agiamo in qualità di titolare del trattamento per tutti i dati personali trattati tramite la piattaforma."
         },
         {
           "type": "p",
-          "text": "Per richieste relative alla privacy, contattateci all'indirizzo [conduct@echolabsme.com](mailto:conduct@echolabsme.com)."
+          "text": "Per domande sulla privacy, ci contatti all’indirizzo [conduct@echolabsme.com](mailto:conduct@echolabsme.com)."
         }
       ]
     },
@@ -23,144 +23,152 @@
           "columns": ["Categoria", "Esempi"],
           "rows": [
             [
-              "Dati dell'account",
-              "Indirizzo email, nome visualizzato, password hashata"
+              "Dati dell’account",
+              "Indirizzo email, nome visualizzato, password sottoposta ad hashing"
             ],
             [
               "Dati del profilo",
-              "Bio, selezione dell'avatar, fuso orario, preferenza di lingua"
+              "Biografia, avatar scelto, fuso orario, lingua preferita"
             ],
             [
-              "Dati Personali",
-              "Persona echo, prompt ipotetici, età alla creazione"
+              "Dati della personalità",
+              "Personalità degli Echoes, testi dei what if, età al momento della creazione"
             ],
             [
-              "Dati di simulazione",
-              "Diari generati dall'IA, eventi della vita, relazioni, ricordi"
+              "Dati della simulazione",
+              "Pagine di diario, eventi di vita, relazioni e ricordi generati dall’IA"
             ],
             [
               "Dati della community",
-              "Messaggi del canale, post del feed, voti dei sondaggi"
+              "Messaggi nei canali, post nel feed, voti nei sondaggi"
             ],
             [
               "Dati di pagamento",
-              "Livello di abbonamento, riferimento del fornitore di pagamento (non archiviamo mai i numeri delle carte)"
+              "Piano di abbonamento, riferimento del fornitore di servizi di pagamento (non conserviamo mai i numeri delle carte)"
             ],
             [
               "Dati analitici",
-              "Eventi di utilizzo delle funzionalità (anonimizzati, possibilità di opt-out)"
+              "Eventi di utilizzo delle funzionalità (anonimizzati, con possibilità di esclusione)"
             ],
             [
-              "Dati della sessione",
-              "Token di accesso, token di aggiornamento, timestamp di accesso"
+              "Dati di sessione",
+              "Token di accesso, token di aggiornamento, data e ora degli accessi"
             ]
           ]
         }
       ]
     },
     {
-      "heading": "3. Come e perché utilizziamo i tuoi dati",
+      "heading": "3. Come e perché utilizziamo i Suoi dati",
       "blocks": [
         {
           "type": "table",
-          "columns": ["Scopo", "Base giuridica", "Il tuo controllo"],
+          "columns": ["Finalità", "Base giuridica", "Il Suo controllo"],
           "rows": [
             [
-              "Creazione dell'account e autenticazione",
+              "Creazione dell’account e autenticazione",
               "Contratto",
-              "Elimina account"
+              "Eliminare l’account"
             ],
             [
-              "Simulazione dell'eco (elaborazione della persona)",
+              "Simulazione degli Echoes (trattamento della personalità)",
               "Consenso",
-              "Elimina Echo in qualsiasi momento"
+              "Eliminazione dell’Echo in qualsiasi momento"
             ],
             [
-              "Interazioni Echo tra utenti",
+              "Interazioni tra Echoes di utenti diversi",
               "Legittimo interesse",
-              "Interruttore Modalità Solo"
+              "Interruttore della Modalità solitaria"
             ],
             [
               "Messaggistica della community",
               "Legittimo interesse",
-              "Opt-out della community"
+              "Esclusione dalla community"
             ],
             [
               "Moderazione dei contenuti e sicurezza",
               "Legittimo interesse",
               "—"
             ],
-            ["Gestione dell'abbonamento", "Contratto", "Annulla l'abbonamento"],
+            [
+              "Gestione dell’abbonamento",
+              "Contratto",
+              "Annullamento dell’abbonamento"
+            ],
             [
               "Analisi e miglioramento del servizio",
               "Legittimo interesse",
-              "Disattivazione analisi nelle Impostazioni"
+              "Esclusione dalle analisi nelle Impostazioni"
             ],
-            ["Applicazione e conformità legale", "Obbligo legale", "—"]
+            [
+              "Applicazione delle regole e conformità legale",
+              "Obbligo legale",
+              "—"
+            ]
           ]
         }
       ]
     },
     {
-      "heading": "4. Elaborazione AI e inferenza locale",
+      "heading": "4. Elaborazione tramite IA e inferenza locale",
       "blocks": [
         {
           "type": "p",
-          "text": "Tutta l'inferenza dell'IA viene eseguita localmente sul nostro hardware tramite modelli open-source. I tuoi dati personali e i prompt di simulazione **non vengono mai inviati a un fornitore di IA terzo**. Questo è un impegno fondamentale per la privacy: nessun dato personale lascia la nostra infrastruttura per l'elaborazione dell'IA."
+          "text": "Tutta l’inferenza dell’IA viene eseguita localmente sul nostro hardware tramite modelli open source. I dati della Sua personalità e i prompt di simulazione non vengono **mai inviati a un fornitore di IA terzo**. Si tratta di un impegno fondamentale per la privacy: nessun dato personale lascia la nostra infrastruttura per l’elaborazione tramite IA."
         }
       ]
     },
     {
-      "heading": "5. Per quanto tempo conserviamo i tuoi dati",
+      "heading": "5. Per quanto tempo conserviamo i Suoi dati",
       "blocks": [
         {
           "type": "table",
-          "columns": ["Dati", "Ritenzione"],
+          "columns": ["Dati", "Conservazione"],
           "rows": [
             [
-              "Dati dell'account e del profilo",
-              "Fino all'eliminazione + periodo di grazia di 30 giorni"
+              "Dati dell’account e del profilo",
+              "Fino all’eliminazione + periodo di tolleranza di 30 giorni"
             ],
             [
-              "Persona e dati di simulazione",
-              "Fino a Echo o alla cancellazione dell'account"
+              "Dati della personalità e della simulazione",
+              "Fino all’eliminazione dell’Echo o dell’account"
             ],
             ["Messaggi della community", "1 anno dalla pubblicazione"],
             [
               "Token di sessione",
-              "Accesso: 1 ora; Aggiornamento: 30 giorni; Log di accesso: 90 giorni"
+              "Accesso: 1 ora; Aggiornamento: 30 giorni; Registri degli accessi: 90 giorni"
             ],
-            ["Dati analitici", "6 mesi mobili"],
+            ["Dati analitici", "Ultimi 6 mesi, su base mobile"],
             ["Registri dei pagamenti", "7 anni (obbligo di legge)"],
             ["Registri di moderazione", "3 anni"],
-            ["Registri del consenso", "Durata dell'account + 5 anni"],
-            ["File di esportazione dati", "72 ore dopo la generazione"],
-            ["Backup crittografati", "rotazione ciclica di 90 giorni"]
+            ["Registri dei consensi", "Durata dell’account + 5 anni"],
+            ["File di esportazione dei dati", "72 ore dalla generazione"],
+            ["Backup crittografati", "Rotazione continua di 90 giorni"]
           ]
         }
       ]
     },
     {
-      "heading": "6. I tuoi diritti",
+      "heading": "6. I Suoi diritti",
       "blocks": [
         {
           "type": "p",
-          "text": "Ai sensi del GDPR e delle leggi sulla privacy applicabili, hai il diritto di:"
+          "text": "Ai sensi del GDPR e delle leggi applicabili sulla privacy, Lei ha il diritto di:"
         },
         {
           "type": "ul",
           "items": [
-            "**Accesso** — Richiedi una copia di tutti i tuoi dati personali. Disponibile tramite Impostazioni → Privacy → Esporta dati.",
-            "**Cancellazione** — Elimina il tuo account e tutti i dati associati. Disponibile tramite Impostazioni → Privacy → Elimina account. Un periodo di grazia di 30 giorni consente l'annullamento.",
-            "**Portabilità** — Esporta i tuoi dati in un formato strutturato e leggibile da macchina (JSON). Disponibile in Impostazioni → Privacy → Esporta dati.",
-            "**Rettifica** — Correggi i dati inaccurati del profilo o della persona tramite le impostazioni del tuo account.",
-            "**Oggetto** — Disattiva le interazioni tra utenti (Modalità Solo), le funzioni della community o l'analisi in Impostazioni → Privacy.",
-            "**Revoca del consenso** — Elimina un Echo per revocare il consenso al trattamento della persona. Elimina il tuo account per revocare tutti i consensi."
+            "**Accesso** — Richiedere una copia di tutti i Suoi dati personali. Disponibile in Impostazioni → Privacy → Esporta dati.",
+            "**Cancellazione** — Eliminare il Suo account e tutti i dati associati. Disponibile in Impostazioni → Privacy → Elimina account. Un periodo di tolleranza di 30 giorni consente l’annullamento.",
+            "**Portabilità** — Esportare i Suoi dati in un formato strutturato e leggibile da dispositivo automatico (JSON). Disponibile in Impostazioni → Privacy → Esporta dati.",
+            "**Rettifica** — Correggere i dati inesatti del profilo o della personalità tramite le impostazioni del Suo account.",
+            "**Opposizione** — Escludersi dalle interazioni con gli Echoes di altri utenti (Modalità solitaria), dalle funzionalità della community o dalle analisi in Impostazioni → Privacy.",
+            "**Revoca del consenso** — Eliminare un Echo per revocare il consenso al trattamento della personalità. Eliminare il Suo account per revocare ogni consenso."
           ]
         },
         {
           "type": "p",
-          "text": "Per esercitare qualsiasi diritto, utilizza gli strumenti nell'app sopra indicati o invia un'e-mail a [conduct@echolabsme.com](mailto:conduct@echolabsme.com). Risponderemo entro 30 giorni."
+          "text": "Per esercitare qualsiasi diritto, utilizzi gli strumenti nell’app indicati sopra o scriva a [conduct@echolabsme.com](mailto:conduct@echolabsme.com). Rispondiamo entro 30 giorni."
         }
       ]
     },
@@ -170,23 +178,23 @@
         {
           "type": "ul",
           "items": [
-            "Campi PII crittografati a riposo con AES-256-GCM",
+            "Campi con dati personali identificativi crittografati a riposo con AES-256-GCM",
             "Database crittografato con BitLocker",
             "Backup crittografati con Cryptomator (AES-256)",
-            "Tutti i dati in transito sono crittografati con TLS 1.3",
-            "Password hashate con Argon2id (mai memorizzate in testo in chiaro)",
+            "Tutti i dati in transito crittografati con TLS 1.3",
+            "Password sottoposte ad hashing con Argon2id (mai conservate in chiaro)",
             "Le sessioni utilizzano JWT firmati con Ed25519",
-            "Tutti gli accessi ai dati amministrativi sono registrati in log di audit solo in appendice."
+            "Tutti gli accessi ai dati da parte degli amministratori registrati in log di controllo di sola aggiunta"
           ]
         }
       ]
     },
     {
-      "heading": "8. Elaboratori terzi",
+      "heading": "8. Responsabili del trattamento terzi",
       "blocks": [
         {
           "type": "table",
-          "columns": ["Servizio", "Dati condivisi", "Scopo"],
+          "columns": ["Servizio", "Dati condivisi", "Finalità"],
           "rows": [
             [
               "Stripe",
@@ -203,7 +211,7 @@
         },
         {
           "type": "p",
-          "text": "Non condividiamo mai i tuoi dati con terze parti per scopi pubblicitari. L'inferenza dell'IA viene eseguita interamente sul nostro hardware."
+          "text": "Non condividiamo mai i Suoi dati con terze parti a fini pubblicitari. L’inferenza dell’IA viene eseguita interamente sul nostro hardware."
         }
       ]
     },
@@ -212,7 +220,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes è rivolto a utenti di età superiore ai 16 anni. Non raccogliamo consapevolmente dati personali di persone minori di 16 anni. Se veniamo a conoscenza del fatto che un utente ha meno di 16 anni, il suo account sarà sospeso in attesa di verifica."
+          "text": "Multiverse Echoes è destinato agli utenti di età pari o superiore a 16 anni. Non raccogliamo consapevolmente dati personali di minori di 16 anni. Se veniamo a sapere che un utente ha meno di 16 anni, il suo account verrà sospeso in attesa di verifica."
         }
       ]
     },
@@ -221,16 +229,16 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Attualmente, tutti i dati vengono elaborati e archiviati su infrastrutture in un'unica giurisdizione. Non avvengono trasferimenti internazionali di dati. Qualora ciò dovesse cambiare in futuro, aggiorneremo la presente informativa e garantiremo l'adozione di adeguate misure di salvaguardia (Clausole Contrattuali Standard o decisioni di adeguatezza)."
+          "text": "Attualmente tutti i dati sono trattati e conservati su infrastrutture situate in un’unica giurisdizione. Non avviene alcun trasferimento internazionale di dati. Se in futuro la situazione dovesse cambiare, aggiorneremo la presente informativa e garantiremo l’adozione di garanzie adeguate (clausole contrattuali tipo o decisioni di adeguatezza)."
         }
       ]
     },
     {
-      "heading": "11. Notifica di violazione dei dati",
+      "heading": "11. Notifica delle violazioni dei dati",
       "blocks": [
         {
           "type": "p",
-          "text": "In caso di violazione dei dati personali che comporti un rischio per i tuoi diritti e le tue libertà, notificheremo l'autorità di controllo competente entro 72 ore ai sensi dell'Articolo 33 del GDPR. Se la violazione comporta un rischio elevo per te, ti notificheremo direttamente senza indebiti ritardi ai sensi dell'Articolo 34 del GDPR."
+          "text": "In caso di violazione dei dati personali che presenti un rischio per i Suoi diritti e le Sue libertà, informeremo l’autorità di controllo competente entro 72 ore ai sensi dell’articolo 33 del GDPR. Se la violazione presenta un rischio elevato per Lei, La informeremo direttamente senza ingiustificato ritardo ai sensi dell’articolo 34 del GDPR."
         }
       ]
     },
@@ -239,16 +247,16 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Se non sei soddisfatto del modo in cui gestiamo i tuoi dati, ti preghiamo di contattarci prima all'indirizzo [conduct@echolabsme.com](mailto:conduct@echolabsme.com). Hai inoltre il diritto di presentare un reclamo all'autorità di controllo per la protezione dei dati locale."
+          "text": "Se non è soddisfatto di come trattiamo i Suoi dati, La preghiamo di contattare prima noi all’indirizzo [conduct@echolabsme.com](mailto:conduct@echolabsme.com). Ha inoltre il diritto di presentare un reclamo all’autorità locale di controllo per la protezione dei dati."
         }
       ]
     },
     {
-      "heading": "13. Modifiche a questa informativa",
+      "heading": "13. Modifiche alla presente informativa",
       "blocks": [
         {
           "type": "p",
-          "text": "Potremmo aggiornare questa informativa di volta in volta. Eventuali modifiche sostanziali saranno comunicate via email o tramite notifica nell'app almeno 30 giorni prima dell'entrata in vigore."
+          "text": "Potremmo aggiornare periodicamente la presente informativa. Le modifiche sostanziali saranno comunicate via e-mail o tramite notifica nell’app almeno 30 giorni prima della loro entrata in vigore."
         }
       ]
     }

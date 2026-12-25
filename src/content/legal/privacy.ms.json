@@ -7,42 +7,42 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes adalah Platform Simulasi Kehidupan Autonomi yang dikendalikan oleh Echo Labs (“kami”, “platform”). Kami bertindak sebagai pengawal data bagi semua data peribadi yang diproses melalui platform ini."
+          "text": "Multiverse Echoes ialah Platform Simulasi Kehidupan Autonomi yang dikendalikan oleh Echo Labs (“kami”, “platform”). Kami bertindak sebagai pengawal data bagi semua data peribadi yang diproses melalui platform ini."
         },
         {
           "type": "p",
-          "text": "Untuk pertanyaan privasi, hubungi kami di [conduct@echolabsme.com](mailto:conduct@echolabsme.com)."
+          "text": "Untuk pertanyaan tentang privasi, hubungi kami di [conduct@echolabsme.com](mailto:conduct@echolabsme.com)."
         }
       ]
     },
     {
-      "heading": "2. Data yang kami kumpul",
+      "heading": "2. Data yang kami kumpulkan",
       "blocks": [
         {
           "type": "table",
-          "columns": ["Kategori", "Contoh-contoh"],
+          "columns": ["Kategori", "Contoh"],
           "rows": [
-            ["Data Akaun", "Alamat e-mel, nama paparan, kata laluan terhasy"],
-            ["Data Profil", "Bio, pemilihan avatar, zon masa, pilihan bahasa"],
+            [
+              "Data Akaun",
+              "Alamat e-mel, nama paparan, kata laluan yang dicincang"
+            ],
+            ["Data Profil", "Bio, pilihan avatar, zon waktu, pilihan bahasa"],
             [
               "Data Persona",
-              "Persona gema, gesaan 'andaikata', umur semasa penciptaan"
+              "Persona Echo, gesaan bagaimana jika, umur semasa penciptaan"
             ],
             [
               "Data Simulasi",
-              "Catatan diari janaaan AI, peristiwa kehidupan, hubungan, kenangan"
+              "Catatan diari, peristiwa hidup, hubungan dan kenangan yang dijana AI"
             ],
-            [
-              "Data Komuniti",
-              "Mesej saluran, hantaran suapan, undian tinjauan"
-            ],
+            ["Data Komuniti", "Mesej saluran, siaran suapan, undian tinjauan"],
             [
               "Data Pembayaran",
-              "Tahap langganan, rujukan penyedia pembayaran (kami tidak pernah menyimpan nombor kad)"
+              "Pelan langganan, rujukan penyedia pembayaran (kami tidak sekali-kali menyimpan nombor kad)"
             ],
             [
               "Data Analitik",
-              "Acara penggunaan ciri (tanpa nama, pilihan keluar tersedia)"
+              "Peristiwa penggunaan ciri (tanpa nama, pilihan tarik diri tersedia)"
             ],
             ["Data Sesi", "Token akses, token penyegaran, cap masa log masuk"]
           ]
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "heading": "3. Bagaimana dan mengapa kami menggunakan data anda",
+      "heading": "3. Cara dan sebab kami menggunakan data anda",
       "blocks": [
         {
           "type": "table",
@@ -58,22 +58,30 @@
           "rows": [
             ["Penciptaan akaun dan pengesahan", "Kontrak", "Padam akaun"],
             [
-              "Simulasi gema (pemprosesan persona)",
-              "Keizinan",
-              "Padam Echo pada bila-bila masa"
+              "Simulasi Echo (pemprosesan persona)",
+              "Persetujuan",
+              "Padamkan Echo pada bila-bila masa"
             ],
             [
               "Interaksi Echo antara pengguna",
               "Kepentingan Sah",
-              "Togol Mod Solo"
+              "Suis Mod solo"
             ],
-            ["Mesej komuniti", "Kepentingan Sah", "Penolakan komuniti"],
-            ["Moderasi kandungan dan keselamatan", "Kepentingan Sah", "—"],
-            ["Pengurusan langganan", "Kontrak", "Batal langganan"],
+            [
+              "Pemesejan komuniti",
+              "Kepentingan Sah",
+              "Tarik diri daripada komuniti"
+            ],
+            [
+              "Penyederhanaan kandungan dan keselamatan",
+              "Kepentingan Sah",
+              "—"
+            ],
+            ["Pengurusan langganan", "Kontrak", "Batalkan langganan"],
             [
               "Analitik dan penambahbaikan perkhidmatan",
               "Kepentingan Sah",
-              "Keluaran analisis dalam Tetapan"
+              "Tarik diri daripada analitik dalam Tetapan"
             ],
             [
               "Penguatkuasaan dan pematuhan undang-undang",
@@ -85,37 +93,40 @@
       ]
     },
     {
-      "heading": "4. Pemprosesan AI dan inferens tempatan",
+      "heading": "4. Pemprosesan AI dan inferens setempat",
       "blocks": [
         {
           "type": "p",
-          "text": "Semua inferens AI dijalankan secara tempatan pada perkakasan kami sendiri melalui model sumber terbuka. Data persona dan prompt simulasi anda **tidak pernah dihantar kepada penyedia AI pihak ketiga**. Ini adalah komitmen privasi teras kami — tiada data peribadi yang keluar dari infrastruktur kami untuk pemprosesan AI."
+          "text": "Semua inferens AI dijalankan secara setempat pada perkakasan kami sendiri melalui model sumber terbuka. Data persona dan gesaan simulasi anda **tidak sekali-kali dihantar kepada penyedia AI pihak ketiga**. Ini ialah komitmen privasi teras kami — tiada data peribadi yang meninggalkan infrastruktur kami untuk pemprosesan AI."
         }
       ]
     },
     {
-      "heading": "5. Berapa lama kami menyimpan data anda",
+      "heading": "5. Tempoh kami menyimpan data anda",
       "blocks": [
         {
           "type": "table",
-          "columns": ["Data", "Pengekalan"],
+          "columns": ["Data", "Tempoh penyimpanan"],
           "rows": [
             [
               "Data akaun dan profil",
-              "Sehingga penghapusan + tempoh bertenang 30 hari"
+              "Sehingga pemadaman + tempoh tangguh 30 hari"
             ],
-            ["Persona dan data simulasi", "Sehingga Echo atau pemadaman akaun"],
-            ["Mesej komuniti", "1 tahun dari tarikh hantaran"],
+            [
+              "Data persona dan simulasi",
+              "Sehingga Echo atau akaun dipadamkan"
+            ],
+            ["Mesej komuniti", "1 tahun dari tarikh disiarkan"],
             [
               "Token sesi",
-              "Akses: 1 jam; Segarkan: 30 hari; Log log masuk: 90 hari"
+              "Akses: 1 jam; Pembaharuan: 30 hari; Log daftar masuk: 90 hari"
             ],
-            ["Data analitik", "6 bulan bergulung"],
+            ["Data analitik", "6 bulan terkini secara bergulir"],
             ["Rekod pembayaran", "7 tahun (keperluan undang-undang)"],
             ["Rekod penyederhanaan", "3 tahun"],
-            ["Rekod keizinan", "Tempoh akaun + 5 tahun"],
-            ["Fail eksport data", "72 jam selepas penjanaan"],
-            ["Sandaran tersulit", "putaran bergulung 90 hari"]
+            ["Rekod persetujuan", "Tempoh akaun + 5 tahun"],
+            ["Fail eksport data", "72 jam selepas dijana"],
+            ["Sandaran yang disulitkan", "Putaran bergulir 90 hari"]
           ]
         }
       ]
@@ -125,22 +136,22 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Di bawah GDPR dan undang-undang privasi yang terpakai, anda mempunyai hak untuk:"
+          "text": "Di bawah GDPR dan undang-undang privasi yang terpakai, anda berhak untuk:"
         },
         {
           "type": "ul",
           "items": [
             "**Akses** — Minta salinan semua data peribadi anda. Tersedia melalui Tetapan → Privasi → Eksport Data.",
-            "**Pemadaman** — Padam akaun anda dan semua data berkaitan. Tersedia melalui Tetapan → Privasi → Padam Akaun. Tempoh bertenang selama 30 hari membolehkan pembatalan dilakukan.",
-            "**Kemudahalihan** — Eksport data anda dalam format berstruktur yang boleh dibaca oleh mesin (JSON). Tersedia melalui Tetapan → Privasi → Eksport Data.",
+            "**Pemadaman** — Padamkan akaun anda dan semua data yang berkaitan. Tersedia melalui Tetapan → Privasi → Padam Akaun. Tempoh tangguh 30 hari membolehkan pembatalan.",
+            "**Kemudahalihan** — Eksport data anda dalam format berstruktur yang boleh dibaca mesin (JSON). Tersedia melalui Tetapan → Privasi → Eksport Data.",
             "**Pembetulan** — Betulkan data profil atau persona yang tidak tepat melalui tetapan akaun anda.",
-            "**Objektif** — Pilih untuk keluar daripada interaksi antara pengguna (Mod Solo), ciri komuniti, atau analitik dalam Tetapan → Privasi.",
+            "**Bantahan** — Tarik diri daripada interaksi antara pengguna (Mod solo), ciri komuniti atau analitik di Tetapan → Privasi.",
             "**Tarik balik persetujuan** — Padamkan Echo untuk membatalkan persetujuan pemprosesan persona. Padamkan akaun anda untuk membatalkan semua persetujuan."
           ]
         },
         {
           "type": "p",
-          "text": "Untuk melaksanakan sebarang hak, gunakan alat dalam aplikasi di atas atau e-mel [conduct@echolabsme.com](mailto:conduct@echolabsme.com). Kami akan memberi maklum balas dalam tempoh 30 hari."
+          "text": "Untuk menggunakan mana-mana hak, gunakan alat dalam aplikasi di atas atau hantar e-mel kepada [conduct@echolabsme.com](mailto:conduct@echolabsme.com). Kami akan memberikan maklum balas dalam masa 30 hari."
         }
       ]
     },
@@ -150,13 +161,13 @@
         {
           "type": "ul",
           "items": [
-            "Medan PII disulitkan semasa rehat dengan AES-256-GCM",
+            "Medan PII disulitkan semasa disimpan dengan AES-256-GCM",
             "Pangkalan data disulitkan dengan BitLocker",
-            "Sandaran yang disulitkan dengan Cryptomator (AES-256)",
-            "Semua data dalam transit disulitkan dengan TLS 1.3",
-            "Kata laluan dihash dengan Argon2id (tidak pernah disimpan dalam teks biasa)",
-            "Sesi menggunakan JWT yang ditandatangani Ed25519",
-            "Semua akses data admin dicatatkan dalam log audit hanya-tambah"
+            "Sandaran disulitkan dengan Cryptomator (AES-256)",
+            "Semua data dalam penghantaran disulitkan dengan TLS 1.3",
+            "Kata laluan dicincang dengan Argon2id (tidak sekali-kali disimpan dalam teks biasa)",
+            "Sesi menggunakan JWT yang ditandatangani dengan Ed25519",
+            "Semua akses pentadbir kepada data direkodkan dalam log audit tambah sahaja"
           ]
         }
       ]
@@ -166,7 +177,7 @@
       "blocks": [
         {
           "type": "table",
-          "columns": ["Perkhidmatan", "Data Dikongsi", "Tujuan"],
+          "columns": ["Perkhidmatan", "Data yang Dikongsi", "Tujuan"],
           "rows": [
             [
               "Stripe",
@@ -179,7 +190,7 @@
         },
         {
           "type": "p",
-          "text": "Kami tidak pernah berkongsi data anda dengan pihak ketiga untuk pengiklanan. Inferens AI dijalankan sepenuhnya pada perkakasan kami sendiri."
+          "text": "Kami tidak sekali-kali berkongsi data anda dengan pihak ketiga untuk pengiklanan. Inferens AI dijalankan sepenuhnya pada perkakasan kami sendiri."
         }
       ]
     },
@@ -188,7 +199,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes adalah untuk pengguna berumur 16 tahun dan ke atas. Kami tidak mengumpul data peribadi daripada sesiapa yang berumur di bawah 16 tahun secara sengaja. Jika kami mendapati bahawa seseorang pengguna itu berumur di bawah 16 tahun, akaun mereka akan digantung sementara menunggu pengesahan."
+          "text": "Multiverse Echoes adalah untuk pengguna berumur 16 tahun dan ke atas. Kami tidak mengumpulkan data peribadi daripada sesiapa yang berumur bawah 16 tahun dengan sengaja. Jika kami mendapati bahawa seorang pengguna berumur bawah 16 tahun, akaunnya akan digantung sementara menunggu pengesahan."
         }
       ]
     },
@@ -197,7 +208,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Pada masa ini, semua data diproses dan disimpan pada infrastruktur dalam satu bidang kuasa sahaja. Tiada pemindahan data antarabangsa berlaku. Jika perkara ini berubah pada masa hadapan, kami akan mengemas kini polisi ini dan memastikan langkah perlindungan yang sewajarnya (Klausa Kontrak Standard atau keputusan kecukupan) dilaksanakan."
+          "text": "Pada masa ini, semua data diproses dan disimpan pada infrastruktur dalam satu bidang kuasa sahaja. Tiada pemindahan data antarabangsa berlaku. Jika hal ini berubah pada masa hadapan, kami akan mengemas kini dasar ini dan memastikan perlindungan yang sewajarnya (Klausa Kontrak Standard atau keputusan kecukupan) disediakan."
         }
       ]
     },
@@ -206,7 +217,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Sekiranya berlaku pelanggaran data peribadi yang memberi risiko kepada hak dan kebebasan anda, kami akan memaklumkan pihak berkuasa penyeliaan yang berkaitan dalam tempoh 72 jam menurut Artikel 33 GDPR. Jika pelanggaran tersebut memberi risiko tinggi kepada anda, kami akan memaklumkan anda secara terus tanpa penangguhan yang tidak wajar menurut Artikel 34 GDPR."
+          "text": "Sekiranya berlaku pelanggaran data peribadi yang menimbulkan risiko terhadap hak dan kebebasan anda, kami akan memaklumkan pihak berkuasa penyeliaan yang berkaitan dalam masa 72 jam menurut Perkara 33 GDPR. Jika pelanggaran itu menimbulkan risiko tinggi kepada anda, kami akan memaklumkan anda secara langsung tanpa kelewatan yang tidak wajar menurut Perkara 34 GDPR."
         }
       ]
     },
@@ -215,16 +226,16 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Jika anda tidak berpuas hati dengan cara kami mengendalikan data anda, sila hubungi kami terlebih dahulu di [conduct@echolabsme.com](mailto:conduct@echolabsme.com). Anda juga mempunyai hak untuk mengemukakan aduan kepada pihak berkuasa penyelia perlindungan data tempatan anda."
+          "text": "Jika anda tidak berpuas hati dengan cara kami mengendalikan data anda, sila hubungi kami terlebih dahulu di [conduct@echolabsme.com](mailto:conduct@echolabsme.com). Anda juga berhak membuat aduan kepada pihak berkuasa penyeliaan perlindungan data tempatan anda."
         }
       ]
     },
     {
-      "heading": "13. Perubahan kepada dasar ini",
+      "heading": "13. Perubahan pada dasar ini",
       "blocks": [
         {
           "type": "p",
-          "text": "Kami mungkin mengemas kini polisi ini dari semasa ke semasa. Perubahan penting akan dimaklumkan melalui e-mel atau pemberitahuan dalam aplikasi sekurang-kurangnya 30 hari sebelum berkuat kuasa."
+          "text": "Kami mungkin mengemas kini dasar ini dari semasa ke semasa. Perubahan penting akan dimaklumkan melalui e-mel atau pemberitahuan dalam aplikasi sekurang-kurangnya 30 hari sebelum berkuat kuasa."
         }
       ]
     }

@@ -1,40 +1,40 @@
 {
-  "title": "Pahayag ng Accessibility",
-  "lastUpdated": "ika-31 ng Marso 2026",
+  "title": "Pahayag sa Accessibility",
+  "lastUpdated": "Ika-23 ng Disyembre 2026",
   "sections": [
     {
-      "heading": "Ang aming komitment",
+      "heading": "Ang aming pangako",
       "blocks": [
         {
           "type": "p",
-          "text": "Ang Multiverse Echoes ay nakatuon sa paggawa ng aming platform na accessible para sa lahat. Target namin ang pagsunod sa pamantayan ng **Web Content Accessibility Guidelines (WCAG) 2.1 Level AA**. Ang accessibility ay hindi isang huling konsiderasyon — ito ay nakapaloob na sa aming design system, component library, at testing pipeline mula pa sa simula."
+          "text": "Nakatuon po ang Multiverse Echoes sa paggawa ng aming platform na accessible para sa lahat. Layunin po naming makasunod sa pamantayang **Web Content Accessibility Guidelines (WCAG) 2.1 Level AA**. Hindi po pahabol lamang ang accessibility — bahagi na ito ng aming design system, component library, at testing pipeline mula pa sa simula."
         }
       ]
     },
     {
-      "heading": "Ang mga nagawa namin",
+      "heading": "Ang mga nagawa na namin",
       "blocks": [
         {
           "type": "ul",
           "items": [
-            "**Keyboard navigation** — Lahat ng interactive element ay naaabot gamit ang Tab key. Nakikita ang mga focus indicator (2px accent outline). May mga skip link para malampasan ang navigation. Pinapanatili ang lohikal na pagkakasunod-sunod ng tab sa kabuuan.",
-            "**Suporta sa screen reader** — Ginagamit ang Semantic HTML (mga heading, listahan, talahanayan, landmark) sa kabuuan. Lahat ng mga imahe ay may deskriptibong alt text. Ang mga interactive element ay may mga ARIA label. Ang mga dynamic content update ay inanunsyo sa pamamagitan ng mga `aria-live` region.",
-            "**Kontras ng kulay** — Ang lahat ng teksto at interactive na elemento ay sumusunod sa mga contrast ratio ng WCAG 2.1 AA (4.5:1 para sa normal na teksto, 3:1 para sa malalaking teksto). Ang impormasyon ay hindi kailanman ipinaparating sa pamamagitan ng kulay lamang.",
-            "**Bawas na paggalaw** — Lahat ng animation ay sumusunod sa `prefers-reduced-motion` na setting ng operating system. Kapag naka-enable, ang mga animation ay ididisable o papalitan ng mga static na alternatibo. Ang Echo birth animation ay magpapakita ng static na screen. Ang tick pulse ay ganap na ididisable.",
-            "**Mga touch target** — Lahat ng interactive element ay sumusunod sa minimum na 44x44px na laki ng touch target.",
-            "**Pag-scale ng teksto** — Nanatiling magagamit ang interface sa 200% browser zoom nang walang horizontal scrolling o pagkaputol ng nilalaman.",
-            "**Dark at light mode** — Ang parehong colour scheme ay dinisenyo gamit ang mga palette na sumailalim sa contrast-testing. Maaaring piliin ng mga user ang kanilang kagustuhan sa Settings.",
-            "**Automated testing** — Nagpapatakbo kami ng mga axe-core accessibility audit sa lahat ng pahina bilang bahagi ng aming end-to-end test suite. Walang pinahihintulutang critical o serious violation."
+            "**Pag-navigate gamit ang keyboard** — Naaabot po ang lahat ng interactive na elemento gamit ang Tab key. Nakikita ang mga focus indicator (2px na accent outline). May mga skip link para malaktawan ang navigation. Napananatili ang lohikal na pagkakasunod-sunod ng tab sa kabuuan.",
+            "**Suporta sa screen reader** — Ginagamit po ang semantic HTML (mga heading, listahan, talahanayan, landmark) sa kabuuan. May naglalarawang alt text ang lahat ng imahe. May mga ARIA label ang mga interactive na elemento. Inaanunsyo ang mga dynamic na pagbabago sa nilalaman sa pamamagitan ng mga `aria-live` na rehiyon.",
+            "**Contrast ng kulay** — Nakatutugon po ang lahat ng teksto at interactive na elemento sa mga contrast ratio ng WCAG 2.1 AA (4.5:1 para sa karaniwang teksto, 3:1 para sa malaking teksto). Hindi kailanman ipinahahatid ang impormasyon sa pamamagitan ng kulay lamang.",
+            "**Binawasang galaw** — Sinusunod po ng lahat ng animation ang setting ng operating system na `prefers-reduced-motion`. Kapag naka-enable ito, dini-disable ang mga animation o pinapalitan ng mga static na alternatibo. Static na screen ang ipinapakita ng animation ng pagsilang ng Echo. Ganap na naka-disable ang pulso ng tick.",
+            "**Mga touch target** — Nakatutugon po ang lahat ng interactive na elemento sa minimum na laki ng touch target na 44x44px.",
+            "**Pagpapalaki ng teksto** — Nananatili pong nagagamit ang interface sa 200% na zoom ng browser nang walang pahalang na pag-scroll o napuputol na nilalaman.",
+            "**Dark mode at light mode** — Dinisenyo po ang parehong color scheme gamit ang mga paletang nasubok ang contrast. Maaaring piliin ng mga user ang gusto nila sa Mga Setting.",
+            "**Awtomatikong pagsubok** — Nagpapatakbo po kami ng mga accessibility audit ng axe-core sa lahat ng pahina bilang bahagi ng aming end-to-end test suite. Zero na kritikal o malubhang paglabag ang pinahihintulutan."
           ]
         }
       ]
     },
     {
-      "heading": "Mga nilalamang 3D at mga alternatibo",
+      "heading": "3D na nilalaman at mga alternatibo",
       "blocks": [
         {
           "type": "p",
-          "text": "Ang ilang mga feature ay kinabibilangan ng mga 3D visualization (Echo portraits, Shard environments). Ang mga ito ay laging may kasamang mga 2D fallback para sa mga device na hindi sumusuporta sa WebGL, o kapag naka-enable ang reduced motion. Walang impormasyon na ipinaparating nang eksklusibo sa pamamagitan ng 3D content."
+          "text": "May mga feature po na may kasamang mga 3D visualisation (mga larawan ng Echo, mga kapaligiran ng Shard). Lagi itong may kasamang mga 2D fallback para sa mga device na hindi sumusuporta sa WebGL, o kapag naka-enable ang binawasang galaw. Walang impormasyong ipinahahatid sa pamamagitan lamang ng 3D na nilalaman."
         }
       ]
     },
@@ -43,23 +43,23 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Ang mga sound effect ay optional at naka-disable nang default. Walang impormasyong ipinaparating sa pamamagitan lamang ng audio — lahat ng mga notification ay may mga visual indicator. Ang tunog ay maaaring i-toggle at ang volume ay maaaring i-adjust sa Settings."
+          "text": "Opsyonal po ang mga sound effect at naka-disable ang mga ito bilang default. Walang impormasyong ipinahahatid sa pamamagitan ng audio lamang — may mga biswal na indicator ang lahat ng notification. Maaaring i-on o i-off ang tunog at ayusin ang volume sa Mga Setting."
         }
       ]
     },
     {
-      "heading": "Mga kilalang puwang",
+      "heading": "Mga alam na kakulangan",
       "blocks": [
         {
           "type": "p",
-          "text": "Batid namin ang mga sumusunod na bahagi kung saan hindi pa namin nakakamit ang ganap na pagsunod:"
+          "text": "Batid po namin ang mga sumusunod na bahagi kung saan hindi pa namin naaabot ang ganap na pagsunod:"
         },
         {
           "type": "ul",
           "items": [
-            "**Manwal na pag-test ng screen reader** — Mayroon kaming automated testing gamit ang axe-core ngunit hindi pa namin natatapos ang komprehensibong manwal na pag-test gamit ang NVDA, JAWS, o VoiceOver. Nakaplano ito bago ang pampublikong paglulunsad.",
-            "**Mga wikang Right-to-left (RTL)** — Gumagamit ang interface ng mga CSS logical property bilang paghahanda para sa suporta sa RTL, ngunit ang RTL layout ay hindi pa lubos na nasusuri.",
-            "**Mga wikang higit pa sa Ingles** — Sa kasalukuyan, Ingles lamang ang suportado. Ang mga karagdagang wika ay nakaplano pagkatapos ng paglulunsad. Nakahanda na ang arkitektura para sa internationalisation (632 externalised strings)."
+            "**Manu-manong pagsubok sa screen reader** — May awtomatikong pagsubok po kami gamit ang axe-core ngunit hindi pa namin nakukumpleto ang komprehensibong manu-manong pagsubok gamit ang NVDA, JAWS, o VoiceOver. Nakaplano ito bago ang pampublikong paglulunsad.",
+            "**Mga wikang right-to-left (RTL)** — Gumagamit po ang interface ng mga CSS logical property bilang paghahanda sa suporta sa RTL, ngunit hindi pa ganap na nasusubok ang RTL na layout.",
+            "**Mga wika bukod sa Ingles** — Nasa 21 wika po ang site at ang app. Makina ang gumawa ng mga salin at hindi pa nasusuri ang mga ito ng mga tao sa bawat wika."
           ]
         }
       ]
@@ -69,18 +69,18 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Kung mayroon kang nakitang hadlang sa accessibility o may mga mungkahi para sa pagpapabuti, mangyaring makipag-ugnayan sa amin:"
+          "text": "Kung may makaharap po kayong hadlang sa accessibility o may mga mungkahi kayo para sa pagpapabuti, mangyaring makipag-ugnayan sa amin:"
         },
         {
           "type": "ul",
           "items": [
             "Email: [conduct@echolabsme.com](mailto:conduct@echolabsme.com)",
-            "Sa loob ng app: gamitin ang Oracle assistant o ang feedback form sa Settings"
+            "Sa app: gamitin po ang assistant na Orakulo o ang feedback form sa Mga Setting"
           ]
         },
         {
           "type": "p",
-          "text": "Sineseryoso namin ang mga feedback tungkol sa accessibility at layunin naming tumugon sa loob ng 5 business days."
+          "text": "Sineseryoso po namin ang feedback tungkol sa accessibility at sinisikap naming tumugon sa loob ng 5 araw ng trabaho."
         }
       ]
     },
@@ -89,7 +89,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Ang Multiverse Echoes ay **bahagyang sumusunod** (partially conformant) sa WCAG 2.1 Level AA. Ang “bahagyang sumusunod” ay nangangahulugang may ilang bahagi ng nilalaman na hindi ganap na sumusunod sa pamantayan ng accessibility, gaya ng nakasaad sa seksyon ng Known Gaps sa itaas. Aktibo naming ginagawa ang mga hakbang upang ayusin ang mga pagkukulang na ito."
+          "text": "Ang Multiverse Echoes po ay **bahagyang sumusunod** sa WCAG 2.1 Level AA. Ang ibig sabihin ng “bahagyang sumusunod” ay may ilang bahagi ng nilalaman na hindi ganap na sumusunod sa pamantayan ng accessibility, gaya ng inilahad sa seksyong Mga Kilalang Kakulangan sa itaas. Aktibo po kaming kumikilos para malutas ang mga kakulangang ito."
         }
       ]
     }

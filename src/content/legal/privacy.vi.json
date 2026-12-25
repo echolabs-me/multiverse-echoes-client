@@ -1,17 +1,17 @@
 {
-  "title": "Chính sách Bảo mật",
-  "lastUpdated": "31 tháng 3 năm 2026",
+  "title": "Chính sách quyền riêng tư",
+  "lastUpdated": "31 tháng 3, 2026",
   "sections": [
     {
       "heading": "1. Chúng tôi là ai",
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes là một Nền tảng Mô phỏng Sự sống Tự trị được vận hành bởi Echo Labs (“chúng tôi”, “nền tảng”). Chúng tôi đóng vai trò là bên kiểm soát dữ liệu đối với tất cả các dữ liệu cá nhân được xử lý thông qua nền tảng này."
+          "text": "Multiverse Echoes là Nền tảng mô phỏng cuộc sống tự vận hành do Echo Labs (“chúng tôi”, “nền tảng”) điều hành. Chúng tôi là bên kiểm soát dữ liệu đối với mọi dữ liệu cá nhân được xử lý thông qua nền tảng."
         },
         {
           "type": "p",
-          "text": "Để biết thêm chi tiết về quyền riêng tư, vui lòng liên hệ với chúng tôi tại [conduct@echolabsme.com](mailto:conduct@echolabsme.com)."
+          "text": "Nếu có thắc mắc về quyền riêng tư, hãy liên hệ với chúng tôi qua [conduct@echolabsme.com](mailto:conduct@echolabsme.com)."
         }
       ]
     },
@@ -24,36 +24,33 @@
           "rows": [
             [
               "Dữ liệu tài khoản",
-              "Địa chỉ email, tên hiển thị, mật khẩu đã mã hóa"
+              "Địa chỉ email, tên hiển thị, mật khẩu đã băm"
             ],
             [
               "Dữ liệu hồ sơ",
-              "Tiểu sử, chọn ảnh đại diện, múi giờ, ngôn ngữ ưu tiên"
+              "Tiểu sử, ảnh đại diện đã chọn, múi giờ, ngôn ngữ ưu tiên"
             ],
             [
-              "Dữ liệu Persona",
-              "Nhân vật mô phỏng, gợi ý giả định, độ tuổi khi tạo"
+              "Dữ liệu hồ sơ nhân vật",
+              "Hồ sơ nhân vật của Echo, câu gợi mở giả định “nếu như”, tuổi khi tạo"
             ],
             [
               "Dữ liệu mô phỏng",
-              "Các mục nhật ký, sự kiện cuộc đời, mối quan hệ, ký ức do AI tạo ra"
+              "Trang nhật ký, sự kiện cuộc đời, mối quan hệ, ký ức do AI tạo ra"
             ],
             [
               "Dữ liệu cộng đồng",
-              "Tin nhắn kênh, bài đăng bảng tin, lượt bình chọn thăm dò ý kiến"
+              "Tin nhắn trong kênh, bài đăng trên bảng tin, lượt bình chọn trong thăm dò ý kiến"
             ],
             [
               "Dữ liệu thanh toán",
-              "Gói đăng ký, mã tham chiếu nhà cung cấp thanh toán (chúng tôi không bao giờ lưu trữ số thẻ)"
+              "Gói đăng ký, mã tham chiếu của nhà cung cấp dịch vụ thanh toán (chúng tôi không bao giờ lưu số thẻ)"
             ],
             [
               "Dữ liệu phân tích",
-              "Sự kiện sử dụng tính năng (ẩn danh, có thể từ chối tham gia)"
+              "Sự kiện sử dụng tính năng (đã ẩn danh, có thể từ chối)"
             ],
-            [
-              "Dữ liệu phiên",
-              "Token truy cập, token làm mới, dấu thời gian đăng nhập"
-            ]
+            ["Dữ liệu phiên", "Mã truy cập, mã làm mới, thời điểm đăng nhập"]
           ]
         }
       ]
@@ -67,28 +64,28 @@
           "rows": [
             ["Tạo tài khoản và xác thực", "Hợp đồng", "Xóa tài khoản"],
             [
-              "Mô phỏng tiếng vang (xử lý nhân vật)",
+              "Mô phỏng Echo (xử lý hồ sơ nhân vật)",
               "Sự đồng ý",
               "Xóa Echo bất cứ lúc nào"
             ],
             [
-              "Tương tác Echo giữa các người dùng",
-              "Lợi ích hợp pháp",
-              "Bật/tắt Chế độ Solo"
+              "Tương tác giữa Echoes của những người dùng khác nhau",
+              "Lợi ích chính đáng",
+              "Nút bật/tắt Chế độ một mình"
             ],
             [
-              "Nhắn tin cộng đồng",
-              "Lợi ích hợp pháp",
-              "Từ chối tham gia cộng đồng"
+              "Nhắn tin trong cộng đồng",
+              "Lợi ích chính đáng",
+              "Không tham gia cộng đồng"
             ],
-            ["Kiểm duyệt nội dung và an toàn", "Lợi ích hợp pháp", "—"],
-            ["Quản lý gói đăng ký", "Hợp đồng", "Hủy đăng ký"],
+            ["Kiểm duyệt nội dung và an toàn", "Lợi ích chính đáng", "—"],
+            ["Quản lý gói đăng ký", "Hợp đồng", "Hủy gói đăng ký"],
             [
               "Phân tích và cải thiện dịch vụ",
-              "Lợi ích hợp pháp",
-              "Tùy chọn từ chối phân tích trong Cài đặt"
+              "Lợi ích chính đáng",
+              "Từ chối phân tích trong Cài đặt"
             ],
-            ["Thực thi và tuân thủ pháp luật", "Nghĩa vụ pháp lý", "—"]
+            ["Thực thi quy định và tuân thủ pháp luật", "Nghĩa vụ pháp lý", "—"]
           ]
         }
       ]
@@ -98,36 +95,33 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Tất cả các quá trình suy luận AI đều chạy cục bộ trên phần cứng của chính chúng tôi thông qua các mô hình mã nguồn mở. Dữ liệu cá nhân và các câu lệnh mô phỏng của bạn **không bao giờ được gửi đến nhà cung cấp AI bên thứ ba**. Đây là cam kết cốt lõi về quyền riêng tư — không có dữ liệu cá nhân nào rời khỏi cơ sở hạ tầng của chúng tôi để xử lý AI."
+          "text": "Toàn bộ quá trình suy luận AI chạy cục bộ trên phần cứng của chính chúng tôi bằng các mô hình mã nguồn mở. Dữ liệu hồ sơ nhân vật và câu lệnh mô phỏng của bạn **không bao giờ được gửi đến nhà cung cấp AI bên thứ ba**. Đây là cam kết cốt lõi về quyền riêng tư — không có dữ liệu cá nhân nào rời khỏi hạ tầng của chúng tôi để xử lý AI."
         }
       ]
     },
     {
-      "heading": "5. Thời gian chúng tôi lưu trữ dữ liệu của bạn",
+      "heading": "5. Chúng tôi lưu giữ dữ liệu của bạn trong bao lâu",
       "blocks": [
         {
           "type": "table",
-          "columns": ["Dữ liệu", "Giữ chân"],
+          "columns": ["Dữ liệu", "Thời gian lưu giữ"],
           "rows": [
+            ["Dữ liệu tài khoản và hồ sơ", "Cho đến khi xóa + 30 ngày ân hạn"],
             [
-              "Dữ liệu tài khoản và hồ sơ",
-              "Cho đến khi xóa + thời gian ân hạn 30 ngày"
-            ],
-            [
-              "Dữ liệu mô phỏng và chân dung người dùng",
-              "Cho đến khi Echo hoặc tài khoản bị xóa"
+              "Dữ liệu hồ sơ nhân vật và mô phỏng",
+              "Cho đến khi xóa Echo hoặc tài khoản"
             ],
             ["Tin nhắn cộng đồng", "1 năm kể từ khi đăng"],
             [
-              "Mã thông báo phiên",
+              "Token phiên",
               "Truy cập: 1 giờ; Làm mới: 30 ngày; Nhật ký đăng nhập: 90 ngày"
             ],
-            ["Dữ liệu phân tích", "lũy kế 6 tháng gần nhất"],
+            ["Dữ liệu phân tích", "6 tháng gần nhất"],
             ["Hồ sơ thanh toán", "7 năm (yêu cầu pháp lý)"],
-            ["Nhật ký kiểm duyệt", "3 năm"],
-            ["Hồ sơ chấp thuận", "Thời hạn tài khoản + 5 năm"],
-            ["Các tệp xuất dữ liệu", "72 giờ sau khi tạo"],
-            ["Bản sao lưu được mã hóa", "xoay vòng cuốn chiếu 90 ngày"]
+            ["Hồ sơ kiểm duyệt", "3 năm"],
+            ["Hồ sơ về sự đồng ý", "Thời gian tồn tại của tài khoản + 5 năm"],
+            ["Tệp xuất dữ liệu", "72 giờ sau khi tạo"],
+            ["Bản sao lưu được mã hóa", "Xoay vòng liên tục trong 90 ngày"]
           ]
         }
       ]
@@ -137,22 +131,22 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Theo GDPR và các luật về quyền riêng tư hiện hành, bạn có quyền:"
+          "text": "Theo GDPR và các luật hiện hành về quyền riêng tư, bạn có quyền:"
         },
         {
           "type": "ul",
           "items": [
-            "**Truy cập** — Yêu cầu một bản sao của tất cả dữ liệu cá nhân của bạn. Có sẵn tại Cài đặt → Quyền riêng tư → Xuất dữ liệu.",
-            "**Xóa dữ liệu** — Xóa tài khoản và tất cả dữ liệu liên quan. Có sẵn tại Cài đặt → Quyền riêng tư → Xóa tài khoản. Thời gian chờ 30 ngày cho phép hủy bỏ yêu cầu này.",
-            "**Khả năng di chuyển dữ liệu** — Xuất dữ liệu của bạn dưới định dạng có cấu trúc, máy có thể đọc được (JSON). Có sẵn tại Cài đặt → Quyền riêng tư → Xuất dữ liệu.",
-            "**Hiệu chỉnh** — Sửa đổi dữ liệu hồ sơ hoặc thông tin cá nhân không chính xác thông qua cài đặt tài khoản của bạn.",
-            "**Đối tượng** — Từ chối tương tác giữa những người dùng (Chế độ Solo), các tính năng cộng đồng hoặc phân tích trong Cài đặt → Quyền riêng tư.",
-            "**Rút lại sự đồng ý** — Xóa một Echo để thu hồi sự đồng ý xử lý persona. Xóa tài khoản của bạn để thu hồi tất cả sự đồng ý."
+            "**Truy cập** — Yêu cầu bản sao toàn bộ dữ liệu cá nhân của bạn. Thực hiện tại Cài đặt → Quyền riêng tư → Xuất dữ liệu.",
+            "**Xóa dữ liệu** — Xóa tài khoản và toàn bộ dữ liệu liên quan của bạn. Thực hiện tại Cài đặt → Quyền riêng tư → Xóa tài khoản. Bạn có thể hủy yêu cầu trong thời gian ân hạn 30 ngày.",
+            "**Di chuyển dữ liệu** — Xuất dữ liệu của bạn ở định dạng có cấu trúc, máy đọc được (JSON). Thực hiện tại Cài đặt → Quyền riêng tư → Xuất dữ liệu.",
+            "**Chỉnh sửa** — Sửa dữ liệu hồ sơ cá nhân hoặc hồ sơ nhân vật không chính xác trong phần cài đặt tài khoản của bạn.",
+            "**Phản đối** — Chọn không tham gia tương tác với Echoes của người dùng khác (Chế độ một mình), các tính năng cộng đồng hoặc hoạt động phân tích tại Cài đặt → Quyền riêng tư.",
+            "**Rút lại sự đồng ý** — Xóa một Echo để rút lại sự đồng ý xử lý hồ sơ nhân vật. Xóa tài khoản của bạn để rút lại mọi sự đồng ý."
           ]
         },
         {
           "type": "p",
-          "text": "Để thực hiện bất kỳ quyền nào, hãy sử dụng các công cụ trong ứng dụng ở trên hoặc gửi email đến [conduct@echolabsme.com](mailto:conduct@echolabsme.com). Chúng tôi sẽ phản hồi trong vòng 30 ngày."
+          "text": "Để thực hiện bất kỳ quyền nào, hãy dùng các công cụ trong ứng dụng nêu trên hoặc gửi email đến [conduct@echolabsme.com](mailto:conduct@echolabsme.com). Chúng tôi phản hồi trong vòng 30 ngày."
         }
       ]
     },
@@ -165,16 +159,16 @@
             "Các trường PII được mã hóa khi lưu trữ bằng AES-256-GCM",
             "Cơ sở dữ liệu được mã hóa bằng BitLocker",
             "Bản sao lưu được mã hóa bằng Cryptomator (AES-256)",
-            "Tất cả dữ liệu trong quá trình truyền tải được mã hóa bằng TLS 1.3",
-            "Mật khẩu được băm bằng Argon2id (không bao giờ lưu dưới dạng văn bản thuần túy)",
-            "Các phiên làm việc sử dụng JWT được ký bằng Ed25519",
-            "Tất cả quyền truy cập dữ liệu của quản trị viên đều được ghi lại trong nhật ký kiểm tra chỉ ghi thêm."
+            "Toàn bộ dữ liệu trên đường truyền được mã hóa bằng TLS 1.3",
+            "Mật khẩu được băm bằng Argon2id (không bao giờ lưu dưới dạng văn bản thuần)",
+            "Phiên đăng nhập sử dụng JWT được ký bằng Ed25519",
+            "Mọi lượt truy cập dữ liệu của quản trị viên đều được ghi vào nhật ký kiểm tra chỉ cho phép ghi thêm"
           ]
         }
       ]
     },
     {
-      "heading": "8. Các bên xử lý thứ ba",
+      "heading": "8. Bên thứ ba xử lý dữ liệu",
       "blocks": [
         {
           "type": "table",
@@ -188,7 +182,7 @@
             [
               "NOWPayments",
               "Số tiền thanh toán",
-              "Thanh toán bằng tiền điện tử"
+              "Thanh toán bằng tiền mã hóa"
             ],
             ["Xaman", "Địa chỉ ví", "Thanh toán bằng XRP"]
           ]
@@ -204,16 +198,16 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes dành cho người dùng từ 16 tuổi trở lên. Chúng tôi không cố ý thu thập dữ liệu cá nhân từ bất kỳ ai dưới 16 tuổi. Nếu chúng tôi biết được người dùng dưới 16 tuổi, tài khoản của họ sẽ bị tạm đình chỉ để chờ xác minh."
+          "text": "Multiverse Echoes dành cho người dùng từ 16 tuổi trở lên. Chúng tôi không cố ý thu thập dữ liệu cá nhân của bất kỳ ai dưới 16 tuổi. Nếu chúng tôi biết một người dùng chưa đủ 16 tuổi, tài khoản của người đó sẽ bị đình chỉ trong khi chờ xác minh."
         }
       ]
     },
     {
-      "heading": "10. Chuyển giao dữ liệu quốc tế",
+      "heading": "10. Chuyển dữ liệu quốc tế",
       "blocks": [
         {
           "type": "p",
-          "text": "Hiện tại, tất cả dữ liệu được xử lý và lưu trữ trên cơ sở hạ tầng trong một khu vực pháp lý duy nhất. Không có hoạt động chuyển giao dữ liệu quốc tế nào diễn ra. Nếu điều này thay đổi trong tương lai, chúng tôi sẽ cập nhật chính sách này và đảm bảo các biện pháp bảo vệ phù hợp (Các điều khoản hợp đồng tiêu chuẩn hoặc quyết định về mức độ đầy đủ) được áp dụng."
+          "text": "Hiện tại, toàn bộ dữ liệu được xử lý và lưu trữ trên cơ sở hạ tầng thuộc một khu vực pháp lý duy nhất. Không có hoạt động chuyển dữ liệu quốc tế nào diễn ra. Nếu điều này thay đổi trong tương lai, chúng tôi sẽ cập nhật chính sách này và bảo đảm áp dụng các biện pháp bảo vệ phù hợp (Điều khoản hợp đồng tiêu chuẩn hoặc quyết định công nhận mức độ bảo vệ đầy đủ)."
         }
       ]
     },
@@ -222,7 +216,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Trong trường hợp xảy ra vi phạm dữ liệu cá nhân gây rủi ro cho quyền và tự do của bạn, chúng tôi sẽ thông báo cho cơ quan giám sát có thẩm quyền trong vòng 72 giờ theo Điều 33 của GDPR. Nếu vi phạm gây rủi ro cao cho bạn, chúng tôi sẽ thông báo trực tiếp cho bạn mà không chậm trễ bất hợp lý theo Điều 34 của GDPR."
+          "text": "Trong trường hợp xảy ra vi phạm dữ liệu cá nhân gây rủi ro cho các quyền và tự do của bạn, chúng tôi sẽ thông báo cho cơ quan giám sát có thẩm quyền trong vòng 72 giờ theo Điều 33 của GDPR. Nếu vi phạm gây rủi ro cao cho bạn, chúng tôi sẽ thông báo trực tiếp cho bạn mà không chậm trễ quá mức theo Điều 34 của GDPR."
         }
       ]
     },
@@ -231,7 +225,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Nếu bạn không hài lòng với cách chúng tôi xử lý dữ liệu của bạn, vui lòng liên hệ với chúng tôi trước qua địa chỉ [conduct@echolabsme.com](mailto:conduct@echolabsme.com). Bạn cũng có quyền gửi khiếu nại lên cơ quan giám sát bảo vệ dữ liệu tại địa phương."
+          "text": "Nếu bạn không hài lòng với cách chúng tôi xử lý dữ liệu của bạn, trước tiên vui lòng liên hệ với chúng tôi qua [conduct@echolabsme.com](mailto:conduct@echolabsme.com). Bạn cũng có quyền gửi khiếu nại đến cơ quan giám sát bảo vệ dữ liệu tại địa phương của bạn."
         }
       ]
     },

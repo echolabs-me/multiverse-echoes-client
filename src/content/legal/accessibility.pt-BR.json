@@ -1,30 +1,30 @@
 {
-  "title": "Declaração de Acessibilidade",
-  "lastUpdated": "31 de março de 2026",
+  "title": "Declaração de acessibilidade",
+  "lastUpdated": "23 de dezembro de 2026",
   "sections": [
     {
       "heading": "Nosso compromisso",
       "blocks": [
         {
           "type": "p",
-          "text": "O Multiverse Echoes está comprometido em tornar nossa plataforma acessível a todos. Nosso objetivo é a conformidade com o padrão **Web Content Accessibility Guidelines (WCAG) 2.1 Nível AA**. A acessibilidade não é algo pensado posteriormente — ela está integrada ao nosso sistema de design, biblioteca de componentes e pipeline de testes desde o início."
+          "text": "O Multiverse Echoes tem o compromisso de tornar nossa plataforma acessível a todos. Buscamos a conformidade com o padrão das **Diretrizes de Acessibilidade para Conteúdo Web (WCAG) 2.1, Nível AA**. A acessibilidade não é algo deixado para depois: ela está integrada ao nosso sistema de design, à nossa biblioteca de componentes e ao nosso processo de testes desde o início."
         }
       ]
     },
     {
-      "heading": "O que fizemos",
+      "heading": "O que já fizemos",
       "blocks": [
         {
           "type": "ul",
           "items": [
-            "**Navegação por teclado** — Todos os elementos interativos são acessíveis via tecla Tab. Os indicadores de foco estão visíveis (contorno de destaque de 2px). Links de salto são fornecidos para ignorar a navegação. A ordem lógica da tabulação é mantida em todo o conteúdo.",
-            "**Suporte ao leitor de tela** — HTML semântico (títulos, listas, tabelas, marcos) é utilizado em todo o conteúdo. Todas as imagens possuem texto alternativo descritivo. Elementos interativos possuem etiquetas ARIA. Atualizações de conteúdo dinâmico são anunciadas via regiões `aria-live`.",
-            "**Contraste de cores** — Todos os textos e elementos interativos atendem às razões de contraste do WCAG 2.1 AA (4,5:1 para texto normal, 3:1 para texto grande). As informações nunca são transmitidas apenas por meio de cores.",
-            "**Movimento reduzido** — Todas as animações respeitam a configuração `prefers-reduced-motion` do sistema operacional. Quando ativada, as animações são desativadas ou substituídas por alternativas estáticas. A animação de surgimento do Echo exibe uma tela estática. A pulsação do tick é totalmente desativada.",
-            "**Alvos de toque** — Todos os elementos interativos atendem ao tamanho mínimo de alvo de toque de 44x44px.",
-            "**Escalonamento de texto** — A interface permanece utilizável com 200% de zoom no navegador, sem rolagem horizontal ou corte de conteúdo.",
-            "**Modos escuro e claro** — Ambos os esquemas de cores foram projetados com paletas de contraste testadas. Os usuários podem escolher sua preferência nas Configurações.",
-            "**Testes automatizados** — Executamos auditorias de acessibilidade do axe-core em todas as páginas como parte do nosso conjunto de testes end-to-end. Zero violações críticas ou graves são permitidas."
+            "**Navegação por teclado** — Todos os elementos interativos podem ser alcançados com a tecla Tab. Os indicadores de foco são visíveis (contorno de 2px na cor de destaque). Há links de salto para pular a navegação. Uma ordem de tabulação lógica é mantida em toda a interface.",
+            "**Compatibilidade com leitores de tela** — HTML semântico (títulos, listas, tabelas, pontos de referência) é usado em toda a interface. Todas as imagens têm texto alternativo descritivo. Os elementos interativos têm rótulos ARIA. As atualizações dinâmicas de conteúdo são anunciadas por meio de regiões `aria-live`.",
+            "**Contraste de cores** — Todos os textos e elementos interativos atendem às taxas de contraste do nível AA das WCAG 2.1 (4,5:1 para texto normal, 3:1 para texto grande). Nenhuma informação é transmitida apenas pela cor.",
+            "**Movimento reduzido** — Todas as animações respeitam a configuração `prefers-reduced-motion` do sistema operacional. Quando ela está ativada, as animações são desativadas ou substituídas por alternativas estáticas. A animação de nascimento do Echo mostra uma tela estática. O pulso do ciclo é totalmente desativado.",
+            "**Áreas de toque** — Todos os elementos interativos atendem ao tamanho mínimo de área de toque de 44x44px.",
+            "**Ampliação de texto** — A interface continua utilizável com zoom de 200% no navegador, sem rolagem horizontal nem corte de conteúdo.",
+            "**Modos escuro e claro** — Os dois esquemas de cores são criados com paletas de contraste testado. Os usuários podem escolher sua preferência em Configurações.",
+            "**Testes automatizados** — Executamos auditorias de acessibilidade com o axe-core em todas as páginas como parte do nosso conjunto de testes de ponta a ponta. Zero violações críticas ou graves são permitidas."
           ]
         }
       ]
@@ -34,7 +34,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Alguns recursos incluem visualizações 3D (retratos de Echo, ambientes de Shard). Estas são sempre acompanhadas por alternativas 2D para dispositivos que não suportam WebGL ou quando a redução de movimento está ativada. Nenhuma informação é transmitida exclusivamente por meio de conteúdo 3D."
+          "text": "Alguns recursos incluem visualizações 3D (retratos de Echoes, ambientes de Shards). Elas são sempre acompanhadas de alternativas 2D para dispositivos que não são compatíveis com WebGL ou para quando o movimento reduzido está ativado. Nenhuma informação é transmitida exclusivamente por conteúdo 3D."
         }
       ]
     },
@@ -43,7 +43,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Efeitos sonoros são opcionais e desativados por padrão. Nenhuma informação é transmitida apenas por áudio — todas as notificações possuem indicadores visuais. O som pode ser alternado e o volume ajustado nas Configurações."
+          "text": "Os efeitos sonoros são opcionais e vêm desativados por padrão. Nenhuma informação é transmitida apenas por áudio: todas as notificações têm indicadores visuais. É possível ativar ou desativar o som e ajustar o volume em Configurações."
         }
       ]
     },
@@ -52,14 +52,14 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Estamos cientes das seguintes áreas nas quais ainda não alcançamos a conformidade total:"
+          "text": "Estamos cientes das seguintes áreas em que ainda não alcançamos a conformidade total:"
         },
         {
           "type": "ul",
           "items": [
-            "**Testes manuais com leitores de tela** — Temos testes automatizados com axe-core, mas ainda não concluímos testes manuais abrangentes com NVDA, JAWS ou VoiceOver. Isso está planejado para antes do lançamento público.",
-            "**Idiomas da direita para a esquerda (RTL)** — A interface utiliza propriedades lógicas de CSS em preparação para o suporte a RTL, mas o layout RTL ainda não foi totalmente testado.",
-            "**Idiomas além do inglês** — Atualmente, apenas o inglês é suportado. Idiomas adicionais estão planejados para após o lançamento. A arquitetura de internacionalização já está implementada (632 strings externalizadas)."
+            "**Testes manuais com leitores de tela** — Temos testes automatizados com o axe-core, mas ainda não concluímos testes manuais abrangentes com NVDA, JAWS ou VoiceOver. Isso está planejado para antes do lançamento público.",
+            "**Idiomas da direita para a esquerda (RTL)** — A interface usa propriedades lógicas de CSS em preparação para a compatibilidade com RTL, mas o layout RTL ainda não foi totalmente testado.",
+            "**Idiomas além do inglês** — O site e o aplicativo estão em 21 idiomas. As traduções foram feitas por uma máquina e ainda não foram verificadas por pessoas em cada idioma."
           ]
         }
       ]
@@ -69,18 +69,18 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Se você encontrar alguma barreira de acessibilidade ou tiver sugestões de melhoria, entre em contato conosco:"
+          "text": "Se você encontrar uma barreira de acessibilidade ou tiver sugestões de melhoria, entre em contato conosco:"
         },
         {
           "type": "ul",
           "items": [
             "E-mail: [conduct@echolabsme.com](mailto:conduct@echolabsme.com)",
-            "No aplicativo: use o assistente Oracle ou o formulário de feedback nas Configurações"
+            "No aplicativo: use o assistente Oráculo ou o formulário de feedback em Configurações"
           ]
         },
         {
           "type": "p",
-          "text": "Levamos a sério o feedback sobre acessibilidade e pretendemos responder em até 5 dias úteis."
+          "text": "Levamos a sério os comentários sobre acessibilidade e procuramos responder em até 5 dias úteis."
         }
       ]
     },
@@ -89,7 +89,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes está **parcialmente em conformidade** com o WCAG 2.1 Nível AA. “Parcialmente em conformidade” significa que algumas partes do conteúdo não estão totalmente adequadas ao padrão de acessibilidade, conforme descrito na seção de Lacunas Conhecidas acima. Estamos trabalhando ativamente para resolver essas lacunas."
+          "text": "O Multiverse Echoes está **parcialmente em conformidade** com as WCAG 2.1, Nível AA. “Parcialmente em conformidade” significa que algumas partes do conteúdo não estão em plena conformidade com o padrão de acessibilidade, conforme descrito na seção Lacunas conhecidas acima. Estamos trabalhando ativamente para resolver essas lacunas."
         }
       ]
     }

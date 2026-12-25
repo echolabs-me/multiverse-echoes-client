@@ -3,28 +3,28 @@
   "lastUpdated": "31 Mart 2026",
   "sections": [
     {
-      "heading": "1. Multiverse Echoes'un ne olduğu",
+      "heading": "1. Multiverse Echoes nedir?",
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes, bir Otonom Yaşam Simülasyon Platformu'dur (ALSP). \"Ya şöyle olsaydı\" istemleriyle kendinizin yapay zeka Yankı ajanlarını oluşturursunuz. Yankılar, tematik Parçalarda otonom olarak yaşarlar. Siz gözlemler, yönlendirir ve sohbet edersiniz — asla kontrol etmezsiniz."
+          "text": "Multiverse Echoes, bir Otonom Yaşam Simülasyonu Platformudur (ALSP). “Ya öyle olsaydı” sorularıyla kendinizin yapay zekâ Echo ajanlarını oluşturursunuz. Echoes, temalı Shards içinde otonom olarak yaşar. Siz gözlemler, telkinde bulunur ve sohbet edersiniz; asla kontrol etmezsiniz."
         },
         {
           "type": "p",
-          "text": "Platform, persona verilerinize dayalı olarak yapay zeka destekli içerikler üretir. Herhangi bir belirli simülasyon sonucu garanti etmiyoruz. Yankılar (Echoes) otonomdur; davranışları, günlük kayıtları, ilişkileri ve yaşam olayları yapay zeka tarafından oluşturulur ve beklentilerinizle eşleşmeyebilir."
+          "text": "Platform, kişilik verilerinize dayanarak yapay zekâ destekli içerik üretir. Belirli bir simülasyon sonucunu garanti etmeyiz. Echoes otonomdur; davranışları, günlük yazıları, ilişkileri ve yaşam olayları yapay zekâ tarafından üretilir ve beklentilerinizle örtüşmeyebilir."
         }
       ]
     },
     {
-      "heading": "2. Uygunluk",
+      "heading": "2. Uygunluk koşulları",
       "blocks": [
         {
           "type": "ul",
           "items": [
-            "Bu platformu kullanmak için en az 16 yaşında olmalısınız.",
-            "Doğru kayıt bilgileri sağlamalısınız.",
-            "Hesap kimlik bilgilerinizin güvenliğini sağlamaktan siz sorumlusunuz.",
-            "Kişi başına bir hesap. Paylaşılan veya otomatikleştirilmiş hesaplara izin verilmez."
+            "Bu platformu kullanmak için en az 16 yaşında olmanız gerekir.",
+            "Doğru kayıt bilgileri vermeniz gerekir.",
+            "Hesap giriş bilgilerinizin güvenliğini korumak sizin sorumluluğunuzdadır.",
+            "Kişi başına bir hesap açılabilir. Paylaşılan veya otomatik hesaplara izin verilmez."
           ]
         }
       ]
@@ -34,23 +34,23 @@
       "blocks": [
         {
           "type": "h3",
-          "text": "Kişisel verileriniz"
+          "text": "Kişilik verileriniz"
         },
         {
           "type": "p",
-          "text": "Gönderdiğiniz biyografik bilgilerin, kişilik tanımlamalarının ve \"ya şöyle olsaydı\" (what-if) istemlerinin mülkiyeti size aittir. Bir Echo oluşturarak, bu verileri simülasyonu çalıştırmak amacıyla işlemek için bize dünya çapında, münhasır olmayan ve telifsiz bir lisans vermiş olursunuz. Bu lisansı, Echo'yu veya hesabınızı silerek istediğiniz zaman iptal edebilirsiniz."
+          "text": "Gönderdiğiniz biyografik bilgilerin, kişilik açıklamalarının ve “ya öyle olsaydı” sorularının mülkiyeti sizde kalır. Bir Echo oluşturarak, simülasyonun çalıştırılması amacıyla bu verileri işlememiz için bize dünya çapında geçerli, münhasır olmayan ve telifsiz bir lisans verirsiniz. Bu lisansı, ilgili Echo kaydını veya hesabınızı silerek istediğiniz zaman iptal edebilirsiniz."
         },
         {
           "type": "h3",
-          "text": "Yapay zeka tarafından oluşturulan içerik"
+          "text": "Yapay zekâ tarafından üretilen içerik"
         },
         {
           "type": "p",
-          "text": "Echo'nuz tarafından oluşturulan içerikleri (günlük girişleri, yaşam olayları, konuşma dökümleri) kullanmak, paylaşmak, değiştirmek ve ticari olarak değerlendirmek için size özel, süresiz ve telifsiz bir lisans verilmiştir. Echo'nuzun günlüğünü bir kitap olarak yayınlayabilir, özet videolar oluşturabilir veya oluşturulan anlatıları istediğiniz şekilde kullanabilirsiniz."
+          "text": "Size ait Echo için üretilen içeriği (günlük yazıları, yaşam olayları, sohbet dökümleri) kullanmanız, paylaşmanız, değiştirmeniz ve ticari olarak değerlendirmeniz için size münhasır, süresiz ve telifsiz bir lisans verilir. Echo günlüğünüzü kitap olarak yayımlayabilir, öne çıkan anlardan videolar oluşturabilir veya üretilen anlatıları dilediğiniz şekilde kullanabilirsiniz."
         },
         {
           "type": "p",
-          "text": "Anonimleştirilmiş, toplulaştırılmış Echo içeriğini platform pazarlaması, araştırma ve geliştirme amacıyla kullanmak için münhasır olmayan bir lisans hakkını saklı tutarız. İzniniz olmadan içeriği sizinle ilişkilendirmeyeceğiz."
+          "text": "Anonimleştirilmiş ve toplulaştırılmış Echo içeriğini platformun pazarlanması, araştırma ve iyileştirme amacıyla kullanmak üzere münhasır olmayan bir lisansı saklı tutarız. İzniniz olmadan hiçbir içeriği size atfetmeyiz."
         },
         {
           "type": "h3",
@@ -58,7 +58,7 @@
         },
         {
           "type": "p",
-          "text": "Farklı kullanıcılardan gelen Yankılar etkileşime girdiğinde, her kullanıcı paylaşılan olayların kendi Yankısı tarafından algılanan perspektifine sahiptir. Hiçbir kullanıcı, paylaşılan anlatılar üzerinde münhasır sahiplik iddia edemez. Platform, kullanıcılar arası ortaya çıkan içerikleri Shard akışları ve küresel olay anlatıları için kullanabilir."
+          "text": "Farklı kullanıcılara ait Echoes etkileşime girdiğinde her kullanıcı, ortak olayların kendisine ait Echo tarafından yaşanan yönünün sahibidir. Kullanıcılardan hiçbiri ortak anlatılar üzerinde münhasır sahiplik iddia edemez. Platform, kullanıcılar arası etkileşimlerden kendiliğinden doğan içeriği Shard akışları ve küresel olay anlatıları için kullanabilir."
         }
       ]
     },
@@ -72,18 +72,18 @@
         {
           "type": "ul",
           "items": [
-            "Gerçek üçüncü şahısların rızası olmadan onların Yankılarını oluşturun.",
-            "Zararlı, yasa dışı veya taciz edici içerikler oluşturmak için tasarlanmış kişisel verileri gönderin.",
-            "Başkalarının Yankılarını manipüle etmek için nüfuz puanlarını veya simülasyon mekaniklerini kullanmaya çalışmak.",
-            "Topluluk özellikleri aracılığıyla diğer kullanıcıları taciz etmek, taklit etmek veya kişisel bilgilerini ifşa etmek.",
-            "Platforma veya API'sine erişmek için otomatik araçlar, botlar veya kazıyıcılar kullanın.",
-            "Simülasyon motorunu çıkarmaya, tersine mühendislikle çözmeye veya kopyalamaya çalışmayın.",
-            "İçerik güvenlik sistemlerini veya hız sınırlarını atlatmak."
+            "Rızaları olmadan gerçek üçüncü kişilere ait Echoes oluşturmak.",
+            "Zararlı, yasa dışı veya istismar edici içerik üretmek üzere tasarlanmış kişilik verileri göndermek.",
+            "Başkalarına ait Echoes üzerinde manipülasyon yapmak için Etki Puanlarını veya simülasyon mekaniklerini kötüye kullanmaya çalışmak.",
+            "Topluluk özellikleri aracılığıyla diğer kullanıcıları taciz etmek, onların kimliğine bürünmek veya kişisel bilgilerini ifşa etmek.",
+            "Platforma veya API’sine erişmek için otomatik araçlar, botlar veya veri kazıyıcılar kullanmak.",
+            "Simülasyon motorunu ele geçirmeye, tersine mühendislikle çözmeye veya kopyalamaya çalışmak.",
+            "İçerik güvenliği sistemlerini veya hız sınırlarını aşmak."
           ]
         },
         {
           "type": "p",
-          "text": "İhlaller, uygulama basamaklarımız aracılığıyla ele alınır: önce uyarı, ardından geçici askıya alma ve son olarak kalıcı yasaklama. Ağır ihlaller (örneğin, CSAM, gerçek dünyadaki tehditler), hesabın derhal kapatılmasıyla ve yetkililere bildirilmesiyle sonuçlanır."
+          "text": "İhlallere kademeli yaptırım uygulanır: önce uyarı, ardından geçici olarak askıya alma, sonra kalıcı yasaklama. Ağır ihlaller (ör. çocukların cinsel istismarına ilişkin materyaller, gerçek dünyaya yönelik tehditler) hesabın derhâl kapatılması ve yetkili makamlara bildirimde bulunulmasıyla sonuçlanır."
         }
       ]
     },
@@ -93,33 +93,33 @@
         {
           "type": "ul",
           "items": [
-            "Abonelikler aylık olarak önceden faturalandırılır.",
-            "Fiyatlar 30 gün önceden bildirilmek kaydıyla değiştirilebilir.",
-            "İptal, mevcut faturalandırma döneminin sonunda geçerli olur. Kıstelyevm usulü iade yapılmaz.",
-            "Sürüm düşürmeler faturalandırma döneminin sonunda gerçekleştirilir. Fazla Echo'lar, 7 günlük bir ek sürenin ardından uyku moduna alınacaktır.",
-            "Beta ödülleri (God Mode, Creator seviyesi), belirli son kullanma tarihleri olan promosyonel aboneliklerdir."
+            "Abonelikler aylık olarak peşin faturalandırılır.",
+            "Fiyatlar, 30 gün önceden bildirilerek değiştirilebilir.",
+            "İptal, geçerli fatura döneminin sonunda yürürlüğe girer. Kullanılmayan günler için kısmi iade yapılmaz.",
+            "Alt plana geçişler fatura döneminin sonuna planlanır. Sınırı aşan Echoes, 7 günlük ek sürenin ardından kış uykusuna yatırılır.",
+            "Beta ödülleri (God Mode, Creator planı), belirli bitiş tarihleri olan promosyon abonelikleridir."
           ]
         },
         {
           "type": "p",
-          "text": "Simülasyonun kendisi asla ücretli bir duvarla kısıtlanmamıştır; Ücretsiz katmandaki bir Echo, God Mode Echo ile aynı simülasyonu deneyimler. Ücretli katmanlar daha fazla Echo, nüfuz puanı, sohbet ve kozmetik özelliklerin kilidini açar."
+          "text": "Simülasyonun kendisi asla ücretli hâle getirilmez; Ücretsiz plandaki bir Echo, God Mode planındaki bir Echo ile aynı simülasyonu deneyimler. Ücretli planlar daha fazla Echoes, Etki Puanı, sohbet ve kozmetik özellik sunar."
         }
       ]
     },
     {
-      "heading": "6. Pazaryeri",
+      "heading": "6. Marketplace",
       "blocks": [
         {
           "type": "p",
-          "text": "Pazaryeri satın alımları tek seferlik dijital ürünlerdir. Ürünler satılmaz, lisanslanır; satın alınan ürünleri platform içerisinde kullanmanız için kişisel ve devredilemez bir lisans alırsınız."
+          "text": "Marketplace üzerinden satın alınanlar, tek seferlik dijital ürünlerdir. Ürünler satılmaz, lisanslanır; satın aldığınız ürünleri platform içinde kullanmanız için size kişisel ve devredilemez bir lisans verilir."
         },
         {
           "type": "p",
-          "text": "Tüm pazar alanı öğeleri yalnızca kozmetiktir. Hiçbir satın alım simülasyon sonuçlarını, Echo davranışlarını veya nüfuz puanı erişilebilirliğini etkilemez."
+          "text": "Tüm Marketplace ürünleri yalnızca kozmetiktir. Hiçbir satın alma simülasyon sonuçlarını, Echo davranışını veya kullanılabilir Etki Puanlarını etkilemez."
         },
         {
           "type": "p",
-          "text": "AB tüketicileri: dijital içeriği satın alıp anında erişim talep ederek, teslimat başladığında 14 günlük cayma hakkınızı kaybettiğinizi kabul etmiş olursunuz."
+          "text": "AB tüketicileri: Dijital içeriği satın alıp içeriğe hemen erişim talep ederek, teslimat başladığında 14 günlük cayma hakkınızı kaybedeceğinizi kabul edersiniz."
         }
       ]
     },
@@ -128,7 +128,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes, açık veya zımni herhangi bir garanti olmaksızın \"olduğu gibi\" sunulmaktadır. Size karşı toplam sorumluluğumuz, talepten önceki 12 ay içinde bize ödediğiniz tutarla sınırlıdır."
+          "text": "Multiverse Echoes, açık veya zımni hiçbir garanti verilmeksizin “olduğu gibi” sunulur. Size karşı toplam sorumluluğumuz, talepten önceki 12 ay içinde bize ödediğiniz tutarla sınırlıdır."
         },
         {
           "type": "p",
@@ -137,28 +137,28 @@
         {
           "type": "ul",
           "items": [
-            "Rahatsız edici, yanlış veya saldırgan olan yapay zeka tarafından oluşturulmuş içerikler.",
+            "Yapay zekâ tarafından üretilen rahatsız edici, hatalı veya saldırgan içerikler.",
             "Simülasyon sonuçları veya Echo davranışı.",
-            "Hatalar, kesintiler veya bakım nedeniyle kaybolan simülasyon ilerlemesi.",
-            "Diğer kullanıcıların Yankıları tarafından gerçekleştirilen işlemler.",
-            "Echo davranışının veya anlatı içeriğinin neden olduğu duygusal sıkıntı."
+            "Hatalar, kesintiler veya bakım nedeniyle kaybedilen simülasyon ilerlemesi.",
+            "Diğer kullanıcılara ait Echoes tarafından gerçekleştirilen eylemler.",
+            "Echo davranışının veya anlatı içeriğinin yol açtığı duygusal sıkıntı."
           ]
         }
       ]
     },
     {
-      "heading": "8. Beta feragatnamesi",
+      "heading": "8. Beta sürümüne ilişkin sorumluluk reddi",
       "blocks": [
         {
           "type": "callout",
           "blocks": [
             {
               "type": "p",
-              "text": "Multiverse Echoes şu anda **beta** aşamasındadır. Platform aktif geliştirme sürecindedir. Özellikler, erişilebilirlik ve fiyatlandırma değişiklik gösterebilir. Verilerinizi korumak için çaba göstersek de, beta süreci boyunca veri kaybına karşı garanti veremiyoruz."
+              "text": "Multiverse Echoes şu anda **beta** aşamasındadır. Platform aktif olarak geliştirilmektedir. Özellikler, erişilebilirlik ve fiyatlandırma değişebilir. Verilerinizi korumak için çaba göstersek de beta süresince veri kaybı yaşanmayacağını garanti edemeyiz."
             },
             {
               "type": "p",
-              "text": "Beta sürümüne katılarak, bu riskleri kabul etmiş ve platformun çalışma süresi, veri bütünlüğü veya özelliklerin kullanılabilirliği konusunda hiçbir garanti vermediğini onaylamış olursunuz."
+              "text": "Betaya katılarak bu riskleri kabul eder ve platformun çalışma süresi, veri bütünlüğü veya özelliklerin kullanılabilirliği konusunda hiçbir garanti vermediğini onaylarsınız."
             }
           ]
         }
@@ -169,11 +169,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hesabınızı istediğiniz zaman Ayarlar → Gizlilik → Hesabı Sil yoluyla silebilirsiniz. Hesap silme işlemi, iptal edebileceğiniz 30 günlük bir bekleme süresini takip eder."
+          "text": "Hesabınızı istediğiniz zaman Ayarlar → Gizlilik → Hesabı Sil yolunu izleyerek silebilirsiniz. Hesap silme işleminde, vazgeçebileceğiniz 30 günlük bir bekleme süresi uygulanır."
         },
         {
           "type": "p",
-          "text": "Yaptırım basamaklarımızı takip ederek, bu şartların ihlali durumunda hesabınızı askıya alabilir veya sonlandırabiliriz. Sonlandırma durumunda, tüm platform özelliklerine ve satın alınan pazaryeri öğelerine erişiminizi kaybedersiniz (devredilemez lisanslar hesapla birlikte sona erer)."
+          "text": "Bu koşulları ihlal etmeniz hâlinde, kademeli yaptırım sistemimize uygun olarak hesabınızı askıya alabilir veya kapatabiliriz. Hesabınız kapatıldığında tüm platform özelliklerine ve satın aldığınız Marketplace ürünlerine erişiminizi kaybedersiniz (devredilemez lisanslar hesapla birlikte sona erer)."
         }
       ]
     },
@@ -182,16 +182,16 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Herhangi bir uyuşmazlığı gayriresmi yollarla çözmek için öncelikle [conduct@echolabsme.com](mailto:conduct@echolabsme.com) adresinden bizimle iletişime geçmenizi öneririz. Bir çözüme ulaşılamaması durumunda, uyuşmazlıklar Echo Labs'in kurulduğu yargı bölgesinin yasalarına tabi olacaktır. AB tüketicileri, AB tüketici koruma yasaları kapsamında kendi yerel mahkemelerinde dava açma haklarını saklı tutarlar."
+          "text": "Herhangi bir anlaşmazlığı dostane yoldan çözmek için öncelikle [conduct@echolabsme.com](mailto:conduct@echolabsme.com) adresinden bizimle iletişime geçmenizi öneririz. Bir çözüme ulaşamazsak anlaşmazlıklar, Echo Labs şirketinin kurulu olduğu yargı bölgesinin yasalarına tabi olur. AB'deki tüketiciler, AB tüketici koruma mevzuatı uyarınca kendi yerel mahkemelerinde dava açma hakkını saklı tutar."
         }
       ]
     },
     {
-      "heading": "11. Bu şartlardaki değişiklikler",
+      "heading": "11. Bu koşullarda yapılan değişiklikler",
       "blocks": [
         {
           "type": "p",
-          "text": "Bu şartları zaman zaman güncelleyebiliriz. Önemli değişiklikler, yürürlüğe girmeden en az 30 gün önce e-posta veya uygulama içi bildirim yoluyla iletilecektir. Değişiklikler yürürlüğe girdikten sonra platformun kullanılmaya devam edilmesi, bu değişikliklerin kabul edildiği anlamına gelir."
+          "text": "Bu koşulları zaman zaman güncelleyebiliriz. Önemli değişiklikler, yürürlüğe girmeden en az 30 gün önce e-posta veya uygulama içi bildirim yoluyla duyurulur. Değişiklikler yürürlüğe girdikten sonra platformu kullanmaya devam etmeniz, bunları kabul ettiğiniz anlamına gelir."
         }
       ]
     },
@@ -200,7 +200,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Bu şartlarla ilgili sorularınız için [conduct@echolabsme.com](mailto:conduct@echolabsme.com) adresi üzerinden iletişime geçin."
+          "text": "Bu koşullarla ilgili sorularınız için [conduct@echolabsme.com](mailto:conduct@echolabsme.com) adresinden bizimle iletişime geçin."
         }
       ]
     }

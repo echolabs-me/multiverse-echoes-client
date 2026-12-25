@@ -3,15 +3,15 @@
   "lastUpdated": "31 Mac 2026",
   "sections": [
     {
-      "heading": "1. Apa itu Multiverse Echoes",
+      "heading": "1. Apakah itu Multiverse Echoes",
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes adalah Platform Simulasi Kehidupan Autonomus (ALSP). Anda mencipta ejen Echo AI diri anda dengan prom \"bagaimana jika\". Echo hidup secara autonomus dalam Shard bertema. Anda memerhati, memberi dorongan, dan berbual — anda tidak pernah mengawal."
+          "text": "Multiverse Echoes ialah Platform Simulasi Kehidupan Autonomi (ALSP). Anda mencipta ejen AI Echo bagi diri anda dengan gesaan “bagaimana jika”. Echoes hidup secara autonomi dalam Shards bertema. Anda memerhati, memberikan cadangan halus dan berbual — anda tidak sekali-kali mengawal."
         },
         {
           "type": "p",
-          "text": "Platform ini menjana kandungan dipacu AI berdasarkan data persona anda. Kami tidak menjamin sebarang hasil simulasi yang khusus. Echoes adalah autonomi — tingkah laku, catatan diari, hubungan, dan peristiwa kehidupan mereka dijana oleh AI dan mungkin tidak menepati jangkaan anda."
+          "text": "Platform ini menjana kandungan dipacu AI berdasarkan data persona anda. Kami tidak menjamin sebarang hasil simulasi tertentu. Echoes bersifat autonomi — tingkah laku, catatan diari, hubungan dan peristiwa hidup mereka dijana oleh AI dan mungkin tidak menepati jangkaan anda."
         }
       ]
     },
@@ -21,10 +21,10 @@
         {
           "type": "ul",
           "items": [
-            "Anda mestilah berumur sekurang-kurangnya 16 tahun untuk menggunakan platform ini.",
+            "Anda mesti berumur sekurang-kurangnya 16 tahun untuk menggunakan platform ini.",
             "Anda mesti memberikan maklumat pendaftaran yang tepat.",
-            "Anda bertanggungjawab untuk menjaga keselamatan maklumat log masuk akaun anda.",
-            "Satu akaun bagi setiap orang. Akaun kongsi atau automatik tidak dibenarkan."
+            "Anda bertanggungjawab menjaga keselamatan bukti kelayakan akaun anda.",
+            "Satu akaun bagi setiap orang. Akaun yang dikongsi atau diautomasikan tidak dibenarkan."
           ]
         }
       ]
@@ -34,36 +34,36 @@
       "blocks": [
         {
           "type": "h3",
-          "text": "Data peribadi anda"
+          "text": "Data persona anda"
         },
         {
           "type": "p",
-          "text": "Anda mengekalkan pemilikan maklumat biografi, huraian personaliti, dan gesaan \"what-if\" yang anda hantar. Dengan mencipta Echo, anda memberikan kami lesen bukan eksklusif, bebas royalti, dan seluruh dunia untuk memproses data ini bagi menjalankan simulasi tersebut. Anda boleh membatalkan lesen ini pada bila-bila masa dengan memadamkan Echo atau akaun anda."
+          "text": "Anda mengekalkan pemilikan maklumat biografi, huraian personaliti dan gesaan bagaimana jika yang anda serahkan. Dengan mencipta Echo, anda memberi kami lesen seluruh dunia, bukan eksklusif dan bebas royalti untuk memproses data ini bagi menjalankan simulasi. Anda boleh membatalkan lesen ini pada bila-bila masa dengan memadamkan Echo tersebut atau akaun anda."
         },
         {
           "type": "h3",
-          "text": "Kandungan dijana AI"
+          "text": "Kandungan janaan AI"
         },
         {
           "type": "p",
-          "text": "Anda diberikan lesen eksklusif, kekal, dan bebas royalti untuk menggunakan, berkongsi, mengubah suai, dan mengeksploitasi secara komersial kandungan yang dijana oleh Echo anda (catatan diari, peristiwa kehidupan, transkrip perbualan). Anda boleh menerbitkan diari Echo anda sebagai buku, mencipta video daripada paparan sorotan, atau menggunakan naratif yang dijana dalam apa jua cara yang anda pilih."
+          "text": "Anda diberikan lesen eksklusif, kekal dan bebas royalti untuk menggunakan, berkongsi, mengubah suai dan mengeksploitasi secara komersial kandungan yang dijana oleh Echo anda (catatan diari, peristiwa hidup, transkrip perbualan). Anda boleh menerbitkan diari Echo anda sebagai buku, mencipta video daripada kompilasi sorotan atau menggunakan naratif yang dijana dalam apa-apa cara yang anda pilih."
         },
         {
           "type": "p",
-          "text": "Kami mengekalkan lesen bukan eksklusif untuk menggunakan kandungan Echo yang dinyahkenal pasti dan diagregatkan bagi tujuan pemasaran platform, penyelidikan, dan penambahbaikan. Kami tidak akan menghubungkan kandungan tersebut kepada anda tanpa kebenaran anda."
+          "text": "Kami mengekalkan lesen bukan eksklusif untuk menggunakan kandungan Echo yang diagregatkan dan tanpa nama bagi tujuan pemasaran, penyelidikan dan penambahbaikan platform. Kami tidak akan mengaitkan kandungan dengan anda tanpa kebenaran anda."
         },
         {
           "type": "h3",
-          "text": "Kandungan rentas pengguna"
+          "text": "Kandungan silang pengguna"
         },
         {
           "type": "p",
-          "text": "Apabila Echo daripada pengguna yang berbeza berinteraksi, setiap pengguna memiliki perspektif Echo mereka terhadap peristiwa yang dikongsi. Tiada pengguna yang boleh menuntut pemilikan eksklusif ke atas naratif yang dikongsi. Platform ini mungkin menggunakan kandungan munculan rentas pengguna untuk suapan Shard dan naratif peristiwa global."
+          "text": "Apabila Echoes daripada pengguna yang berbeza berinteraksi, setiap pengguna memiliki perspektif Echo masing-masing tentang peristiwa yang dikongsi. Tiada mana-mana pengguna boleh menuntut pemilikan eksklusif ke atas naratif yang dikongsi. Platform boleh menggunakan kandungan yang muncul daripada interaksi antara pengguna untuk suapan Shard dan naratif peristiwa global."
         }
       ]
     },
     {
-      "heading": "4. Tingkah laku yang dilarang",
+      "heading": "4. Kelakuan yang dilarang",
       "blocks": [
         {
           "type": "p",
@@ -72,18 +72,18 @@
         {
           "type": "ul",
           "items": [
-            "Cipta Echoes pihak ketiga yang sebenar tanpa keizinan mereka.",
-            "Hantar data persona yang direka untuk menjana kandungan yang berbahaya, menyalahi undang-undang, atau menyalahgunakan.",
-            "Cuba eksploitasi mata pengaruh atau mekanik simulasi untuk memanipulasi Echo orang lain.",
-            "Mengganggu, menyamar, atau mendedahkan maklumat peribadi pengguna lain melalui ciri komuniti.",
-            "Gunakan alatan automatik, bot, atau pengikis untuk mengakses platform atau API tersebut.",
-            "Cuba mengekstrak, melakukan kejuruteraan terbalik, atau mereplikasi enjin simulasi.",
+            "Mencipta Echoes berdasarkan pihak ketiga yang benar-benar wujud tanpa persetujuan mereka.",
+            "Menyerahkan data persona yang direka untuk menjana kandungan yang berbahaya, menyalahi undang-undang atau kesat.",
+            "Cuba mengeksploitasi Mata Pengaruh atau mekanik simulasi untuk memanipulasi Echoes milik orang lain.",
+            "Mengganggu, menyamar sebagai atau mendedahkan maklumat peribadi pengguna lain melalui ciri komuniti.",
+            "Menggunakan alat automatik, bot atau pengikis data untuk mengakses platform ini atau API-nya.",
+            "Cuba mengekstrak, melakukan kejuruteraan balikan terhadap atau meniru enjin simulasi.",
             "Memintas sistem keselamatan kandungan atau had kadar."
           ]
         },
         {
           "type": "p",
-          "text": "Pelanggaran dikendalikan melalui tangga penguatkuasaan kami: amaran pertama, kemudian penggantungan sementara, kemudian pengharaman kekal. Pelanggaran berat (cth. CSAM, ancaman dunia nyata) akan mengakibatkan penamatan serta-merta dan laporan kepada pihak berkuasa."
+          "text": "Pelanggaran dikendalikan melalui tangga penguatkuasaan kami: mula-mula amaran, kemudian penggantungan sementara, kemudian larangan kekal. Pelanggaran serius (contohnya, CSAM, ancaman di dunia nyata) mengakibatkan penamatan serta-merta dan pelaporan kepada pihak berkuasa."
         }
       ]
     },
@@ -93,33 +93,33 @@
         {
           "type": "ul",
           "items": [
-            "Langganan dibilkan setiap bulan lebih awal.",
+            "Langganan dibilkan setiap bulan secara pendahuluan.",
             "Harga boleh berubah dengan notis 30 hari.",
-            "Pembatalan berkuat kuasa pada akhir tempoh pengebilan semasa. Tiada bayaran balik prorata.",
-            "Penurunan taraf dijadualkan pada akhir tempoh pengebilan. Lebihan Echoes akan dihibernasikan selepas tempoh tangguh selama 7 hari.",
-            "Ganjaran Beta (Mod Tuhan, tahap Pencipta) adalah langganan promosi dengan tarikh tamat tempoh yang ditetapkan."
+            "Pembatalan berkuat kuasa pada akhir tempoh pengebilan semasa. Tiada bayaran balik secara pro rata.",
+            "Turun taraf dijadualkan pada akhir tempoh pengebilan. Echoes yang melebihi had akan dihibernasikan selepas tempoh tangguh 7 hari.",
+            "Ganjaran beta (God Mode, pelan Creator) ialah langganan promosi dengan tarikh tamat tempoh yang ditetapkan."
           ]
         },
         {
           "type": "p",
-          "text": "Simulasi itu sendiri tidak pernah disekat dengan bayaran — Echo tahap Percuma mengalami simulasi yang sama seperti Echo Mod Tuhan. Tahap berbayar membuka lebih banyak Echo, mata pengaruh, perbualan, dan ciri kosmetik."
+          "text": "Simulasi itu sendiri tidak sekali-kali disekat di sebalik bayaran — Echo pelan Percuma mengalami simulasi yang sama seperti Echo God Mode. Pelan berbayar membuka lebih banyak Echoes, Mata Pengaruh, perbualan dan ciri kosmetik."
         }
       ]
     },
     {
-      "heading": "6. Pasaran",
+      "heading": "6. Marketplace",
       "blocks": [
         {
           "type": "p",
-          "text": "Pembelian Marketplace adalah barangan digital sekali guna. Item adalah dilesenkan, bukan dijual — anda menerima lesen peribadi, tidak boleh dipindah milik untuk menggunakan item yang dibeli di dalam platform."
+          "text": "Pembelian di Marketplace ialah barangan digital yang dibeli sekali sahaja. Item dilesenkan, bukan dijual — anda menerima lesen peribadi yang tidak boleh dipindah milik untuk menggunakan item yang dibeli dalam platform."
         },
         {
           "type": "p",
-          "text": "Semua item pasaran adalah untuk kosmetik sahaja. Tiada pembelian yang menjejaskan hasil simulasi, tingkah laku Echo, atau ketersediaan mata pengaruh."
+          "text": "Semua item Marketplace bersifat kosmetik sahaja. Tiada pembelian yang mempengaruhi hasil simulasi, tingkah laku Echo atau ketersediaan Mata Pengaruh."
         },
         {
           "type": "p",
-          "text": "Pengguna EU: dengan membeli dan meminta akses segera kepada kandungan digital, anda mengakui bahawa anda kehilangan hak penarikan diri selama 14 hari sebaik sahaja penghantaran bermula."
+          "text": "Pengguna di EU: dengan membeli dan meminta akses serta-merta kepada kandungan digital, anda mengakui bahawa anda kehilangan hak penarikan diri 14 hari anda sebaik sahaja penghantaran bermula."
         }
       ]
     },
@@ -128,7 +128,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes disediakan “seadanya” tanpa sebarang waranti, sama ada nyata atau tersirat. Jumlah liabiliti kami kepada anda adalah terhad kepada jumlah yang telah anda bayar kepada kami dalam tempoh 12 bulan sebelum tuntutan dibuat."
+          "text": "Multiverse Echoes disediakan “sebagaimana adanya” tanpa sebarang jenis waranti, sama ada nyata atau tersirat. Jumlah liabiliti kami kepada anda terhad kepada jumlah yang telah anda bayar kepada kami dalam tempoh 12 bulan sebelum tuntutan dibuat."
         },
         {
           "type": "p",
@@ -137,11 +137,11 @@
         {
           "type": "ul",
           "items": [
-            "Kandungan janaaan AI yang menyedihkan, tidak tepat, atau menyinggung perasaan.",
+            "Kandungan janaan AI yang mengganggu emosi, tidak tepat atau menyinggung perasaan.",
             "Hasil simulasi atau tingkah laku Echo.",
-            "Kemajuan simulasi hilang akibat pepijat, gangguan, atau penyelenggaraan.",
-            "Tindakan yang diambil oleh Echo pengguna lain.",
-            "Tekanan emosi yang disebabkan oleh tingkah laku atau kandungan naratif Echo."
+            "Kehilangan kemajuan simulasi akibat pepijat, gangguan perkhidmatan atau penyelenggaraan.",
+            "Tindakan yang diambil oleh Echoes milik pengguna lain.",
+            "Tekanan emosi yang disebabkan oleh tingkah laku Echo atau kandungan naratif."
           ]
         }
       ]
@@ -154,11 +154,11 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Multiverse Echoes kini berada dalam fasa **beta**. Platform ini sedang dalam pembangunan aktif. Ciri-ciri, ketersediaan, dan harga mungkin berubah. Walaupun kami berusaha untuk mengekalkan data anda, kami tidak dapat menjamin terhadap kehilangan data semasa fasa beta."
+              "text": "Multiverse Echoes kini dalam peringkat **beta**. Platform ini sedang dibangunkan secara aktif. Ciri, ketersediaan dan harga boleh berubah. Walaupun kami berusaha untuk memelihara data anda, kami tidak dapat menjamin bahawa kehilangan data tidak akan berlaku semasa beta."
             },
             {
               "type": "p",
-              "text": "Dengan menyertai beta ini, anda mengakui risiko-risiko ini dan bersetuju bahawa platform tidak memberi sebarang jaminan tentang masa aktif, integriti data, atau ketersediaan ciri."
+              "text": "Dengan menyertai beta, anda mengakui risiko ini dan bersetuju bahawa platform tidak memberikan sebarang jaminan tentang masa beroperasi, integriti data atau ketersediaan ciri."
             }
           ]
         }
@@ -169,11 +169,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Anda boleh memadam akaun anda pada bila-bila masa melalui Tetapan → Privasi → Padam Akaun. Pemadaman akaun tertakluk kepada tempoh bertenang selama 30 hari di mana anda boleh membatalkannya."
+          "text": "Anda boleh memadamkan akaun anda pada bila-bila masa melalui Tetapan → Privasi → Padam Akaun. Pemadaman akaun tertakluk pada tempoh tangguh 30 hari dan anda boleh membatalkannya dalam tempoh tersebut."
         },
         {
           "type": "p",
-          "text": "Kami boleh menggantung atau menamatkan akaun anda atas pelanggaran terma-terma ini, mengikut tangga penguatkuasaan kami. Apabila ditamatkan, anda akan kehilangan akses kepada semua ciri platform dan item pasaran yang dibeli (lesen yang tidak boleh dipindah milik akan berakhir bersama akaun tersebut)."
+          "text": "Kami boleh menggantung atau menamatkan akaun anda atas pelanggaran terma ini, mengikut tangga penguatkuasaan kami. Selepas penamatan, anda kehilangan akses kepada semua ciri platform dan item Marketplace yang dibeli (lesen yang tidak boleh dipindah milik tamat bersama akaun)."
         }
       ]
     },
@@ -182,25 +182,25 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Kami menggalakkan anda untuk menghubungi kami terlebih dahulu di [conduct@echolabsme.com](mailto:conduct@echolabsme.com) untuk menyelesaikan sebarang pertikaian secara tidak rasmi. Jika kami tidak dapat mencapai penyelesaian, pertikaian akan ditadbir oleh undang-undang bidang kuasa di mana Echo Labs diperbadankan. Pengguna EU mengekalkan hak untuk membawa tuntutan ke mahkamah tempatan mereka di bawah undang-undang perlindungan pengguna EU."
+          "text": "Kami menggalakkan anda menghubungi kami terlebih dahulu di [conduct@echolabsme.com](mailto:conduct@echolabsme.com) untuk menyelesaikan sebarang pertikaian secara tidak formal. Jika kita tidak dapat mencapai penyelesaian, pertikaian akan ditadbir oleh undang-undang bidang kuasa tempat Echo Labs diperbadankan. Pengguna di EU mengekalkan hak untuk membuat tuntutan di mahkamah tempatan mereka di bawah undang-undang perlindungan pengguna EU."
         }
       ]
     },
     {
-      "heading": "11. Perubahan kepada terma-terma ini",
+      "heading": "11. Perubahan pada terma ini",
       "blocks": [
         {
           "type": "p",
-          "text": "Kami mungkin mengemas kini terma ini dari semasa ke semasa. Perubahan penting akan dimaklumkan melalui e-mel atau pemberitahuan dalam aplikasi sekurang-kurangnya 30 hari sebelum berkuat kuasa. Penggunaan platform yang berterusan selepas perubahan berkuat kuasa dianggap sebagai penerimaan."
+          "text": "Kami boleh mengemas kini terma ini dari semasa ke semasa. Perubahan material akan dimaklumkan melalui e-mel atau pemberitahuan dalam aplikasi sekurang-kurangnya 30 hari sebelum berkuat kuasa. Penggunaan platform yang berterusan selepas perubahan berkuat kuasa dianggap sebagai penerimaan."
         }
       ]
     },
     {
-      "heading": "12. Hubungi",
+      "heading": "12. Hubungi kami",
       "blocks": [
         {
           "type": "p",
-          "text": "Untuk pertanyaan mengenai terma-terma ini, hubungi [conduct@echolabsme.com](mailto:conduct@echolabsme.com)."
+          "text": "Untuk pertanyaan tentang terma ini, hubungi [conduct@echolabsme.com](mailto:conduct@echolabsme.com)."
         }
       ]
     }

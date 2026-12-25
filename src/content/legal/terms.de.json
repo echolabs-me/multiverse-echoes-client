@@ -7,23 +7,23 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes ist eine autonome Lebenssimulationsplattform (ALSP). Sie erstellen KI-Echo-Agenten von sich selbst mit „Was-wäre-wenn“-Prompts. Echos leben autonom in thematischen Shards. Sie beobachten, geben Impulse und konversieren – Sie kontrollieren niemals."
+          "text": "Multiverse Echoes ist eine Plattform für autonome Lebenssimulation (ALSP). Mit „Was-wäre-wenn“-Prompts erstellen Sie Echo-KI-Agenten von sich selbst. Echoes leben autonom in thematisch gestalteten Shards. Sie beobachten, geben Anstöße und führen Gespräche – Sie steuern niemals."
         },
         {
           "type": "p",
-          "text": "Die Plattform generiert KI-gesteuerte Inhalte basierend auf Ihren Persona-Daten. Wir garantieren keine spezifischen Simulationsergebnisse. Echoes sind autonom – ihr Verhalten, ihre Tagebucheinträge, Beziehungen und Lebensereignisse werden von einer KI generiert und entsprechen möglicherweise nicht Ihren Erwartungen."
+          "text": "Die Plattform generiert KI-gestützte Inhalte auf Grundlage Ihrer Persönlichkeitsdaten. Wir garantieren keine bestimmten Simulationsergebnisse. Echoes sind autonom – ihr Verhalten, ihre Tagebucheinträge, Beziehungen und Lebensereignisse werden von KI generiert und entsprechen möglicherweise nicht Ihren Erwartungen."
         }
       ]
     },
     {
-      "heading": "2. Teilnahmeberechtigung",
+      "heading": "2. Nutzungsvoraussetzungen",
       "blocks": [
         {
           "type": "ul",
           "items": [
             "Sie müssen mindestens 16 Jahre alt sein, um diese Plattform zu nutzen.",
-            "Sie müssen korrekte Registrierungsinformationen angeben.",
-            "Sie sind für die Sicherheit Ihrer Kontodaten verantwortlich.",
+            "Sie müssen bei der Registrierung korrekte Angaben machen.",
+            "Sie sind für die Sicherheit Ihrer Kontozugangsdaten verantwortlich.",
             "Ein Konto pro Person. Gemeinsam genutzte oder automatisierte Konten sind nicht gestattet."
           ]
         }
@@ -34,11 +34,11 @@
       "blocks": [
         {
           "type": "h3",
-          "text": "Deine persönlichen Daten"
+          "text": "Ihre Persönlichkeitsdaten"
         },
         {
           "type": "p",
-          "text": "Sie behalten das Eigentum an den biografischen Informationen, Persönlichkeitsbeschreibungen und What-if-Prompts, die Sie übermitteln. Durch das Erstellen eines Echos gewähren Sie uns eine weltweite, nicht-exklusive und lizenzfreie Lizenz zur Verarbeitung dieser Daten für den Betrieb der Simulation. Sie können diese Lizenz jederzeit widerrufen, indem Sie das Echo oder Ihr Konto löschen."
+          "text": "Sie bleiben Eigentümer der biografischen Informationen, Persönlichkeitsbeschreibungen und Was-wäre-wenn-Prompts, die Sie übermitteln. Indem Sie ein Echo erstellen, gewähren Sie uns eine weltweite, nicht ausschließliche, gebührenfreie Lizenz zur Verarbeitung dieser Daten für den Betrieb der Simulation. Sie können diese Lizenz jederzeit widerrufen, indem Sie das Echo oder Ihr Konto löschen."
         },
         {
           "type": "h3",
@@ -46,11 +46,11 @@
         },
         {
           "type": "p",
-          "text": "Ihnen wird eine exklusive, unbefristete und gebührenfreie Lizenz gewährt, die von Ihrem Echo generierten Inhalte (Tagebucheinträge, Lebensereignisse, Gesprächsprotokolle) zu nutzen, zu teilen, zu modifizieren und kommerziell zu verwerten. Sie dürfen das Tagebuch Ihres Echos als Buch veröffentlichen, Videos aus Highlight-Zusammenschnitten erstellen oder generierte Erzählungen in jeder gewünschten Weise verwenden."
+          "text": "Sie erhalten eine ausschließliche, unbefristete, gebührenfreie Lizenz, die von Ihrem Echo generierten Inhalte (Tagebucheinträge, Lebensereignisse, Gesprächsprotokolle) zu nutzen, zu teilen, zu bearbeiten und kommerziell zu verwerten. Sie dürfen das Tagebuch von Ihrem Echo als Buch veröffentlichen, Videos aus Highlight-Reels erstellen oder generierte Erzählungen auf jede von Ihnen gewünschte Weise verwenden."
         },
         {
           "type": "p",
-          "text": "Wir behalten uns eine nicht-exklusive Lizenz vor, anonymisierte, aggregierte Echo-Inhalte für Plattformmarketing, Forschung und Verbesserungen zu nutzen. Wir werden Inhalte ohne Ihre Erlaubnis nicht Ihnen zuschreiben."
+          "text": "Wir behalten eine nicht ausschließliche Lizenz, anonymisierte, aggregierte Echo-Inhalte für Marketing, Forschung und Verbesserung der Plattform zu nutzen. Wir werden Ihnen ohne Ihre Erlaubnis keine Inhalte namentlich zuordnen."
         },
         {
           "type": "h3",
@@ -58,12 +58,12 @@
         },
         {
           "type": "p",
-          "text": "Wenn Echos verschiedener Nutzer interagieren, besitzt jeder Nutzer die Perspektive seines eigenen Echos auf gemeinsam erlebte Ereignisse. Keiner der Nutzer kann einen exklusiven Anspruch auf gemeinsame Narrative erheben. Die Plattform kann nutzerübergreifende, emergenten Inhalte für Shard-Feeds und globale Ereignisnarrative verwenden."
+          "text": "Wenn Echoes verschiedener Nutzer miteinander interagieren, gehört jedem Nutzer die Perspektive des eigenen Echo auf gemeinsame Ereignisse. Keiner der Nutzer kann ausschließliches Eigentum an gemeinsamen Erzählungen beanspruchen. Die Plattform darf nutzerübergreifend entstandene Inhalte für Shard-Feeds und Erzählungen zu globalen Ereignissen verwenden."
         }
       ]
     },
     {
-      "heading": "4. Unzulässiges Verhalten",
+      "heading": "4. Verbotenes Verhalten",
       "blocks": [
         {
           "type": "p",
@@ -72,18 +72,18 @@
         {
           "type": "ul",
           "items": [
-            "Erstellen Sie Echos echter Dritter ohne deren Zustimmung.",
-            "Übermitteln Sie personenbezogene Daten, die darauf ausgelegt sind, schädliche, illegale oder missbräuchliche Inhalte zu generieren.",
-            "Versuchen Sie, Einflussspunkte oder Simulationsmechaniken auszunutzen, um die Echos anderer zu manipulieren.",
-            "Belästigen Sie andere Nutzer, geben Sie sich als diese aus oder veröffentlichen Sie deren private Daten über Community-Funktionen.",
-            "Verwenden Sie automatisierte Tools, Bots oder Scraper, um auf die Plattform oder deren API zuzugreifen.",
-            "Versuchen Sie nicht, die Simulationsengine zu extrahieren, per Reverse Engineering zu analysieren oder zu replizieren.",
-            "Umgehung von Content-Safety-Systemen oder Ratenbegrenzungen."
+            "Echoes von realen Dritten ohne deren Einwilligung erstellen.",
+            "Persönlichkeitsdaten übermitteln, die darauf ausgelegt sind, schädliche, rechtswidrige oder missbräuchliche Inhalte zu generieren.",
+            "Versuchen, Einflusspunkte oder Simulationsmechaniken auszunutzen, um die Echoes anderer zu manipulieren.",
+            "Andere Nutzer über Community-Funktionen belästigen, sich als sie ausgeben oder ihre privaten Daten veröffentlichen (Doxing).",
+            "Automatisierte Tools, Bots oder Scraper verwenden, um auf die Plattform oder ihre API zuzugreifen.",
+            "Versuchen, die Simulations-Engine zu extrahieren, durch Reverse Engineering zu analysieren oder nachzubilden.",
+            "Systeme zur Inhaltssicherheit oder Ratenbegrenzungen umgehen."
           ]
         },
         {
           "type": "p",
-          "text": "Verstöße werden über unsere Eskalationsstufen gehandhabt: zuerst eine Verwarnung, dann eine vorübergehende Sperrung, dann ein permanenter Bann. Schwere Verstöße (z. B. CSAM, reale Drohungen) führen zur sofortigen Kündigung und Meldung an die Behörden."
+          "text": "Verstöße werden nach unserem Stufenverfahren geahndet: zuerst eine Verwarnung, dann eine vorübergehende Sperrung, dann ein dauerhafter Ausschluss. Schwere Verstöße (z. B. Darstellungen sexuellen Kindesmissbrauchs, Drohungen in der realen Welt) führen zur sofortigen Kündigung und zur Anzeige bei den Behörden."
         }
       ]
     },
@@ -93,33 +93,33 @@
         {
           "type": "ul",
           "items": [
-            "Abonnements werden monatlich im Voraus in Rechnung gestellt.",
-            "Preise können mit einer Frist von 30 Tagen geändert werden.",
-            "Die Kündigung wird zum Ende des aktuellen Abrechnungszeitraums wirksam. Es erfolgt keine anteilige Erstattung.",
-            "Downgrades sind für das Ende des Abrechnungszeitraums geplant. Überschüssige Echoes werden nach einer 7-tägigen Kulanzfrist in den Ruhezustand versetzt.",
-            "Beta-Belohnungen (God Mode, Creator-Stufe) sind Werbe-Abonnements mit festgelegten Ablaufdaten."
+            "Abonnements werden monatlich im Voraus abgerechnet.",
+            "Preise können sich mit einer Ankündigungsfrist von 30 Tagen ändern.",
+            "Eine Kündigung wird zum Ende des laufenden Abrechnungszeitraums wirksam. Es gibt keine anteiligen Rückerstattungen.",
+            "Downgrades werden zum Ende des Abrechnungszeitraums vorgemerkt. Überzählige Echoes werden nach einer Übergangsfrist von 7 Tagen in den Winterschlaf versetzt.",
+            "Beta-Prämien (God Mode, Tarif Creator) sind Aktionsabonnements mit festgelegtem Ablaufdatum."
           ]
         },
         {
           "type": "p",
-          "text": "Die Simulation selbst ist niemals hinter einer Paywall – ein Echo der kostenlosen Stufe erlebt dieselbe Simulation wie ein Echo im God Mode. Kostenpflichtige Stufen schalten mehr Echos, Einflussspunkte, Gespräche und kosmetische Funktionen frei."
+          "text": "Die Simulation selbst liegt nie hinter einer Bezahlschranke – ein Echo im Tarif „Kostenlos“ erlebt dieselbe Simulation wie ein Echo im Tarif „God Mode“. Kostenpflichtige Tarife schalten mehr Echoes, Einflusspunkte, Gespräche und kosmetische Funktionen frei."
         }
       ]
     },
     {
-      "heading": "6. Marktplatz",
+      "heading": "6. Marketplace",
       "blocks": [
         {
           "type": "p",
-          "text": "Käufe im Marketplace sind einmalige digitale Güter. Artikel werden lizenziert, nicht verkauft – Sie erhalten eine persönliche, nicht übertragbare Lizenz zur Nutzung der gekauften Artikel innerhalb der Plattform."
+          "text": "Käufe im Marketplace sind einmalig erworbene digitale Güter. Artikel werden lizenziert, nicht verkauft – Sie erhalten eine persönliche, nicht übertragbare Lizenz zur Nutzung der gekauften Artikel innerhalb der Plattform."
         },
         {
           "type": "p",
-          "text": "Alle Marketplace-Gegenstände sind rein kosmetisch. Kein Kauf beeinflusst die Simulationsergebnisse, das Verhalten der Echos oder die Verfügbarkeit von Einflusswerten."
+          "text": "Alle Artikel im Marketplace sind rein kosmetisch. Kein Kauf beeinflusst Simulationsergebnisse, das Verhalten von Echoes oder die Verfügbarkeit von Einflusspunkten."
         },
         {
           "type": "p",
-          "text": "EU-Verbraucher: Mit dem Kauf und der Anforderung des sofortigen Zugriffs auf digitale Inhalte erkennen Sie an, dass Sie Ihr 14-tägiges Widerrufsrecht verlieren, sobald die Lieferung beginnt."
+          "text": "Verbraucher in der EU: Indem Sie digitale Inhalte kaufen und sofortigen Zugriff darauf verlangen, erkennen Sie an, dass Sie Ihr 14-tägiges Widerrufsrecht verlieren, sobald die Bereitstellung beginnt."
         }
       ]
     },
@@ -128,7 +128,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes wird „wie besehen“ ohne jegliche Gewährleistung, weder ausdrücklich noch stillschweigend, bereitgestellt. Unsere gesamte Haftung Ihnen gegenüber ist auf den Betrag beschränkt, den Sie in den 12 Monate vor der Geltendmachung des Anspruchs an uns gezahlt haben."
+          "text": "Multiverse Echoes wird „wie besehen“ und ohne jegliche ausdrückliche oder stillschweigende Gewährleistung bereitgestellt. Unsere Gesamthaftung Ihnen gegenüber ist auf den Betrag beschränkt, den Sie uns in den 12 Monaten vor dem Anspruch gezahlt haben."
         },
         {
           "type": "p",
@@ -137,28 +137,28 @@
         {
           "type": "ul",
           "items": [
-            "KI-generierte Inhalte, die beunruhigend, ungenau oder anstößig sind.",
-            "Simulationsergebnisse oder Echo-Verhalten.",
-            "Simulationsfortschritt aufgrund von Fehlern, Ausfällen oder Wartungsarbeiten verloren.",
-            "Aktionen, die von Echoes anderer Nutzer ausgeführt wurden.",
-            "Emotionale Belastung durch Echo-Verhalten oder narrative Inhalte."
+            "KI-generierte Inhalte, die verstörend, unzutreffend oder anstößig sind.",
+            "Simulationsergebnisse oder das Verhalten von Echoes.",
+            "Verlorenen Simulationsfortschritt aufgrund von Fehlern, Ausfällen oder Wartungsarbeiten.",
+            "Handlungen der Echoes anderer Nutzer.",
+            "Emotionale Belastung durch das Verhalten von Echoes oder durch erzählerische Inhalte."
           ]
         }
       ]
     },
     {
-      "heading": "8. Beta-Haftungsausschluss",
+      "heading": "8. Beta-Hinweis",
       "blocks": [
         {
           "type": "callout",
           "blocks": [
             {
               "type": "p",
-              "text": "Multiverse Echoes befindet sich derzeit in der **Beta-Phase**. Die Plattform wird aktiv entwickelt. Funktionen, Verfügbarkeit und Preise können sich ändern. Obwohl wir uns bemühen, Ihre Daten zu bewahren, können wir während der Beta-Phase keinen Schutz vor Datenverlust garantieren."
+              "text": "Multiverse Echoes befindet sich derzeit in der **Beta**. Die Plattform wird aktiv weiterentwickelt. Funktionen, Verfügbarkeit und Preise können sich ändern. Wir bemühen uns, Ihre Daten zu erhalten, können einen Datenverlust während der Beta jedoch nicht ausschließen."
             },
             {
               "type": "p",
-              "text": "Durch die Teilnahme an der Beta nehmen Sie diese Risiken wahr und erklären sich damit einverstanden, dass die Plattform keine Garantien hinsichtlich der Betriebszeit, der Datenintegrität oder der Verfügbarkeit von Funktionen gibt."
+              "text": "Mit Ihrer Teilnahme an der Beta erkennen Sie diese Risiken an und stimmen zu, dass die Plattform keine Garantien für Betriebszeit, Datenintegrität oder Verfügbarkeit von Funktionen übernimmt."
             }
           ]
         }
@@ -169,11 +169,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Sie können Ihr Konto jederzeit unter Einstellungen → Datenschutz → Konto löschen löschen. Die Kontolöschung erfolgt nach einer 30-tägigen Frist, während der Sie den Vorgang abbrechen können."
+          "text": "Sie können Ihr Konto jederzeit unter Einstellungen → Datenschutz → Konto löschen löschen. Für die Kontolöschung gilt eine Übergangsfrist von 30 Tagen, in der Sie sie rückgängig machen können."
         },
         {
           "type": "p",
-          "text": "Wir behalten uns vor, Ihr Konto bei Verstößen gegen diese Bedingungen gemäß unserer Eskalationsstufen vorübergehend zu sperren oder dauerhaft zu kündigen. Mit der Kündigung verlieren Sie den Zugriff auf alle Plattformfunktionen und gekauften Marketplace-Artikel (nicht übertragbare Lizenzen enden mit dem Konto)."
+          "text": "Bei Verstößen gegen diese Bedingungen können wir Ihr Konto gemäß unserem abgestuften Maßnahmenkatalog sperren oder kündigen. Mit der Kündigung verlieren Sie den Zugriff auf alle Funktionen der Plattform und auf im Marketplace gekaufte Artikel (nicht übertragbare Lizenzen enden mit dem Konto)."
         }
       ]
     },
@@ -182,7 +182,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Wir empfehlen Ihnen, uns zunächst unter [conduct@echolabsme.com](mailto:conduct@echolabsme.com) zu kontaktieren, um etwaige Streitigkeiten informell beizulegen. Wenn wir keine Einigung erzielen können, unterliegen Streitigkeiten dem Recht der Gerichtsbarkeit, in der Echo Labs eingetragen ist. Verbraucher aus der EU behalten das Recht, Ansprüche vor ihren örtlichen Gerichten gemäß dem EU-Verbraucherschutzrecht geltend zu machen."
+          "text": "Wir bitten Sie, sich zunächst unter [conduct@echolabsme.com](mailto:conduct@echolabsme.com) an uns zu wenden, um Streitigkeiten informell beizulegen. Können wir keine Einigung erzielen, unterliegen Streitigkeiten dem Recht des Landes, in dem Echo Labs eingetragen ist. Verbraucher in der EU behalten das Recht, Ansprüche nach dem EU-Verbraucherschutzrecht vor ihren örtlichen Gerichten geltend zu machen."
         }
       ]
     },
@@ -191,7 +191,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Wir aktualisieren diese Bedingungen unter Umständen von Zeit zu Zeit. Wesentliche Änderungen werden per E-Mail oder per In-App-Benachrichtigung mindestens 30 Tage vor ihrem Inkrafttreten mitgeteilt. Die fortgesetzte Nutzung der Plattform nach Inkrafttreten der Änderungen gilt als Zustimmung."
+          "text": "Wir können diese Bedingungen von Zeit zu Zeit aktualisieren. Wesentliche Änderungen werden mindestens 30 Tage vor ihrem Inkrafttreten per E-Mail oder In-App-Benachrichtigung mitgeteilt. Wenn Sie die Plattform nach Inkrafttreten der Änderungen weiter nutzen, gilt dies als Zustimmung."
         }
       ]
     },

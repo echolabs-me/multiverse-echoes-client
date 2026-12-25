@@ -1,30 +1,30 @@
 {
-  "title": "Conditions d'utilisation",
+  "title": "Conditions d’utilisation",
   "lastUpdated": "31 mars 2026",
   "sections": [
     {
-      "heading": "1. Ce qu'est Multiverse Echoes",
+      "heading": "1. Ce qu’est Multiverse Echoes",
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes est une Plateforme de Simulation de Vie Autonome (ALSP). Vous créez des agents Echo IA de vous-même avec des scénarios hypothétiques. Les Echoes vivent autonomement dans des Fragments thématiques. Vous observez, orientez et conversez — vous ne contrôlez jamais."
+          "text": "Multiverse Echoes est une plateforme de simulation de vie autonome (ALSP). Vous créez des Echoes, des agents IA à votre image, à partir de scénarios « et si ». Les Echoes vivent de manière autonome dans des Shards thématiques. Vous observez, suggérez et conversez, mais vous ne contrôlez jamais."
         },
         {
           "type": "p",
-          "text": "La plateforme génère du contenu piloté par l'IA basé sur les données de votre persona. Nous ne garantissons aucun résultat de simulation spécifique. Les Échos sont autonomes — leur comportement, leurs entrées de journal, leurs relations et les événements de leur vie sont générés par l'IA et peuvent ne pas correspondre à vos attentes."
+          "text": "La plateforme génère du contenu par IA à partir des données de personnalité que vous fournissez. Nous ne garantissons aucun résultat de simulation particulier. Les Echoes sont autonomes : leur comportement, leurs entrées de journal, leurs relations et leurs événements de vie sont générés par l’IA et peuvent ne pas correspondre à vos attentes."
         }
       ]
     },
     {
-      "heading": "2. Éligibilité",
+      "heading": "2. Conditions d’admissibilité",
       "blocks": [
         {
           "type": "ul",
           "items": [
-            "Vous devez être âgé d'au moins 16 ans pour utiliser cette plateforme.",
-            "Vous devez fournir des informations d'enregistrement exactes.",
-            "Vous êtes responsable du maintien de la sécurité de vos identifiants de compte.",
-            "Un compte par personne. Les comptes partagés ou automatisés ne sont pas autorisés."
+            "Vous devez avoir au moins 16 ans pour utiliser cette plateforme.",
+            "Vous devez fournir des informations d’inscription exactes.",
+            "Vous êtes responsable de la sécurité des identifiants de votre compte.",
+            "Un seul compte par personne. Les comptes partagés ou automatisés ne sont pas autorisés."
           ]
         }
       ]
@@ -34,56 +34,56 @@
       "blocks": [
         {
           "type": "h3",
-          "text": "Vos données personnelles"
+          "text": "Les données de votre personnalité"
         },
         {
           "type": "p",
-          "text": "Vous conservez la propriété des informations biographiques, des descriptions de personnalité et des scénarios hypothétiques que vous soumettez. En créant un Echo, vous nous accordez une licence mondiale, non exclusive et libre de redevances pour traiter ces données afin d'exécuter la simulation. Vous pouvez révoquer cette licence à tout moment en supprimant l'Echo ou votre compte."
+          "text": "Vous restez propriétaire des informations biographiques, des descriptions de personnalité et des scénarios « et si » que vous soumettez. En créant un Echo, vous nous accordez une licence mondiale, non exclusive et gratuite nous autorisant à traiter ces données pour faire fonctionner la simulation. Vous pouvez révoquer cette licence à tout moment en supprimant l’Echo ou votre compte."
         },
         {
           "type": "h3",
-          "text": "Contenu généré par l'IA"
+          "text": "Contenu généré par l’IA"
         },
         {
           "type": "p",
-          "text": "Vous bénéficiez d'une licence exclusive, perpétuelle et libre de redevances pour utiliser, partager, modifier et exploiter commercialement le contenu généré par votre Echo (entrées de journal, événements de vie, transcriptions de conversations). Vous pouvez publier le journal de votre Echo sous forme de livre, créer des vidéos à partir de séquences marquantes ou utiliser les récits générés de toute manière que vous souhaitez."
+          "text": "Nous vous accordons une licence exclusive, perpétuelle et gratuite vous autorisant à utiliser, partager, modifier et exploiter commercialement le contenu généré de votre Echo (entrées de journal, événements de vie, transcriptions de conversations). Vous pouvez publier le journal intime de votre Echo sous forme de livre, créer des vidéos à partir de compilations de temps forts ou utiliser les récits générés de la manière de votre choix."
         },
         {
           "type": "p",
-          "text": "Nous conservons une licence non exclusive d'utilisation du contenu Echo anonymisé et agrégé à des fins de marketing de la plateforme, de recherche et d'amélioration. Nous n'attribuerons aucun contenu à votre nom sans votre autorisation."
+          "text": "Nous conservons une licence non exclusive nous autorisant à utiliser le contenu anonymisé et agrégé des Echoes à des fins de marketing, de recherche et d’amélioration de la plateforme. Nous ne vous attribuerons aucun contenu sans votre autorisation."
         },
         {
           "type": "h3",
-          "text": "Contenu inter-utilisateurs"
+          "text": "Contenu entre utilisateurs"
         },
         {
           "type": "p",
-          "text": "Lorsque des Échos de différents utilisateurs interagissent, chaque utilisateur est propriétaire de la perspective de son Écho sur les événements partagés. Aucun utilisateur ne peut revendiquer la propriété exclusive des récits partagés. La plateforme peut utiliser le contenu émergent inter-utilisateurs pour les flux de Shards et les récits d'événements mondiaux."
+          "text": "Lorsque des Echoes de différents utilisateurs interagissent, chaque utilisateur est propriétaire du point de vue de son Echo sur les événements partagés. Aucun des utilisateurs ne peut revendiquer la propriété exclusive des récits partagés. La plateforme peut utiliser le contenu émergent issu de plusieurs utilisateurs pour les fils d’actualité des Shards et les récits d’événements mondiaux."
         }
       ]
     },
     {
-      "heading": "4. Conduites interdites",
+      "heading": "4. Comportements interdits",
       "blocks": [
         {
           "type": "p",
-          "text": "Vous ne devez pas :"
+          "text": "Il vous est interdit de :"
         },
         {
           "type": "ul",
           "items": [
-            "Créer des échos de tiers réels sans leur consentement.",
-            "Soumettre des données de persona conçues pour générer du contenu préjudiciable, illégal ou abusif.",
-            "Tenter d'exploiter les points d'influence ou les mécaniques de simulation pour manipuler les Échos d'autrui.",
-            "Harceler, usurper l'identité ou divulguer les informations personnelles d'autres utilisateurs via les fonctionnalités communautaires.",
-            "Utilisez des outils automatisés, des bots ou des scrapers pour accéder à la plateforme ou à son API.",
-            "Tenter d'extraire, d'effectuer une ingénierie inverse ou de répliquer le moteur de simulation.",
+            "Créer des Echoes de tiers réels sans leur consentement.",
+            "Soumettre des données de personnalité conçues pour générer du contenu préjudiciable, illégal ou abusif.",
+            "Tenter d’exploiter les Points d’influence ou les mécanismes de la simulation pour manipuler les Echoes d’autrui.",
+            "Harceler d’autres utilisateurs, usurper leur identité ou divulguer leurs informations personnelles au moyen des fonctionnalités de la communauté.",
+            "Utiliser des outils automatisés, des bots ou des extracteurs de données pour accéder à la plateforme ou à son API.",
+            "Tenter d’extraire le moteur de simulation, d’en faire l’ingénierie inverse ou de le reproduire.",
             "Contourner les systèmes de sécurité du contenu ou les limites de débit."
           ]
         },
         {
           "type": "p",
-          "text": "Les infractions sont traitées selon notre échelle de sanctions : d'abord un avertissement, puis une suspension temporaire, et enfin un bannissement permanent. Les infractions graves (ex. : CSAM, menaces réelles) entraînent une résiliation immédiate et un signalement aux autorités."
+          "text": "Les infractions sont traitées selon notre échelle de sanctions : d’abord un avertissement, puis une suspension temporaire, puis un bannissement définitif. Les infractions graves (p. ex. contenus pédocriminels, menaces dans le monde réel) entraînent une résiliation immédiate et une dénonciation aux autorités."
         }
       ]
     },
@@ -93,16 +93,16 @@
         {
           "type": "ul",
           "items": [
-            "Les abonnements sont facturés mensuellement à l'avance.",
-            "Les prix peuvent être modifiés avec un préavis de 30 jours.",
+            "Les abonnements sont facturés mensuellement et d’avance.",
+            "Les prix peuvent changer moyennant un préavis de 30 jours.",
             "La résiliation prend effet à la fin de la période de facturation en cours. Aucun remboursement au prorata.",
-            "Les déclassements sont prévus pour la fin de la période de facturation. Les Échos excédentaires seront mis en hibernation après un délai de grâce de 7 jours.",
-            "Les récompenses bêta (God Mode, niveau Créateur) sont des abonnements promotionnels avec des dates d'expiration définies."
+            "Les passages à un forfait inférieur sont programmés pour la fin de la période de facturation. Les Echoes excédentaires seront mis en hibernation après un délai de grâce de 7 jours.",
+            "Les récompenses de la bêta (forfaits God Mode et Creator) sont des abonnements promotionnels dont les dates d’expiration sont définies."
           ]
         },
         {
           "type": "p",
-          "text": "La simulation elle-même n'est jamais soumise à un paiement — un Echo du niveau Gratuit connaît la même simulation qu'un Echo en mode Dieu. Les niveaux payants débloquent davantage d'Echoes, de points d'influence, de conversations et de fonctionnalités cosmétiques."
+          "text": "La simulation elle-même n’est jamais payante : un Echo du forfait Gratuit vit la même simulation qu’un Echo du forfait God Mode. Les forfaits payants débloquent davantage d’Echoes, de Points d’influence, de conversations et de fonctionnalités cosmétiques."
         }
       ]
     },
@@ -111,15 +111,15 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Les achats sur la place de marché sont des produits numériques à usage unique. Les articles sont concédés sous licence et non vendus — vous recevez une licence personnelle et non transférable pour utiliser les articles achetés au sein de la plateforme."
+          "text": "Les achats sur le Marketplace portent sur des biens numériques à paiement unique. Les articles sont concédés sous licence, et non vendus : vous recevez une licence personnelle et non transférable vous autorisant à utiliser les articles achetés au sein de la plateforme."
         },
         {
           "type": "p",
-          "text": "Tous les articles de la boutique sont uniquement cosmétiques. Aucun achat n'affecte les résultats de la simulation, le comportement d'Echo ou la disponibilité des points d'influence."
+          "text": "Tous les articles du Marketplace sont purement cosmétiques. Aucun achat n’a d’incidence sur les résultats de la simulation, le comportement des Echoes ou la disponibilité des Points d’influence."
         },
         {
           "type": "p",
-          "text": "Consommateurs de l'UE : en achetant et en demandant l'accès immédiat au contenu numérique, vous reconnaissez perdre votre droit de rétractation de 14 jours dès le début de la livraison."
+          "text": "Consommateurs de l’UE : en achetant un contenu numérique et en demandant à y accéder immédiatement, vous reconnaissez perdre votre droit de rétractation de 14 jours dès le début de la fourniture."
         }
       ]
     },
@@ -128,37 +128,37 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes est fourni « en l'état », sans garantie d'aucune sorte, expresse ou implicite. Notre responsabilité totale envers vous est limitée au montant que vous nous avez payé au cours des 12 mois précédant la réclamation."
+          "text": "Multiverse Echoes est fourni « en l’état », sans garantie d’aucune sorte, expresse ou implicite. Notre responsabilité totale envers vous est limitée au montant que vous nous avez versé au cours des 12 mois précédant la réclamation."
         },
         {
           "type": "p",
-          "text": "Nous ne sommes pas responsables de :"
+          "text": "Nous ne sommes pas responsables des éléments suivants :"
         },
         {
           "type": "ul",
           "items": [
-            "Contenu généré par l'IA qui est angoissant, inexact ou offensant.",
-            "Résultats de la simulation ou comportement de l'écho.",
-            "Perte de progression de la simulation due à des bugs, des pannes ou des opérations de maintenance.",
-            "Actions effectuées par les Echoes d'autres utilisateurs.",
-            "Détresse émotionnelle causée par le comportement ou le contenu narratif d'Echo."
+            "Contenu généré par l’IA pouvant être perturbant, inexact ou offensant.",
+            "Résultats de la simulation ou comportement des Echoes.",
+            "Perte de progression dans la simulation due à des bugs, à des pannes ou à la maintenance.",
+            "Actions des Echoes d’autres utilisateurs.",
+            "Détresse émotionnelle causée par le comportement des Echoes ou le contenu narratif."
           ]
         }
       ]
     },
     {
-      "heading": "8. Avis de non-responsabilité Beta",
+      "heading": "8. Avertissement relatif à la bêta",
       "blocks": [
         {
           "type": "callout",
           "blocks": [
             {
               "type": "p",
-              "text": "Multiverse Echoes est actuellement en version **bêta**. La plateforme est en cours de développement actif. Les fonctionnalités, la disponibilité et les tarifs peuvent être modifiés. Bien que nous nous efforcions de préserver vos données, nous ne pouvons garantir l'absence de perte de données pendant la phase bêta."
+              "text": "Multiverse Echoes est actuellement en **bêta**. La plateforme est en cours de développement actif. Les fonctionnalités, la disponibilité et les tarifs peuvent changer. Bien que nous nous efforcions de préserver vos données, nous ne pouvons pas garantir l’absence de perte de données pendant la bêta."
             },
             {
               "type": "p",
-              "text": "En participant à la bêta, vous reconnaissez ces risques et acceptez que la plateforme ne donne aucune garantie concernant la disponibilité, l'intégrité des données ou la disponibilité des fonctionnalités."
+              "text": "En participant à la bêta, vous reconnaissez ces risques et acceptez que la plateforme n’offre aucune garantie quant à la disponibilité du service, à l’intégrité des données ou à la disponibilité des fonctionnalités."
             }
           ]
         }
@@ -169,20 +169,20 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Vous pouvez supprimer votre compte à tout moment via Paramètres → Confidentialité → Supprimer le compte. La suppression du compte est soumise à un délai de grâce de 30 jours pendant lequel vous pouvez annuler l'opération."
+          "text": "Vous pouvez supprimer votre compte à tout moment via Paramètres → Confidentialité → Supprimer le compte. La suppression du compte est soumise à un délai de grâce de 30 jours, pendant lequel vous pouvez l’annuler."
         },
         {
           "type": "p",
-          "text": "Nous pouvons suspendre ou résilier votre compte en cas de violation de ces conditions, conformément à notre échelle d'application. En cas de résiliation, vous perdez l'accès à toutes les fonctionnalités de la plateforme ainsi qu'aux articles achetés sur la place du marché (les licences non transférables prennent fin avec le compte)."
+          "text": "Nous pouvons suspendre ou résilier votre compte en cas de violation des présentes conditions, conformément à notre échelle de sanctions. En cas de résiliation, vous perdez l’accès à toutes les fonctionnalités de la plateforme et aux articles achetés sur le Marketplace (les licences non transférables prennent fin avec le compte)."
         }
       ]
     },
     {
-      "heading": "10. Règlement des différends",
+      "heading": "10. Règlement des litiges",
       "blocks": [
         {
           "type": "p",
-          "text": "Nous vous encourageons à nous contacter d'abord à l'adresse [conduct@echolabsme.com](mailto:conduct@echolabsme.com) pour résoudre tout litige à l'amiable. Si nous ne parvenons pas à une résolution, les litiges seront régis par les lois de la juridiction où Echo Labs est constituée. Les consommateurs de l'UE conservent le droit d'engager des poursuites devant leurs tribunaux locaux en vertu du droit de la protection des consommateurs de l'UE."
+          "text": "Nous vous encourageons à nous contacter d’abord à l’adresse [conduct@echolabsme.com](mailto:conduct@echolabsme.com) afin de résoudre tout litige à l’amiable. Si nous ne parvenons pas à une solution, les litiges seront régis par les lois de la juridiction dans laquelle Echo Labs est constituée. Les consommateurs de l’UE conservent le droit de saisir leurs tribunaux locaux en vertu du droit de l’UE relatif à la protection des consommateurs."
         }
       ]
     },
@@ -191,7 +191,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Nous pouvons mettre à jour ces conditions de temps à autre. Les modifications substantielles seront communiquées par e-mail ou via une notification dans l'application au moins 30 jours avant leur entrée en vigueur. L'utilisation continue de la plateforme après l'entrée en vigueur des modifications constitue une acceptation."
+          "text": "Nous pouvons mettre à jour les présentes conditions de temps à autre. Les modifications importantes seront communiquées par e-mail ou par notification dans l’application au moins 30 jours avant leur entrée en vigueur. Continuer à utiliser la plateforme après l’entrée en vigueur des modifications vaut acceptation."
         }
       ]
     },
@@ -200,7 +200,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Pour toute question concernant ces conditions, contactez [conduct@echolabsme.com](mailto:conduct@echolabsme.com)."
+          "text": "Pour toute question concernant les présentes conditions, écrivez à [conduct@echolabsme.com](mailto:conduct@echolabsme.com)."
         }
       ]
     }

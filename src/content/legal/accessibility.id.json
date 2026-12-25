@@ -1,30 +1,30 @@
 {
   "title": "Pernyataan Aksesibilitas",
-  "lastUpdated": "31 Maret 2026",
+  "lastUpdated": "23 Desember 2026",
   "sections": [
     {
       "heading": "Komitmen kami",
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes berkomitmen untuk membuat platform kami dapat diakses oleh semua orang. Kami menargetkan kepatuhan terhadap standar **Web Content Accessibility Guidelines (WCAG) 2.1 Level AA**. Aksesibilitas bukanlah sebuah pemikiran setelahnya — hal ini terintegrasi ke dalam sistem desain, pustaka komponen, dan jalur pengujian kami sejak awal."
+          "text": "Multiverse Echoes berkomitmen menjadikan platform kami aksesibel bagi semua orang. Kami menargetkan kesesuaian dengan standar **Web Content Accessibility Guidelines (WCAG) 2.1 Level AA**. Aksesibilitas bukanlah hal yang baru dipikirkan belakangan — aksesibilitas terintegrasi dalam sistem desain, pustaka komponen, dan alur pengujian kami sejak awal."
         }
       ]
     },
     {
-      "heading": "Apa yang telah kami lakukan",
+      "heading": "Yang telah kami lakukan",
       "blocks": [
         {
           "type": "ul",
           "items": [
-            "**Navigasi keyboard** — Semua elemen interaktif dapat diakses melalui tombol Tab. Indikator fokus terlihat (garis tepi aksen 2px). Tautan lompat disediakan untuk melewati navigasi. Urutan tab yang logis tetap terjaga di seluruh bagian.",
-            "**Dukungan pembaca layar** — HTML semantik (heading, daftar, tabel, landmark) digunakan di seluruh bagian. Semua gambar memiliki teks alt yang deskriptif. Elemen interaktif memiliki label ARIA. Pembaruan konten dinamis diumumkan melalui wilayah `aria-live`.",
+            "**Navigasi keyboard** — Semua elemen interaktif dapat dijangkau dengan tombol Tab. Indikator fokus terlihat jelas (garis luar aksen 2px). Tautan lewati disediakan untuk melompati navigasi. Urutan tab yang logis dipertahankan di seluruh bagian.",
+            "**Dukungan pembaca layar** — HTML semantik (judul, daftar, tabel, landmark) digunakan di seluruh bagian. Semua gambar memiliki teks alternatif yang deskriptif. Elemen interaktif memiliki label ARIA. Pembaruan konten dinamis diumumkan melalui region `aria-live`.",
             "**Kontras warna** — Semua teks dan elemen interaktif memenuhi rasio kontras WCAG 2.1 AA (4,5:1 untuk teks normal, 3:1 untuk teks besar). Informasi tidak pernah disampaikan hanya melalui warna.",
-            "**Pengurangan gerakan** — Semua animasi mematuhi pengaturan sistem operasi `prefers-reduced-motion`. Saat diaktifkan, animasi dinonaktifkan atau diganti dengan alternatif statis. Animasi kemunculan Echo menampilkan layar statis. Denyut centang dinonaktifkan sepenuhnya.",
-            "**Target sentuhan** — Semua elemen interaktif memenuhi ukuran target sentuhan minimum 44x44px.",
-            "**Penskalaan teks** — Antarmuka tetap dapat digunakan pada zoom browser 200% tanpa penggulungan horizontal atau konten yang terpotong.",
-            "**Mode gelap dan terang** — Kedua skema warna dirancang dengan palet yang telah diuji kontrasnya. Pengguna dapat memilih preferensi mereka di Pengaturan.",
-            "**Pengujian otomatis** — Kami menjalankan audit aksesibilitas axe-core pada semua halaman sebagai bagian dari rangkaian pengujian end-to-end kami. Tidak diperbolehkan ada pelanggaran kritis atau serius."
+            "**Gerakan yang dikurangi** — Semua animasi mengikuti pengaturan sistem operasi `prefers-reduced-motion`. Jika diaktifkan, animasi dinonaktifkan atau diganti dengan alternatif statis. Animasi kelahiran Echo menampilkan layar statis. Denyut langkah simulasi dinonaktifkan sepenuhnya.",
+            "**Target sentuh** — Semua elemen interaktif memenuhi ukuran target sentuh minimum 44x44px.",
+            "**Penskalaan teks** — Antarmuka tetap dapat digunakan pada zoom browser 200% tanpa pengguliran horizontal atau konten yang terpotong.",
+            "**Mode gelap dan terang** — Kedua skema warna dirancang dengan palet yang telah diuji kontrasnya. Pengguna dapat memilih preferensinya di Pengaturan.",
+            "**Pengujian otomatis** — Kami menjalankan audit aksesibilitas axe-core di semua halaman sebagai bagian dari rangkaian pengujian end-to-end kami. Tidak ada satu pun pelanggaran kritis atau serius yang diizinkan."
           ]
         }
       ]
@@ -34,7 +34,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Beberapa fitur mencakup visualisasi 3D (potret Echo, lingkungan Shard). Fitur-fitur ini selalu disertai dengan fallback 2D untuk perangkat yang tidak mendukung WebGL, atau ketika opsi pengurangan gerakan diaktifkan. Tidak ada informasi yang disampaikan secara eksklusif melalui konten 3D."
+          "text": "Beberapa fitur menyertakan visualisasi 3D (potret Echo, lingkungan Shard). Visualisasi ini selalu disertai pengganti 2D untuk perangkat yang tidak mendukung WebGL, atau saat pengurangan gerakan diaktifkan. Tidak ada informasi yang disampaikan hanya melalui konten 3D."
         }
       ]
     },
@@ -43,44 +43,44 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Efek suara bersifat opsional dan dinonaktifkan secara default. Tidak ada informasi yang disampaikan hanya melalui audio — semua notifikasi memiliki indikator visual. Suara dapat diaktifkan atau dinonaktifkan dan volumenya dapat disesuaikan di Pengaturan."
+          "text": "Efek suara bersifat opsional dan dinonaktifkan secara default. Tidak ada informasi yang disampaikan melalui audio saja — semua notifikasi memiliki indikator visual. Suara dapat diaktifkan atau dinonaktifkan dan volumenya disesuaikan di Pengaturan."
         }
       ]
     },
     {
-      "heading": "Kesenjangan yang diketahui",
+      "heading": "Kekurangan yang diketahui",
       "blocks": [
         {
           "type": "p",
-          "text": "Kami menyadari bidang-bidang berikut di mana kami belum mencapai kepatuhan penuh:"
+          "text": "Kami menyadari bahwa kepatuhan penuh belum tercapai di area berikut:"
         },
         {
           "type": "ul",
           "items": [
-            "**Pengujian pembaca layar manual** — Kami memiliki pengujian otomatis dengan axe-core tetapi belum menyelesaikan pengujian manual yang komprehensif dengan NVDA, JAWS, atau VoiceOver. Hal ini direncanakan sebelum peluncuran publik.",
-            "**Bahasa kanan-ke-kiri (RTL)** — Antarmuka menggunakan properti logis CSS sebagai persiapan untuk dukungan RTL, namun tata letak RTL belum diuji sepenuhnya.",
-            "**Bahasa selain Inggris** — Saat ini hanya bahasa Inggris yang didukung. Bahasa tambahan direncanakan setelah peluncuran. Arsitektur internasionalisasi sudah tersedia (632 string eksternal)."
+            "**Pengujian pembaca layar secara manual** — Kami memiliki pengujian otomatis dengan axe-core, tetapi belum menyelesaikan pengujian manual yang menyeluruh dengan NVDA, JAWS, atau VoiceOver. Pengujian ini direncanakan sebelum peluncuran publik.",
+            "**Bahasa kanan ke kiri (RTL)** — Antarmuka menggunakan properti logis CSS sebagai persiapan untuk dukungan RTL, tetapi tata letak RTL belum diuji sepenuhnya.",
+            "**Bahasa selain bahasa Inggris** — Situs dan aplikasi tersedia dalam 21 bahasa. Terjemahannya dibuat oleh mesin dan belum diperiksa oleh penutur masing-masing bahasa."
           ]
         }
       ]
     },
     {
-      "heading": "Umpan balik dan kontak",
+      "heading": "Masukan dan kontak",
       "blocks": [
         {
           "type": "p",
-          "text": "Jika Anda menemukan hambatan aksesibilitas atau memiliki saran untuk perbaikan, silakan hubungi kami:"
+          "text": "Jika Anda menemui hambatan aksesibilitas atau memiliki saran perbaikan, silakan hubungi kami:"
         },
         {
           "type": "ul",
           "items": [
             "Email: [conduct@echolabsme.com](mailto:conduct@echolabsme.com)",
-            "Di dalam aplikasi: gunakan asisten Oracle atau formulir umpan balik di Pengaturan"
+            "Dalam aplikasi: gunakan asisten Peramal atau formulir masukan di Pengaturan"
           ]
         },
         {
           "type": "p",
-          "text": "Kami menanggapi masukan aksesibilitas dengan serius dan bertujuan untuk merespons dalam 5 hari kerja."
+          "text": "Kami menanggapi masukan tentang aksesibilitas dengan serius dan berupaya merespons dalam 5 hari kerja."
         }
       ]
     },
@@ -89,7 +89,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes **sebagian selaras** dengan WCAG 2.1 Level AA. “Sebagian selaras” berarti beberapa bagian dari konten tidak sepenuhnya memenuhi standar aksesibilitas, sebagaimana diuraikan dalam bagian Celah yang Diketahui di atas. Kami sedang berupaya aktif untuk mengatasi celah-celah tersebut."
+          "text": "Multiverse Echoes **memenuhi sebagian** persyaratan WCAG 2.1 Level AA. “Memenuhi sebagian” berarti beberapa bagian konten belum sepenuhnya memenuhi standar aksesibilitas, sebagaimana diuraikan di bagian Kekurangan yang diketahui di atas. Kami secara aktif berupaya mengatasi kekurangan tersebut."
         }
       ]
     }
