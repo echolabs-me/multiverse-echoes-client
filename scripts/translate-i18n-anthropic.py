@@ -570,12 +570,16 @@ def faults(english: str, answer: str, locale: str, names: list[str], keep: tuple
     lost, added = tokens(english) - tokens(answer), tokens(answer) - tokens(english)
     if lost or added:
         found.append(f"Its placeholders and tags differ: {_difference(lost, added)}.")
-    lost, added = numbers(english) - numbers(answer), numbers(answer) - numbers(english)
-    # A language may write a named month as its number.
+    said = numbers(english)
+    lost, added = said - numbers(answer), numbers(answer) - said
+    # A language may write a named month as its number, and again where it
+    # says the month again.
     for month, name in enumerate(_MONTHS, start=1):
         if contains_word(english, name):
-            added.subtract([str(month)])
-    added = +added
+            added.pop(str(month), None)
+    # A language may say a thing again where English says "it" or joins two
+    # words to one, and its number with it: only another number is a fault.
+    added = Counter({number: times for number, times in added.items() if times > 0 and number not in said})
     if lost or added:
         found.append(f"Its numbers differ: {_difference(lost, added)}.")
     needed = [word for word in (*(n for n in names if contains_word(english, n)), *keep) if word not in answer]

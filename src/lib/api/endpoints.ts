@@ -428,6 +428,23 @@ export const channels = {
 
 // --- Account ---
 
+/**
+ * The name a `Content-Disposition` gives its file: `filename*`, which holds any
+ * script, before `filename`, which holds ASCII alone.
+ */
+function downloadName(disposition: string | null): string | null {
+  const encoded = disposition?.match(/filename\*=UTF-8''([^;]+)/i)?.[1];
+  if (encoded) {
+    try {
+      return decodeURIComponent(encoded);
+    } catch {
+      // Not percent-encoded UTF-8: the plain name stands.
+    }
+  }
+  const plain = disposition?.match(/filename=(?:"([^"]+)"|([^";]+))/i);
+  return plain?.[1] ?? plain?.[2] ?? null;
+}
+
 export const account = {
   getProfile: () => request<import('../../types/api.ts').User>('/account/me'),
 
@@ -496,8 +513,7 @@ export const account = {
     );
     if (!resp.ok) throw await apiErrorFromResponse(resp);
     const disposition = resp.headers.get('Content-Disposition');
-    const match = disposition?.match(/filename="?([^"]+)"?/);
-    return { blob: await resp.blob(), filename: match?.[1] ?? null };
+    return { blob: await resp.blob(), filename: downloadName(disposition) };
   },
 
   deleteAccount: () =>

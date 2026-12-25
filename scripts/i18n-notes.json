@@ -140,6 +140,29 @@
     },
     "account": {
       "note": "A person’s account on the platform. Not a bank account."
+    },
+    "privateShard": {
+      "note": "A Shard of a person’s own, which a plan includes or an add-on buys: only whom its owner lets in may enter. “Shard” stays as it is."
+    },
+    "communityOptOut": {
+      "note": "The name of a setting: this person takes no part in the community. Named the same way wherever a text speaks of it."
+    },
+    "shareLink": {
+      "note": "The address a person makes to show an Echo’s story to others. “Share token” is the same thing, so it has the same word.",
+      "forms": ["share token"]
+    },
+    "report": {
+      "note": "To tell the moderators about something harmful, or what was told them. Not a report about business. A “bug report” tells of a fault instead."
+    },
+    "suspend": {
+      "note": "What a moderator does to a person’s account: it can’t be used until it is opened again. Another word than for a Shard or a heartbeat that is paused.",
+      "forms": ["suspension", "unsuspend"]
+    },
+    "subscriber": {
+      "note": "A person who pays for a plan. Not everyone who has an account."
+    },
+    "snapshot": {
+      "note": "The revenue’s figures for one period, kept as they stood. A record, not a photograph."
     }
   },
   "client": {
@@ -279,7 +302,7 @@
       "note": "Who may enter a Shard, a world: an adjective that fits it."
     },
     "shardView.typePrivate": {
-      "note": "Who may enter a Shard, a world: an adjective that fits it."
+      "note": "Who may enter a Shard, a world: this one is a Private Shard. The word that stands for “Private” there."
     },
     "shardBrowser.statusActive": {
       "note": "The state of a Shard, a world: an adjective that fits it."
@@ -300,7 +323,7 @@
       "note": "Who may enter a Shard, a world: an adjective that fits it."
     },
     "shardBrowser.typePrivate": {
-      "note": "Who may enter a Shard, a world: an adjective that fits it."
+      "note": "Who may enter a Shard, a world: this one is a Private Shard. The word that stands for “Private” there."
     },
     "shardView.travelHere": {
       "note": "A button: send an Echo to this Shard."
@@ -575,6 +598,9 @@
     "admin.accountStatusActive": {
       "note": "The state of a person’s account: it can be used."
     },
+    "admin.accountStatusSuspended": {
+      "note": "The state of a person’s account: a moderator suspended it."
+    },
     "admin.accountStatusDeleted": {
       "note": "The state of a person’s account: it was deleted."
     },
@@ -586,6 +612,27 @@
     },
     "admin.tabShareTokens": {
       "note": "A tab with the links people made to share an Echo’s story."
+    },
+    "userProfile.echoesInCommon": {
+      "note": "A heading on another person’s page, over a list: the Echoes of theirs and yours that have met. No Echo belongs to both."
+    },
+    "adminShare.tokens.heading": {
+      "note": "A tab with the links people made to share an Echo’s story."
+    },
+    "errors.LINK_REJECTED": {
+      "note": "Links are web addresses a person writes in a message. Not the links that share an Echo’s story."
+    },
+    "oracle.feedbackPillReport": {
+      "note": "A button: tell the platform’s makers that something does not work. Not a report to the moderators."
+    },
+    "adminShare.tokens.revokeModalBody": {
+      "note": "“Share-not-found page” is not a title: say what the page tells, that the link leads to nothing shared."
+    },
+    "tiers.downgrade.pickIncludedSubtitle": {
+      "note": "“Included” means that the new plan covers this Private Shard at no extra cost. What becomes of the others is chosen on the next screen."
+    },
+    "tiers.downgrade.shardDecisionTitle": {
+      "note": "“Included” means that the plan covers the Private Shard. The new plan covers fewer of them, or none."
     },
     "admin.reportQueueCount": {
       "note": "The reports that wait for a moderator, and how many."
@@ -667,7 +714,7 @@
       "note": "What a moderator does to a person. A verb."
     },
     "admin.actionSuspend": {
-      "note": "What a moderator does to a person’s account: close it for a time. A verb."
+      "note": "What a moderator does to a person’s account, as the glossary says. A verb."
     },
     "admin.actionDismiss": {
       "note": "What a moderator does to a report: find it groundless. A verb."
@@ -676,10 +723,10 @@
       "note": "What a moderator does to an Echo: bring it back from quarantine. A verb."
     },
     "admin.suspend": {
-      "note": "What a moderator does to a person’s account: close it for a time. A verb."
+      "note": "What a moderator does to a person’s account, as the glossary says. A verb."
     },
     "admin.unsuspend": {
-      "note": "What a moderator does to a person’s account: open it again. A verb."
+      "note": "What a moderator does to a person’s account that is suspended: open it again. A verb."
     },
     "admin.actions": {
       "note": "A table’s column with the buttons for each row."
@@ -1239,6 +1286,10 @@
     }
   },
   "terms": {
+    "sections.3.blocks.2.text": {
+      "english": "Violations are handled through our enforcement ladder: first warning, then temporary suspension, then permanent ban. Severe violations (e.g., CSAM, real-world threats) result in immediate termination and reporting to authorities.",
+      "note": "“Reporting to authorities” is telling the police or a public body, not the platform’s moderators."
+    },
     "sections.4.blocks.0.items.4": {
       "english": "Beta rewards (God Mode, Creator tier) are promotional subscriptions with defined expiry dates.",
       "note": "God Mode and Creator are plans’ names.",
@@ -1403,6 +1454,60 @@
     },
     "feedback.fixed.body": {
       "note": "{{title}} is the title of the person’s feedback, in quotation marks. Deployed means that everyone has the fix now."
+    },
+    "export.disclaimer": {
+      "note": "Opens the text and the PDF a person downloads with their Echo’s story. It is a legal notice: keep its whole meaning."
+    },
+    "export.whatIf": {
+      "note": "A label and what follows it. {{text}} is what the person asked when they made the Echo, such as “What if I had moved to Tokyo?”."
+    },
+    "export.persona": {
+      "note": "A label and what follows it. The persona is how the person described the Echo’s character. {{text}} is that description."
+    },
+    "export.shard": {
+      "note": "A label and what follows it. {{name}} is the name of the Shard the Echo lives in."
+    },
+    "export.created": {
+      "note": "A label and what follows it: the day the Echo was made. {{date}} is a date such as 2026-12-23."
+    },
+    "export.diary": {
+      "note": "A heading above the entries of the Echo’s diary."
+    },
+    "export.diaryEntry": {
+      "note": "The line above a diary entry. {{date}} is a date such as 2087-03-15 and {{mood}} a word such as Happy. Only the punctuation between them is translated: use what the language writes between a date and a word that belongs to it."
+    },
+    "export.location": {
+      "note": "A label and what follows it: where in the Shard a diary entry was written. {{place}} is a place’s name."
+    },
+    "export.lifeEvents": {
+      "note": "A heading above the important things that happened to the Echo."
+    },
+    "export.lifeEvent": {
+      "note": "One line of a list. {{headline}} is an event’s title and {{narrative}} the sentence or two that tell it. Only the punctuation between them is translated: use what the language writes between a title and its text."
+    },
+    "export.relationships": {
+      "note": "A heading above the list of the other Echoes this one knows."
+    },
+    "export.relationship": {
+      "note": "One line of a list. {{name}} is another Echo’s name, {{type}} is a word such as Friend or Rival, and {{sentiment}} is a number from -1.0 (dislikes) to 1.0 (likes) for how the Echo feels about the other."
+    },
+    "export.unknownEcho": {
+      "note": "Stands where another Echo’s name would, when that Echo is no longer there."
+    },
+    "export.unknownShard": {
+      "note": "Stands where a Shard’s name could not be found."
+    },
+    "moods.*": {
+      "note": "What an Echo feels: an adjective, as in “feeling …”."
+    },
+    "moods.content": {
+      "note": "What an Echo feels: satisfied and at peace. An adjective, not the contents of something."
+    },
+    "moods.neutral": {
+      "note": "What an Echo feels: neither good nor bad. An adjective."
+    },
+    "relationshipTypes.*": {
+      "note": "What another Echo is to this one, or the state of what is between them."
     }
   }
 }

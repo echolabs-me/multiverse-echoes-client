@@ -8,6 +8,9 @@
  * If the mood doesn't match any known synonym, the raw string is returned
  * with its first letter capitalised (graceful degradation for any new moods
  * the LLM invents before we add them here).
+ *
+ * A story export has the same table (`MOOD_ALIASES` in
+ * `crates/api/src/routes/data_export.rs`), and its test reads this one.
  */
 import i18n from '../i18n';
 import { firstGraphemes } from './firstGrapheme.ts';

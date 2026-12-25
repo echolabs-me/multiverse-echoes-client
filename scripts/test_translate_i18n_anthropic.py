@@ -368,6 +368,14 @@ def test_a_new_term_makes_the_texts_that_use_it_pending_when_its_text_stays(tree
         ("It woke at noon", ["wake"]),
         ("Waking", ["wake"]),
         ("awoken", []),
+        ("Share Tokens", ["share link"]),
+        ("temporary suspension", ["suspend"]),
+        ("Unsuspend", ["suspend"]),
+        ("Report submitted", ["report"]),
+        ("Paid Subscribers", ["subscriber"]),
+        ("A subscription", ["subscription"]),
+        ("Private Shards", ["Shard", "Shards", "Private Shard"]),
+        ("Community opt-out", ["community", "Community opt-out"]),
     ],
 )
 def test_the_glossary_terms_a_text_uses(english: str, of: list[str]) -> None:
@@ -580,6 +588,9 @@ NAMES = tool.load_names()
         ("**Now**", "Jetzt", "de", (), "lost ['**', '**']"),
         ("In 30 days", "In 3 Tagen", "de", (), "Its numbers differ: lost ['30'], added ['3']."),
         ("In 30 days", "In Tagen", "de", (), "Its numbers differ: lost ['30'], added []."),
+        ("In 30 days", "In 30 Tagen, 3 Tagen", "de", (), "Its numbers differ: lost [], added ['3']."),
+        ("In 3 days", "In 3 Tagen, 30", "de", (), "Its numbers differ: lost [], added ['30']."),
+        ("30 days of 30", "30 Tage", "de", (), "Its numbers differ: lost ['30'], added []."),
         ("Type DELETE", "LÖSCHEN eingeben", "de", ("DELETE",), "have to stand in it as they are: DELETE."),
         ("Your Echo", "Dein Echoes", "de", (), ""),
         ("Your Echo", "Votre Écho", "fr", (), "have to stand in it as they are: Echo."),
@@ -588,9 +599,14 @@ NAMES = tool.load_names()
         # Each of these is right.
         ("Hi {{name}}, 1,000 coins", "Hallo {{name}}, 1.000 Münzen", "de", (), ""),
         ("In 30 days", "خلال ٣٠ يومًا", "ar", (), ""),
+        ("Enable 3D portraits and environments", "3Dのポートレートと3Dの環境を有効にする", "ja", (), ""),
         ("1,000 coins", "1000 Münzen", "de", (), ""),
         ("1,234,567 lines", "12,34,567 पंक्तियाँ", "hi", (), ""),
         ("On 5 May 2026", "2026年5月5日", "ja", (), ""),
+        ("In May, and in May alone", "5月、5月だけ", "ja", (), ""),
+        ("In May it ends", "5月に、つまり5月中に終わる", "ja", (), ""),
+        ("In May it ends", "6月に終わる", "ja", (), "Its numbers differ: lost [], added ['6']."),
+        ("In May", "Im Mai", "de", (), ""),
         ("Echo", "Echo", "ja", (), ""),
         ("God Mode", "God Mode", "th", ("God Mode",), ""),
         ("{{count}} / {{max}}", "{{count}} / {{max}}", "ko", (), ""),
@@ -1131,6 +1147,13 @@ def test_every_note_is_of_a_text_and_each_kept_word_is_in_it() -> None:
         if re.search(r"(^|\.)\d+(\.|$)", key)
     }
     assert in_lists == {(name, key): english[name][key].english for name, key in in_lists}
+    # A word of the story export that the app shows too has the app's note, so
+    # one question asks for both.
+    server, client = english["server-text"], english["client"]
+    asked = {(v.english, tool.note_of(project.notes, v)) for v in client.values()}
+    words = [v for v in server.values() if v.key.startswith(("moods.", "relationshipTypes.", "export.unknownShard"))]
+    assert len(words) == 20
+    assert [v.key for v in words if (v.english, tool.note_of(project.notes, v)) not in asked] == []
     # Every term of the glossary says what it means.
     assert [v.key for v in english["glossary"].values() if not tool.note_of(project.notes, v).note] == []
 

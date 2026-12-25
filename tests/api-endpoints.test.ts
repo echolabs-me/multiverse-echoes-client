@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
-import { users, marketplace } from '../src/lib/api/endpoints.ts';
+import { account, users, marketplace } from '../src/lib/api/endpoints.ts';
 import { ApiRequestError } from '../src/lib/api/client.ts';
 
 interface MockFetchOpts {
@@ -285,5 +285,35 @@ describe('endpoints.marketplace.purchase', () => {
     await expect(marketplace.purchase('item-1')).rejects.toBeInstanceOf(
       ApiRequestError,
     );
+  });
+});
+
+describe('endpoints.account.downloadExport', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it.each([
+    [
+      `attachment; filename="echo-story-2026-12-24.pdf"; filename*=UTF-8''%E3%81%95%E3%81%8F%E3%82%89-story-2026-12-24.pdf`,
+      'さくら-story-2026-12-24.pdf',
+    ],
+    [`attachment; filename*=utf-8''a%20b.txt; filename="ab.txt"`, 'a b.txt'],
+    [`attachment; filename="plain.txt"; filename*=UTF-8''%E3%81`, 'plain.txt'],
+    ['attachment; filename="plain name.json"', 'plain name.json'],
+    ['attachment; filename="a;b.txt"', 'a;b.txt'],
+    ['attachment; Filename=bare.txt; size=3', 'bare.txt'],
+    ['attachment', null],
+    [null, null],
+  ])('names the file that %s sends', async (disposition, expected) => {
+    const headers: HeadersInit = disposition
+      ? { 'Content-Disposition': disposition }
+      : {};
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(new Response('x', { status: 200, headers })),
+    );
+
+    const { filename } = await account.downloadExport('e1');
+
+    expect(filename).toBe(expected);
   });
 });

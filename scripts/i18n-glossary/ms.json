@@ -41,5 +41,12 @@
   "moderation": "moderation",
   "coin": "coin",
   "downgrade": "downgrade",
-  "account": "account"
+  "account": "account",
+  "privateShard": "Private Shard",
+  "communityOptOut": "Community opt-out",
+  "shareLink": "share link",
+  "report": "report",
+  "suspend": "suspend",
+  "subscriber": "subscriber",
+  "snapshot": "snapshot"
 }
