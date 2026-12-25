@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Ang Multiverse Echoes po ay isang Platform ng Autonomous na Simulation ng Buhay na pinatatakbo ng Echo Labs (“kami”, “amin”, “ang platform”). Kami po ang nagsisilbing data controller para sa lahat ng personal na data na pinoproseso sa pamamagitan ng platform."
+          "text": "Ang Multiverse Echoes ay isang Plataporma ng Awtonomong Simulasyon ng Buhay na pinatatakbo ng Echo Labs (“kami”, “namin”, “ang plataporma”). Kami po ang nagsisilbing data controller para sa lahat ng personal na data na pinoproseso sa pamamagitan ng plataporma."
         },
         {
           "type": "p",
@@ -155,7 +155,7 @@
           "type": "ul",
           "items": [
             "**Pag-access** — Humiling po ng kopya ng lahat ng inyong personal na data. Magagawa ito sa Mga Setting → Privacy → I-export ang Data.",
-            "**Pagbura** — Burahin po ang inyong account at lahat ng kaugnay na data. Magagawa ito sa Mga Setting → Privacy → Burahin ang Account. May 30 araw na palugit kung kailan maaari itong kanselahin.",
+            "**Pagbura** — Burahin po ang inyong account at ang lahat ng kaugnay na data. Magagawa sa Mga Setting → Privacy → Burahin ang Account. May 30 araw na palugit kung kailan maaari pa po itong kanselahin.",
             "**Portability** — I-export po ang inyong data sa isang nakaayos at nababasa ng machine na format (JSON). Magagawa ito sa Mga Setting → Privacy → I-export ang Data.",
             "**Pagwawasto** — Iwasto po ang maling data ng profile o persona sa mga setting ng inyong account.",
             "**Pagtutol** — Piliin po ang hindi paglahok sa mga interaksiyon sa ibang user (Solo mode), mga feature ng komunidad, o analytics sa Mga Setting → Privacy.",

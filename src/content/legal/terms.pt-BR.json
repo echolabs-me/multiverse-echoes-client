@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "O Multiverse Echoes é uma Plataforma Autônoma de Simulação de Vida (ALSP). Você cria agentes de IA de si mesmo, os Echoes, com prompts de “e se”. Os Echoes vivem de forma autônoma em Shards temáticos. Você observa, dá empurrõezinhos e conversa — mas nunca controla."
+          "text": "O Multiverse Echoes é uma Plataforma de Simulação de Vida Autônoma (ALSP). Você cria agentes Echo de IA de si mesmo com prompts de “e se”. Os Echoes vivem de forma autônoma em Shards temáticos. Você observa, dá empurrãozinhos e conversa — você nunca controla."
         },
         {
           "type": "p",
@@ -96,7 +96,7 @@
             "As assinaturas são cobradas mensalmente, de forma antecipada.",
             "Os preços podem mudar mediante aviso prévio de 30 dias.",
             "O cancelamento entra em vigor no fim do período de cobrança atual. Não há reembolso proporcional.",
-            "As mudanças para um plano inferior são programadas para o fim do período de cobrança. Os Echoes excedentes serão colocados para hibernar após um período de carência de 7 dias.",
+            "As mudanças para um plano inferior são agendadas para o fim do período de cobrança. Os Echoes excedentes serão colocados para hibernar após um período de carência de 7 dias.",
             "As recompensas do beta (God Mode, plano Creator) são assinaturas promocionais com datas de expiração definidas."
           ]
         },
@@ -169,7 +169,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Você pode excluir a sua conta a qualquer momento em Configurações → Privacidade → Excluir conta. A exclusão da conta segue um período de carência de 30 dias, durante o qual você pode cancelá-la."
+          "text": "Você pode excluir sua conta a qualquer momento em Configurações → Privacidade → Excluir conta. A exclusão da conta segue um período de carência de 30 dias, durante o qual você pode cancelar."
         },
         {
           "type": "p",

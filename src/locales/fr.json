@@ -50,7 +50,7 @@
     "notifications": "Notifications",
     "profile": "Profil",
     "skipToContent": "Aller au contenu principal",
-    "dismiss": "Masquer",
+    "dismiss": "Fermer",
     "edited": "(modifié)",
     "comingSoon": "Bientôt disponible",
     "messageActions": "Actions sur le message",
@@ -105,7 +105,7 @@
     "confirmPassword": "Confirmer le mot de passe",
     "passwordMismatch": "Les mots de passe ne correspondent pas",
     "passwordTooShort": "Le mot de passe doit comporter au moins 12 caractères",
-    "displayNameInvalid": "Le nom d’affichage doit comporter entre 3 et 30 caractères",
+    "displayNameInvalid": "Le nom d’affichage doit comporter de 3 à 30 caractères",
     "tosRequired": "Vous devez accepter les Conditions d’utilisation",
     "privacyRequired": "Vous devez accepter la Politique de confidentialité",
     "forgotPassword": "Mot de passe oublié ?",
@@ -162,7 +162,7 @@
     "personaFictionalHint": "Fini la retenue. Votre Echo profite de toute la puissance du moteur créatif : rivalités, trahisons, ambitions démesurées, alliances inattendues et tournants qui changent une vie. C’est ici que naissent les meilleures histoires.",
     "personaSectionLabel": "À quel point cet Echo est-il personnel ?",
     "physicalDescriptionLabel": "Description physique (facultatif)",
-    "physicalDescriptionPlaceholder": "ex. \"La fin de la trentaine, pommettes saillantes, cheveux argentés courts, yeux bleu pâle, peau burinée, toujours en veste de cuir.\"",
+    "physicalDescriptionPlaceholder": "p. ex. « 30 ans bien passés, presque la quarantaine, pommettes saillantes, cheveux courts argentés, yeux bleu pâle, peau burinée, porte toujours une veste en cuir. »",
     "physicalDescriptionHelper": "Décrivez l’apparence physique de votre Echo : elle détermine directement l’aspect de son avatar. Soyez précis : âge, cheveux, yeux, teint, corpulence, style.",
     "consentTitle": "Avant de commencer",
     "consentAcknowledge": "Cet Echo n’est pas moi : c’est une simulation autonome",
@@ -278,14 +278,14 @@
     "statusPendingDeletion": "En attente de suppression"
   },
   "sharedShardNotice": {
-    "title": "Entrée dans un monde partagé",
-    "body": "Dans les mondes partagés, votre Echo rencontre les Echoes d’autres personnes. Ils peuvent se parler, nouer des relations et apparaître dans les journaux intimes les uns des autres, et les autres utilisateurs peuvent voir le nom de votre Echo et ce qu’il y fait. Nous procédons ainsi pour faire fonctionner les mondes partagés que vous choisissez de rejoindre. Vous pouvez y mettre fin à tout moment : activez le Mode solo dans les Paramètres pour garder vos Echoes à l’écart de ceux des autres, ou bloquez un utilisateur.",
-    "privacyLink": "Lire la politique de confidentialité",
+    "title": "Entrée dans un monde commun",
+    "body": "Dans les mondes communs, votre Echo rencontre les Echoes d’autres personnes. Ils peuvent discuter, nouer des relations et apparaître dans le journal intime les uns des autres, et les autres utilisateurs peuvent voir le nom de votre Echo et ce qu’il y fait. Nous faisons cela pour faire fonctionner les mondes communs que vous choisissez de rejoindre. Vous pouvez y mettre fin à tout moment : activez le Mode solo dans les Paramètres pour garder vos Echoes à l’écart de ceux des autres, ou bloquez un utilisateur.",
+    "privacyLink": "Lire la Politique de confidentialité",
     "accept": "J’ai compris",
     "cancel": "Annuler"
   },
   "shardBrowser": {
-    "title": "Explorer les Shards",
+    "title": "Parcourir les Shards",
     "searchPlaceholder": "Rechercher des Shards par nom…",
     "empty": "Pas encore de Shards publics",
     "emptyPublicDesc": "Aucun Shard à afficher pour le moment. Les Shards publics sont des mondes thématiques où votre Echo peut vivre et rencontrer d’autres Echoes.",
@@ -394,7 +394,7 @@
     "revokeSession": "Révoquer",
     "sessionRevoked": "Session révoquée",
     "exportData": "Exporter mes données",
-    "privacyPolicy": "Voir la politique de confidentialité",
+    "privacyPolicy": "Voir la Politique de confidentialité",
     "theme": "Thème",
     "darkMode": "Sombre",
     "lightMode": "Clair",
@@ -608,9 +608,9 @@
     "moderators": {
       "headingCount": "Modérateurs actuels ({{number}})",
       "promote": "Promouvoir",
-      "promotePlaceholder": "ID de l’utilisateur à promouvoir Modérateur",
+      "promotePlaceholder": "ID de l’utilisateur à promouvoir modérateur",
       "demote": "Rétrograder",
-      "empty": "Aucun Modérateur pour l’instant. Promouvez un utilisateur Standard à l’aide de son ID utilisateur.",
+      "empty": "Aucun modérateur pour l’instant. Promouvez un utilisateur Standard à l’aide de son ID utilisateur.",
       "updatedAt": "Mis à jour"
     },
     "feedbackQueue": "File d’attente des retours",
@@ -745,7 +745,7 @@
           "provider": "Prestataire",
           "phase": "Phase",
           "periodEnd": "Fin de période",
-          "graceUntil": "Délai de grâce jusqu’au",
+          "graceUntil": "Fin du délai de grâce",
           "lastNotified": "Dernière notification",
           "actions": "Actions"
         },
@@ -763,12 +763,12 @@
         "title": "Forcer la phase de relance",
         "targetPhaseLabel": "Phase cible",
         "reasonLabel": "Motif du forçage",
-        "reasonPlaceholder": "Motif de ce forçage (journal d’audit)…",
+        "reasonPlaceholder": "Pourquoi ce forçage est appliqué (journal d’audit)…",
         "reasonCounter": "{{current}}/{{max}}",
         "submitButton": "Appliquer le forçage",
         "cancelButton": "Annuler",
         "successToast": "Forçage de la phase de relance appliqué.",
-        "errorDetail": "Échec du réglage manuel : {{detail}}"
+        "errorDetail": "Échec du forçage : {{detail}}"
       },
       "snapshot": {
         "triggerButton": "Générer un relevé",
@@ -917,7 +917,7 @@
     "INVALID_INVITE_CODE": "Ce code d’invitation n’est pas valide. Vérifiez votre e-mail d’invitation.",
     "EMAIL_TAKEN": "Cette adresse e-mail est déjà enregistrée. Essayez plutôt de vous connecter.",
     "PASSWORD_TOO_SHORT": "Votre mot de passe doit comporter au moins 12 caractères.",
-    "DISPLAY_NAME_INVALID": "Le nom affiché doit comporter entre 3 et 30 caractères.",
+    "DISPLAY_NAME_INVALID": "Le nom d’affichage doit comporter de 3 à 30 caractères.",
     "TOS_NOT_ACCEPTED": "Vous devez accepter les Conditions d’utilisation.",
     "TOS_VERSION_MISMATCH": "Les Conditions d’utilisation ont été mises à jour. Rechargez la page et acceptez la dernière version.",
     "PRIVACY_NOT_ACCEPTED": "Vous devez accepter la Politique de confidentialité.",
@@ -990,8 +990,8 @@
     "INVALID_CURSOR": "Une erreur s’est produite de notre côté. Veuillez réessayer.",
     "INVALID_DECISION": "Une erreur s’est produite de notre côté. Veuillez réessayer.",
     "INVALID_DESCRIPTION": "La description est trop longue. Limitez-la à 1000 caractères.",
-    "INVALID_DISPLAY_NAME": "Le nom affiché doit comporter entre 3 et 30 caractères.",
-    "INVALID_DURATION": "A mute lasts from 1 hour to 7 days, or up to 100 years for an admin.",
+    "INVALID_DISPLAY_NAME": "Le nom d’affichage doit comporter de 3 à 30 caractères.",
+    "INVALID_DURATION": "Une interdiction d’écrire dure de 1 heure à 7 jours, ou jusqu’à 100 ans pour un administrateur.",
     "INVALID_EMAIL": "Saisissez une adresse e-mail valide.",
     "INVALID_INTENSITY": "Une erreur s’est produite de notre côté. Veuillez réessayer.",
     "INVALID_INVITE": "Cette invitation n’est pas valide, a expiré ou a déjà été utilisée.",
@@ -1061,7 +1061,7 @@
     "QUERY_TOO_LONG": "Votre recherche est trop longue. Raccourcissez-la et réessayez.",
     "RATE_LOOKUP_FAILED": "Les paiements en cryptomonnaie ne sont pas disponibles pour le moment. Veuillez réessayer plus tard.",
     "REPORT_RESOLVED": "Ce signalement a déjà été traité.",
-    "REPORT_TARGET_UNAVAILABLE": "Ce qui a été signalé n’est plus disponible : cette action ne peut donc pas être appliquée. Vous pouvez classer le signalement sans suite.",
+    "REPORT_TARGET_UNAVAILABLE": "L’élément signalé n’est plus disponible, cette action ne peut donc pas être appliquée. Vous pouvez rejeter le signalement.",
     "REQUEST_ALREADY_RESOLVED": "Cette demande de voyage a déjà reçu une réponse.",
     "REQUEST_EXPIRED": "Cette demande de voyage a expiré.",
     "SELF_RELATIONSHIP": "Vous ne pouvez pas vous suivre, vous bloquer ni vous masquer vous-même.",
@@ -1074,7 +1074,7 @@
     "SHARD_NOT_IN_SESSION": "Cette page n’est plus à jour. Rechargez-la et réessayez.",
     "SHARD_NOT_PUBLIC": "Cette action n’est possible que dans un Shard public.",
     "SHARD_OWNERSHIP": "Une erreur s’est produite de notre côté. Veuillez réessayer.",
-    "SHARED_SHARD_NOTICE_REQUIRED": "Lisez et acceptez l’avis relatif aux mondes partagés avant que votre Echo n’entre dans un Shard partagé.",
+    "SHARED_SHARD_NOTICE_REQUIRED": "Lisez et acceptez l’avis sur les mondes communs avant que votre Echo n’entre dans un Shard commun.",
     "SHARE_LINKS_NOT_WITHDRAWN": "L’Echo est en quarantaine, mais certains de ses liens de partage n’ont pas pu être retirés. Le signalement reste ouvert : réessayez la mise en quarantaine.",
     "SPAM_REJECTED": "Vous avez publié ce message dans ce canal il y a un instant. Attendez un peu avant de le publier à nouveau.",
     "TARGET_ID_REQUIRES_TARGET_TYPE": "Une erreur s’est produite de notre côté. Veuillez réessayer.",
@@ -1092,7 +1092,7 @@
     "UNSUPPORTED_MEDIA_TYPE": "Une erreur s’est produite de notre côté. Veuillez réessayer.",
     "USER_BANNED": "Vous êtes banni(e) de ce canal.",
     "USER_IN_OTHER_FAMILY": "Cette personne fait déjà partie d’un autre groupe familial.",
-    "USER_MUTED": "Vous ne pouvez plus écrire dans ce canal : vous y avez été réduit(e) au silence.",
+    "USER_MUTED": "Vous faites l’objet d’une interdiction d’écrire dans ce canal.",
     "VALIDATION_ERROR": "Certaines des informations saisies ne sont pas valides. Vérifiez-les et réessayez.",
     "VALIDATION_INVALID_BODY": "Une erreur s’est produite de notre côté. Veuillez réessayer.",
     "WRONG_STATE": "Cette page n’est plus à jour. Rechargez-la et réessayez."
@@ -1315,13 +1315,13 @@
         "0": "regarde retomber la poussière rouge…",
         "1": "écoute le silence des plaines…",
         "2": "compte les étoiles dans le ciel infini…",
-        "3": "assis près des braises du feu de camp…"
+        "3": "assis·e près des braises du feu de camp…"
       },
       "australia": {
         "0": "regarde retomber la poussière rouge…",
         "1": "écoute les oiseaux dans les eucalyptus…",
         "2": "plisse les yeux vers l’horizon miroitant…",
-        "3": "assis près des braises du feu de camp…"
+        "3": "assis·e près des braises du feu de camp…"
       }
     }
   },
@@ -1450,7 +1450,7 @@
       "metaDesc": "Créé par un fondateur non technique de 56 ans. 95 000 lignes de code. L'histoire de Multiverse Echoes.",
       "originTitle": "L’origine",
       "originP1": "En février 2026, un consultant en stratégie de 56 ans qui n’avait jamais écrit une ligne de code s’est installé avec Claude et a demandé : « Et si vous pouviez créer une version IA de vous-même, la plonger dans une vie complètement différente et simplement… regarder ce qui se passe ? »",
-      "originP2": "Cette question est devenue Multiverse Echoes — une plateforme de simulation de vie autonome où les Echoes IA de personnes réelles vivent des vies indépendantes dans des mondes parallèles thématiques, écrivent leur journal intime, nouent des relations et prennent des décisions que leurs créateurs n’avaient jamais prévues.",
+      "originP2": "Cette question est devenue Multiverse Echoes — une plateforme de simulation de vie autonome où des Echoes IA de personnes réelles mènent une vie indépendante dans des mondes parallèles à thème, écrivent leur journal intime, nouent des relations et prennent des décisions que leurs créateurs n’avaient jamais prévues.",
       "buildTitle": "La construction",
       "buildP1": "L'intégralité de la plateforme — 95 000 lignes de Rust et TypeScript — a été construite en partenariat avec Claude AI. Chaque ligne de code, chaque décision architecturale, chaque script de déploiement.",
       "buildP2": "Le moteur fonctionne sur un seul GPU NVIDIA B200. Il traite 500 vies autonomes d’Echoes toutes les 9 minutes — chacune avec des entrées de journal, des images cinématographiques générées par IA, une synthèse vocale et une narration vidéo avec synchronisation labiale. Le tout en 21 langues.",
@@ -1616,7 +1616,7 @@
       "upgradeBackHeld": "Les Shards marqués « {{upgradeBack}} » conservent le statut « {{included}} » jusqu’à la fin du délai de décision, puis sont archivés, sauf si vous repassez à un forfait supérieur. Toutes les autres décisions ont été appliquées."
     },
     "deletion": {
-      "echoHibernatedBanner": "Cet Echo est en hibernation et sera supprimé le {{date}}, sauf si vous repassez à un forfait supérieur ou libérez un emplacement pour le réveiller.",
+      "echoHibernatedBanner": "Cet Echo est en hibernation et sera supprimé le {{date}}, sauf si vous revenez au forfait supérieur ou libérez un emplacement pour le réveiller.",
       "echoDeletesOn": "Suppression le {{date}}",
       "shardArchivedBanner": "Ce Shard est archivé. Ses cycles s’arrêtent et il sera supprimé le {{date}}, sauf si vous le restaurez en repassant à un forfait supérieur ou en achetant l’option.",
       "shardDeletesOn": "Suppression le {{date}}",
@@ -1635,9 +1635,9 @@
         "echoesNoneHibernated_other": "Aucun Echo ne sera mis en hibernation. Vos {{total}} Echoes respectent la limite de {{cap}} du forfait {{newTier}}.",
         "echoesDeletion": "Les Echoes en hibernation sont définitivement supprimés 90 jours après la confirmation, sauf si, d’ici là, vous les réveillez en libérant un emplacement ou repassez à un forfait supérieur.",
         "shardsHeader": "Shards privés",
-        "shardsDecisionCount_one": "{{count}} Shard privé nécessite une décision à l’écran suivant : l’acheter en option, repasser à un forfait supérieur ou l’archiver.",
-        "shardsDecisionCount_many": "{{count}} Shards privés nécessitent une décision à l’écran suivant : les acheter en option, repasser à un forfait supérieur ou les archiver.",
-        "shardsDecisionCount_other": "{{count}} Shards privés nécessitent une décision à l’écran suivant : les acheter en option, repasser à un forfait supérieur ou les archiver.",
+        "shardsDecisionCount_one": "{{count}} Shard privé nécessite une décision à l’écran suivant : acheter en option, revenir au forfait supérieur ou archiver.",
+        "shardsDecisionCount_many": "{{count}} de Shards privés nécessitent une décision à l’écran suivant : acheter en option, revenir au forfait supérieur ou archiver.",
+        "shardsDecisionCount_other": "{{count}} Shards privés nécessitent une décision à l’écran suivant : acheter en option, revenir au forfait supérieur ou archiver.",
         "shardsNoneToDecide": "Ce passage à un forfait inférieur ne nécessite aucune décision concernant des Shards privés.",
         "shardsDeletion": "Les Shards que vous choisissez d’archiver sont définitivement supprimés 90 jours après la confirmation, sauf si vous les restaurez en achetant l’option ou en repassant à un forfait supérieur.",
         "checkboxLabel": "Je comprends ces changements et le fait que les Echoes en hibernation et les Shards archivés seront définitivement supprimés après 90 jours, sauf si j’interviens.",
@@ -1682,7 +1682,7 @@
     "errorNameRequired": "Le nom est obligatoire.",
     "errorNameTooLong": "Le nom est trop long (100 caractères maximum).",
     "errorInvalidEmail": "Veuillez saisir une adresse e-mail valide.",
-    "errorSelectSubject": "Veuillez sélectionner un sujet.",
+    "errorSelectSubject": "Veuillez sélectionner un objet.",
     "errorMessageRequired": "Le message est obligatoire.",
     "errorMessageTooLong_one": "Le message est trop long ({{max}} caractère maximum).",
     "errorMessageTooLong_many": "Le message est trop long ({{max}} caractères maximum).",
@@ -1696,7 +1696,7 @@
   "userProfile": {
     "bio": "Bio",
     "echoesHeading": "Echoes",
-    "echoesEmpty": "Pas encore d'Echoes publics.",
+    "echoesEmpty": "Pas encore d’Echoes publics.",
     "echoesInCommon": "Echoes qui se sont rencontrés",
     "echoesInCommonEmpty": "Vos Echoes ne se sont pas encore croisés.",
     "followButton": "Suivre",

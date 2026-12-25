@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes est une plateforme de simulation de vie autonome exploitée par Echo Labs (« nous », « notre », « la plateforme »). Nous agissons en qualité de responsable du traitement pour toutes les données personnelles traitées par l’intermédiaire de la plateforme."
+          "text": "Multiverse Echoes est une plateforme de simulation de vie autonome exploitée par Echo Labs (« nous », « la plateforme »). Nous agissons en qualité de responsable du traitement pour toutes les données personnelles traitées par l’intermédiaire de la plateforme."
         },
         {
           "type": "p",
@@ -154,7 +154,7 @@
           "type": "ul",
           "items": [
             "**Accès** — Demander une copie de toutes vos données personnelles. Disponible dans Paramètres → Confidentialité → Exporter les données.",
-            "**Effacement** — Supprimer votre compte et toutes les données associées. Disponible dans Paramètres → Confidentialité → Supprimer le compte. Un délai de grâce de 30 jours permet l’annulation.",
+            "**Effacement** — Supprimer votre compte et toutes les données associées. Disponible via Paramètres → Confidentialité → Supprimer le compte. Un délai de grâce de 30 jours permet l’annulation.",
             "**Portabilité** — Exporter vos données dans un format structuré et lisible par machine (JSON). Disponible dans Paramètres → Confidentialité → Exporter les données.",
             "**Rectification** — Corriger des données de profil ou de personnalité inexactes dans les paramètres de votre compte.",
             "**Opposition** — Refuser les interactions avec les Echoes d’autres utilisateurs (Mode solo), les fonctionnalités de la communauté ou les analyses dans Paramètres → Confidentialité.",

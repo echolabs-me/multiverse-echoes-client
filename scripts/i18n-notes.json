@@ -130,7 +130,7 @@
       "note": "To take an Echo out of sight while moderators look at it."
     },
     "moderation": {
-      "note": "The work of keeping what people write and Echoes do within the rules."
+      "note": "The work of keeping what people write and Echoes do within the rules. It is what a moderator does. Not in the sense of making something milder or simpler."
     },
     "coin": {
       "note": "What the Marketplace is paid with. Not real money."
@@ -165,7 +165,7 @@
       "note": "The revenue’s figures for one period, kept as they stood. A record, not a photograph."
     },
     "gracePeriod": {
-      "note": "The days that are left before something is lost, in which a person can still pay or change their mind: after a payment failed, and before an account is deleted. One word for both, and the same everywhere.",
+      "note": "The days that are left before something is lost, in which a person can still pay or change their mind: after a payment failed, and before an account is deleted. One word for both, and the same everywhere. Not the word for a subscription that renews.",
       "forms": ["grace"]
     },
     "lifeSimulation": {
@@ -175,7 +175,7 @@
       "note": "A person who keeps what is written within the rules. Not an administrator, who has more power."
     },
     "dashboard": {
-      "note": "The first page after signing in, with an overview of what is one’s own. One word for it, in the menu and wherever a text leads back to it."
+      "note": "The first page after signing in, with an overview of what is one’s own. One word for it, in the menu and wherever a text leads back to it. A text’s own note says where it is another page, as the administrators’ is: that may have another word."
     },
     "mute": {
       "note": "To silence a person, as a button on their page does: one no longer sees what they write. Not switching a sound off. A text’s own note says where it is something else: a moderator who bars a person from writing in a channel, or a microphone. Those may have other words.",
@@ -189,7 +189,8 @@
       "note": "What a moderator does with a report that they find groundless. Another word where the text’s own note says that it hides a message."
     },
     "upgradeBack": {
-      "note": "To return to the higher plan one had. The name of a choice on the pages about a downgrade."
+      "note": "To return to the higher tier one had. The name of a choice on the pages about a downgrade. Tier is a level of subscription, as in “the Core tier”: say it with the word people use for that when they choose what to pay for.",
+      "forms": ["upgrading back", "re-upgrade"]
     },
     "sharedWorld": {
       "note": "A Shard in which the Echoes of many people live together. Shared as in common to all, not as in divided or passed on."
@@ -207,7 +208,7 @@
       "note": "The button that deletes one’s account for good. A text that leads to it names it as the button does."
     },
     "subject": {
-      "note": "What a message to the platform is about: the field’s name, and the same word in the message about that field."
+      "note": "What a message to the platform is about, chosen from a list of kinds such as a bug or the press, not a title one types: the field’s name, and the same word in the message about that field."
     },
     "emailGreeting": {
       "note": "The greeting that opens every email. Polite, right at any hour of the day, and right with a name after it and without one."
@@ -668,7 +669,7 @@
       "note": "A tab with the links people made to share an Echo’s story."
     },
     "errors.LINK_REJECTED": {
-      "note": "Links are web addresses a person writes in a message. Not the links that share an Echo’s story."
+      "note": "Links are web addresses a person writes in a message. Not the links that share an Echo’s story. “Free” says which plan, the one that costs nothing: nothing is done free of charge."
     },
     "oracle.feedbackPillReport": {
       "note": "A button: tell the platform’s makers that something does not work. Not a report to the moderators."
@@ -677,10 +678,10 @@
       "note": "“Share-not-found page” is not a title: say what the page tells, that the link leads to nothing shared."
     },
     "tiers.downgrade.pickIncludedSubtitle": {
-      "note": "“Included” means that the new plan covers this Private Shard at no extra cost. Only one can be kept so, and the text says it. What becomes of the others is chosen on the next screen."
+      "note": "“Included” means that the new plan covers this Private Shard at no extra cost. Only one can be kept so, and the text says it. What becomes of the others is chosen on the next screen. “Included” is that state’s name: “Keep as Included” is the button for it here, and “stays Included” is said once it is chosen."
     },
     "tiers.downgrade.shardDecisionTitle": {
-      "note": "“Included” means that the plan covers the Private Shard. The new plan covers fewer of them, or none."
+      "note": "“Included” means that the plan covers the Private Shard. The new plan covers fewer of them, or none. It is the state’s name, as the button “Keep as Included” says it."
     },
     "admin.reportQueueCount": {
       "note": "The reports that wait for a moderator, and how many."
@@ -811,7 +812,7 @@
       "note": "How many texts were marked as possibly harmful in the last seven days. “7d” is seven days, not hours: write the day out."
     },
     "admin.moderators.promote": {
-      "note": "A button: make this person a moderator, not an administrator. A verb, and the same one as in the texts about it."
+      "note": "A button. Promote is to make or appoint a person as a moderator, not to raise them in rank. The button here and the two texts about it mean the same act. Not an administrator."
     },
     "admin.moderators.demote": {
       "note": "A button: this person is no longer a moderator, which is not an administrator. A verb."
@@ -1215,7 +1216,7 @@
       "note": "A button: make these choices final. A verb."
     },
     "tiers.downgrade.upgradeBack": {
-      "note": "A link: return to the higher plan. Another text quotes it."
+      "note": "The name of one of three choices: its button, and the label of the choice once it is made. To return to the higher tier. Another text quotes it. Say the three in one form: all as commands to the page, or all as the names of acts."
     },
     "tiers.deletion.echoDeletesOn": {
       "note": "When this Echo will be deleted."
@@ -1272,7 +1273,7 @@
       "note": "Said where the list is empty: there are none at all so far. Not that those there are aren’t public."
     },
     "echo.physicalDescriptionPlaceholder": {
-      "note": "An example of how a person describes a face. “Late 30s” is an age: about 37 to 39, close to the next ten. It is not a span of years such as the 1930s. The number 30 has to stand in it and no other number may, so say the nearness to the next ten in words, or name the thirties as the language names those years of a life."
+      "note": "An example of how a person describes a face. “Late 30s” is an age: about 37 to 39. It is not a span of years such as the 1930s. The number 30 has to stand in it and no other number may, so say it as one says a person’s age, such as “well over 30”."
     },
     "admin.tickPausedDesc": {
       "note": "Every Echo’s life stands still until the engine runs again. Echoes may be said without “any” or “no”, as “Echoes are not processed until …”."
@@ -1326,7 +1327,7 @@
       "note": "Said once a person’s email is confirmed: they make their first Echo now. It is theirs."
     },
     "sharedShardNotice.body": {
-      "note": "Told once before a person’s Echo enters a shared world. “Your Echo’s name” is the name of the Echo, not of the person."
+      "note": "Told once before a person’s Echo enters a shared world. “Your Echo’s name” is the name of the Echo, not of the person. “Settings” is the name of a page, as it is shown there."
     },
     "export.subtitle": {
       "note": "{{name}} is an Echo’s name. The story is the one of that Echo’s life."
@@ -1386,10 +1387,10 @@
       "note": "In the list of the devices a person is signed in on now. One word for a session in the whole list."
     },
     "admin.moderators.promotePlaceholder": {
-      "note": "“Promote” is said with the verb of the button that makes a person a moderator."
+      "note": "Promote is to make or appoint a person as a moderator, not to raise them in rank. The button here and the two texts about it mean the same act."
     },
     "admin.moderators.empty": {
-      "note": "“Promote” is said with the verb of the button that makes a person a moderator."
+      "note": "Promote is to make or appoint a person as a moderator, not to raise them in rank. The button here and the two texts about it mean the same act."
     },
     "export.upgradeCta": {
       "note": "A button: see the plans. It speaks to the person as every other text does."
@@ -1402,6 +1403,21 @@
     },
     "errors.SELF_RELATIONSHIP": {
       "note": "Follow, block and mute are the buttons on a person’s page: the same words as there."
+    },
+    "tiers.deletion.echoHibernatedBanner": {
+      "note": "The upgrade has to be made by then: to have chosen or decided it is not enough. One of the two acts is enough. Nobody may read that both are needed, as “if you do not do the one or do not do the other” can be read."
+    },
+    "tiers.deletion.consent.echoesDeletion": {
+      "note": "“Commit” is to confirm the decisions made on these pages. The upgrade has to be made by then: to have chosen or decided it is not enough. One of the two acts is enough. Nobody may read that both are needed, as “if you do not do the one or do not do the other” can be read."
+    },
+    "tiers.downgrade.upgradeBackHeld": {
+      "note": "Two short texts are put in as they are: {{upgradeBack}} is the label of the choice a person made for these Shards, “Upgrade back”, and {{included}} is their state until then, “Included”, covered by the plan. Set each in the language’s quotation marks where the sentence would not read well without them. The upgrade has to be made by then: to have chosen or decided it is not enough."
+    },
+    "admin.tabDashboard": {
+      "note": "A tab on the administrators’ pages: an overview of the whole platform. Not a person’s own first page."
+    },
+    "admin.title": {
+      "note": "The heading of the administrators’ pages. Not a person’s own first page."
     }
   },
   "privacy": {
@@ -1510,7 +1526,7 @@
     },
     "sections.4.blocks.1.text": {
       "english": "The simulation itself is never paywalled — a Free-tier Echo experiences the same simulation as a God Mode Echo. Paid tiers unlock more Echoes, influence points, conversations, and cosmetic features.",
-      "note": "God Mode is a plan’s name. Free is translated.",
+      "note": "God Mode is a plan’s name. Free is translated. “Free” says which plan, the one that costs nothing: nothing is done free of charge.",
       "keep": ["God Mode"]
     },
     "sections.8.heading": {
@@ -1523,7 +1539,7 @@
     },
     "sections.0.blocks.0.text": {
       "english": "Multiverse Echoes is an Autonomous Life Simulation Platform (ALSP). You create AI Echo agents of yourself with “what-if” prompts. Echoes live autonomously in themed Shards. You observe, nudge, and converse — you never control.",
-      "note": "The terms’ first words. The form of address is the one of every other text. “Shards” stands in it in Latin letters."
+      "note": "The terms’ first words. The form of address is the one of every other text. “Shards” stands in it in Latin letters. What is autonomous is the life that is simulated, not the platform. Where “nudge” is said with a noun, mind how its plural is spelled."
     }
   },
   "workers": {
@@ -1738,7 +1754,7 @@
       "note": "What another Echo is to this one, or the state of what is between them."
     },
     "billing.refundProcessed.body": {
-      "note": "A refund can be of a part of what was paid: say that a refund was made for the payment, not that the payment or its whole sum was given back."
+      "note": "A refund can be of a part of what was paid: say that a refund was made for the payment, not that the payment or its whole sum was given back. Business days are the days on which banks work."
     }
   }
 }

@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes est une plateforme de simulation de vie autonome (ALSP). Vous créez des Echoes, des agents IA à votre image, à partir de scénarios « et si ». Les Echoes vivent de manière autonome dans des Shards thématiques. Vous observez, suggérez et conversez, mais vous ne contrôlez jamais."
+          "text": "Multiverse Echoes est une plateforme de simulation de vie autonome (ALSP). Vous créez des agents IA Echo de vous-même à partir de prompts « et si ». Les Echoes vivent de manière autonome dans des Shards thématiques. Vous observez, suggérez et conversez — vous ne contrôlez jamais."
         },
         {
           "type": "p",
@@ -169,7 +169,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Vous pouvez supprimer votre compte à tout moment via Paramètres → Confidentialité → Supprimer le compte. La suppression du compte est soumise à un délai de grâce de 30 jours, pendant lequel vous pouvez l’annuler."
+          "text": "Vous pouvez supprimer votre compte à tout moment via Paramètres → Confidentialité → Supprimer le compte. La suppression du compte est soumise à un délai de grâce de 30 jours pendant lequel vous pouvez l’annuler."
         },
         {
           "type": "p",

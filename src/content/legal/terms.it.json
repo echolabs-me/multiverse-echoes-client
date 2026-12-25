@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes è una piattaforma di simulazione di vita autonoma (ALSP). Lei crea agenti IA Echo di se stesso a partire da prompt «what if». Gli Echoes vivono in autonomia in Shards a tema. Lei osserva, dà suggerimenti e conversa, ma non controlla mai."
+          "text": "Multiverse Echoes è una piattaforma di simulazione di vita autonoma (ALSP). Lei crea agenti Echo IA che La rappresentano, a partire da prompt «what if». Gli Echoes vivono in modo autonomo in Shards a tema. Lei osserva, dà suggerimenti e conversa, ma non controlla mai."
         },
         {
           "type": "p",
@@ -96,7 +96,7 @@
             "Gli abbonamenti sono addebitati mensilmente in anticipo.",
             "I prezzi possono variare con un preavviso di 30 giorni.",
             "La disdetta ha effetto al termine del periodo di fatturazione in corso. Non sono previsti rimborsi proporzionali.",
-            "I passaggi a un piano inferiore sono programmati per la fine del periodo di fatturazione. Gli Echoes in eccesso saranno mandati in letargo dopo un periodo di tolleranza di 7 giorni.",
+            "I passaggi a un piano inferiore sono programmati per la fine del periodo di fatturazione. Gli Echoes in eccesso verranno mandati in letargo dopo un periodo di tolleranza di 7 giorni.",
             "I premi della beta (God Mode, piano Creator) sono abbonamenti promozionali con date di scadenza definite."
           ]
         },
@@ -165,11 +165,11 @@
       ]
     },
     {
-      "heading": "9. Termination",
+      "heading": "9. Chiusura dell’account",
       "blocks": [
         {
           "type": "p",
-          "text": "Può eliminare il Suo account in qualsiasi momento da Impostazioni → Privacy → Elimina account. L’eliminazione dell’account prevede un periodo di tolleranza di 30 giorni, durante il quale può annullarla."
+          "text": "Può eliminare il Suo account in qualsiasi momento da Impostazioni → Privacy → Elimina account. L’eliminazione dell’account prevede un periodo di tolleranza di 30 giorni durante il quale può annullarla."
         },
         {
           "type": "p",

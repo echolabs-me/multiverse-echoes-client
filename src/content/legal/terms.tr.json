@@ -96,7 +96,7 @@
             "Abonelikler aylık olarak peşin faturalandırılır.",
             "Fiyatlar, 30 gün önceden bildirilerek değiştirilebilir.",
             "İptal, geçerli fatura döneminin sonunda yürürlüğe girer. Kullanılmayan günler için kısmi iade yapılmaz.",
-            "Alt plana geçişler fatura döneminin sonuna planlanır. Sınırı aşan Echoes, 7 günlük ek sürenin ardından kış uykusuna yatırılır.",
+            "Alt plana geçişler, fatura döneminin sonunda gerçekleşecek şekilde planlanır. Plan sınırını aşan Echoes, 7 günlük ek sürenin ardından kış uykusuna yatırılır.",
             "Beta ödülleri (God Mode, Creator planı), belirli bitiş tarihleri olan promosyon abonelikleridir."
           ]
         },
@@ -169,7 +169,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hesabınızı istediğiniz zaman Ayarlar → Gizlilik → Hesabı Sil yolunu izleyerek silebilirsiniz. Hesap silme işleminde, vazgeçebileceğiniz 30 günlük bir bekleme süresi uygulanır."
+          "text": "Hesabınızı istediğiniz zaman Ayarlar → Gizlilik → Hesabı Sil yolunu izleyerek silebilirsiniz. Hesap silme işleminden önce, işlemi iptal edebileceğiniz 30 günlük bir ek süre tanınır."
         },
         {
           "type": "p",

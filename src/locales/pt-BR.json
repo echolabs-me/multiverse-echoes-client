@@ -162,11 +162,11 @@
     "personaFictionalHint": "Sem meias medidas. Seu Echo recebe o motor criativo completo — rivalidades, traições, ambições desmedidas, alianças inesperadas e reviravoltas que mudam vidas. É aqui que as melhores histórias acontecem.",
     "personaSectionLabel": "Quão pessoal é este Echo?",
     "physicalDescriptionLabel": "Descrição física (opcional)",
-    "physicalDescriptionPlaceholder": "Final dos 30 anos, maçãs do rosto marcadas, cabelo prateado curto, olhos azul-pálido, pele castigada pelo tempo, sempre usa uma jaqueta de couro.",
+    "physicalDescriptionPlaceholder": "ex.: “Fim da casa dos 30 anos, maçãs do rosto marcadas, cabelo curto prateado, olhos azul-claros, pele castigada pelo tempo, sempre usa jaqueta de couro.”",
     "physicalDescriptionHelper": "Descreva a aparência física do seu Echo — isso determina diretamente o visual do avatar dele. Seja específico: idade, cabelo, olhos, tom de pele, porte físico, estilo.",
     "consentTitle": "Antes de começarmos",
     "consentAcknowledge": "Este Echo não sou eu — é uma simulação autônoma",
-    "consentPrivacy": "Entendo que meus dados serão processados conforme descrito na Política de Privacidade",
+    "consentPrivacy": "Entendo que meus dados serão tratados conforme descrito na Política de Privacidade",
     "createButton": "Criar meu Echo",
     "destinationTitle": "Escolha um Shard inicial",
     "shardListFailed": "Não foi possível carregar os Shards. Tente novamente.",
@@ -279,8 +279,8 @@
   },
   "sharedShardNotice": {
     "title": "Entrando em um mundo compartilhado",
-    "body": "Em mundos compartilhados, seu Echo conhece os Echoes de outras pessoas. Eles podem conversar, formar relacionamentos e aparecer nos diários uns dos outros, e outros usuários podem ver o nome do seu Echo e o que ele faz ali. Fazemos isso para manter em funcionamento os mundos compartilhados em que você escolhe entrar. Você pode interromper isso a qualquer momento: ative o Modo solo em Configurações para manter seus Echoes separados dos Echoes das outras pessoas ou bloqueie um usuário.",
-    "privacyLink": "Ler a política de privacidade",
+    "body": "Nos mundos compartilhados, seu Echo encontra os Echoes de outras pessoas. Eles podem conversar, formar relacionamentos e aparecer nos diários uns dos outros, e outros usuários podem ver o nome do seu Echo e o que ele faz ali. Fazemos isso para manter em funcionamento os mundos compartilhados dos quais você escolhe participar. Você pode interromper isso a qualquer momento: ative o Modo solo em Configurações para manter seus Echoes separados dos de todas as outras pessoas ou bloqueie um usuário.",
+    "privacyLink": "Ler a Política de Privacidade",
     "accept": "Entendi",
     "cancel": "Cancelar"
   },
@@ -608,9 +608,9 @@
     "moderators": {
       "headingCount": "Moderadores atuais ({{number}})",
       "promote": "Promover",
-      "promotePlaceholder": "ID do usuário a promover a Moderador",
+      "promotePlaceholder": "ID do usuário a promover a moderador",
       "demote": "Rebaixar",
-      "empty": "Ainda não há Moderadores. Promova um usuário Padrão pelo ID de usuário.",
+      "empty": "Ainda não há moderadores. Promova um usuário padrão pelo ID de usuário.",
       "updatedAt": "Atualizado"
     },
     "feedbackQueue": "Fila de feedback",
@@ -757,18 +757,18 @@
           "lapsed": "Expirada"
         },
         "empty": "Nenhum registro de cobrança.",
-        "overrideAction": "Alterar manualmente"
+        "overrideAction": "Substituir"
       },
       "override": {
-        "title": "Alterar manualmente a fase de cobrança",
+        "title": "Substituir fase de cobrança",
         "targetPhaseLabel": "Fase de destino",
-        "reasonLabel": "Motivo da alteração manual",
-        "reasonPlaceholder": "Por que esta alteração manual está sendo aplicada (log de auditoria)…",
+        "reasonLabel": "Motivo da substituição",
+        "reasonPlaceholder": "Por que esta substituição está sendo aplicada (log de auditoria)…",
         "reasonCounter": "{{current}}/{{max}}",
-        "submitButton": "Aplicar alteração manual",
+        "submitButton": "Aplicar substituição",
         "cancelButton": "Cancelar",
-        "successToast": "Alteração manual da fase de cobrança aplicada.",
-        "errorDetail": "Falha na substituição manual: {{detail}}"
+        "successToast": "Substituição da fase de cobrança aplicada.",
+        "errorDetail": "Falha na substituição: {{detail}}"
       },
       "snapshot": {
         "triggerButton": "Gerar registro do período",
@@ -951,7 +951,7 @@
     "API_KEY_LIMIT": "Você já tem o máximo de chaves de API que seu plano permite. Exclua uma para criar outra.",
     "API_KEY_SCOPE_REQUIRED": "Esta chave de API não tem permissão para fazer isso. Use uma chave com o acesso adequado.",
     "BATCH_TOO_LARGE": "Algo deu errado do nosso lado. Tente novamente.",
-    "BLOCKED": "Você não pode seguir alguém que bloqueou. Desbloqueie a pessoa primeiro.",
+    "BLOCKED": "Você não pode seguir alguém que bloqueou. Desbloqueie essa pessoa primeiro.",
     "CANNOT_DEMOTE_ADMIN": "Contas de administrador não podem ser rebaixadas aqui.",
     "CANNOT_INVITE_SELF": "Você não pode convidar a si mesmo para o seu próprio grupo familiar.",
     "CANNOT_PROMOTE_ADMIN": "Contas de administrador não podem ser alteradas aqui.",
@@ -991,7 +991,7 @@
     "INVALID_DECISION": "Algo deu errado do nosso lado. Tente novamente.",
     "INVALID_DESCRIPTION": "A descrição é longa demais. Use no máximo 1.000 caracteres.",
     "INVALID_DISPLAY_NAME": "O nome de exibição deve ter de 3 a 30 caracteres.",
-    "INVALID_DURATION": "Um silenciamento dura de 1 hora a 7 dias, ou até 100 anos quando aplicado por um administrador.",
+    "INVALID_DURATION": "Um usuário pode ficar silenciado de 1 hora a 7 dias, ou por até 100 anos se a ação for de um administrador.",
     "INVALID_EMAIL": "Insira um endereço de e-mail válido.",
     "INVALID_INTENSITY": "Algo deu errado do nosso lado. Tente novamente.",
     "INVALID_INVITE": "Este convite é inválido, expirou ou já foi usado.",
@@ -1025,7 +1025,7 @@
     "LIMIT_EXCEEDS_MAX": "Algo deu errado do nosso lado. Tente novamente.",
     "LIMIT_MUST_BE_POSITIVE": "Algo deu errado do nosso lado. Tente novamente.",
     "LINK_REJECTED": "Não é possível publicar links no plano Gratuito. Mude para um plano superior para compartilhar links.",
-    "MODERATOR_REQUIRED": "Só um moderador ou um administrador pode fazer isso.",
+    "MODERATOR_REQUIRED": "Somente um moderador ou um administrador pode fazer isso.",
     "MUSETALK_DISABLED": "A narração em vídeo não está disponível no momento.",
     "NARRATION_DISABLED": "A narração do diário não está disponível no momento.",
     "NONCE_CONSUMED": "Este link de download já foi usado ou expirou.",
@@ -1061,7 +1061,7 @@
     "QUERY_TOO_LONG": "Sua busca é longa demais. Encurte-a e tente novamente.",
     "RATE_LOOKUP_FAILED": "Os pagamentos em criptomoedas não estão disponíveis no momento. Tente novamente mais tarde.",
     "REPORT_RESOLVED": "Esta denúncia já foi resolvida.",
-    "REPORT_TARGET_UNAVAILABLE": "O que foi denunciado não está mais disponível, por isso não é possível aplicar esta ação. Você pode descartar a denúncia.",
+    "REPORT_TARGET_UNAVAILABLE": "O que foi denunciado não está mais disponível, então esta ação não pode ser aplicada. Você pode descartar a denúncia.",
     "REQUEST_ALREADY_RESOLVED": "Este pedido de viagem já foi respondido.",
     "REQUEST_EXPIRED": "Este pedido de viagem expirou.",
     "SELF_RELATIONSHIP": "Você não pode seguir, bloquear nem silenciar a si mesmo.",
@@ -1092,7 +1092,7 @@
     "UNSUPPORTED_MEDIA_TYPE": "Algo deu errado do nosso lado. Tente novamente.",
     "USER_BANNED": "Você foi banido deste canal.",
     "USER_IN_OTHER_FAMILY": "Esta pessoa já está em outro grupo familiar.",
-    "USER_MUTED": "Você está sem permissão para falar neste canal.",
+    "USER_MUTED": "Você está silenciado neste canal.",
     "VALIDATION_ERROR": "Alguns dos dados informados não são válidos. Verifique e tente novamente.",
     "VALIDATION_INVALID_BODY": "Algo deu errado do nosso lado. Tente novamente.",
     "WRONG_STATE": "Esta página está desatualizada. Recarregue-a e tente novamente."
@@ -1450,7 +1450,7 @@
       "metaDesc": "Criado por um fundador de 56 anos sem formação técnica. 95.000 linhas de código. A história do Multiverse Echoes.",
       "originTitle": "A origem",
       "originP1": "Em fevereiro de 2026, um consultor de estratégia de 56 anos que nunca havia escrito uma linha de código sentou-se com o Claude e perguntou: “E se você pudesse criar uma versão de si mesmo em IA, colocá-la em uma vida completamente diferente e simplesmente... observar o que acontece?”",
-      "originP2": "Essa pergunta se tornou o Multiverse Echoes — uma plataforma autônoma de simulação de vida em que Echoes de IA de pessoas reais levam vidas independentes em mundos paralelos temáticos, escrevendo diários, formando relacionamentos e tomando decisões que seus criadores nunca previram.",
+      "originP2": "Essa pergunta se tornou o Multiverse Echoes — uma Plataforma de Simulação de Vida Autônoma em que Echoes de IA de pessoas reais levam vidas independentes em mundos paralelos temáticos, escrevendo diários, formando relacionamentos e tomando decisões que seus criadores nunca previram.",
       "buildTitle": "A construção",
       "buildP1": "A plataforma inteira — 95.000 linhas de Rust e TypeScript — foi construída em parceria com o Claude AI. Cada linha de código, cada decisão de arquitetura, cada script de implantação.",
       "buildP2": "O motor roda em uma única GPU NVIDIA B200. Ele processa 500 vidas autônomas de Echoes a cada 9 minutos — cada uma com entradas do diário, imagens cinematográficas geradas por IA, síntese de voz e narração em vídeo com sincronia labial. Tudo em 21 idiomas.",
@@ -1613,7 +1613,7 @@
       "commit": "Confirmar decisões",
       "cancel": "Cancelar — decidir depois",
       "successMessage": "Suas decisões sobre a mudança para um plano inferior foram aplicadas.",
-      "upgradeBackHeld": "Os Shards marcados com {{upgradeBack}} continuam como {{included}} até o fim do prazo para decidir e então são arquivados, a menos que você volte ao plano superior. As demais decisões foram aplicadas."
+      "upgradeBackHeld": "Os Shards marcados como {{upgradeBack}} continuam como {{included}} até o fim do prazo para decidir e serão arquivados nesse momento, a menos que você volte ao plano superior. Todas as outras decisões foram aplicadas."
     },
     "deletion": {
       "echoHibernatedBanner": "Este Echo está hibernando e será excluído em {{date}}, a menos que você volte ao plano superior ou libere uma vaga para despertá-lo.",
@@ -1633,10 +1633,10 @@
         "echoesNoneHibernated_one": "Nenhum dos seus Echoes vai hibernar. O total de {{total}} que você tem cabe no limite de {{cap}} do plano {{newTier}}.",
         "echoesNoneHibernated_many": "Nenhum dos seus Echoes vai hibernar. Todos os {{total}} cabem no limite de {{cap}} do plano {{newTier}}.",
         "echoesNoneHibernated_other": "Nenhum dos seus Echoes vai hibernar. Todos os {{total}} cabem no limite de {{cap}} do plano {{newTier}}.",
-        "echoesDeletion": "Os Echoes que estão hibernando são excluídos permanentemente 90 dias após a confirmação, a menos que, antes disso, você libere uma vaga para despertá-los ou volte ao plano superior.",
+        "echoesDeletion": "Os Echoes hibernados são excluídos permanentemente 90 dias após a confirmação, a menos que, antes disso, você os desperte liberando uma vaga ou volte ao plano superior.",
         "shardsHeader": "Shards privados",
         "shardsDecisionCount_one": "{{count}} Shard privado precisa de uma decisão na próxima tela: comprar como complemento, voltar ao plano superior ou arquivar.",
-        "shardsDecisionCount_many": "{{count}} Shards privados precisam de uma decisão na próxima tela: comprar como complemento, voltar ao plano anterior ou arquivar.",
+        "shardsDecisionCount_many": "{{count}} Shards privados precisam de uma decisão na próxima tela: comprar como complemento, voltar ao plano superior ou arquivar.",
         "shardsDecisionCount_other": "{{count}} Shards privados precisam de uma decisão na próxima tela: comprar como complemento, voltar ao plano superior ou arquivar.",
         "shardsNoneToDecide": "Esta mudança para um plano inferior não exige nenhuma decisão sobre Shards privados.",
         "shardsDeletion": "Os Shards que você decidir arquivar são excluídos permanentemente 90 dias após a confirmação, a menos que você os restaure comprando o complemento ou voltando ao plano superior.",

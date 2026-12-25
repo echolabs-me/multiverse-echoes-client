@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes es una plataforma autónoma de simulación de vida (ALSP). Usted crea agentes Echo de IA de sí mismo a partir de planteamientos «¿y si…?». Los Echoes viven de forma autónoma en Shards temáticos. Usted observa, hace sugerencias y conversa, pero nunca controla."
+          "text": "Multiverse Echoes es una plataforma de simulación de vida autónoma (ALSP). Usted crea agentes Echo de IA de su propia persona con indicaciones «¿y si…?». Los Echoes viven de forma autónoma en Shards temáticos. Usted observa, hace sugerencias y conversa; nunca controla."
         },
         {
           "type": "p",
@@ -96,7 +96,7 @@
             "Las suscripciones se facturan mensualmente por adelantado.",
             "Los precios pueden cambiar con un preaviso de 30 días.",
             "La cancelación surte efecto al final del período de facturación en curso. No se realizan reembolsos prorrateados.",
-            "Los cambios a un plan inferior se programan para el final del período de facturación. Los Echoes que excedan el límite pasarán a hibernar tras un período de gracia de 7 días.",
+            "Los cambios a un plan inferior se programan para el final del periodo de facturación. Los Echoes que superen el límite pasarán a hibernar tras un periodo de gracia de 7 días.",
             "Las recompensas de la beta (God Mode, plan Creator) son suscripciones promocionales con fechas de vencimiento definidas."
           ]
         },
@@ -169,7 +169,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Puede eliminar su cuenta en cualquier momento desde Ajustes → Privacidad → Eliminar cuenta. La eliminación de la cuenta está sujeta a un período de gracia de 30 días durante el cual puede cancelarla."
+          "text": "Puede eliminar su cuenta en cualquier momento desde Ajustes → Privacidad → Eliminar cuenta. La eliminación de la cuenta está sujeta a un periodo de gracia de 30 días durante el cual puede cancelarla."
         },
         {
           "type": "p",

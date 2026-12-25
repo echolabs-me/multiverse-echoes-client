@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes ist eine Plattform für autonome Lebenssimulation (ALSP). Mit „Was-wäre-wenn“-Prompts erstellen Sie Echo-KI-Agenten von sich selbst. Echoes leben autonom in thematisch gestalteten Shards. Sie beobachten, geben Anstöße und führen Gespräche – Sie steuern niemals."
+          "text": "Multiverse Echoes ist eine Plattform für autonome Lebenssimulation (ALSP). Mit „Was-wäre-wenn“-Vorgaben erstellen Sie KI-Echo-Agenten von sich selbst. Echoes leben autonom in thematischen Shards. Sie beobachten, geben Anstöße und führen Gespräche – Sie steuern nie."
         },
         {
           "type": "p",
@@ -96,7 +96,7 @@
             "Abonnements werden monatlich im Voraus abgerechnet.",
             "Preise können sich mit einer Ankündigungsfrist von 30 Tagen ändern.",
             "Eine Kündigung wird zum Ende des laufenden Abrechnungszeitraums wirksam. Es gibt keine anteiligen Rückerstattungen.",
-            "Downgrades werden zum Ende des Abrechnungszeitraums vorgemerkt. Überzählige Echoes werden nach einer Übergangsfrist von 7 Tagen in den Winterschlaf versetzt.",
+            "Downgrades werden zum Ende des Abrechnungszeitraums vorgemerkt. Überzählige Echoes werden nach einer Schonfrist von 7 Tagen in den Winterschlaf versetzt.",
             "Beta-Prämien (God Mode, Tarif Creator) sind Aktionsabonnements mit festgelegtem Ablaufdatum."
           ]
         },
@@ -169,7 +169,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Sie können Ihr Konto jederzeit unter Einstellungen → Datenschutz → Konto löschen löschen. Für die Kontolöschung gilt eine Übergangsfrist von 30 Tagen, in der Sie sie rückgängig machen können."
+          "text": "Sie können Ihr Konto jederzeit unter Einstellungen → Datenschutz → Konto löschen entfernen. Für die Löschung des Kontos gilt eine Schonfrist von 30 Tagen, in der Sie sie abbrechen können."
         },
         {
           "type": "p",

@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "O Multiverse Echoes é uma Plataforma Autônoma de Simulação de Vida operada pela Echo Labs (“nós”, “a plataforma”). Atuamos como controladores de todos os dados pessoais tratados por meio da plataforma."
+          "text": "O Multiverse Echoes é uma Plataforma de Simulação de Vida Autônoma operada pela Echo Labs (“nós”, “a plataforma”). Atuamos como controladores de todos os dados pessoais tratados por meio da plataforma."
         },
         {
           "type": "p",
@@ -65,7 +65,7 @@
           "type": "table",
           "columns": ["Finalidade", "Base legal", "Seu controle"],
           "rows": [
-            ["Criação de conta e autenticação", "Contrato", "Excluir a conta"],
+            ["Criação de conta e autenticação", "Contrato", "Excluir conta"],
             [
               "Simulação do Echo (tratamento da persona)",
               "Consentimento",
@@ -147,7 +147,7 @@
           "type": "ul",
           "items": [
             "**Acesso** — Solicitar uma cópia de todos os seus dados pessoais. Disponível em Configurações → Privacidade → Exportar dados.",
-            "**Eliminação** — Excluir sua conta e todos os dados associados. Disponível em Configurações → Privacidade → Excluir conta. Um período de carência de 30 dias permite o cancelamento.",
+            "**Exclusão** — Exclua sua conta e todos os dados associados. Disponível em Configurações → Privacidade → Excluir conta. Um período de carência de 30 dias permite o cancelamento.",
             "**Portabilidade** — Exportar seus dados em um formato estruturado e legível por máquina (JSON). Disponível em Configurações → Privacidade → Exportar dados.",
             "**Retificação** — Corrigir dados imprecisos do perfil ou da persona nas configurações da sua conta.",
             "**Oposição** — Recusar interações com Echoes de outras pessoas (Modo solo), recursos da comunidade ou análise de uso em Configurações → Privacidade.",

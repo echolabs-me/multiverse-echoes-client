@@ -39,7 +39,7 @@ python client/scripts/translate-i18n-anthropic.py --check
 | `i18n-do-not-translate.yaml` | The names that stay in English in every language. |
 | `i18n-tone.yaml` | Each language's register and form of address. |
 | `i18n-plural-forms.json` | The plural forms each language has, and numbers that take each. |
-| `i18n-sources/` | What each translation was made from. The tool alone writes it. |
+| `i18n-sources/` | What each translation was made from. The tool writes it; a correction may take digits out, as the runbook says. |
 | `i18n-brand-baseline.json` | The texts that lack a name today, which `check-i18n-keys.js` lets pass. |
 
 ## Other scripts

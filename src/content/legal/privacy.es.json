@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes es una plataforma autónoma de simulación de vida operada por Echo Labs («nosotros», «nos», «la plataforma»). Actuamos como responsables del tratamiento de todos los datos personales tratados a través de la plataforma."
+          "text": "Multiverse Echoes es una plataforma de simulación de vida autónoma operada por Echo Labs («nosotros», «nos», «la plataforma»). Actuamos como responsables del tratamiento de todos los datos personales tratados a través de la plataforma."
         },
         {
           "type": "p",
@@ -68,7 +68,7 @@
             [
               "Creación de la cuenta y autenticación",
               "Contrato",
-              "Eliminar la cuenta"
+              "Eliminar cuenta"
             ],
             [
               "Simulación de Echoes (tratamiento de la personalidad)",
@@ -123,7 +123,7 @@
           "rows": [
             [
               "Datos de la cuenta y del perfil",
-              "Hasta la eliminación + período de gracia de 30 días"
+              "Hasta la eliminación + periodo de gracia de 30 días"
             ],
             [
               "Datos de personalidad y de simulación",
@@ -158,7 +158,7 @@
           "type": "ul",
           "items": [
             "**Acceso**: solicitar una copia de todos sus datos personales. Disponible en Ajustes → Privacidad → Exportar datos.",
-            "**Supresión**: eliminar su cuenta y todos los datos asociados. Disponible en Ajustes → Privacidad → Eliminar cuenta. Un período de gracia de 30 días permite cancelar la eliminación.",
+            "**Supresión** — Elimine su cuenta y todos los datos asociados. Disponible en Ajustes → Privacidad → Eliminar cuenta. Un periodo de gracia de 30 días permite la cancelación.",
             "**Portabilidad**: exportar sus datos en un formato estructurado y de lectura mecánica (JSON). Disponible en Ajustes → Privacidad → Exportar datos.",
             "**Rectificación**: corregir los datos inexactos del perfil o de la personalidad en los ajustes de su cuenta.",
             "**Oposición**: excluirse de las interacciones con Echoes de otros usuarios (Modo solitario), de las funciones de la comunidad o de los análisis en Ajustes → Privacidad.",

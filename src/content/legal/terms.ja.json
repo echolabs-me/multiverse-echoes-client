@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes is an Autonomous Life Simulation Platform (ALSP). You create AI Echo agents of yourself with “what-if” prompts. Echoes live autonomously in themed Shards. You observe, nudge, and converse — you never control."
+          "text": "Multiverse Echoesは、自律型ライフシミュレーションプラットフォーム（ALSP）です。あなたは「もしも」のプロンプトを使って、自分自身のAI Echoエージェントを作成します。Echoesは、テーマのあるShardsで自律的に暮らします。あなたは見守り、ささやき、会話しますが、コントロールすることは決してありません。"
         },
         {
           "type": "p",
@@ -83,7 +83,7 @@
         },
         {
           "type": "p",
-          "text": "Violations are handled through our enforcement ladder: first warning, then temporary suspension, then permanent ban. Severe violations (e.g., CSAM, real-world threats) result in immediate termination and reporting to authorities."
+          "text": "違反には段階的な措置で対応します。最初は警告、次に一時的な利用停止、その次に永久追放となります。重大な違反（CSAM、現実世界での脅迫など）の場合は、直ちにアカウントを閉鎖し、関係当局に届け出ます。"
         }
       ]
     },
@@ -96,7 +96,7 @@
             "サブスクリプションの料金は、毎月前払いで請求されます。",
             "料金は、30日前の通知をもって変更されることがあります。",
             "解約は、現在の請求期間の終了時に有効になります。日割りでの返金はありません。",
-            "ダウングレードは、請求期間の終了時に行われます。上限を超えたEchoesは、7日間の猶予期間の後に冬眠させます。",
+            "ダウングレードは請求期間の終了時に予定されます。上限を超えるEchoesは、7日間の猶予期間の後に冬眠状態になります。",
             "ベータ版の特典（God Mode、Creatorプラン）は、有効期限が定められたプロモーション用のサブスクリプションです。"
           ]
         },

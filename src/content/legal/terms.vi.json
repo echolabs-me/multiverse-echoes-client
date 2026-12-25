@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes là một Nền tảng mô phỏng cuộc sống tự chủ (ALSP). Bạn tạo ra các tác nhân AI Echo của chính mình bằng những câu gợi mở theo giả định “nếu như”. Echoes sống tự chủ trong các Shards theo chủ đề. Bạn quan sát, gợi ý và trò chuyện — bạn không bao giờ điều khiển."
+          "text": "Multiverse Echoes là một Nền tảng mô phỏng cuộc sống tự vận hành (ALSP). Bạn tạo các tác nhân AI Echo của chính mình bằng những giả định “nếu như”. Echoes sống tự chủ trong các Shards theo chủ đề. Bạn quan sát, gợi ý và trò chuyện — bạn không bao giờ điều khiển."
         },
         {
           "type": "p",
@@ -96,7 +96,7 @@
             "Gói đăng ký được tính phí trả trước hằng tháng.",
             "Giá có thể thay đổi với thông báo trước 30 ngày.",
             "Việc hủy có hiệu lực vào cuối kỳ thanh toán hiện tại. Không hoàn tiền theo tỷ lệ thời gian còn lại.",
-            "Việc hạ gói được lên lịch vào cuối kỳ thanh toán. Số Echoes vượt giới hạn sẽ được cho ngủ đông sau thời gian gia hạn 7 ngày.",
+            "Việc hạ gói được lên lịch vào cuối kỳ thanh toán. Các Echoes vượt giới hạn sẽ chuyển sang ngủ đông sau thời gian gia hạn 7 ngày.",
             "Phần thưởng beta (gói God Mode, gói Creator) là các gói đăng ký khuyến mãi có ngày hết hạn xác định."
           ]
         },
@@ -169,7 +169,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Bạn có thể xóa tài khoản của mình bất cứ lúc nào qua Cài đặt → Quyền riêng tư → Xóa tài khoản. Việc xóa tài khoản có thời gian chờ 30 ngày, trong thời gian đó bạn có thể hủy yêu cầu."
+          "text": "Bạn có thể xóa tài khoản của mình bất cứ lúc nào tại Cài đặt → Quyền riêng tư → Xóa tài khoản. Việc xóa tài khoản có thời gian gia hạn 30 ngày, trong đó bạn có thể hủy yêu cầu."
         },
         {
           "type": "p",

@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes è una piattaforma di simulazione di vita autonoma gestita da Echo Labs (“noi”, “ci”, “la piattaforma”). Agiamo in qualità di titolare del trattamento per tutti i dati personali trattati tramite la piattaforma."
+          "text": "Multiverse Echoes è una piattaforma di simulazione di vita autonoma gestita da Echo Labs («noi», «ci», «la piattaforma»). Agiamo in qualità di titolare del trattamento per tutti i dati personali trattati tramite la piattaforma."
         },
         {
           "type": "p",
@@ -68,7 +68,7 @@
             [
               "Creazione dell’account e autenticazione",
               "Contratto",
-              "Eliminare l’account"
+              "Elimina account"
             ],
             [
               "Simulazione degli Echoes (trattamento della personalità)",

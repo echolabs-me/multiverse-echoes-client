@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes ist eine autonome Lebenssimulationsplattform, die von Echo Labs („wir“, „uns“, „die Plattform“) betrieben wird. Wir sind der Verantwortliche für alle personenbezogenen Daten, die über die Plattform verarbeitet werden."
+          "text": "Multiverse Echoes ist eine Plattform für autonome Lebenssimulation, die von Echo Labs („wir“, „uns“, „die Plattform“) betrieben wird. Wir sind der Verantwortliche für alle personenbezogenen Daten, die über die Plattform verarbeitet werden."
         },
         {
           "type": "p",
@@ -118,10 +118,7 @@
           "type": "table",
           "columns": ["Daten", "Aufbewahrungsdauer"],
           "rows": [
-            [
-              "Konto- und Profildaten",
-              "Bis zur Löschung + 30 Tage Karenzfrist"
-            ],
+            ["Konto- und Profildaten", "Bis zur Löschung + 30 Tage Schonfrist"],
             [
               "Persönlichkeits- und Simulationsdaten",
               "Bis zur Löschung von Echo oder Konto"
@@ -152,7 +149,7 @@
           "type": "ul",
           "items": [
             "**Auskunft** – Fordern Sie eine Kopie aller Ihrer personenbezogenen Daten an. Verfügbar unter Einstellungen → Datenschutz → Daten exportieren.",
-            "**Löschung** – Löschen Sie Ihr Konto und alle zugehörigen Daten. Verfügbar unter Einstellungen → Datenschutz → Konto löschen. Innerhalb einer Karenzfrist von 30 Tagen können Sie die Löschung abbrechen.",
+            "**Löschung** – Löschen Sie Ihr Konto und alle zugehörigen Daten. Verfügbar unter Einstellungen → Datenschutz → Konto löschen. Während einer Schonfrist von 30 Tagen können Sie die Löschung abbrechen.",
             "**Datenübertragbarkeit** – Exportieren Sie Ihre Daten in einem strukturierten, maschinenlesbaren Format (JSON). Verfügbar unter Einstellungen → Datenschutz → Daten exportieren.",
             "**Berichtigung** – Korrigieren Sie unrichtige Profil- oder Persönlichkeitsdaten in Ihren Kontoeinstellungen.",
             "**Widerspruch** – Deaktivieren Sie Interaktionen mit den Echoes anderer Personen (Solomodus), Community-Funktionen oder Analysen unter Einstellungen → Datenschutz.",

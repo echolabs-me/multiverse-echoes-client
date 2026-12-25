@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes, Echo Labs (“biz”, “bizi”, “platform”) tarafından işletilen bir Otonom Yaşam Simülasyonu Platformudur. Platform üzerinden işlenen tüm kişisel veriler için veri sorumlusu olarak hareket ederiz."
+          "text": "Multiverse Echoes, Echo Labs (“biz”, “bize”, “platform”) tarafından işletilen bir Otonom Yaşam Simülasyonu Platformudur. Platform üzerinden işlenen tüm kişisel veriler için veri sorumlusu olarak hareket ederiz."
         },
         {
           "type": "p",
@@ -22,10 +22,7 @@
           "type": "table",
           "columns": ["Kategori", "Örnekler"],
           "rows": [
-            [
-              "Hesap Verileri",
-              "E-posta adresi, görünen ad, karma hâline getirilmiş parola"
-            ],
+            ["Hesap Verileri", "E-posta adresi, görünen ad, hash’lenmiş şifre"],
             [
               "Profil Verileri",
               "Biyografi, avatar seçimi, saat dilimi, dil tercihi"
@@ -65,7 +62,7 @@
           "type": "table",
           "columns": ["Amaç", "Hukuki Dayanak", "Kontrolünüz"],
           "rows": [
-            ["Hesap oluşturma ve kimlik doğrulama", "Sözleşme", "Hesabı silme"],
+            ["Hesap oluşturma ve kimlik doğrulama", "Sözleşme", "Hesabı Sil"],
             [
               "Echo simülasyonu (kişilik işleme)",
               "Açık rıza",
@@ -144,7 +141,7 @@
           "type": "ul",
           "items": [
             "**Erişim** — Tüm kişisel verilerinizin bir kopyasını talep edin. Ayarlar → Gizlilik → Verileri Dışa Aktar yolundan ulaşabilirsiniz.",
-            "**Silme** — Hesabınızı ve ilişkili tüm verileri silin. Ayarlar → Gizlilik → Hesabı Sil yolundan ulaşabilirsiniz. 30 günlük ek süre içinde silme işlemini iptal edebilirsiniz.",
+            "**Silme** — Hesabınızı ve ilişkili tüm verileri silin. Ayarlar → Gizlilik → Hesabı Sil yoluyla kullanılabilir. 30 günlük ek süre içinde iptal edebilirsiniz.",
             "**Taşınabilirlik** — Verilerinizi yapılandırılmış, makine tarafından okunabilir bir biçimde (JSON) dışa aktarın. Ayarlar → Gizlilik → Verileri Dışa Aktar yolundan ulaşabilirsiniz.",
             "**Düzeltme** — Hatalı profil veya kişilik verilerini hesap ayarlarınızdan düzeltin.",
             "**İtiraz** — Ayarlar → Gizlilik bölümünden kullanıcılar arası etkileşimlerin (Solo mod), topluluk özelliklerinin veya analizin dışında kalmayı seçin.",

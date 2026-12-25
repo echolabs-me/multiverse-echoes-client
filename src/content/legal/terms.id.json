@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes adalah Platform Simulasi Kehidupan Otonom (ALSP). Anda membuat agen AI Echo dari diri Anda dengan prompt “pengandaian”. Echoes hidup secara otonom di Shards bertema. Anda mengamati, memberi dorongan halus, dan bercakap-cakap — Anda tidak pernah mengendalikan."
+          "text": "Multiverse Echoes adalah Platform Simulasi Kehidupan Otonom (ALSP). Anda membuat agen Echo AI dari diri Anda sendiri dengan prompt “pengandaian”. Echoes hidup secara otonom di Shards bertema. Anda mengamati, memberi dorongan halus, dan bercakap-cakap — Anda tidak pernah mengendalikan."
         },
         {
           "type": "p",
@@ -169,7 +169,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Anda dapat menghapus akun Anda kapan saja melalui Pengaturan → Privasi → Hapus Akun. Penghapusan akun disertai masa tenggang 30 hari, dan selama masa itu Anda dapat membatalkannya."
+          "text": "Anda dapat menghapus akun Anda kapan saja melalui Pengaturan → Privasi → Hapus Akun. Penghapusan akun mengikuti masa tenggang 30 hari, dan selama masa itu Anda dapat membatalkannya."
         },
         {
           "type": "p",

@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes là Nền tảng mô phỏng cuộc sống tự vận hành do Echo Labs (“chúng tôi”, “nền tảng”) điều hành. Chúng tôi là bên kiểm soát dữ liệu đối với mọi dữ liệu cá nhân được xử lý thông qua nền tảng."
+          "text": "Multiverse Echoes là một Nền tảng mô phỏng cuộc sống tự vận hành do Echo Labs (“chúng tôi”, “nền tảng”) điều hành. Chúng tôi là bên kiểm soát dữ liệu đối với mọi dữ liệu cá nhân được xử lý thông qua nền tảng."
         },
         {
           "type": "p",
@@ -106,7 +106,10 @@
           "type": "table",
           "columns": ["Dữ liệu", "Thời gian lưu giữ"],
           "rows": [
-            ["Dữ liệu tài khoản và hồ sơ", "Cho đến khi xóa + 30 ngày ân hạn"],
+            [
+              "Dữ liệu tài khoản và hồ sơ",
+              "Cho đến khi xóa + thời gian gia hạn 30 ngày"
+            ],
             [
               "Dữ liệu hồ sơ nhân vật và mô phỏng",
               "Cho đến khi xóa Echo hoặc tài khoản"
@@ -137,7 +140,7 @@
           "type": "ul",
           "items": [
             "**Truy cập** — Yêu cầu bản sao toàn bộ dữ liệu cá nhân của bạn. Thực hiện tại Cài đặt → Quyền riêng tư → Xuất dữ liệu.",
-            "**Xóa dữ liệu** — Xóa tài khoản và toàn bộ dữ liệu liên quan của bạn. Thực hiện tại Cài đặt → Quyền riêng tư → Xóa tài khoản. Bạn có thể hủy yêu cầu trong thời gian ân hạn 30 ngày.",
+            "**Xóa dữ liệu** — Xóa tài khoản của bạn và mọi dữ liệu liên quan. Thực hiện tại Cài đặt → Quyền riêng tư → Xóa tài khoản. Bạn có thể hủy yêu cầu trong thời gian gia hạn 30 ngày.",
             "**Di chuyển dữ liệu** — Xuất dữ liệu của bạn ở định dạng có cấu trúc, máy đọc được (JSON). Thực hiện tại Cài đặt → Quyền riêng tư → Xuất dữ liệu.",
             "**Chỉnh sửa** — Sửa dữ liệu hồ sơ cá nhân hoặc hồ sơ nhân vật không chính xác trong phần cài đặt tài khoản của bạn.",
             "**Phản đối** — Chọn không tham gia tương tác với Echoes của người dùng khác (Chế độ một mình), các tính năng cộng đồng hoặc hoạt động phân tích tại Cài đặt → Quyền riêng tư.",

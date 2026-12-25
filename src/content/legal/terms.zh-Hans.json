@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes is an Autonomous Life Simulation Platform (ALSP). You create AI Echo agents of yourself with “what-if” prompts. Echoes live autonomously in themed Shards. You observe, nudge, and converse — you never control."
+          "text": "Multiverse Echoes 是一个自主人生模拟平台（ALSP）。您通过“如果”设想提示创建自己的 AI Echo 智能体。Echoes 在各具主题的 Shards 中自主生活。您可以观察、轻推和交谈，但永远不能控制它们。"
         },
         {
           "type": "p",
@@ -169,7 +169,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "您可以随时通过“设置 → 隐私 → 删除账号”删除您的账号。账号删除设有 30 天宽限期，在此期间您可以取消删除。"
+          "text": "您可以随时通过“设置”→“隐私”→“删除账号”删除您的账号。账号删除设有 30 天宽限期，在此期间您可以取消删除。"
         },
         {
           "type": "p",

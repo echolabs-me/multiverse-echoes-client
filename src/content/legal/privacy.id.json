@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes adalah Platform Simulasi Kehidupan Otonom yang dioperasikan oleh Echo Labs (“kami”, “platform”). Kami bertindak sebagai pengendali data untuk semua data pribadi yang diproses melalui platform."
+          "text": "Multiverse Echoes adalah Platform Simulasi Kehidupan Otonom yang dioperasikan oleh Echo Labs (“kami”, “platform ini”). Kami bertindak sebagai pengendali data untuk semua data pribadi yang diproses melalui platform ini."
         },
         {
           "type": "p",
@@ -137,7 +137,7 @@
           "type": "ul",
           "items": [
             "**Akses** — Meminta salinan semua data pribadi Anda. Tersedia melalui Pengaturan → Privasi → Ekspor Data.",
-            "**Penghapusan** — Menghapus akun Anda dan semua data terkait. Tersedia melalui Pengaturan → Privasi → Hapus Akun. Masa tenggang 30 hari memungkinkan pembatalan.",
+            "**Penghapusan** — Hapus akun Anda dan semua data terkait. Tersedia melalui Pengaturan → Privasi → Hapus Akun. Masa tenggang 30 hari memungkinkan pembatalan.",
             "**Portabilitas** — Mengekspor data Anda dalam format terstruktur yang dapat dibaca mesin (JSON). Tersedia melalui Pengaturan → Privasi → Ekspor Data.",
             "**Perbaikan** — Mengoreksi data profil atau persona yang tidak akurat melalui pengaturan akun Anda.",
             "**Keberatan** — Memilih tidak ikut dalam interaksi lintas pengguna (Mode solo), fitur komunitas, atau analitik di Pengaturan → Privasi.",

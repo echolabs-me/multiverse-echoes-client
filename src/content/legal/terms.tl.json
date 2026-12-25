@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes is an Autonomous Life Simulation Platform (ALSP). You create AI Echo agents of yourself with “what-if” prompts. Echoes live autonomously in themed Shards. You observe, nudge, and converse — you never control."
+          "text": "Ang Multiverse Echoes ay isang Plataporma ng Awtonomong Simulasyon ng Buhay (ALSP). Lumilikha po kayo ng mga AI Echo agent ng inyong sarili gamit ang mga prompt na “paano kung”. Ang Echoes ay namumuhay nang awtonomo sa mga may-temang Shards. Kayo po ay nagmamasid, nagbibigay ng mungkahi, at nakikipag-usap — hindi kayo kailanman kumokontrol."
         },
         {
           "type": "p",
@@ -96,7 +96,7 @@
             "Ang mga subscription ay sinisingil buwan-buwan nang pauna.",
             "Maaaring magbago ang mga presyo nang may 30 araw na abiso.",
             "Magkakabisa ang pagkansela sa katapusan ng kasalukuyang panahon ng pagsingil. Walang pro-rated na refund.",
-            "Ang mga pag-downgrade ay nakaiskedyul sa katapusan ng panahon ng pagsingil. Ang sobrang Echoes ay pahihimbingin pagkatapos ng 7 araw na palugit.",
+            "Ang mga pag-downgrade ay nakaiskedyul po sa katapusan ng panahon ng pagsingil. Ang mga sobrang Echoes ay pahihimbingin pagkatapos ng 7 araw na palugit.",
             "Ang mga gantimpala sa beta (God Mode, antas na Creator) ay mga pang-promosyong subscription na may tiyak na petsa ng pagtatapos."
           ]
         },
@@ -169,7 +169,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Maaari po ninyong burahin ang inyong account anumang oras sa Settings → Privacy → Delete Account. May 30 araw na palugit po ang pagbura ng account, at maaari ninyo itong kanselahin sa loob ng panahong iyon."
+          "text": "Maaari po ninyong burahin ang inyong account anumang oras sa Mga Setting → Privacy → Burahin ang Account. Ang pagbura ng account ay may 30 araw na palugit kung kailan maaari pa po kayong magkansela."
         },
         {
           "type": "p",

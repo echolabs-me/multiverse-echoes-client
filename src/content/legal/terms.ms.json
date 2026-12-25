@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Multiverse Echoes ialah Platform Simulasi Kehidupan Autonomi (ALSP). Anda mencipta ejen AI Echo bagi diri anda dengan gesaan “bagaimana jika”. Echoes hidup secara autonomi dalam Shards bertema. Anda memerhati, memberikan cadangan halus dan berbual — anda tidak sekali-kali mengawal."
+          "text": "Multiverse Echoes ialah Platform Simulasi Kehidupan Berautonomi (ALSP). Anda mencipta ejen Echo AI bagi diri anda dengan gesaan “bagaimana jika”. Echoes hidup secara berautonomi dalam Shards bertema. Anda memerhati, memberikan cadangan halus dan berbual — anda tidak pernah mengawal."
         },
         {
           "type": "p",
@@ -96,7 +96,7 @@
             "Langganan dibilkan setiap bulan secara pendahuluan.",
             "Harga boleh berubah dengan notis 30 hari.",
             "Pembatalan berkuat kuasa pada akhir tempoh pengebilan semasa. Tiada bayaran balik secara pro rata.",
-            "Turun taraf dijadualkan pada akhir tempoh pengebilan. Echoes yang melebihi had akan dihibernasikan selepas tempoh tangguh 7 hari.",
+            "Turun taraf dijadualkan pada akhir tempoh pengebilan. Echoes yang berlebihan akan dihibernasikan selepas tempoh tangguh 7 hari.",
             "Ganjaran beta (God Mode, pelan Creator) ialah langganan promosi dengan tarikh tamat tempoh yang ditetapkan."
           ]
         },
@@ -169,7 +169,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Anda boleh memadamkan akaun anda pada bila-bila masa melalui Tetapan → Privasi → Padam Akaun. Pemadaman akaun tertakluk pada tempoh tangguh 30 hari dan anda boleh membatalkannya dalam tempoh tersebut."
+          "text": "Anda boleh memadamkan akaun anda pada bila-bila masa melalui Tetapan → Privasi → Padam Akaun. Pemadaman akaun tertakluk pada tempoh tangguh 30 hari dan anda boleh membatalkannya dalam tempoh itu."
         },
         {
           "type": "p",
