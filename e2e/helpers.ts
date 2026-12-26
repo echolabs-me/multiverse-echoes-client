@@ -516,32 +516,9 @@ export async function setupMockApi(page: Page, opts: SetupMockApiOpts = {}) {
   await page.route('**/account/me/sessions', (route) =>
     route.fulfill({ status: 200, json: [] }),
   );
-  // GET answers the inline export Settings downloads; POST answers the
-  // export job. The two share a path and differ in shape, as the server's do
-  // (`crates/api/src/routes/account.rs`, `LegacyDataExportResponse`).
+  // The inline export Settings downloads, by GET. The app sends no POST here.
   await page.route('**/account/me/export', (route) =>
-    route.request().method() === 'GET'
-      ? route.fulfill({ status: 200, json: MOCK_LEGACY_EXPORT })
-      : route.fulfill({
-          status: 200,
-          json: {
-            export_id: 'export-001',
-            status: 'Processing',
-            format: 'text',
-            created_at: new Date().toISOString(),
-          },
-        }),
-  );
-  await page.route('**/account/me/export/*', (route) =>
-    route.fulfill({
-      status: 200,
-      json: {
-        export_id: 'export-001',
-        status: 'Processing',
-        format: 'text',
-        created_at: new Date().toISOString(),
-      },
-    }),
+    route.fulfill({ status: 200, json: MOCK_LEGACY_EXPORT }),
   );
   await page.route('**/account/me/discord', (route) =>
     route.fulfill({ status: 200, json: { linked: false } }),
@@ -909,10 +886,9 @@ export async function setupMockApi(page: Page, opts: SetupMockApiOpts = {}) {
   // test sees an isolated marketplace world. The catalog is seeded
   // with three items per category so the tab tests can assert non-
   // empty grids; the inventory starts empty and grows on purchase.
-  // `equip` flips the row's `equipped` flag and auto-unequips any
-  // sibling already equipped in the same category — mirroring the
-  // server-side rule the real `marketplace.equip` invariant
-  // documents in `crates/api/src/routes/marketplace.rs`.
+  // `equip` flips the row's `equipped` flag and takes off
+  // every other row of the same `item_type`, a badge taking nothing
+  // off, as the server does (`UserInventoryRepository::equip`).
   type MockItem = {
     item_id: string;
     name: string;
@@ -1060,10 +1036,10 @@ export async function setupMockApi(page: Page, opts: SetupMockApiOpts = {}) {
         json: apiError(400, 'NOT_OWNED', 'You do not own this item'),
       });
     }
-    if (body.equipped === true && targetRow.item) {
-      const cat = targetRow.item.category;
+    const type = targetRow.item?.item_type;
+    if (body.equipped === true && type && type !== 'Badge') {
       for (const r of inventory) {
-        if (r.item_id !== itemId && r.item?.category === cat) {
+        if (r.item_id !== itemId && r.item?.item_type === type) {
           r.equipped = false;
         }
       }

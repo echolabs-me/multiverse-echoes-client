@@ -274,8 +274,6 @@ export function createClient(options: ClientOptions) {
     exports: {
       request: (data: RequestExportBody) =>
         req<DataExport>('/account/me/export', { method: 'POST', body: JSON.stringify(data) }),
-      status: (exportId: string) =>
-        req<DataExport>(`/account/me/export/${exportId}`),
     },
 
     waitlist: {

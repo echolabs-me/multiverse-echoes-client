@@ -1241,16 +1241,6 @@ export type DataAccessLog = {
 
 export type DataAccessType = "Read" | "Export" | "Modify" | "Delete" | "AdminView";
 
-// Data export request (Right of Access). Reference: ME-PDP-001 §4.
-export type DataExport = {
-	export_id: string,
-	user_id: string,
-	status: ExportStatus,
-	created_at: string,
-	completed_at: string | null,
-	download_path: string | null,
-};
-
 /**
  *  Permanent ledger of deleted user IDs.
  *  Used for backup restoration — re-purge deleted users after restore.
@@ -1962,13 +1952,6 @@ export type EventSource = "Client" | "Engine";
 
 // Format for story export. Reference: ME-UAD-001 §5.4.
 export type ExportFormat = "text" | "json" | "pdf" | "video" | "book";
-
-export type ExportResponse = {
-	export_id: string,
-	status: string,
-	created_at: string,
-	download_path: string | null,
-};
 
 // Status of a data export request.
 export type ExportStatus = "Processing" | "Complete" | "Failed";
@@ -3714,12 +3697,19 @@ export type StoryExport = {
 
 // Request body for story export.
 export type StoryExportRequest = {
-	// One or more Echo IDs to export.
+	// One to 50 Echo IDs to export.
 	echo_ids: string[],
 	format: ExportFormat,
-	// Optional date range filter (ISO date, e.g. "2026-01-15").
+	/**
+	 *  The first day the story covers, written `YYYY-MM-DD`; without it, the
+	 *  story starts at its beginning. A diary entry and a life event belong to
+	 *  the day, in UTC, on which they were written.
+	 */
 	from_date: string | null,
-	// Optional date range filter (ISO date, e.g. "2026-04-01").
+	/**
+	 *  The last day the story covers, written `YYYY-MM-DD` and not before
+	 *  `from_date`; without it, the story runs to its end.
+	 */
 	to_date: string | null,
 };
 
@@ -4132,8 +4122,9 @@ export type User = {
  *  One row per (user, item) ownership. A user can own many items; each
  *  ownership row can optionally be `equipped` to signal the active skin /
  *  theme / badge. Equipping is per-type: at most one `EchoSkin` can be
- *  equipped, at most one `ShardTheme`, etc. (The handler enforces this on
- *  PATCH; the storage layer itself does not.)
+ *  equipped, at most one `ShardTheme`, etc., and any number of badges.
+ *  An item is acquired not worn, and `UserInventoryRepository::equip`, which
+ *  alone changes `equipped` after that, keeps it so.
  */
 export type UserInventory = {
 	inventory_id: string,

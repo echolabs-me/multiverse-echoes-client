@@ -169,9 +169,9 @@ test('marketplace_inventory_equip_toggle_auto_unequips_sibling_of_same_type', as
   page,
 }) => {
   await goToMarketplace(page);
-  // Buy two items in the SAME category so equipping one auto-unequips
-  // the other. The seed places the first three items in DashboardTheme,
-  // so we click .nth(0) and .nth(1) buy buttons on the default tab.
+  // Buy two items of the same `item_type`, so that equipping one takes
+  // the other off. Every seeded item is an EchoSkin, so any two will do:
+  // these are the first two on the default tab.
   const buys = page.getByTestId('marketplace-item-buy');
   await buys.nth(0).click();
   await buys.nth(0).click(); // After the first purchase, the next item slides into nth(0) since nth(0) becomes "Owned"

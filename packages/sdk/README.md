@@ -123,8 +123,6 @@ const diaries = await client.search.diary({ q: 'discovery', echo_id: echoId });
 
 ```typescript
 const exp = await client.exports.request({ echo_id: echoId, format: 'pdf' });
-// Poll for completion
-const status = await client.exports.status(exp.export_id);
 ```
 
 ### Waitlist

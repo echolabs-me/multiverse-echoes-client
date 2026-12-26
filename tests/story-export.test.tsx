@@ -5,6 +5,7 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { StoryExportModal } from '../src/components/StoryExportModal.tsx';
 import { ApiRequestError } from '../src/lib/api/client.ts';
+import en from '../src/locales/en.json';
 
 // Mock the API.
 const mockRequestExport = vi.fn();
@@ -38,7 +39,7 @@ void testI18n.use(initReactI18next).init({
         'export.disclaimer': 'AI-generated content disclaimer.',
         'export.selectEchoes': 'Select Echoes to export',
         'export.selectAll': 'Select All',
-        'export.dateRange': 'Filter by date range (optional)',
+        'export.dateRange': en.export.dateRange,
         'export.dateFrom': 'From',
         'export.dateTo': 'To',
         'export.selectFormat': 'Choose format',
@@ -326,5 +327,25 @@ describe('StoryExportModal', () => {
     expect(await screen.findByText('Echo Alpha')).toBeInTheDocument();
     expect(screen.getByText('Echo Beta')).toBeInTheDocument();
     expect(screen.getByText('Select All')).toBeInTheDocument();
+  });
+
+  // The server places each part of a story by its UTC day, and the picker's
+  // days are the reader's own.
+  it('says whose days the date range is in', async () => {
+    await act(async () => {
+      render(
+        <Wrapper>
+          <StoryExportModal
+            open={true}
+            onClose={() => {}}
+            echoName="Sakura"
+            echoId="echo-123"
+          />
+        </Wrapper>,
+      );
+    });
+    expect(
+      screen.getByRole('button', { name: /days in UTC/, hidden: true }),
+    ).toBeInTheDocument();
   });
 });
