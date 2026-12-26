@@ -282,10 +282,10 @@ describe('DowngradeConfirmPage — ME-MIS-001 §5.2 Surface C', () => {
     // Core → Starter (cap drops 5 → 3). Four active echoes =>
     // 4 - 3 = 1 will be hibernated on commit.
     mocks.echoList = [
-      { echo_id: 'a', hibernated_at: null },
-      { echo_id: 'b', hibernated_at: null },
-      { echo_id: 'c', hibernated_at: null },
-      { echo_id: 'd', hibernated_at: null },
+      { echo_id: 'a', status: 'Active' },
+      { echo_id: 'b', status: 'Active' },
+      { echo_id: 'c', status: 'Active' },
+      { echo_id: 'd', status: 'Active' },
     ];
     const result = await act(async () => renderConfirm());
     await act(async () => {
@@ -300,10 +300,28 @@ describe('DowngradeConfirmPage — ME-MIS-001 §5.2 Surface C', () => {
     ).toBeInTheDocument();
   });
 
+  it('counts only the active Echoes, as the server hibernates only those', async () => {
+    mocks.echoList = [
+      { echo_id: 'a', status: 'Active' },
+      { echo_id: 'b', status: 'Active' },
+      { echo_id: 'c', status: 'Active' },
+      { echo_id: 'd', status: 'Active' },
+      { echo_id: 'e', status: 'Hibernated' },
+      { echo_id: 'f', status: 'Quarantined' },
+    ];
+    const result = await act(async () => renderConfirm());
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 0));
+    });
+    expect(
+      await result.findByText(/1 of your 4 Echoes will be hibernated/),
+    ).toBeInTheDocument();
+  });
+
   it('renders the zero-hibernation message when current Echoes fit the new tier cap', async () => {
     mocks.echoList = [
-      { echo_id: 'a', hibernated_at: null },
-      { echo_id: 'b', hibernated_at: null },
+      { echo_id: 'a', status: 'Active' },
+      { echo_id: 'b', status: 'Active' },
     ];
     const result = await act(async () => renderConfirm());
     await act(async () => {
@@ -320,7 +338,7 @@ describe('DowngradeConfirmPage — ME-MIS-001 §5.2 Surface C', () => {
   });
 
   it('gates the Proceed button behind the consent checkbox', async () => {
-    mocks.echoList = [{ echo_id: 'a', hibernated_at: null }];
+    mocks.echoList = [{ echo_id: 'a', status: 'Active' }];
     const result = await act(async () => renderConfirm());
     await act(async () => {
       await new Promise((r) => setTimeout(r, 0));
@@ -385,10 +403,10 @@ describe('DowngradeConfirmPage — ME-MIS-001 §5.2 Surface C', () => {
     // Now release the deferred list resolution with the real data.
     await act(async () => {
       releaseEchoList([
-        { echo_id: 'a', hibernated_at: null },
-        { echo_id: 'b', hibernated_at: null },
-        { echo_id: 'c', hibernated_at: null },
-        { echo_id: 'd', hibernated_at: null },
+        { echo_id: 'a', status: 'Active' },
+        { echo_id: 'b', status: 'Active' },
+        { echo_id: 'c', status: 'Active' },
+        { echo_id: 'd', status: 'Active' },
       ]);
       await new Promise((r) => setTimeout(r, 0));
     });
@@ -428,10 +446,10 @@ describe('DowngradeConfirmPage — ME-MIS-001 §5.2 Surface C', () => {
   it('recovers to the correct count when Retry succeeds', async () => {
     mocks.echoListMode = 'reject';
     mocks.echoList = [
-      { echo_id: 'a', hibernated_at: null },
-      { echo_id: 'b', hibernated_at: null },
-      { echo_id: 'c', hibernated_at: null },
-      { echo_id: 'd', hibernated_at: null },
+      { echo_id: 'a', status: 'Active' },
+      { echo_id: 'b', status: 'Active' },
+      { echo_id: 'c', status: 'Active' },
+      { echo_id: 'd', status: 'Active' },
     ];
     const result = await act(async () => renderConfirm());
     await act(async () => {

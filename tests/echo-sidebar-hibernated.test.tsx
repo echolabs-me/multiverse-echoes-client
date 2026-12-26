@@ -11,6 +11,15 @@ import {
   MobileEchoSwitcher,
 } from '../src/components/EchoSidebar.tsx';
 
+// A day on which none of the fixtures' deletion dates is past: a past one is
+// drawn as today's (`lib/hibernation.ts`).
+beforeEach(() => {
+  vi.setSystemTime(new Date('2026-02-10T00:00:00Z'));
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 // ME-MIS-001 §5.2 Surface A — hibernated Echo card banner. Covers the
 // two EchoSidebar.tsx render sites (EchoCard in the desktop sidebar and
 // the dropdown list inside MobileEchoSwitcher). The EchoDetailPage
@@ -46,6 +55,15 @@ const hibernatedEchoFixture = {
   avatar_url: null,
   physical_description: null,
   hibernated_at: '2026-01-15T12:00:00Z',
+};
+
+// Under review: it keeps the stamp it had, and is not deleted while the
+// review lasts (R869).
+const quarantinedEchoFixture = {
+  ...hibernatedEchoFixture,
+  echo_id: 'e-quarantined',
+  name: 'Held One',
+  status: 'Quarantined',
 };
 
 const shardListFixture = [
@@ -89,7 +107,7 @@ vi.mock('../src/stores/useShardStore.ts', () => ({
   }),
 }));
 
-// EchoSidebar.tsx:228 calls echoApi.diary(...) for each echo. Stubbing
+// EchoSidebar calls echoApi.diary(...) for each echo. Stubbing
 // to an empty page short-circuits the diary-preview row so the
 // hibernation banner row is the only candidate for row 3.
 vi.mock('../src/lib/api/endpoints.ts', () => ({
@@ -183,12 +201,24 @@ describe('EchoSidebar EchoCard — hibernated Echo deletion row', () => {
     const deletionMatches = screen.getAllByText(/Deletes April 15, 2026/);
     expect(deletionMatches.length).toBe(1);
   });
+
+  it('does NOT render a deletion row for an Echo under review', async () => {
+    mockEchoList = [activeEchoFixture, quarantinedEchoFixture];
+    await act(async () => {
+      renderSidebar();
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(screen.getByText('Held One')).toBeInTheDocument();
+    expect(screen.queryByText(/Deletes/)).not.toBeInTheDocument();
+  });
 });
 
 describe('MobileEchoSwitcher — hibernated Echo deletion row', () => {
   beforeEach(() => {
-    // MobileEchoSwitcher short-circuits at echoList.length <= 1
-    // (EchoSidebar.tsx:367). Populate two echoes so the switcher
+    // MobileEchoSwitcher short-circuits at echoList.length <= 1.
+    // Populate two echoes so the switcher
     // renders the dropdown trigger.
     mockEchoList = [activeEchoFixture, hibernatedEchoFixture];
   });
@@ -210,6 +240,19 @@ describe('MobileEchoSwitcher — hibernated Echo deletion row', () => {
     // preserved enumeration ("informational, not alert").
     expect(deletionLine.getAttribute('role')).toBe('status');
     expect(deletionLine.getAttribute('aria-live')).toBe('polite');
+  });
+
+  it('renders no deletion date beneath an Echo under review', async () => {
+    mockEchoList = [hibernatedEchoFixture, quarantinedEchoFixture];
+    await act(async () => {
+      renderSwitcher();
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Sleepy One/ }));
+    });
+    const held = screen.getByText('Held One').closest('li');
+    expect(held).not.toBeNull();
+    expect(held?.textContent).not.toMatch(/Deletes/);
   });
 });
 

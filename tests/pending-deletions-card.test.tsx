@@ -1,10 +1,19 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, act, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { SettingsPage } from '../src/pages/SettingsPage.tsx';
+
+// A day on which none of the fixtures' deletion dates is past: a past one is
+// drawn as today's (`lib/hibernation.ts`).
+beforeEach(() => {
+  vi.setSystemTime(new Date('2026-02-10T00:00:00Z'));
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 // ME-MIS-001 §5.2 Surface D — Account → Subscription pending-deletion
 // list. Renders SettingsPage with `?tab=account` so the AccountSection
@@ -37,7 +46,7 @@ vi.mock('../src/lib/api/endpoints.ts', () => ({
     getNotificationPreferences: () => mocks.getNotificationPreferences(),
     updateNotificationPreferences: vi.fn(),
     cancelDeletion: vi.fn(),
-    // SettingsPage.tsx:819 fires `accountApi.discordStatus()` on the
+    // SettingsPage fires `accountApi.discordStatus()` on the
     // mount effect of a sibling section component. Missing this
     // would surface as an unhandled rejection + test suite failure.
     discordStatus: vi.fn().mockResolvedValue({ linked: false }),
@@ -177,7 +186,7 @@ void testI18n.use(initReactI18next).init({
 function renderPage() {
   // The AccountSection (where PendingDeletionsCard lives) is gated by
   // `activeTab === 'account'`. SettingsPage reads the `tab` query
-  // param at mount (SettingsPage.tsx:65), so `?tab=account` gets us
+  // param at mount, so `?tab=account` gets us
   // directly onto the surface under test.
   return render(
     <I18nextProvider i18n={testI18n}>
@@ -208,14 +217,10 @@ describe('PendingDeletionsCard — ME-MIS-001 §5.2 Surface D', () => {
   });
 
   it('lists hibernated Echoes and archived Shards sorted by deletion date ascending', async () => {
-    // Two items, intentionally out-of-order in the source arrays so
-    // the assertion proves the sort happened:
-    //   - Shard archived 2026-04-01 → deletes 2026-06-30 (soonest)
-    //   - Echo hibernated 2026-03-01 → deletes 2026-05-30 (2nd? no, earlier)
-    // Wait — echoDeletionDate is hibernated_at + 90d. Let's make it:
-    //   - Shard archived_at 2026-04-01, archive_expires_at 2026-07-01
-    //   - Echo hibernated_at 2026-02-01 (→ deletes 2026-05-02)
-    // Sorted ascending the Echo should appear first.
+    // The card reads the Echoes before the Shards, so the Shard is the
+    // earlier of the two: only the sort puts it first.
+    //   - Echo hibernated 2026-02-01, which goes 2026-05-02
+    //   - Shard archived 2026-01-15, which goes 2026-04-15
     mocks.echoesList = [
       {
         echo_id: 'e-lily',
@@ -247,8 +252,8 @@ describe('PendingDeletionsCard — ME-MIS-001 §5.2 Surface D', () => {
         created_at: '2026-01-01T00:00:00Z',
         content_locale: 'en',
         provisioning_type: 'Archived',
-        archived_at: '2026-04-01T00:00:00Z',
-        archive_expires_at: '2026-07-01T00:00:00Z',
+        archived_at: '2026-01-15T00:00:00Z',
+        archive_expires_at: '2026-04-15T00:00:00Z',
       },
     ];
     const result = await act(async () => renderPage());
@@ -261,17 +266,17 @@ describe('PendingDeletionsCard — ME-MIS-001 §5.2 Surface D', () => {
     // Labels render.
     expect(result.getByText('Echo')).toBeInTheDocument();
     expect(result.getByText('Private Shard')).toBeInTheDocument();
-    // Sort order: Lily (deletes 2026-05-02) before Atlantis (deletes
-    // 2026-07-01). Query the two rendered name elements and compare
+    // Sort order: Atlantis (deletes 2026-04-15) before Lily (deletes
+    // 2026-05-02). Query the two rendered name elements and compare
     // their document order.
     const lily = result.getByText('Lily');
     const atlantis = result.getByText('Atlantis');
-    const order = lily.compareDocumentPosition(atlantis);
-    // DOCUMENT_POSITION_FOLLOWING = 0x04 — atlantis is after lily.
+    const order = atlantis.compareDocumentPosition(lily);
+    // DOCUMENT_POSITION_FOLLOWING = 0x04 — lily is after atlantis.
     expect(order & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('omits active Echoes and Included Shards from the list', async () => {
+  it('omits active Echoes, Echoes under review and Included Shards from the list', async () => {
     mocks.echoesList = [
       {
         echo_id: 'e-active',
@@ -287,6 +292,22 @@ describe('PendingDeletionsCard — ME-MIS-001 §5.2 Surface D', () => {
         avatar_url: null,
         physical_description: null,
         hibernated_at: null,
+      },
+      // Under review, with the stamp of an earlier hibernation (R869).
+      {
+        echo_id: 'e-held',
+        name: 'Held',
+        status: 'Quarantined',
+        current_mood: 'neutral',
+        current_tick: 0,
+        current_shard_id: 'sh-x',
+        persona_text: '',
+        what_if_prompt: '',
+        birth_hash: 'h',
+        created_at: '2026-01-01T00:00:00Z',
+        avatar_url: null,
+        physical_description: null,
+        hibernated_at: '2026-02-01T00:00:00Z',
       },
     ];
     mocks.shardsList = [
@@ -317,6 +338,7 @@ describe('PendingDeletionsCard — ME-MIS-001 §5.2 Surface D', () => {
       ),
     ).toBeInTheDocument();
     expect(result.queryByText('Awake')).not.toBeInTheDocument();
+    expect(result.queryByText('Held')).not.toBeInTheDocument();
     expect(result.queryByText('Living')).not.toBeInTheDocument();
   });
 

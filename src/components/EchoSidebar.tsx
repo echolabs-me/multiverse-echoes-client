@@ -23,7 +23,7 @@ import { getMoodLabel } from '../lib/moodLabel.ts';
 import { shardNameText } from '../lib/serverValueLabels.ts';
 import { firstGraphemes } from '../lib/firstGrapheme.ts';
 import { echoes as echoApi } from '../lib/api/endpoints.ts';
-import { echoDeletionDate, isEchoHibernated } from '../lib/hibernation.ts';
+import { echoDeletionDate } from '../lib/hibernation.ts';
 import { formatDeletionDate } from '../lib/formatDate.ts';
 import type { EchoResponse } from '../types/api.ts';
 
@@ -84,8 +84,7 @@ function EchoCard({
   // ME-MIS-001 §5.2 hibernated Echo card banner. Takes precedence over
   // the travelling and diary-preview rows when the Echo is hibernated
   // so the 90-day deletion countdown is always visible on the card.
-  const hibernated = isEchoHibernated(echo);
-  const deletionDate = echoDeletionDate(echo.hibernated_at);
+  const deletionDate = echoDeletionDate(echo);
 
   // Set mood-derived CSS custom properties once the card mounts / re-renders
   // with a new mood. Avoids inline style attributes (strict CSP style-src).
@@ -156,7 +155,7 @@ function EchoCard({
           {t('echoSidebar.tick', { tick: echo.current_tick })}
         </p>
         {/* Row 3: hibernation banner > travelling indicator > diary preview */}
-        {hibernated && deletionDate ? (
+        {deletionDate ? (
           <p
             className="ps-4.5 text-[11px] font-medium text-warning"
             role="status"
@@ -493,8 +492,7 @@ export function MobileEchoSwitcher() {
             </div>
             <ul className="max-h-64 overflow-y-auto p-1.5">
               {echoList.map((echo) => {
-                const echoHibernated = isEchoHibernated(echo);
-                const echoDeletion = echoDeletionDate(echo.hibernated_at);
+                const echoDeletion = echoDeletionDate(echo);
                 return (
                   <li key={echo.echo_id}>
                     <button
@@ -528,7 +526,7 @@ export function MobileEchoSwitcher() {
                           {shardNameMap.get(echo.current_shard_id) ??
                             t('echoSidebar.unknownShard')}
                         </p>
-                        {echoHibernated && echoDeletion && (
+                        {echoDeletion && (
                           <p
                             className="truncate text-[11px] leading-tight font-medium text-warning"
                             role="status"

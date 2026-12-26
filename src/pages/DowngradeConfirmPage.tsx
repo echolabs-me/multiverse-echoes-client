@@ -7,7 +7,6 @@ import { ArrowLeft, AlertTriangle } from 'lucide-react';
 import { Button, Card, Spinner, EmptyState } from '../components/index.ts';
 import { echoes as echoesApi, subscription } from '../lib/api/endpoints.ts';
 import { ApiRequestError } from '../lib/api/client.ts';
-import { isEchoHibernated } from '../lib/hibernation.ts';
 import { tierText } from '../lib/serverValueLabels.ts';
 import type {
   DowngradeSessionView,
@@ -95,7 +94,7 @@ export function DowngradeConfirmPage() {
           return;
         }
         const activeEchoes = (echoList as EchoResponse[]).filter(
-          (e) => !isEchoHibernated(e),
+          (e) => e.status === 'Active',
         ).length;
         const excessEchoes = Math.max(
           0,

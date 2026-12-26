@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import type { ReactNode } from 'react';
 import { render, screen, act, fireEvent, within } from '@testing-library/react';
-import { MemoryRouter, Routes, Route } from 'react-router-dom';
+import { Link, MemoryRouter, Routes, Route } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
@@ -11,6 +12,15 @@ import { echoes, account } from '../src/lib/api/endpoints.ts';
 import { ApiRequestError } from '../src/lib/api/client.ts';
 import appI18n from '../src/i18n.ts';
 import { formatSimDate } from '../src/lib/formatSimDate.ts';
+
+// A day on which none of the fixtures' deletion dates is past: a past one is
+// drawn as today's (`lib/hibernation.ts`).
+beforeEach(() => {
+  vi.setSystemTime(new Date('2026-02-10T00:00:00Z'));
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 // Mutable test state — allows the existing smoke tests to keep exercising
 // the null-activeEcho short-circuit path while new loaded-state tests set a
@@ -27,8 +37,8 @@ const stableHibernateEcho = vi.fn();
 const stableWakeEcho = vi.fn();
 const stableDeleteEcho = vi.fn();
 
-// EchoDetailPage.tsx:533 renders <MobileEchoSwitcher />, which destructures
-// echoList + fetchEchoes from useEchoStore (EchoSidebar.tsx:352). Missing
+// EchoDetailPage renders <MobileEchoSwitcher /> (EchoSidebar.tsx), which
+// destructures echoList + fetchEchoes from useEchoStore. Missing
 // from the mock would produce TypeErrors once the loaded-state render
 // actually reaches the sections we're testing.
 const stableEchoList: unknown[] = [];
@@ -90,7 +100,7 @@ vi.mock('../src/lib/api/endpoints.ts', () => ({
     narrateVideoStatus: vi.fn(),
     narrateVideoResult: vi.fn(),
   },
-  // EchoDetailPage.tsx:182 calls conversations.list(echoId) in the initial-load
+  // EchoDetailPage calls conversations.list(echoId) in the initial-load
   // useEffect once activeEcho is populated. Mocked here so the loaded-state
   // tests don't crash on `undefined.list`.
   conversations: {
@@ -110,12 +120,17 @@ vi.mock('../src/hooks/useEchoWebSocket.ts', () => ({
   useEchoWebSocket: () => ({ connected: false }),
 }));
 
-// EchoPortrait3D (imported by EchoDetailPage.tsx:37) is a heavy Three.js
+// EchoPortrait3D (imported by EchoDetailPage) is a heavy Three.js
 // component. Loaded-state tests render it via activeEcho population; the
 // bare component initialises WebGL under happy-dom which either crashes
 // or hangs. Stub with a placeholder so tests focus on the sections under test.
 vi.mock('../src/components/EchoPortrait3D.tsx', () => ({
   EchoPortrait3D: () => <div data-testid="portrait" />,
+}));
+
+// The voice dialog asks for the microphone and opens a socket.
+vi.mock('../src/components/VoiceSessionModal.tsx', () => ({
+  VoiceSessionModal: () => <div role="dialog" aria-label="The voice dialog" />,
 }));
 
 const testI18n = i18n.createInstance();
@@ -134,6 +149,8 @@ void testI18n.use(initReactI18next).init({
         'echoDetail.rename': 'Rename',
         'echoDetail.editPersona': 'Edit Persona',
         'echoDetail.exportStory': 'Export Story',
+        'echoDetail.voiceCall': 'Voice call',
+        'export.title': 'Export Echo Story',
         'echoDetail.diary': 'Diary',
         'echoDetail.diaryEmpty': 'No diary entries yet',
         'echoDetail.diaryEmptyDesc': 'Your Echo will write soon',
@@ -173,7 +190,7 @@ void testI18n.use(initReactI18next).init({
         'common.confirm': 'Confirm',
         'common.error': 'Error',
         'common.loadMore': 'Load more',
-        // moodLabel.ts:37 aliases 'neutral' → 'neutral', then resolves
+        // moodLabel.ts aliases 'neutral' → 'neutral', then resolves
         // i18n.t('moods.neutral'). Loaded-state tests use current_mood: 'neutral'.
         'moods.neutral': 'Neutral',
         // ME-MIS-001 §5.2 Surface A hibernated Echo banner. Keep the
@@ -209,30 +226,36 @@ void testI18n.use(initReactI18next).init({
   interpolation: { escapeValue: false },
 });
 
-function renderPage() {
-  return render(
+/** The page at /echoes/e1; `beside` is drawn in the same router. */
+function page(beside?: ReactNode) {
+  return (
     <I18nextProvider i18n={testI18n}>
       <MemoryRouter initialEntries={['/echoes/e1']}>
+        {beside}
         <Routes>
-          {/* EchoDetailPage.tsx:77 destructures `echoId` from useParams.
+          {/* EchoDetailPage destructures `echoId` from useParams.
               Route path must use `:echoId` to match; `:id` would leave
-              echoId undefined and short-circuit loadData at line 155. */}
+              echoId undefined and short-circuit loadData. */}
           <Route path="/echoes/:echoId" element={<EchoDetailPage />} />
         </Routes>
       </MemoryRouter>
-    </I18nextProvider>,
+    </I18nextProvider>
   );
+}
+
+function renderPage() {
+  return render(page());
 }
 
 describe('EchoDetailPage', () => {
   it('renders the echo-not-found empty state when activeEcho is null', async () => {
-    // EchoDetailPage.tsx:511-520 renders an EmptyState with
+    // EchoDetailPage renders an EmptyState with
     // t('echoDetail.echoNotFound') when loadData completes and activeEcho
     // is still null. The previous version of this test asserted the
     // loading Spinner — that assertion only passed because the test
     // used Route path="/echoes/:id" while the page reads useParams<{
     // echoId: string }>(), so echoId was undefined and loadData
-    // short-circuited at line 155. The route fix (`:echoId`) was
+    // short-circuited at once. The route fix (`:echoId`) was
     // required for the loaded-state tests below; the assertion is
     // updated to match the actual null-activeEcho render path.
     await act(async () => {
@@ -254,7 +277,7 @@ describe('EchoDetailPage', () => {
 // null-short-circuit and into the Life Events + Relationships sections.
 // These recover section-rendering coverage that was orphaned when
 // dashboard-feed.test.tsx was deleted (content migrated from /dashboard
-// to /echoes/:id — see EchoDetailPage.tsx:881 and :915).
+// to /echoes/:id).
 describe('EchoDetailPage — feed sections (loaded state)', () => {
   beforeEach(() => {
     mockActiveEcho = {
@@ -280,7 +303,7 @@ describe('EchoDetailPage — feed sections (loaded state)', () => {
   });
 
   it('renders Life Events heading once the echo is loaded', async () => {
-    // EchoDetailPage.tsx:884 — <h2>{t('echoDetail.events')}</h2>
+    // EchoDetailPage: <h2>{t('echoDetail.events')}</h2>
     await act(async () => {
       renderPage();
     });
@@ -291,8 +314,8 @@ describe('EchoDetailPage — feed sections (loaded state)', () => {
 
   it('shows Life Events empty state when personalFeed is empty', async () => {
     // useFeedStore mock returns personalFeed: [] at top of this file.
-    // EchoDetailPage.tsx:382 filters to life_event type → empty.
-    // EchoDetailPage.tsx:887-892 renders EmptyState with
+    // EchoDetailPage filters to life_event type → empty.
+    // EchoDetailPage renders EmptyState with
     // t('echoDetail.eventsEmpty') as the title.
     await act(async () => {
       renderPage();
@@ -302,7 +325,7 @@ describe('EchoDetailPage — feed sections (loaded state)', () => {
   });
 
   it('renders Relationships heading once the echo is loaded', async () => {
-    // EchoDetailPage.tsx:919 — <h2>{t('echoDetail.relationships')}</h2>
+    // EchoDetailPage: <h2>{t('echoDetail.relationships')}</h2>
     await act(async () => {
       renderPage();
     });
@@ -344,7 +367,7 @@ describe('EchoDetailPage — feed sections (loaded state)', () => {
 
   it('shows Relationships empty state when the fetch returns no rows', async () => {
     // endpoints.ts mock returns echoes.relationships: []
-    // EchoDetailPage.tsx:922-927 renders EmptyState with
+    // EchoDetailPage renders EmptyState with
     // t('echoDetail.relationshipsEmpty') as the title.
     await act(async () => {
       renderPage();
@@ -357,7 +380,7 @@ describe('EchoDetailPage — feed sections (loaded state)', () => {
 // ME-MIS-001 §5.2 Surface A — hibernated Echo banner. Mirrors the
 // card/switcher banner shown on EchoSidebar; on the detail page the
 // banner renders as a full-width warning strip above the What-if card
-// whenever `hibernated_at != null`, with the Status badge swapped to
+// whenever the Echo is hibernated, with the Status badge swapped to
 // the warning variant.
 describe('EchoDetailPage — hibernated Echo banner (ME-MIS-001 §5.2 Surface A)', () => {
   afterEach(() => {
@@ -411,6 +434,35 @@ describe('EchoDetailPage — hibernated Echo banner (ME-MIS-001 §5.2 Surface A)
       renderPage();
     });
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it('gives an Echo under review no deletion date, and neither Wake nor Hibernate', async () => {
+    // Its stamp is of the hibernation before its review (R869).
+    mockActiveEcho = {
+      echo_id: 'e1',
+      name: 'Held',
+      persona_text: 'p',
+      what_if_prompt: 'w',
+      status: 'Quarantined',
+      current_mood: 'neutral',
+      current_tick: 10,
+      current_shard_id: 's1',
+      birth_hash: 'h',
+      created_at: '2026-01-01T00:00:00Z',
+      avatar_url: null,
+      physical_description: null,
+      hibernated_at: '2026-01-15T12:00:00Z',
+    };
+    await act(async () => {
+      renderPage();
+    });
+    expect(screen.queryByText(/April 15, 2026/)).not.toBeInTheDocument();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'More' }));
+    });
+    expect(screen.getByRole('button', { name: 'Delete' })).toBeInTheDocument();
+    for (const name of ['Wake', 'Hibernate'])
+      expect(screen.queryByRole('button', { name })).not.toBeInTheDocument();
   });
 });
 
@@ -495,7 +547,7 @@ describe('EchoDetailPage — the delete dialog (R254.2)', () => {
 });
 
 describe('EchoDetailPage — the hibernate, wake and influence dialogs (R258)', () => {
-  function echo(status: 'Active' | 'Hibernated') {
+  function echo(status: 'Active' | 'Hibernated' | 'Quarantined') {
     return {
       echo_id: 'e1',
       name: 'Test Echo',
@@ -613,6 +665,233 @@ describe('EchoDetailPage — the hibernate, wake and influence dialogs (R258)', 
         within(dialog).getByRole('button', { name: 'Confirm' }),
       ).toBeEnabled();
     });
+  });
+
+  it.each([
+    ['Hibernate', 'Active', 'Hibernated'],
+    ['Wake', 'Hibernated', 'Active'],
+  ] as const)(
+    'closes the %s dialog for good when the status changes elsewhere',
+    async (name, before, after) => {
+      mockActiveEcho = echo(before);
+      const { rerender } = render(page());
+      await act(async () => undefined);
+      await click(screen.getByRole('button', { name: 'More' }));
+      await click(screen.getByRole('button', { name }));
+      expect(screen.getByRole('dialog', { name })).toBeInTheDocument();
+
+      for (const status of [after, before]) {
+        mockActiveEcho = echo(status);
+        await act(async () => rerender(page()));
+        expect(screen.queryByRole('dialog'), status).toBeNull();
+      }
+      expect(stableHibernateEcho).not.toHaveBeenCalled();
+      expect(stableWakeEcho).not.toHaveBeenCalled();
+    },
+  );
+
+  it('stays closed when an Echo that could not be read comes back', async () => {
+    mockActiveEcho = echo('Active');
+    const { rerender } = render(page());
+    await act(async () => undefined);
+    await click(screen.getByRole('button', { name: 'More' }));
+    await click(screen.getByRole('button', { name: 'Hibernate' }));
+    expect(
+      screen.getByRole('dialog', { name: 'Hibernate' }),
+    ).toBeInTheDocument();
+
+    for (const shown of [null, echo('Active')]) {
+      mockActiveEcho = shown;
+      await act(async () => rerender(page()));
+      expect(screen.queryByRole('dialog')).toBeNull();
+    }
+  });
+
+  it('closes when the page turns to another Echo of the same status', async () => {
+    mockActiveEcho = echo('Active');
+    const { rerender } = render(page());
+    await act(async () => undefined);
+    await click(screen.getByRole('button', { name: 'More' }));
+    await click(screen.getByRole('button', { name: 'Hibernate' }));
+    expect(
+      screen.getByRole('dialog', { name: 'Hibernate' }),
+    ).toBeInTheDocument();
+
+    mockActiveEcho = { ...echo('Active'), echo_id: 'another-echo' };
+    await act(async () => rerender(page()));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(stableHibernateEcho).not.toHaveBeenCalled();
+  });
+
+  it('stays closed when an Echo put under review while it was open comes back', async () => {
+    mockActiveEcho = echo('Active');
+    const { rerender } = render(page());
+    await act(async () => undefined);
+    await click(screen.getByRole('button', { name: 'More' }));
+    await click(screen.getByRole('button', { name: 'Hibernate' }));
+    expect(
+      screen.getByRole('dialog', { name: 'Hibernate' }),
+    ).toBeInTheDocument();
+
+    for (const status of ['Quarantined', 'Active'] as const) {
+      mockActiveEcho = echo(status);
+      await act(async () => rerender(page()));
+      expect(screen.queryByRole('dialog'), status).toBeNull();
+    }
+  });
+
+  it('closes when the person goes to another Echo', async () => {
+    mockActiveEcho = echo('Active');
+    render(page(<Link to="/echoes/e2">The other Echo</Link>));
+    await act(async () => undefined);
+    await click(screen.getByRole('button', { name: 'More' }));
+    await click(screen.getByRole('button', { name: 'Hibernate' }));
+    expect(
+      screen.getByRole('dialog', { name: 'Hibernate' }),
+    ).toBeInTheDocument();
+
+    mockActiveEcho = { ...echo('Active'), echo_id: 'e2' };
+    await click(screen.getByText('The other Echo'));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  describe.each([
+    ['delete', ['More', 'Delete'], 'Delete Test Echo?'],
+    ['nudge', [/^Use Influence/], 'Use Influence'],
+    ['story export', ['More', 'Export Story'], 'Export Echo Story'],
+    ['voice', ['Voice call'], 'The voice dialog'],
+  ] as const)('the %s dialog', (_what, buttons, name) => {
+    async function open() {
+      for (const button of buttons)
+        await click(screen.getByRole('button', { name: button }));
+      expect(screen.getByRole('dialog', { name })).toBeInTheDocument();
+    }
+
+    it('closes when the person goes to another Echo', async () => {
+      mockActiveEcho = echo('Active');
+      render(page(<Link to="/echoes/e2">The other Echo</Link>));
+      await act(async () => undefined);
+      await open();
+
+      mockActiveEcho = { ...echo('Active'), echo_id: 'e2' };
+      await click(screen.getByText('The other Echo'));
+      expect(screen.queryByRole('dialog')).toBeNull();
+    });
+  });
+
+  it.each([
+    ['delete', ['More', 'Delete'], 'Delete Test Echo?'],
+    ['nudge', [/^Use Influence/], 'Use Influence'],
+    ['story export', ['More', 'Export Story'], 'Export Echo Story'],
+    ['voice', ['Voice call'], 'The voice dialog'],
+  ] as const)(
+    'closes the %s dialog for good when another Echo is shown under it',
+    async (_what, buttons, name) => {
+      mockActiveEcho = echo('Active');
+      const { rerender } = render(page());
+      await act(async () => undefined);
+      for (const button of buttons)
+        await click(screen.getByRole('button', { name: button }));
+      expect(screen.getByRole('dialog', { name })).toBeInTheDocument();
+
+      for (const id of ['another-echo', 'e1']) {
+        mockActiveEcho = { ...echo('Active'), echo_id: id };
+        await act(async () => rerender(page()));
+        expect(screen.queryByRole('dialog'), id).toBeNull();
+      }
+    },
+  );
+
+  it('names the Echo it deletes, and shows why it failed, over another Echo', async () => {
+    const work = held();
+    stableDeleteEcho.mockReset();
+    stableDeleteEcho.mockReturnValue(work.promise);
+    mockActiveEcho = echo('Active');
+    const { rerender } = render(page());
+    await act(async () => undefined);
+    await click(screen.getByRole('button', { name: 'More' }));
+    await click(screen.getByRole('button', { name: 'Delete' }));
+    const confirm = () =>
+      click(screen.getByRole('button', { name: 'Delete forever' }));
+    await confirm();
+
+    mockActiveEcho = { ...echo('Active'), echo_id: 'e2', name: 'Another' };
+    await act(async () => rerender(page()));
+    const name = 'Delete Test Echo?';
+    expect(screen.getByRole('dialog', { name })).toBeInTheDocument();
+    await act(async () => {
+      work.reject(new Error('server down'));
+    });
+    expect(
+      within(screen.getByRole('dialog', { name })).getByRole('alert'),
+    ).toBeInTheDocument();
+
+    await confirm();
+    expect(stableDeleteEcho.mock.calls).toEqual([['e1'], ['e1']]);
+  });
+
+  it("starts another Echo's nudge with no text of the last one", async () => {
+    mockActiveEcho = echo('Active');
+    render(page(<Link to="/echoes/e2">The other Echo</Link>));
+    await act(async () => undefined);
+    const nudge = () =>
+      click(screen.getByRole('button', { name: /^Use Influence/ }));
+    await nudge();
+    fireEvent.change(screen.getByLabelText('Details'), {
+      target: { value: 'Visit the harbour' },
+    });
+
+    mockActiveEcho = { ...echo('Active'), echo_id: 'e2' };
+    await click(screen.getByText('The other Echo'));
+    await nudge();
+    expect(screen.getByLabelText('Details')).toHaveValue('');
+  });
+
+  it('keeps a nudge closed unsent for its own Echo, and gives another none of it', async () => {
+    mockActiveEcho = echo('Active');
+    const { rerender } = render(page());
+    await act(async () => undefined);
+    const nudge = () =>
+      click(screen.getByRole('button', { name: /^Use Influence/ }));
+    const show = async (id: string) => {
+      mockActiveEcho = { ...echo('Active'), echo_id: id };
+      await act(async () => rerender(page()));
+    };
+    await nudge();
+    fireEvent.change(screen.getByLabelText('Influence type'), {
+      target: { value: 'hint_relationship' },
+    });
+    fireEvent.change(screen.getByLabelText('Details'), {
+      target: { value: 'Visit the harbour' },
+    });
+    await click(screen.getByRole('button', { name: 'Cancel' }));
+    await nudge();
+    expect(screen.getByLabelText('Influence type')).toHaveValue(
+      'hint_relationship',
+    );
+    expect(screen.getByLabelText('Details')).toHaveValue('Visit the harbour');
+
+    // No navigation: the store shows another Echo under the open dialog.
+    await show('another-echo');
+    await nudge();
+    expect(screen.getByLabelText('Influence type')).toHaveValue('nudge');
+    expect(screen.getByLabelText('Details')).toHaveValue('');
+  });
+
+  it('closes the nudge dialog for good when the Echo goes to sleep elsewhere', async () => {
+    mockActiveEcho = echo('Active');
+    const { rerender } = render(page());
+    await act(async () => undefined);
+    await click(screen.getByRole('button', { name: /^Use Influence/ }));
+    expect(
+      screen.getByRole('dialog', { name: 'Use Influence' }),
+    ).toBeInTheDocument();
+
+    for (const status of ['Hibernated', 'Active'] as const) {
+      mockActiveEcho = echo(status);
+      await act(async () => rerender(page()));
+      expect(screen.queryByRole('dialog'), status).toBeNull();
+    }
   });
 
   it('keeps naming the action it sent while the store flips the status', async () => {

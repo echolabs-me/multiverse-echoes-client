@@ -97,6 +97,16 @@ function parseDayNumber(simDate: string): number {
   return match ? parseInt(match[1], 10) : 0;
 }
 
+/**
+ * What the menu offers for an Echo of this status: an active one hibernates
+ * and a hibernated one wakes. The server refuses both for any other status,
+ * such as an Echo under review.
+ */
+function sleepAction(status: string): 'hibernate' | 'wake' | null {
+  if (status === 'Active') return 'hibernate';
+  return status === 'Hibernated' ? 'wake' : null;
+}
+
 export function EchoDetailPage() {
   const { echoId } = useParams<{ echoId: string }>();
   const navigate = useNavigate();
@@ -125,21 +135,32 @@ export function EchoDetailPage() {
   const [moodFilter, setMoodFilter] = useState('');
 
   // Modal state
-  const [hibernateModal, setHibernateModal] = useState(false);
-  const [influenceModal, setInfluenceModal] = useState(false);
+  // The Echo and the action the hibernate or wake dialog was opened for.
+  const [sleepDialog, setSleepDialog] = useState<{
+    echoId: string;
+    action: 'hibernate' | 'wake';
+  } | null>(null);
+  // The Echo each of these dialogs was opened for, so that what it does never
+  // goes to another.
+  const [exportEchoId, setExportEchoId] = useState<string | null>(null);
+  const [voiceEchoId, setVoiceEchoId] = useState<string | null>(null);
+  const [influenceEchoId, setInfluenceEchoId] = useState<string | null>(null);
   const [influenceType, setInfluenceType] = useState('nudge');
   const [influenceDetails, setInfluenceDetails] = useState('');
+  // Whose kind and text those are: a nudge closed unsent keeps them for that
+  // Echo alone.
+  const [influenceDraftOf, setInfluenceDraftOf] = useState<string | null>(null);
   // Each dialog's request is sent once: a click while it runs sends nothing,
   // and the dialog is busy until it settles (R258).
   const hibernateInFlight = useRef(false);
-  const [hibernating, setHibernating] = useState<'hibernate' | 'wake' | null>(
-    null,
-  );
+  const [hibernating, setHibernating] = useState(false);
   const influenceInFlight = useRef(false);
   const inFlight = useInFlight();
   const [isInfluencing, setIsInfluencing] = useState(false);
-  const [exportModal, setExportModal] = useState(false);
-  const [deleteModal, setDeleteModal] = useState(false);
+  const [deleteDialog, setDeleteDialog] = useState<{
+    echoId: string;
+    name: string;
+  } | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [isPortraitExpanded, setIsPortraitExpanded] = useState(false);
@@ -155,7 +176,6 @@ export function EchoDetailPage() {
   const [soloMode, setSoloMode] = useState(false);
   const [nudgeRipple, setNudgeRipple] = useState(false);
   const [nudgeConfirmed, setNudgeConfirmed] = useState(false);
-  const [showVoiceModal, setShowVoiceModal] = useState(false);
 
   // Mood atmosphere — derive from latest diary entry or echo's current_mood.
   const moodContainerRef = useRef<HTMLDivElement>(null);
@@ -277,6 +297,9 @@ export function EchoDetailPage() {
     setResumeConversationId(undefined);
     setShowPastConversations(false);
     setShowMoreMenu(false);
+    setSleepDialog(null);
+    setExportEchoId(null);
+    setVoiceEchoId(null);
   }, [echoId]);
 
   // Re-fetch diary when mood filter changes (without full page reload).
@@ -496,13 +519,14 @@ export function EchoDetailPage() {
   }, []);
 
   const handleDeleteEcho = async () => {
-    if (!activeEcho) return;
+    if (!deleteDialog) return;
+    const { echoId: id } = deleteDialog;
     setIsDeleting(true);
     setDeleteError(null);
     try {
-      await deleteEcho(activeEcho.echo_id);
-      trackEvent('echo.deleted', { echo_id: activeEcho.echo_id });
-      setDeleteModal(false);
+      await deleteEcho(id);
+      trackEvent('echo.deleted', { echo_id: id });
+      setDeleteDialog(null);
       addToast(t('echoDetail.deleted'), 'success');
       // Echo no longer exists — return to the dashboard. Note: '/' is a
       // Navigate-to-login redirect (see App.tsx), NOT the dashboard route.
@@ -515,13 +539,11 @@ export function EchoDetailPage() {
   };
 
   const handleHibernateWake = async () => {
-    if (!activeEcho || hibernateInFlight.current) return;
-    const id = activeEcho.echo_id;
-    // Read before the store flips the status optimistically, so the busy
-    // dialog keeps naming what it is doing.
-    const action = activeEcho.status === 'Active' ? 'hibernate' : 'wake';
+    if (!sleepDialog || hibernateInFlight.current) return;
+    // What the person confirmed, not what the status offers by now.
+    const { echoId: id, action } = sleepDialog;
     hibernateInFlight.current = true;
-    setHibernating(action);
+    setHibernating(true);
     try {
       if (action === 'hibernate') {
         await hibernateEcho(id);
@@ -532,7 +554,7 @@ export function EchoDetailPage() {
         trackEvent('echo.woken');
         addToast(t('echoDetail.woken'), 'success');
       }
-      setHibernateModal(false);
+      setSleepDialog(null);
       await fetchEcho(id);
     } catch (err) {
       // A wake refused because the Shard is full gets text written for a
@@ -548,12 +570,12 @@ export function EchoDetailPage() {
       });
     } finally {
       hibernateInFlight.current = false;
-      setHibernating(null);
+      setHibernating(false);
     }
   };
 
   const handleUseInfluence = async () => {
-    if (!activeEcho || influenceInFlight.current) return;
+    if (!influenceEchoId || influenceInFlight.current) return;
     if (!influenceDetails.trim()) {
       addToast(t('echoDetail.influenceDetailsRequired'), 'danger');
       return;
@@ -561,15 +583,15 @@ export function EchoDetailPage() {
     influenceInFlight.current = true;
     setIsInfluencing(true);
     try {
-      await echoApi.useInfluence(activeEcho.echo_id, {
+      await echoApi.useInfluence(influenceEchoId, {
         influence_type: influenceType,
         suggestion: influenceDetails.trim(),
       });
       trackEvent('nudge.sent', {
-        echo_id: activeEcho.echo_id,
+        echo_id: influenceEchoId,
         influence_type: influenceType,
       });
-      setInfluenceModal(false);
+      setInfluenceEchoId(null);
       setInfluenceDetails('');
       // Show inline confirmation (guaranteed visible, not dependent on toast z-index)
       setNudgeConfirmed(true);
@@ -581,7 +603,7 @@ export function EchoDetailPage() {
       setNudgeRipple(true);
       setTimeout(() => setNudgeRipple(false), 800);
       // Refresh influence balance
-      const inf = await echoApi.influence(activeEcho.echo_id).catch(() => null);
+      const inf = await echoApi.influence(influenceEchoId).catch(() => null);
       setInfluence(inf);
     } catch (err) {
       // A spent nudge or Influence Points allowance is a warning, not a
@@ -618,6 +640,45 @@ export function EchoDetailPage() {
     });
   };
 
+  const statusAction = activeEcho ? sleepAction(activeEcho.status) : null;
+  // A dialog left open is closed for good when its Echo goes or its status
+  // changes elsewhere, so that a confirmation never turns into the other one
+  // and none opens by itself. While its request runs the store flips the
+  // status, and the dialog stays with the action it sent (R258).
+  if (
+    sleepDialog &&
+    !hibernating &&
+    (sleepDialog.echoId !== activeEcho?.echo_id ||
+      sleepDialog.action !== statusAction)
+  ) {
+    setSleepDialog(null);
+  }
+  // Nor do these four stay open over another Echo, or a nudge over one that
+  // went to sleep, which takes none. A call ends as its dialog goes. A delete
+  // that failed stays, by name, until its error is read.
+  if (exportEchoId && exportEchoId !== activeEcho?.echo_id) {
+    setExportEchoId(null);
+  }
+  if (voiceEchoId && voiceEchoId !== activeEcho?.echo_id) {
+    setVoiceEchoId(null);
+  }
+  if (
+    influenceEchoId &&
+    !isInfluencing &&
+    (influenceEchoId !== activeEcho?.echo_id ||
+      activeEcho.status === 'Hibernated')
+  ) {
+    setInfluenceEchoId(null);
+  }
+  if (
+    deleteDialog &&
+    !isDeleting &&
+    !deleteError &&
+    deleteDialog.echoId !== activeEcho?.echo_id
+  ) {
+    setDeleteDialog(null);
+  }
+
   if (isLoading) {
     return (
       <div className="flex flex-1 items-center justify-center">
@@ -645,9 +706,6 @@ export function EchoDetailPage() {
   const personaStart = firstGraphemes(activeEcho.persona_text, 200);
   const personaIsLong = personaStart.length < activeEcho.persona_text.length;
   const personaTruncated = personaIsLong && !showAllPersona;
-  // While its request runs, the dialog names the action it sent (R258).
-  const hibernateMode =
-    hibernating ?? (activeEcho.status === 'Active' ? 'hibernate' : 'wake');
 
   return (
     <div className="flex h-full">
@@ -724,10 +782,10 @@ export function EchoDetailPage() {
             </div>
 
             {/* ME-MIS-001 §5.2 hibernated Echo banner — renders the 90-day
-              auto-deletion countdown when `hibernated_at` is populated. */}
+              auto-deletion countdown while the Echo is hibernated. */}
             {(() => {
-              const deletionDate = echoDeletionDate(activeEcho.hibernated_at);
-              if (!isEchoHibernated(activeEcho) || !deletionDate) return null;
+              const deletionDate = echoDeletionDate(activeEcho);
+              if (!deletionDate) return null;
               return (
                 <div
                   className="mbe-4 flex items-start gap-3 rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning-on-tint"
@@ -823,7 +881,14 @@ export function EchoDetailPage() {
                 {/* Nudge */}
                 <div className="relative flex-1">
                   <button
-                    onClick={() => setInfluenceModal(true)}
+                    onClick={() => {
+                      if (influenceDraftOf !== activeEcho.echo_id) {
+                        setInfluenceType('nudge');
+                        setInfluenceDetails('');
+                        setInfluenceDraftOf(activeEcho.echo_id);
+                      }
+                      setInfluenceEchoId(activeEcho.echo_id);
+                    }}
                     disabled={activeEcho.status === 'Hibernated'}
                     className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-warning/30 bg-warning/10 px-4 py-3 text-sm font-semibold text-warning transition-all hover:border-warning/50 hover:bg-warning/15 disabled:cursor-not-allowed disabled:opacity-40"
                   >
@@ -847,7 +912,7 @@ export function EchoDetailPage() {
               </div>
               {/* Voice Call */}
               <button
-                onClick={() => setShowVoiceModal(true)}
+                onClick={() => setVoiceEchoId(activeEcho.echo_id)}
                 className="flex w-full items-center justify-center gap-2 rounded-xl border border-accent/20 bg-accent-subtle px-4 py-2.5 text-sm font-medium text-accent-on-tint transition-colors hover:ring-1 hover:ring-accent"
               >
                 <Phone size={16} />
@@ -877,25 +942,30 @@ export function EchoDetailPage() {
                       tabIndex={-1}
                     />
                     <div className="absolute inset-s-0 z-50 mbs-1 w-48 rounded-lg border border-border bg-surface py-1 shadow-lg">
+                      {statusAction && (
+                        <button
+                          onClick={() => {
+                            setSleepDialog({
+                              echoId: activeEcho.echo_id,
+                              action: statusAction,
+                            });
+                            setShowMoreMenu(false);
+                          }}
+                          className="flex w-full items-center gap-2 px-3 py-2 text-xs text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary"
+                        >
+                          {statusAction === 'hibernate' ? (
+                            <Moon size={14} className="text-info" />
+                          ) : (
+                            <Sun size={14} className="text-warning" />
+                          )}
+                          {statusAction === 'hibernate'
+                            ? t('echoDetail.hibernate')
+                            : t('echoDetail.wake')}
+                        </button>
+                      )}
                       <button
                         onClick={() => {
-                          setHibernateModal(true);
-                          setShowMoreMenu(false);
-                        }}
-                        className="flex w-full items-center gap-2 px-3 py-2 text-xs text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary"
-                      >
-                        {activeEcho.status === 'Active' ? (
-                          <Moon size={14} className="text-info" />
-                        ) : (
-                          <Sun size={14} className="text-warning" />
-                        )}
-                        {activeEcho.status === 'Active'
-                          ? t('echoDetail.hibernate')
-                          : t('echoDetail.wake')}
-                      </button>
-                      <button
-                        onClick={() => {
-                          setExportModal(true);
+                          setExportEchoId(activeEcho.echo_id);
                           setShowMoreMenu(false);
                         }}
                         className="flex w-full items-center gap-2 px-3 py-2 text-xs text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary"
@@ -910,7 +980,10 @@ export function EchoDetailPage() {
                       <button
                         onClick={() => {
                           setDeleteError(null);
-                          setDeleteModal(true);
+                          setDeleteDialog({
+                            echoId: activeEcho.echo_id,
+                            name: activeEcho.name,
+                          });
                           setShowMoreMenu(false);
                         }}
                         className="flex w-full items-center gap-2 px-3 py-2 text-xs text-danger transition-colors hover:bg-danger/10"
@@ -1349,13 +1422,15 @@ export function EchoDetailPage() {
 
         {/* Delete Echo Modal */}
         <Modal
-          open={deleteModal}
+          open={deleteDialog !== null}
           onClose={() => {
             if (isDeleting) return;
-            setDeleteModal(false);
+            setDeleteDialog(null);
             setDeleteError(null);
           }}
-          title={t('echoDetail.deleteConfirmTitle', { name: activeEcho.name })}
+          title={t('echoDetail.deleteConfirmTitle', {
+            name: deleteDialog?.name ?? '',
+          })}
           busy={isDeleting}
         >
           <p className="mbe-4 text-sm text-text-secondary">
@@ -1370,7 +1445,7 @@ export function EchoDetailPage() {
             <Button
               variant="secondary"
               onClick={() => {
-                setDeleteModal(false);
+                setDeleteDialog(null);
                 setDeleteError(null);
               }}
               disabled={isDeleting}
@@ -1390,31 +1465,31 @@ export function EchoDetailPage() {
 
         {/* Hibernate/Wake Modal */}
         <Modal
-          open={hibernateModal}
-          onClose={() => setHibernateModal(false)}
+          open={sleepDialog !== null}
+          onClose={() => setSleepDialog(null)}
           title={
-            hibernateMode === 'hibernate'
+            sleepDialog?.action === 'hibernate'
               ? t('echoDetail.hibernate')
               : t('echoDetail.wake')
           }
-          busy={hibernating !== null}
+          busy={hibernating}
         >
           <p className="mbe-4 text-sm text-text-secondary">
-            {hibernateMode === 'hibernate'
+            {sleepDialog?.action === 'hibernate'
               ? t('echoDetail.hibernateConfirm')
               : t('echoDetail.wakeConfirm')}
           </p>
           <div className="flex justify-end gap-2">
             <Button
               variant="secondary"
-              onClick={() => setHibernateModal(false)}
-              disabled={hibernating !== null}
+              onClick={() => setSleepDialog(null)}
+              disabled={hibernating}
             >
               {t('common.cancel')}
             </Button>
             <Button
               onClick={() => void handleHibernateWake()}
-              disabled={hibernating !== null}
+              disabled={hibernating}
             >
               {t('common.confirm')}
             </Button>
@@ -1423,8 +1498,8 @@ export function EchoDetailPage() {
 
         {/* Influence Modal */}
         <Modal
-          open={influenceModal}
-          onClose={() => setInfluenceModal(false)}
+          open={influenceEchoId !== null}
+          onClose={() => setInfluenceEchoId(null)}
           title={t('echoDetail.useInfluence')}
           busy={isInfluencing}
         >
@@ -1468,7 +1543,7 @@ export function EchoDetailPage() {
           <div className="flex justify-end gap-2">
             <Button
               variant="secondary"
-              onClick={() => setInfluenceModal(false)}
+              onClick={() => setInfluenceEchoId(null)}
               disabled={isInfluencing}
             >
               {t('common.cancel')}
@@ -1489,18 +1564,18 @@ export function EchoDetailPage() {
 
         {/* Story Export Modal */}
         <StoryExportModal
-          open={exportModal}
-          onClose={() => setExportModal(false)}
+          open={exportEchoId !== null}
+          onClose={() => setExportEchoId(null)}
           echoName={activeEcho.name}
           echoId={activeEcho.echo_id}
         />
 
-        {showVoiceModal && activeEcho && (
+        {voiceEchoId && (
           <VoiceSessionModal
-            echoId={activeEcho.echo_id}
+            echoId={voiceEchoId}
             echoName={activeEcho.name}
             avatarUrl={activeEcho.avatar_url ?? null}
-            onClose={() => setShowVoiceModal(false)}
+            onClose={() => setVoiceEchoId(null)}
           />
         )}
       </div>

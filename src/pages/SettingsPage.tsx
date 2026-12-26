@@ -46,7 +46,6 @@ import {
 } from '../lib/formatDate.ts';
 import {
   echoDeletionDate,
-  isEchoHibernated,
   isShardArchived,
   shardDeletionDate,
 } from '../lib/hibernation.ts';
@@ -1389,8 +1388,7 @@ function PendingDeletionsCard() {
         if (cancelled) return;
         const pending: PendingEntry[] = [];
         for (const e of echoesList as EchoResponse[]) {
-          if (!isEchoHibernated(e)) continue;
-          const d = echoDeletionDate(e.hibernated_at);
+          const d = echoDeletionDate(e);
           if (!d) continue;
           pending.push({
             id: e.echo_id,

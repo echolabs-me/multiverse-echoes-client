@@ -1697,9 +1697,10 @@ export type EchoResponse = {
 	 */
 	original_locale?: string | null,
 	/**
-	 *  UTC instant this Echo entered hibernation, `None` while Active. Drives
-	 *  the ME-MIS-001 §5.2 hibernated-Echo card banner and the 90-day
-	 *  auto-deletion countdown referenced by ME-UAD-001 §5.3. Mirrors
+	 *  UTC instant this Echo entered hibernation, `None` while Active. The
+	 *  ME-MIS-001 §5.2 deletion date is 90 days after it, only while `status`
+	 *  is `Hibernated`: an Echo under review keeps the stamp it had and is not
+	 *  deleted, and one restored into a full Shard sleeps with none. Mirrors
 	 *  `Echo.hibernated_at`.
 	 */
 	hibernated_at: string | null,
@@ -3201,12 +3202,13 @@ export type Shard = {
 	 */
 	archived_at?: string | null,
 	/**
-	 *  UTC instant at which the archive sweep deletes this shard.
+	 *  UTC instant from which the archive sweep deletes this shard.
 	 *  Convention: `archived_at + GRACE_PERIOD_DAYS` (90 days per
 	 *  `me_api::data_lifecycle::GRACE_PERIOD_DAYS`, ME-MIS-001 §5.2).
-	 *  The daily `DataLifecycleEnforcer` deletes every shard whose
-	 *  `archive_expires_at` is in the past, in the same pass that
-	 *  deletes hibernated Echoes past their 90-day grace. If the
+	 *  The daily `DataLifecycleEnforcer` deletes an archived shard
+	 *  past it once its owner had the last warning, or is nobody to
+	 *  warn (an account being deleted), in the same pass that deletes
+	 *  hibernated Echoes past their 90-day grace. If the
 	 *  user upgrades or purchases the Private Shard add-on during the
 	 *  window, both `archived_at` and `archive_expires_at` are
 	 *  cleared (Commit 7B).
@@ -3276,7 +3278,7 @@ export type ShardDetail = {
 	 */
 	archived_at: string | null,
 	/**
-	 *  UTC instant at which the archive sweep deletes this shard. See
+	 *  UTC instant from which the archive sweep deletes this shard. See
 	 *  [`ShardSummary::archive_expires_at`] for the rendering contract.
 	 */
 	archive_expires_at: string | null,
@@ -3388,7 +3390,7 @@ export type ShardSummary = {
 	 */
 	archived_at: string | null,
 	/**
-	 *  UTC instant at which the archive sweep deletes this shard.
+	 *  UTC instant from which the archive sweep deletes this shard.
 	 *  Convention: `archived_at + GRACE_PERIOD_DAYS` (90 days per
 	 *  `me_api::data_lifecycle::GRACE_PERIOD_DAYS`, ME-MIS-001 §5.2 —
 	 *  the Echo hibernation grace and the Private-Shard archive

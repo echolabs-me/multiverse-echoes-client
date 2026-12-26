@@ -7,6 +7,15 @@ import { initReactI18next } from 'react-i18next';
 import { ShardViewPage } from '../src/pages/ShardViewPage.tsx';
 import { ShardBrowserPage } from '../src/pages/ShardBrowserPage.tsx';
 
+// A day on which none of the fixtures' deletion dates is past: a past one is
+// drawn as today's (`lib/hibernation.ts`).
+beforeEach(() => {
+  vi.setSystemTime(new Date('2026-02-10T00:00:00Z'));
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 // ME-MIS-001 §5.2 Surface B — archived Shard banner. Covers the two
 // render sites: ShardViewPage header banner and the ShardBrowserPage
 // grid chip. Uses server-provided `archive_expires_at` for the date
