@@ -19,6 +19,13 @@ export interface RegisterRequest {
   tos_accepted: boolean;
   privacy_accepted: boolean;
   age_confirmed: boolean;
+  /** The Turnstile widget's token. A server that has a Turnstile key
+   *  answers `CAPTCHA_REQUIRED` without one. */
+  cf_turnstile_response?: string;
+  /** Registration is by invitation, so an empty one is refused. */
+  invite_code: string;
+  /** One of the platform's locales; `en` without it. */
+  locale?: string;
 }
 
 export interface RegisterResponse {
@@ -30,6 +37,9 @@ export interface RegisterResponse {
 export interface LoginRequest {
   email: string;
   password: string;
+  /** The Turnstile widget's token. A server that has a Turnstile key
+   *  answers `CAPTCHA_REQUIRED` without one. */
+  cf_turnstile_response?: string;
 }
 
 export interface LoginResponse {
@@ -83,6 +93,10 @@ export interface CreateEchoRequest {
   age_at_creation?: number;
   persona_mode?: 'detailed' | 'quick';
   consent_declaration: boolean;
+  /** The Shard the Echo begins in. */
+  shard_id?: string;
+  physical_description?: string;
+  public_figure_acknowledgement?: boolean;
 }
 
 export interface UpdatePersonaRequest {
@@ -169,8 +183,11 @@ export interface InfluenceBalance {
 }
 
 export interface UseInfluenceRequest {
-  influence_type: string;
-  details?: string;
+  /** What to suggest to the Echo: not blank, and at most the server's
+   *  `nudge_max_characters`, which ships as 200. */
+  suggestion: string;
+  /** `nudge` without it. */
+  influence_type?: string;
 }
 
 // --- Memory ---
@@ -240,11 +257,11 @@ export interface SearchResult {
 
 export interface SearchParams {
   q: string;
-  echo_id?: string;
-  shard_id?: string;
-  content_type?: string;
-  date_from?: string;
-  date_to?: string;
+  /** The place to go on from, as the last answer gave it. */
+  cursor?: string;
+  limit?: number;
+  /** The server takes it and does not use it: go on with `cursor`. */
+  offset?: number;
 }
 
 // --- Data Export ---
@@ -262,16 +279,28 @@ export interface DataExport {
   created_at: string;
 }
 
-export interface RequestExportBody {
-  echo_id: string;
-  format: ExportFormat;
+// --- Oracle ---
+
+/** What the asker is looking at. */
+export interface OracleContext {
+  echo_id?: string;
+  shard_id?: string;
+  screen?: string;
 }
 
-// --- Oracle ---
+/** An earlier message of the conversation, at most 2000 characters. */
+export interface OracleHistoryMessage {
+  role: string;
+  text: string;
+}
 
 export interface OracleAskRequest {
   question: string;
-  context?: { echo_id?: string; shard_id?: string; screen?: string };
+  context?: OracleContext;
+  context_type?: string;
+  context_id?: string;
+  /** The conversation so far, at most 50 messages. */
+  history?: OracleHistoryMessage[];
 }
 
 export interface OracleResponse {

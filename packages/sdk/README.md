@@ -116,13 +116,13 @@ await client.conversations.saveAsDiary(conv.conversation_id);
 
 ```typescript
 const results = await client.search.echoes({ q: 'Luna' });
-const diaries = await client.search.diary({ q: 'discovery', echo_id: echoId });
+const diaries = await client.search.diary({ q: 'discovery', limit: 10 });
 ```
 
 ### Exports
 
 ```typescript
-const exp = await client.exports.request({ echo_id: echoId, format: 'pdf' });
+const exp = await client.exports.request();
 ```
 
 ### Waitlist

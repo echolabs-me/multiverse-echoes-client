@@ -40,7 +40,6 @@ import type {
   OracleAskRequest,
   OracleResponse,
   DataExport,
-  RequestExportBody,
   WaitlistSignupRequest,
   WaitlistSignupResponse,
   WaitlistPositionResponse,
@@ -123,10 +122,10 @@ async function request<T>(
   return (await response.json()) as T;
 }
 
-function buildQuery(params: Record<string, string | undefined>): string {
+function buildQuery(params: object): string {
   const qs = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {
-    if (v !== undefined) qs.set(k, v);
+    if (v !== undefined) qs.set(k, String(v));
   }
   const s = qs.toString();
   return s ? `?${s}` : '';
@@ -255,15 +254,15 @@ export function createClient(options: ClientOptions) {
 
     search: {
       echoes: (params: SearchParams) =>
-        req<SearchResult[]>(`/search/echoes${buildQuery(params as unknown as Record<string, string | undefined>)}`),
+        req<SearchResult[]>(`/search/echoes${buildQuery(params)}`),
       diary: (params: SearchParams) =>
-        req<SearchResult[]>(`/search/diary${buildQuery(params as unknown as Record<string, string | undefined>)}`),
+        req<SearchResult[]>(`/search/diary${buildQuery(params)}`),
       events: (params: SearchParams) =>
-        req<SearchResult[]>(`/search/events${buildQuery(params as unknown as Record<string, string | undefined>)}`),
+        req<SearchResult[]>(`/search/events${buildQuery(params)}`),
       shards: (params: SearchParams) =>
-        req<SearchResult[]>(`/search/shards${buildQuery(params as unknown as Record<string, string | undefined>)}`),
+        req<SearchResult[]>(`/search/shards${buildQuery(params)}`),
       messages: (params: SearchParams) =>
-        req<SearchResult[]>(`/search/messages${buildQuery(params as unknown as Record<string, string | undefined>)}`),
+        req<SearchResult[]>(`/search/messages${buildQuery(params)}`),
     },
 
     oracle: {
@@ -272,8 +271,7 @@ export function createClient(options: ClientOptions) {
     },
 
     exports: {
-      request: (data: RequestExportBody) =>
-        req<DataExport>('/account/me/export', { method: 'POST', body: JSON.stringify(data) }),
+      request: () => req<DataExport>('/account/me/export', { method: 'POST' }),
     },
 
     waitlist: {
