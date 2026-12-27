@@ -331,7 +331,6 @@
     "formerMember": "Un ex membro della community",
     "viaDiscord": "tramite Discord",
     "unknownUser": "Utente sconosciuto",
-    "reportSent": "Segnalazione inviata",
     "editMessageLabel": "Modifica messaggio",
     "uploadImage": "Carica immagine",
     "sharedImage": "Immagine condivisa",
@@ -406,7 +405,6 @@
     "sound": "Audio",
     "soundEnabled": "Effetti sonori",
     "soundVolume": "Volume",
-    "languageNote": "Al lancio l’inglese è l’unica lingua supportata. Altre lingue sono in arrivo.",
     "notSet": "Non impostato",
     "inAppOnly": "Solo nell’app",
     "inAppAndEmail": "Nell’app + email",
@@ -502,8 +500,6 @@
     "formatVideoDesc": "Video della cronologia con testi in sovrimpressione e sottotitoli",
     "request": "Esporta",
     "errorRequesting": "Impossibile avviare l’esportazione. Riprovi.",
-    "tierRequired": "L’esportazione video richiede il piano Core o superiore. Passi a un piano superiore per sbloccarla.",
-    "upgradeCta": "Visualizzi i piani",
     "statusPending": "Esportazione in coda…",
     "statusProcessing": "Generazione dell’esportazione…",
     "statusComplete": "Esportazione completata!",
@@ -901,7 +897,6 @@
     "ogDesc": "Siamo in beta chiusa. Si iscriva alla lista d’attesa e Le invieremo un’e-mail quando sarà il Suo turno.",
     "checkEmailTitle": "Controlli la Sua e-mail",
     "checkEmailDesc": "Abbiamo inviato un link di verifica a {{email}}. Lo apra con un clic per confermare il Suo posto e ci racconti qualcosa di Lei.",
-    "alreadyWaiting": "persone già in attesa",
     "haveInviteCode": "Ha già un codice d’invito?",
     "registerHere": "Si registri qui"
   },
@@ -1124,7 +1119,8 @@
     "send": "Invia",
     "connectingShort": "Connessione...",
     "durationWarning": "La chiamata termina tra {{time}}",
-    "serverTimeout": "Server vocale non disponibile"
+    "serverTimeout": "Server vocale non disponibile",
+    "you": "You"
   },
   "moods": {
     "happy": "Felice",

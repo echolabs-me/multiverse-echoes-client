@@ -331,7 +331,6 @@
     "formerMember": "Ex-membro da comunidade",
     "viaDiscord": "via Discord",
     "unknownUser": "Usuário desconhecido",
-    "reportSent": "Denúncia enviada",
     "editMessageLabel": "Editar mensagem",
     "uploadImage": "Enviar imagem",
     "sharedImage": "Imagem compartilhada",
@@ -406,7 +405,6 @@
     "sound": "Som",
     "soundEnabled": "Efeitos sonoros",
     "soundVolume": "Volume",
-    "languageNote": "O inglês é o único idioma disponível no lançamento. Mais idiomas estão a caminho.",
     "notSet": "Não definido",
     "inAppOnly": "Somente no aplicativo",
     "inAppAndEmail": "No aplicativo + e-mail",
@@ -502,8 +500,6 @@
     "formatVideoDesc": "Vídeo da linha do tempo com textos sobrepostos e legendas",
     "request": "Exportar",
     "errorRequesting": "Não foi possível iniciar a exportação. Tente novamente.",
-    "tierRequired": "A exportação de vídeo requer o plano Core ou superior. Faça upgrade para desbloquear.",
-    "upgradeCta": "Ver planos",
     "statusPending": "Exportação na fila...",
     "statusProcessing": "Gerando exportação...",
     "statusComplete": "Exportação concluída!",
@@ -901,7 +897,6 @@
     "ogDesc": "Estamos em beta fechado. Entre na lista de espera e enviaremos um e-mail quando chegar a sua vez.",
     "checkEmailTitle": "Confira seu e-mail",
     "checkEmailDesc": "Enviamos um link de verificação para {{email}}. Clique nele para confirmar sua vaga e conte um pouco sobre você.",
-    "alreadyWaiting": "pessoas já esperando",
     "haveInviteCode": "Já tem um código de convite?",
     "registerHere": "Cadastre-se aqui"
   },
@@ -1124,7 +1119,8 @@
     "send": "Enviar",
     "connectingShort": "Conectando...",
     "durationWarning": "A chamada termina em {{time}}",
-    "serverTimeout": "Servidor de voz indisponível"
+    "serverTimeout": "Servidor de voz indisponível",
+    "you": "You"
   },
   "moods": {
     "happy": "Feliz",

@@ -3,6 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { afterEach, vi } from 'vitest';
 import {
+  asSeen,
   firstGrapheme,
   firstGraphemes,
   startWithin,
@@ -58,6 +59,21 @@ describe('firstGrapheme', () => {
     ['\u2800\u2800'],
   ])('gives undefined for %s', (text) => {
     expect(firstGrapheme(text)).toBeUndefined();
+  });
+});
+
+describe('asSeen', () => {
+  it.each([
+    ['', ''],
+    [' \u2800\u200b\ufe0f\u0001', ''],
+    ['Yo\u200du\u2060', 'You'],
+    // A mark with a glyph of its own is seen, as `firstGrapheme` has it.
+    ['\u0600', '\u0600'],
+    ['\u200b\u06dd ', '\u06dd'],
+    ['\u{110BD}', '\u{110BD}'],
+  ])('leaves of %j what a person sees, %j', (text, seen) => {
+    expect(asSeen(text)).toBe(seen);
+    expect(asSeen(text) === '').toBe(firstGrapheme(text) === undefined);
   });
 });
 
@@ -255,6 +271,7 @@ describe('every initial is a first grapheme', () => {
  * fallback can change what it gives (TN push 2's Copilot review; push 3's
  * read 1).
  *   I:  the helper's import, `import { firstGrapheme } from '<..>/lib/firstGrapheme.ts';`
+ *       alone or after `asSeen`, which cuts nothing
  *   J:  the import of one of the two cuts beside it, which names the file and not the
  *       function: `import { firstGraphemes } from '<..>/lib/firstGrapheme.ts';`,
  *       or from './firstGrapheme.ts' in a file beside it, or `startWithin`
@@ -269,7 +286,7 @@ const ID = String.raw`[A-Za-z_][A-Za-z0-9_]*`;
 const CALL_NAME = String.raw`${ID}(?:\.${ID})*`;
 const UPPER_OR_MARK = String.raw`\?\.toUpperCase\(\) \?\? '\?'`;
 const USE_FORMS = [
-  String.raw`^import \{ firstGrapheme \} from '(?:\.\./)+lib/firstGrapheme\.ts';$`,
+  String.raw`^import \{ (?:asSeen, )?firstGrapheme \} from '(?:\.\./)+lib/firstGrapheme\.ts';$`,
   String.raw`^import \{ (?:firstGraphemes|startWithin) \} from '(?:(?:\.\./)+lib|\.)/firstGrapheme\.ts';$`,
   String.raw`^[ \t]*\{firstGrapheme\(${CALL_NAME}\) \?\? '\?'\}$`,
   String.raw`^[ \t]*\{firstGrapheme\(${CALL_NAME}\)${UPPER_OR_MARK}\}$`,
@@ -327,6 +344,7 @@ describe('every use of firstGrapheme falls back to ?', () => {
 
   it.each([
     "import { firstGrapheme } from '../lib/firstGrapheme.ts';",
+    "import { asSeen, firstGrapheme } from '../lib/firstGrapheme.ts';",
     "import { firstGraphemes } from '../lib/firstGrapheme.ts';",
     "import { firstGraphemes } from './firstGrapheme.ts';",
     "import { startWithin } from '../lib/firstGrapheme.ts';",
@@ -371,6 +389,14 @@ describe('every use of firstGrapheme falls back to ?', () => {
     ["const initials = names.map(firstGrapheme).join('');", 2],
     ["import { firstGrapheme as g } from '../lib/firstGrapheme.ts';", 2],
     ["import { firstGraphemes as g } from '../lib/firstGrapheme.ts';", 2],
+    [
+      "import { asSeen, firstGrapheme as g } from '../lib/firstGrapheme.ts';",
+      2,
+    ],
+    [
+      "import { asSeen as g, firstGrapheme } from '../lib/firstGrapheme.ts';",
+      2,
+    ],
     ["import * as g from '../lib/firstGrapheme.ts';", 2],
     ["import { startWithin as g } from '../lib/firstGrapheme.ts';", 2],
     ["import { firstGraphemes } from './other/firstGrapheme.ts';", 2],

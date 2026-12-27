@@ -330,7 +330,6 @@
     "formerMember": "Eski bir topluluk üyesi",
     "viaDiscord": "Discord üzerinden",
     "unknownUser": "Bilinmeyen kullanıcı",
-    "reportSent": "Şikâyet gönderildi",
     "editMessageLabel": "Mesajı düzenle",
     "uploadImage": "Görsel yükle",
     "sharedImage": "Paylaşılan görsel",
@@ -403,7 +402,6 @@
     "sound": "Ses",
     "soundEnabled": "Ses efektleri",
     "soundVolume": "Ses düzeyi",
-    "languageNote": "Lansmanda desteklenen tek dil İngilizcedir. Yeni diller yolda.",
     "notSet": "Belirtilmemiş",
     "inAppOnly": "Yalnızca uygulama içi",
     "inAppAndEmail": "Uygulama içi + E-posta",
@@ -498,8 +496,6 @@
     "formatVideoDesc": "Metin katmanları ve altyazılar içeren zaman çizelgesi videosu",
     "request": "Dışa aktarın",
     "errorRequesting": "Dışa aktarma başlatılamadı. Lütfen tekrar deneyin.",
-    "tierRequired": "Videoyu dışa aktarmak için Core planı veya üzeri gerekir. Kilidi açmak için planınızı yükseltin.",
-    "upgradeCta": "Planları görüntüleyin",
     "statusPending": "Dışa aktarma sıraya alındı...",
     "statusProcessing": "Dışa aktarma dosyası oluşturuluyor...",
     "statusComplete": "Dışa aktarma tamamlandı!",
@@ -895,7 +891,6 @@
     "ogDesc": "Kapalı beta aşamasındayız. Bekleme listesine katılın, sıranız geldiğinde size e-posta gönderelim.",
     "checkEmailTitle": "E-postanızı kontrol edin",
     "checkEmailDesc": "{{email}} adresine bir doğrulama bağlantısı gönderdik. Yerinizi onaylamak ve bize biraz kendinizden bahsetmek için bağlantıya tıklayın.",
-    "alreadyWaiting": "kişi şimdiden bekliyor",
     "haveInviteCode": "Zaten bir davet kodunuz var mı?",
     "registerHere": "Buradan kaydolun"
   },
@@ -1118,7 +1113,8 @@
     "send": "Gönder",
     "connectingShort": "Bağlanıyor...",
     "durationWarning": "Aramanın bitmesine kalan süre: {{time}}",
-    "serverTimeout": "Ses sunucusu kullanılamıyor"
+    "serverTimeout": "Ses sunucusu kullanılamıyor",
+    "you": "You"
   },
   "moods": {
     "happy": "Mutlu",

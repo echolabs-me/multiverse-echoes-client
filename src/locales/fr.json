@@ -331,7 +331,6 @@
     "formerMember": "Un ancien membre de la communauté",
     "viaDiscord": "via Discord",
     "unknownUser": "Utilisateur inconnu",
-    "reportSent": "Signalement envoyé",
     "editMessageLabel": "Modifier le message",
     "uploadImage": "Importer une image",
     "sharedImage": "Image partagée",
@@ -406,7 +405,6 @@
     "sound": "Son",
     "soundEnabled": "Effets sonores",
     "soundVolume": "Volume",
-    "languageNote": "L’anglais est la seule langue prise en charge au lancement. D’autres langues arrivent.",
     "notSet": "Non renseigné",
     "inAppOnly": "Dans l’application uniquement",
     "inAppAndEmail": "Dans l’application + e-mail",
@@ -502,8 +500,6 @@
     "formatVideoDesc": "Vidéo chronologique avec textes incrustés et sous-titres",
     "request": "Exporter",
     "errorRequesting": "Impossible de lancer l’export. Veuillez réessayer.",
-    "tierRequired": "L’export vidéo nécessite le forfait Core ou supérieur. Passez à un forfait supérieur pour le débloquer.",
-    "upgradeCta": "Voir les forfaits",
     "statusPending": "Exportation en file d’attente…",
     "statusProcessing": "Génération de l’exportation…",
     "statusComplete": "Exportation terminée !",
@@ -901,7 +897,6 @@
     "ogDesc": "Nous sommes en bêta fermée. Rejoignez la liste d’attente et nous vous enverrons un e-mail quand ce sera votre tour.",
     "checkEmailTitle": "Consultez vos e-mails",
     "checkEmailDesc": "Nous avons envoyé un lien de vérification à {{email}}. Cliquez dessus pour confirmer votre place et nous parler un peu de vous.",
-    "alreadyWaiting": "personnes déjà en attente",
     "haveInviteCode": "Vous avez déjà un code d’invitation ?",
     "registerHere": "Inscrivez-vous ici"
   },
@@ -1124,7 +1119,8 @@
     "send": "Envoyer",
     "connectingShort": "Connexion…",
     "durationWarning": "L’appel se termine dans {{time}}",
-    "serverTimeout": "Serveur vocal non disponible"
+    "serverTimeout": "Serveur vocal non disponible",
+    "you": "You"
   },
   "moods": {
     "happy": "Heureux",

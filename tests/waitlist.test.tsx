@@ -47,7 +47,9 @@ void testI18n.use(initReactI18next).init({
         'common.loading': 'Loading...',
         'auth.joinWaitlist': 'Join the Waitlist',
         'waitlist.heroSubtitle': 'Create an AI Echo of yourself.',
-        'waitlist.alreadyWaiting': 'people already waiting',
+        'website.social.waitlistCount_one': '{{count, number}} person waits',
+        'website.social.waitlistCount_other': '{{count, number}} people wait',
+        'website.social.waitlistCountUnknown': 'Many people wait',
         'waitlist.emailPlaceholder': 'Enter your email',
         'waitlist.joinButton': 'Join the waitlist',
         'waitlist.invalidEmail': 'Please enter a valid email address.',
@@ -134,11 +136,10 @@ describe('WaitlistPage', () => {
     await act(async () => {
       renderPage();
     });
-    // WaitlistPage.tsx's count banner draws the number by `formatNumber`
-    // and the label by t('waitlist.alreadyWaiting'), as separate elements (not a single interpolated string like the
-    // legacy 'socialProofCount' key).
+    // `WaitlistCount` draws the number, and under it the sentence that says
+    // it, as the home page does.
     expect(await screen.findByText('847')).toBeInTheDocument();
-    expect(screen.getByText('people already waiting')).toBeInTheDocument();
+    expect(screen.getByText('847 people wait')).toBeInTheDocument();
   });
 
   // NOTE: empty-input validation is enforced by HTML5 <input required> + the

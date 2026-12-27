@@ -1,6 +1,6 @@
 {
   "title": "Accessibility Statement",
-  "lastUpdated": "23 December 2026",
+  "lastUpdated": "26 December 2026",
   "sections": [
     {
       "heading": "Our commitment",
@@ -58,7 +58,7 @@
           "type": "ul",
           "items": [
             "**Manual screen reader testing** \u2014 We have automated testing with axe-core but have not yet completed comprehensive manual testing with NVDA, JAWS, or VoiceOver. This is planned before public launch.",
-            "**Right-to-left (RTL) languages** \u2014 The interface uses CSS logical properties in preparation for RTL support, but RTL layout has not yet been fully tested.",
+            "**Right-to-left (RTL) languages** \u2014 Arabic and Urdu are supported, and the site and the app are laid out from right to left in them. A full test of that layout by hand is still to come.",
             "**Languages beyond English** \u2014 The site and the app are in 21 languages. The translations were made by a machine and have not yet been checked by people in each language."
           ]
         }

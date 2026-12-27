@@ -329,7 +329,6 @@
     "formerMember": "Một thành viên cũ của cộng đồng",
     "viaDiscord": "qua Discord",
     "unknownUser": "Người dùng không xác định",
-    "reportSent": "Đã gửi báo cáo vi phạm",
     "editMessageLabel": "Chỉnh sửa tin nhắn",
     "uploadImage": "Tải ảnh lên",
     "sharedImage": "Ảnh được chia sẻ",
@@ -400,7 +399,6 @@
     "sound": "Âm thanh",
     "soundEnabled": "Hiệu ứng âm thanh",
     "soundVolume": "Âm lượng",
-    "languageNote": "Tiếng Anh là ngôn ngữ duy nhất được hỗ trợ khi ra mắt. Sẽ có thêm nhiều ngôn ngữ khác.",
     "notSet": "Chưa thiết lập",
     "inAppOnly": "Chỉ trong ứng dụng",
     "inAppAndEmail": "Trong ứng dụng + Email",
@@ -494,8 +492,6 @@
     "formatVideoDesc": "Video dòng thời gian có lớp phủ văn bản và phụ đề",
     "request": "Xuất",
     "errorRequesting": "Không thể bắt đầu xuất. Vui lòng thử lại.",
-    "tierRequired": "Xuất video yêu cầu gói Core trở lên. Nâng cấp để mở khóa.",
-    "upgradeCta": "Xem các gói",
     "statusPending": "Đang chờ xuất...",
     "statusProcessing": "Đang tạo tệp xuất...",
     "statusComplete": "Đã xuất xong!",
@@ -889,7 +885,6 @@
     "ogDesc": "Chúng tôi đang thử nghiệm beta kín. Hãy tham gia danh sách chờ, chúng tôi sẽ gửi email khi đến lượt bạn.",
     "checkEmailTitle": "Kiểm tra email của bạn",
     "checkEmailDesc": "Chúng tôi đã gửi liên kết xác minh đến {{email}}. Hãy nhấp vào đó để xác nhận chỗ của bạn và cho chúng tôi biết đôi chút về bạn.",
-    "alreadyWaiting": "người đang chờ",
     "haveInviteCode": "Bạn đã có mã mời?",
     "registerHere": "Đăng ký tại đây"
   },
@@ -1112,7 +1107,8 @@
     "send": "Gửi",
     "connectingShort": "Đang kết nối...",
     "durationWarning": "Cuộc gọi kết thúc sau {{time}}",
-    "serverTimeout": "Máy chủ thoại không khả dụng"
+    "serverTimeout": "Máy chủ thoại không khả dụng",
+    "you": "You"
   },
   "moods": {
     "happy": "Vui vẻ",

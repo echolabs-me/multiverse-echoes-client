@@ -114,4 +114,28 @@ describe('OverrideDunningPhaseModal (R254.2)', () => {
       }),
     );
   });
+
+  it('offers every phase but the one the row is in (R873.4)', async () => {
+    await act(async () => {
+      render(
+        <OverrideDunningPhaseModal
+          open
+          userId="u1"
+          provider="nowpayments"
+          currentPhase="renewal_imminent"
+          onClose={() => undefined}
+          onSuccess={() => undefined}
+        />,
+      );
+    });
+    const select = screen.getByTestId(
+      'override-target-phase-select',
+    ) as HTMLSelectElement;
+    expect([...select.options].map((o) => o.value)).toEqual([
+      'active',
+      'renewal_pending',
+      'grace_period',
+      'lapsed',
+    ]);
+  });
 });

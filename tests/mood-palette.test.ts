@@ -4,7 +4,7 @@ import { getMoodPalette, type MoodPalette } from '../src/hooks/useMoodAtmosphere
 /**
  * Phase 6B Testing — Mood Palette Logic
  *
- * Tests getMoodPalette for all 10 primary moods, 20+ fuzzy aliases,
+ * Tests getMoodPalette for all 10 primary moods, its other words,
  * unknown strings, and edge cases (empty/undefined/null).
  */
 
@@ -75,7 +75,7 @@ describe('getMoodPalette', () => {
       ['thoughtful', 'contemplative'],
       ['pensive', 'contemplative'],
       ['nostalgic', 'melancholy'],
-      ['lonely', 'melancholy'],
+      ['lonely', 'sad'],
       ['sorrowful', 'sad'],
       ['satisfied', 'content'],
       ['relaxed', 'calm'],

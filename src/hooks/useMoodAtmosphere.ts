@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { ownValue } from '../lib/ownValue.ts';
+import { moodOf, type Mood } from '../lib/moodLabel.ts';
 
 /**
  * Mood atmosphere system — Phase 6B Step 11
@@ -9,7 +9,8 @@ import { ownValue } from '../lib/ownValue.ts';
  * --mood-particle-speed) on a target element so child CSS can react.
  *
  * Moods from the LLM (echo_intro.tera): happy, sad, anxious, calm, excited,
- * angry, contemplative, neutral. Additional moods mapped to nearest palette.
+ * angry, contemplative, neutral. The other words it writes are in the app's
+ * one table of moods (`moodLabel.ts`).
  */
 
 export interface MoodPalette {
@@ -22,7 +23,17 @@ export interface MoodPalette {
   particleDirection: 'float' | 'drift-down' | 'erratic' | 'energetic';
 }
 
-const PALETTES: Record<string, MoodPalette> = {
+const NEUTRAL: MoodPalette = {
+  primary: '#9ba8b4',
+  secondary: '#1e2830',
+  accent: '#b0bcc6',
+  gradientFrom: 'rgba(155, 168, 180, 0.04)',
+  gradientTo: 'rgba(30, 40, 48, 0.02)',
+  particleSpeed: 0.7,
+  particleDirection: 'float',
+};
+
+const PALETTES: Record<Mood, MoodPalette> = {
   contemplative: {
     primary: '#5b8fb9',
     secondary: '#1a2a3d',
@@ -104,74 +115,24 @@ const PALETTES: Record<string, MoodPalette> = {
     particleSpeed: 0.3,
     particleDirection: 'drift-down',
   },
-  neutral: {
-    primary: '#9ba8b4',
-    secondary: '#1e2830',
-    accent: '#b0bcc6',
-    gradientFrom: 'rgba(155, 168, 180, 0.04)',
-    gradientTo: 'rgba(30, 40, 48, 0.02)',
-    particleSpeed: 0.7,
-    particleDirection: 'float',
-  },
+  neutral: NEUTRAL,
+  // No colour of its own: it takes neutral's.
+  restless: NEUTRAL,
 };
 
-// Default palette when no mood is set or mood is unrecognised.
-const DEFAULT_PALETTE = PALETTES.neutral;
+/** The moods looked for inside a longer word, in this order. */
+const MOODS_WITHIN = Object.keys(PALETTES) as Mood[];
 
 /**
- * Normalise the raw mood string from the LLM to a known palette key.
- * The LLM sometimes returns moods like "Contemplative", "content", "Happy" —
- * we lowercase and strip whitespace, then fall back to the nearest match.
+ * The palette of the engine's word for a mood, "Contemplative" and "Happy "
+ * included. A word the app's table lacks takes the palette of the first mood
+ * it holds inside it, and neutral's when it holds none.
  */
-function normaliseMood(raw: string | undefined | null): string {
-  if (!raw) return 'neutral';
-  const normalised = raw.toLowerCase().trim();
-
-  // Direct match
-  if (ownValue(PALETTES, normalised)) return normalised;
-
-  // Fuzzy mapping for common LLM variations
-  const aliases: Record<string, string> = {
-    joyful: 'happy',
-    elated: 'excited',
-    enthusiastic: 'excited',
-    hopeful: 'content',
-    peaceful: 'calm',
-    serene: 'calm',
-    worried: 'anxious',
-    nervous: 'anxious',
-    tense: 'anxious',
-    frustrated: 'angry',
-    irritated: 'angry',
-    reflective: 'contemplative',
-    thoughtful: 'contemplative',
-    pensive: 'contemplative',
-    nostalgic: 'melancholy',
-    lonely: 'melancholy',
-    sorrowful: 'sad',
-    satisfied: 'content',
-    relaxed: 'calm',
-    curious: 'contemplative',
-    determined: 'excited',
-    grateful: 'content',
-    bored: 'neutral',
-    indifferent: 'neutral',
-  };
-
-  const alias = ownValue(aliases, normalised);
-  if (alias) return alias;
-
-  // Check if any palette key is a substring
-  for (const key of Object.keys(PALETTES)) {
-    if (normalised.includes(key)) return key;
-  }
-
-  return 'neutral';
-}
-
 export function getMoodPalette(mood: string | undefined | null): MoodPalette {
-  const key = normaliseMood(mood);
-  return ownValue(PALETTES, key) ?? DEFAULT_PALETTE;
+  const word = (mood ?? '').toLowerCase().trim();
+  const known =
+    moodOf(word) ?? MOODS_WITHIN.find((within) => word.includes(within));
+  return PALETTES[known ?? 'neutral'];
 }
 
 /**

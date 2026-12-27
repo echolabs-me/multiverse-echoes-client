@@ -156,27 +156,6 @@ describe('EchoStatus type parity', () => {
     ];
     expect(statuses).toHaveLength(5);
   });
-
-  it('Quarantined status renders appropriate message', () => {
-    // Component-level test: when a badge receives Quarantined status,
-    // it should display a human-friendly label
-    const statusLabel = (s: EchoStatus): string => {
-      switch (s) {
-        case 'Active':
-          return 'Active';
-        case 'Hibernated':
-          return 'Hibernated';
-        case 'Travelling':
-          return 'Travelling';
-        case 'Quarantined':
-          return 'Under Review';
-        case 'Deleted':
-          return 'Deleted';
-      }
-    };
-    expect(statusLabel('Quarantined')).toBe('Under Review');
-    expect(statusLabel('Active')).toBe('Active');
-  });
 });
 
 describe('WebSocket event type discrimination', () => {

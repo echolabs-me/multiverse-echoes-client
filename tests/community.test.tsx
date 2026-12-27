@@ -79,7 +79,6 @@ void testI18n.use(initReactI18next).init({
         'community.charCount': '{{count}}/{{max}}',
         'community.messageEdited': 'Edited',
         'community.messageDeleted': 'Deleted',
-        'community.reportSent': 'Report sent',
         'community.reportReason': 'Report reason',
         'community.reportPlaceholder': 'Describe the issue',
         'common.cancel': 'Cancel',

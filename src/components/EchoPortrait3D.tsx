@@ -14,11 +14,14 @@ import { useTranslation } from 'react-i18next';
 import * as THREE from 'three';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useGpuAvailable } from '@/hooks/useGpuAvailable';
-import { getMoodLabel } from '@/lib/moodLabel';
+import { getMoodLabel, moodOf } from '@/lib/moodLabel';
 import { firstGrapheme } from '../lib/firstGrapheme.ts';
 import { ownValue } from '../lib/ownValue.ts';
 
-// --- Mood colour mapping (mirrors Rust me-core::portrait::mood_to_colour) ---
+// --- Mood colour mapping ---
+// Its lines mirror Rust me-core::portrait::mood_to_colour. A word without a
+// line takes the theme of the mood it is drawn as (moodLabel.ts), and one whose
+// mood has none either (restless, contemplative, neutral) the default theme.
 
 interface MoodTheme {
   /** Primary colour for the silhouette lighting */
@@ -56,7 +59,11 @@ const DEFAULT_THEME: MoodTheme = {
 };
 
 function getMoodTheme(mood: string): MoodTheme {
-  return ownValue(MOOD_THEMES, mood.toLowerCase()) ?? DEFAULT_THEME;
+  return (
+    ownValue(MOOD_THEMES, mood.trim().toLowerCase()) ??
+    ownValue(MOOD_THEMES, moodOf(mood) ?? '') ??
+    DEFAULT_THEME
+  );
 }
 
 // --- Silhouette mesh (procedural human bust) ---

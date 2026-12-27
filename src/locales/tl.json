@@ -330,7 +330,6 @@
     "formerMember": "Dating miyembro ng komunidad",
     "viaDiscord": "sa pamamagitan ng Discord",
     "unknownUser": "Hindi Kilalang User",
-    "reportSent": "Naipadala na ang report",
     "editMessageLabel": "I-edit ang mensahe",
     "uploadImage": "Mag-upload ng larawan",
     "sharedImage": "Ibinahaging larawan",
@@ -403,7 +402,6 @@
     "sound": "Tunog",
     "soundEnabled": "Mga sound effect",
     "soundVolume": "Lakas ng tunog",
-    "languageNote": "Ingles lang po ang suportadong wika sa paglulunsad. May mga darating pang ibang wika.",
     "notSet": "Hindi nakatakda",
     "inAppOnly": "Sa app lang",
     "inAppAndEmail": "Sa app + Email",
@@ -498,8 +496,6 @@
     "formatVideoDesc": "Video ng timeline na may nakapatong na teksto at mga caption",
     "request": "I-export",
     "errorRequesting": "Hindi nasimulan ang pag-export. Pakisubukan po ulit.",
-    "tierRequired": "Kailangan po ng antas na Core o mas mataas para makapag-export ng video. Mag-upgrade po para ma-unlock ito.",
-    "upgradeCta": "Tingnan ang mga antas",
     "statusPending": "Nakapila na ang export...",
     "statusProcessing": "Binubuo ang export...",
     "statusComplete": "Kumpleto na ang export!",
@@ -895,7 +891,6 @@
     "ogDesc": "Nasa closed beta po kami. Sumali po sa waitlist at mag-e-email kami sa inyo kapag kayo na ang susunod.",
     "checkEmailTitle": "Tingnan po ang inyong email",
     "checkEmailDesc": "Nagpadala po kami ng link para sa beripikasyon sa {{email}}. I-click po ito upang kumpirmahin ang inyong puwesto at magkuwento nang kaunti tungkol sa inyong sarili.",
-    "alreadyWaiting": "katao na ang naghihintay",
     "haveInviteCode": "Mayroon na po ba kayong invite code?",
     "registerHere": "Magparehistro rito"
   },
@@ -1118,7 +1113,8 @@
     "send": "Ipadala",
     "connectingShort": "Kumokonekta...",
     "durationWarning": "Matatapos ang tawag sa loob ng {{time}}",
-    "serverTimeout": "Hindi available ang voice server"
+    "serverTimeout": "Hindi available ang voice server",
+    "you": "You"
   },
   "moods": {
     "happy": "Masaya",

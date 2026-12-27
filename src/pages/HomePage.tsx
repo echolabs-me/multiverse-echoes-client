@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { PricingSection } from '../components/website/PricingSection.tsx';
 import { PageMeta } from '../components/website/PageMeta.tsx';
+import { WaitlistCount } from '../components/website/WaitlistCount.tsx';
 import { useAuthStore } from '../stores/useAuthStore.ts';
-import { formatNumber } from '../lib/format.ts';
 
 const WAITLIST_API = 'https://api.echolabs.me';
 
@@ -377,18 +377,10 @@ export function HomePage() {
           </p>
           <SectionDivider />
           <div className="mbs-12 flex flex-col items-center gap-2">
-            <p className="text-4xl font-light text-(--text-primary)">
-              {waitlistCount !== null
-                ? formatNumber(waitlistCount, i18n.language)
-                : '—'}
-            </p>
-            <p className="text-sm text-(--text-secondary)">
-              {waitlistCount !== null
-                ? t('website.social.waitlistCount', {
-                    count: waitlistCount,
-                  })
-                : t('website.social.waitlistCountUnknown')}
-            </p>
+            <WaitlistCount
+              count={waitlistCount}
+              className="text-(--text-primary)"
+            />
             <p className="mbs-4 text-xs text-(--text-muted) italic">
               {t('website.social.builtBy')}
             </p>

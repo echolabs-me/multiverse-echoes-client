@@ -12,7 +12,7 @@
  *     JSON:   {"type":"webrtc_answer","sessionDescription":{...}}
  *
  *   Sidecar → Client:
- *     {"type":"text","data":"..."}       = transcript
+ *     {"type":"text","speaker":"user|echo","data":"..."} = one turn
  *     {"type":"video","data":"..."}      = JPEG frame
  *     {"type":"state","state":"..."}     = state change
  *     {"type":"webrtc_offer",...}         = CF Calls SDP offer (TTS track)
@@ -20,10 +20,16 @@
 
 export type VoicePipelineState = 'listening' | 'thinking' | 'speaking';
 
+/** One turn of the call: who spoke, and what was said. */
+export interface VoiceTurn {
+  speaker: 'user' | 'echo';
+  text: string;
+}
+
 export interface VoiceAudioCallbacks {
   onConnected: () => void;
   onStateChange: (state: VoicePipelineState) => void;
-  onText: (text: string) => void;
+  onTurn: (turn: VoiceTurn) => void;
   onAudioActivity: () => void;
   onVideoFrame: (jpegBlob: Blob) => void;
   onError: (error: string) => void;
@@ -103,6 +109,7 @@ export class VoiceAudioBridge {
             const msg = JSON.parse(event.data) as {
               type: string;
               data?: string;
+              speaker?: string;
               state?: string;
               clientSessionId?: string;
               sessionDescription?: { sdp: string; type: string };
@@ -111,8 +118,13 @@ export class VoiceAudioBridge {
 
             if (msg.type === 'webrtc_offer') {
               void this.handleWebRTCOffer(msg);
-            } else if (msg.type === 'text' && msg.data) {
-              this.callbacks.onText(msg.data);
+            } else if (
+              msg.type === 'text' &&
+              typeof msg.data === 'string' &&
+              msg.data &&
+              (msg.speaker === 'user' || msg.speaker === 'echo')
+            ) {
+              this.callbacks.onTurn({ speaker: msg.speaker, text: msg.data });
             } else if (msg.type === 'video' && msg.data) {
               const raw = Uint8Array.from(atob(msg.data), (c) =>
                 c.charCodeAt(0),

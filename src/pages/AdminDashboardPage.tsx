@@ -30,6 +30,7 @@ import {
   Card,
   Modal,
 } from '../components/index.ts';
+import { DUNNING_PHASES } from '../lib/dunningPhases.ts';
 import { OverrideDunningPhaseModal } from '../components/admin/billing/OverrideDunningPhaseModal.tsx';
 import { TriggerSnapshotButton } from '../components/admin/billing/TriggerSnapshotButton.tsx';
 import { useAuthStore } from '../stores/index.ts';
@@ -1204,14 +1205,6 @@ const PHASE_VARIANT: Record<
   lapsed: 'default',
 };
 
-const DUNNING_PHASE_OPTIONS: DunningPhase[] = [
-  'active',
-  'renewal_pending',
-  'renewal_imminent',
-  'grace_period',
-  'lapsed',
-];
-
 function exportSnapshotsCsv(items: AdminRevenueSnapshotItem[]): void {
   const header = [
     'period_start',
@@ -1711,7 +1704,7 @@ function BillingView() {
               <option value="all">
                 {t('admin.billing.dunning.filter.phaseAll')}
               </option>
-              {DUNNING_PHASE_OPTIONS.map((p) => (
+              {DUNNING_PHASES.map((p) => (
                 <option key={p} value={p}>
                   {dunningPhaseText(t, p)}
                 </option>

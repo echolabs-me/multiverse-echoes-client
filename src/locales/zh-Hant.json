@@ -329,7 +329,6 @@
     "formerMember": "前社群成員",
     "viaDiscord": "來自 Discord",
     "unknownUser": "未知用戶",
-    "reportSent": "已提交舉報",
     "editMessageLabel": "編輯訊息",
     "uploadImage": "上載圖片",
     "sharedImage": "分享的圖片",
@@ -400,7 +399,6 @@
     "sound": "聲音",
     "soundEnabled": "音效",
     "soundVolume": "音量",
-    "languageNote": "平台推出時僅支援英文，更多語言即將推出。",
     "notSet": "未設定",
     "inAppOnly": "僅限應用程式內",
     "inAppAndEmail": "應用程式內 + 電郵",
@@ -494,8 +492,6 @@
     "formatVideoDesc": "附有疊加文字及字幕的時間軸影片",
     "request": "匯出",
     "errorRequesting": "無法開始匯出，請再試一次。",
-    "tierRequired": "匯出影片需要 Core 或以上計劃。升級即可解鎖。",
-    "upgradeCta": "查看計劃",
     "statusPending": "正在排隊等候匯出⋯⋯",
     "statusProcessing": "正在產生匯出檔案⋯⋯",
     "statusComplete": "匯出完成！",
@@ -889,7 +885,6 @@
     "ogDesc": "我們正進行封閉 Beta 測試。加入候補名單，輪到你時，我們會以電郵通知你。",
     "checkEmailTitle": "請查看你的電郵",
     "checkEmailDesc": "我們已將驗證連結發送至 {{email}}。請點擊連結確認你的名額，並簡單介紹一下自己。",
-    "alreadyWaiting": "人已在等候",
     "haveInviteCode": "已有邀請碼？",
     "registerHere": "在此註冊"
   },
@@ -1112,7 +1107,8 @@
     "send": "傳送",
     "connectingShort": "正在連線……",
     "durationWarning": "通話將於 {{time}} 後結束",
-    "serverTimeout": "語音伺服器無法使用"
+    "serverTimeout": "語音伺服器無法使用",
+    "you": "You"
   },
   "moods": {
     "happy": "快樂",

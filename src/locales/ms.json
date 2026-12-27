@@ -329,7 +329,6 @@
     "formerMember": "Bekas ahli komuniti",
     "viaDiscord": "melalui Discord",
     "unknownUser": "Pengguna Tidak Diketahui",
-    "reportSent": "Laporan dihantar",
     "editMessageLabel": "Edit mesej",
     "uploadImage": "Muat naik imej",
     "sharedImage": "Imej yang dikongsi",
@@ -400,7 +399,6 @@
     "sound": "Bunyi",
     "soundEnabled": "Kesan bunyi",
     "soundVolume": "Kelantangan",
-    "languageNote": "Bahasa Inggeris ialah satu-satunya bahasa yang disokong semasa pelancaran. Lebih banyak bahasa akan datang.",
     "notSet": "Belum ditetapkan",
     "inAppOnly": "Dalam aplikasi sahaja",
     "inAppAndEmail": "Dalam aplikasi + E-mel",
@@ -494,8 +492,6 @@
     "formatVideoDesc": "Video garis masa dengan tindihan teks dan kapsyen",
     "request": "Eksport",
     "errorRequesting": "Eksport tidak dapat dimulakan. Sila cuba lagi.",
-    "tierRequired": "Eksport video memerlukan pelan Core atau lebih tinggi. Naik taraf untuk membuka ciri ini.",
-    "upgradeCta": "Lihat pelan",
     "statusPending": "Eksport dalam giliran...",
     "statusProcessing": "Menjana eksport...",
     "statusComplete": "Eksport selesai!",
@@ -889,7 +885,6 @@
     "ogDesc": "Kami dalam fasa beta tertutup. Sertai senarai menunggu dan kami akan menghantar e-mel kepada anda apabila tiba giliran anda.",
     "checkEmailTitle": "Semak e-mel anda",
     "checkEmailDesc": "Kami telah menghantar pautan pengesahan ke {{email}}. Klik pautan itu untuk mengesahkan tempat anda dan ceritakan sedikit tentang diri anda.",
-    "alreadyWaiting": "orang sudah menunggu",
     "haveInviteCode": "Sudah ada kod jemputan?",
     "registerHere": "Daftar di sini"
   },
@@ -1112,7 +1107,8 @@
     "send": "Hantar",
     "connectingShort": "Menyambung...",
     "durationWarning": "Panggilan tamat dalam {{time}}",
-    "serverTimeout": "Pelayan suara tidak tersedia"
+    "serverTimeout": "Pelayan suara tidak tersedia",
+    "you": "You"
   },
   "moods": {
     "happy": "Gembira",

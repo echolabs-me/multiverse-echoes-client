@@ -510,20 +510,26 @@ describe("dates and numbers in the app's language, not the browser's (R850.7)", 
     expect(await screen.findByText('12.345')).toBeInTheDocument();
   });
 
-  it("the home page's sentence takes the count's plural and its digits", async () => {
-    waitlistOf(12345);
-    const { unmount } = await draw(<HomePage />);
-    expect(await screen.findByText('«12.345 Menschen»')).toBeInTheDocument();
-    unmount();
-    waitlistOf(1);
-    await draw(<HomePage />);
-    expect(await screen.findByText('«1 Mensch»')).toBeInTheDocument();
-  });
-
-  it('with no count known, the home page takes the sentence that holds none', async () => {
-    waitlistOf(null);
-    await draw(<HomePage />);
-    expect(screen.getByText('«viele»')).toBeInTheDocument();
+  describe.each([
+    ['home', <HomePage key="h" />],
+    ['waitlist', <WaitlistPage key="w" />],
+  ])("the %s page's sentence (R873.5)", (_, page) => {
+    it.each([
+      [12345, '«12.345 Menschen»'],
+      [1, '«1 Mensch»'],
+      [0, '«0 Menschen»'],
+      [null, '«viele»'],
+    ])('for a count of %s is %s', async (total, sentence) => {
+      waitlistOf(total);
+      await draw(page);
+      const said = await screen.findByText(sentence);
+      expect(said.closest('[aria-hidden]')).toBeNull();
+      // The number over it says the same, or nothing, so it is not read out.
+      expect(said.previousElementSibling).toHaveAttribute(
+        'aria-hidden',
+        'true',
+      );
+    });
   });
 
   it("the snapshot button's day", async () => {

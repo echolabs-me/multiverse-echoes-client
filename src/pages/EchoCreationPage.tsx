@@ -365,7 +365,10 @@ export function EchoCreationPage() {
     return (
       <div className="relative flex min-h-screen flex-col items-center justify-center bg-canvas px-4">
         {cancelButton}
-        <h1 className="mbe-6 text-2xl font-bold text-text-primary">
+        <h1
+          id="echo-destination-title"
+          className="mbe-6 text-2xl font-bold text-text-primary"
+        >
           {t('echo.destinationTitle')}
         </h1>
 
@@ -393,18 +396,30 @@ export function EchoCreationPage() {
               {t('shardBrowser.emptyPublicDesc')}
             </p>
           ) : (
-            <div className="mbe-4 flex flex-col gap-3">
+            <div
+              role="radiogroup"
+              aria-labelledby="echo-destination-title"
+              className="mbe-4 flex flex-col gap-3"
+            >
               {shardOptions.map((shard) => (
                 <Card
                   key={shard.shard_id}
-                  className={`cursor-pointer transition-all duration-200 ${
+                  className={`relative outline-offset-2 outline-accent transition-all duration-200 has-focus-visible:outline-2 ${
                     selectedShardId === shard.shard_id
                       ? 'me-selected-shadow scale-[1.02] border-accent bg-accent/10! ring-2 ring-accent/25'
                       : 'scale-100 border-border hover:border-text-muted'
                   }`}
-                  onClick={() => setSelectedShardId(shard.shard_id)}
                 >
                   <div className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      name="shard"
+                      id={`shard-${shard.shard_id}`}
+                      checked={selectedShardId === shard.shard_id}
+                      onChange={() => setSelectedShardId(shard.shard_id)}
+                      aria-describedby={`shard-${shard.shard_id}-type shard-${shard.shard_id}-description`}
+                      className="accent-accent outline-none"
+                    />
                     {shard.shard_type === 'Private' ? (
                       <Lock
                         size={16}
@@ -419,15 +434,28 @@ export function EchoCreationPage() {
                       />
                     )}
                     <h3 className="font-semibold text-text-primary">
-                      {shardNameText(t, shard)}
+                      {/* Its ::after covers the card, so a click anywhere on
+                          the card chooses the Shard. */}
+                      <label
+                        htmlFor={`shard-${shard.shard_id}`}
+                        className="after:absolute after:inset-0 after:cursor-pointer"
+                      >
+                        {shardNameText(t, shard)}
+                      </label>
                     </h3>
-                    <span className="text-xs text-text-secondary">
+                    <span
+                      id={`shard-${shard.shard_id}-type`}
+                      className="text-xs text-text-secondary"
+                    >
                       {shard.shard_type === 'Private'
                         ? t('shardBrowser.typePrivate')
                         : t('shardBrowser.typePublic')}
                     </span>
                   </div>
-                  <p className="mbs-1 text-sm text-text-secondary">
+                  <p
+                    id={`shard-${shard.shard_id}-description`}
+                    className="mbs-1 text-sm text-text-secondary"
+                  >
                     {shardDescriptionText(t, shard)}
                   </p>
                 </Card>

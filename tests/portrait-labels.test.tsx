@@ -56,3 +56,30 @@ describe('the portrait labels itself from its keys (R284.5)', () => {
     expect(screen.getByAltText('Picture of Akira')).toBeInTheDocument();
   });
 });
+
+describe("the portrait's colours go by the word its label shows (R873.2)", () => {
+  function coloursOf(mood: string) {
+    const { container, unmount } = render(
+      <EchoPortrait3D name="Akira" mood={mood} disable3D />,
+    );
+    const { style } = container.firstElementChild as HTMLElement;
+    const colours = ['--me-theme-color', '--me-theme-grad-end'].map((name) =>
+      style.getPropertyValue(name),
+    );
+    unmount();
+    return colours;
+  }
+
+  it.each([
+    ['determined', 'excited'],
+    [' Nostalgic ', 'melancholy'],
+    ['restless', 'neutral'],
+    ['bittersweet', 'neutral'],
+  ])('%s is drawn as %s', (word, mood) => {
+    expect(coloursOf(word)).toEqual(coloursOf(mood));
+  });
+
+  it('and not every mood as one', () => {
+    expect(coloursOf('determined')).not.toEqual(coloursOf('neutral'));
+  });
+});

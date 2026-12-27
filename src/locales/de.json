@@ -330,7 +330,6 @@
     "formerMember": "Ein ehemaliges Community-Mitglied",
     "viaDiscord": "über Discord",
     "unknownUser": "Unbekannter Benutzer",
-    "reportSent": "Meldung gesendet",
     "editMessageLabel": "Nachricht bearbeiten",
     "uploadImage": "Bild hochladen",
     "sharedImage": "Geteiltes Bild",
@@ -403,7 +402,6 @@
     "sound": "Ton",
     "soundEnabled": "Soundeffekte",
     "soundVolume": "Lautstärke",
-    "languageNote": "Zum Start wird nur Englisch unterstützt. Weitere Sprachen folgen.",
     "notSet": "Nicht festgelegt",
     "inAppOnly": "Nur in der App",
     "inAppAndEmail": "In der App + E-Mail",
@@ -498,8 +496,6 @@
     "formatVideoDesc": "Zeitleistenvideo mit Texteinblendungen und Untertiteln",
     "request": "Exportieren",
     "errorRequesting": "Der Export konnte nicht gestartet werden. Bitte versuchen Sie es erneut.",
-    "tierRequired": "Für den Videoexport ist der Tarif Core oder höher erforderlich. Führen Sie ein Upgrade durch, um ihn freizuschalten.",
-    "upgradeCta": "Tarife ansehen",
     "statusPending": "Export in der Warteschlange …",
     "statusProcessing": "Export wird erstellt …",
     "statusComplete": "Export abgeschlossen!",
@@ -895,7 +891,6 @@
     "ogDesc": "Wir sind in der geschlossenen Beta. Tragen Sie sich in die Warteliste ein und wir schreiben Ihnen eine E-Mail, wenn Sie an der Reihe sind.",
     "checkEmailTitle": "Prüfen Sie Ihr E-Mail-Postfach",
     "checkEmailDesc": "Wir haben einen Bestätigungslink an {{email}} gesendet. Klicken Sie darauf, um Ihren Platz zu bestätigen und uns ein wenig über sich zu erzählen.",
-    "alreadyWaiting": "Personen warten bereits",
     "haveInviteCode": "Haben Sie bereits einen Einladungscode?",
     "registerHere": "Hier registrieren"
   },
@@ -1118,7 +1113,8 @@
     "send": "Senden",
     "connectingShort": "Verbindung wird hergestellt …",
     "durationWarning": "Anruf endet in {{time}}",
-    "serverTimeout": "Sprachserver nicht verfügbar"
+    "serverTimeout": "Sprachserver nicht verfügbar",
+    "you": "You"
   },
   "moods": {
     "happy": "Glücklich",

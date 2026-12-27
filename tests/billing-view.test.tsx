@@ -402,6 +402,20 @@ describe('BillingView', () => {
     await waitFor(() => screen.getByText('Dunning Queue'));
 
     const phaseSelect = screen.getByRole('combobox', { name: 'Phase' });
+    // Every phase the server has, each by its label (R873.4).
+    expect(
+      [...(phaseSelect as HTMLSelectElement).options].map((o) => [
+        o.value,
+        o.text,
+      ]),
+    ).toEqual([
+      ['all', 'All phases'],
+      ['active', 'Active'],
+      ['renewal_pending', 'Renewal Pending'],
+      ['renewal_imminent', 'Renewal Imminent'],
+      ['grace_period', 'Grace Period'],
+      ['lapsed', 'Lapsed'],
+    ]);
     await act(async () => {
       fireEvent.change(phaseSelect, { target: { value: 'lapsed' } });
     });

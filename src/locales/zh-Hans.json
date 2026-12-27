@@ -329,7 +329,6 @@
     "formerMember": "一位前社区成员",
     "viaDiscord": "来自 Discord",
     "unknownUser": "未知用户",
-    "reportSent": "举报已提交",
     "editMessageLabel": "编辑消息",
     "uploadImage": "上传图片",
     "sharedImage": "分享的图片",
@@ -400,7 +399,6 @@
     "sound": "声音",
     "soundEnabled": "音效",
     "soundVolume": "音量",
-    "languageNote": "上线初期仅支持英语。更多语言即将推出。",
     "notSet": "未设置",
     "inAppOnly": "仅应用内",
     "inAppAndEmail": "应用内 + 邮件",
@@ -494,8 +492,6 @@
     "formatVideoDesc": "带有文字叠加和字幕的时间线视频",
     "request": "导出",
     "errorRequesting": "无法开始导出，请重试。",
-    "tierRequired": "视频导出需要 Core 或更高方案。升级即可解锁。",
-    "upgradeCta": "查看方案",
     "statusPending": "导出排队中…",
     "statusProcessing": "正在生成导出文件…",
     "statusComplete": "导出完成！",
@@ -889,7 +885,6 @@
     "ogDesc": "我们正在进行封闭 Beta 测试。加入候补名单，轮到您时我们会向您发送邮件。",
     "checkEmailTitle": "请查收邮件",
     "checkEmailDesc": "我们已向 {{email}} 发送验证链接。请点击该链接确认您的名额，并简单介绍一下您自己。",
-    "alreadyWaiting": "人已在等候",
     "haveInviteCode": "已有邀请码？",
     "registerHere": "在此注册"
   },
@@ -1112,7 +1107,8 @@
     "send": "发送",
     "connectingShort": "正在连接……",
     "durationWarning": "通话将在 {{time}} 后结束",
-    "serverTimeout": "语音服务器不可用"
+    "serverTimeout": "语音服务器不可用",
+    "you": "You"
   },
   "moods": {
     "happy": "开心",

@@ -572,6 +572,9 @@
     "share.title": {
       "note": "A button and a heading: show this to other people. A verb. Not a share of a company."
     },
+    "export.disclaimer": {
+      "note": "Stands where a person asks for their Echo’s story, and opens the text and the PDF they download. It is a legal notice: keep its whole meaning."
+    },
     "export.formatText": {
       "note": "A file format: text without layout."
     },
@@ -601,10 +604,6 @@
     },
     "export.statusPending": {
       "note": "The file waits for its turn to be made."
-    },
-    "export.tierRequired": {
-      "note": "Core is a plan’s name.",
-      "keep": ["Core"]
     },
     "conversation.tierGateDesc": {
       "note": "Core is a plan’s name.",
@@ -961,11 +960,11 @@
       "note": "God Mode is a plan’s name.",
       "keep": ["God Mode"]
     },
-    "waitlist.alreadyWaiting": {
-      "note": "Stands after a number of people, as in “1,204 people already waiting”."
-    },
     "legal.tosUpdatedAcceptButton": {
       "note": "A button: agree to the new terms. A verb."
+    },
+    "voice.you": {
+      "note": "Stands above what the person said in a voice call, as the Echo’s name stands above what the Echo said. It speaks to the person as every other text does."
     },
     "voice.speaking": {
       "note": "What the Echo is doing in a call."
@@ -1392,9 +1391,6 @@
     "admin.moderators.empty": {
       "note": "Promote is to make or appoint a person as a moderator, not to raise them in rank. The button here and the two texts about it mean the same act."
     },
-    "export.upgradeCta": {
-      "note": "A button: see the plans. It speaks to the person as every other text does."
-    },
     "errors.USER_MUTED": {
       "note": "Told to a person who tries to write. Here “mute” is what a moderator does in a channel: for a time the person may not write there. Not a sound switched off. These two texts say it with one word: this one, and the one that says how long it lasts."
     },
@@ -1700,7 +1696,7 @@
       "note": "{{title}} is the title of the person’s feedback, in quotation marks. Deployed means that everyone has the fix now."
     },
     "export.disclaimer": {
-      "note": "Opens the text and the PDF a person downloads with their Echo’s story. It is a legal notice: keep its whole meaning."
+      "note": "Stands where a person asks for their Echo’s story, and opens the text and the PDF they download. It is a legal notice: keep its whole meaning."
     },
     "export.whatIf": {
       "note": "A label and what follows it. {{text}} is what the person asked when they made the Echo, such as “What if I had moved to Tokyo?”."

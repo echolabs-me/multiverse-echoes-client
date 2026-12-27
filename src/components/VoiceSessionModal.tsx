@@ -19,8 +19,8 @@ import { echoes as echoApi } from '../lib/api/endpoints.ts';
 import { useInFlight } from '../hooks/useInFlight.ts';
 import { markers } from '../lib/inFlightMarkers.ts';
 import { VoiceAudioBridge } from '../lib/voiceAudio.ts';
-import type { VoicePipelineState } from '../lib/voiceAudio.ts';
-import { firstGrapheme } from '../lib/firstGrapheme.ts';
+import type { VoicePipelineState, VoiceTurn } from '../lib/voiceAudio.ts';
+import { asSeen, firstGrapheme } from '../lib/firstGrapheme.ts';
 
 type SessionState =
   'idle' | 'connecting' | 'listening' | 'thinking' | 'speaking' | 'error';
@@ -38,12 +38,12 @@ export function VoiceSessionModal({
   avatarUrl,
   onClose,
 }: VoiceSessionModalProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [state, setState] = useState<SessionState>('idle');
   const [error, setError] = useState<string | null>(null);
   const inFlight = useInFlight();
   const [isMuted, setIsMuted] = useState(false);
-  const [transcript, setTranscript] = useState('');
+  const [transcript, setTranscript] = useState<VoiceTurn[]>([]);
   const transcriptRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll transcript to bottom on every update
@@ -146,7 +146,7 @@ export function VoiceSessionModal({
 
     setState('connecting');
     setError(null);
-    setTranscript('');
+    setTranscript([]);
     setVideoFrame(null);
     setShowDurationWarning(false);
 
@@ -216,7 +216,7 @@ export function VoiceSessionModal({
           else if (pipelineState === 'thinking') setState('thinking');
           else if (pipelineState === 'speaking') setState('speaking');
         },
-        onText: (text) => setTranscript((prev) => prev + text),
+        onTurn: (turn) => setTranscript((prev) => [...prev, turn]),
         onAudioActivity: () => {
           // Keep in speaking state while audio plays
         },
@@ -287,6 +287,16 @@ export function VoiceSessionModal({
     return `${m}:${s.toString().padStart(2, '0')}`;
   };
 
+  // An Echo whose name shows nothing goes by what it is. Who speaks is named
+  // before each turn, and there an Echo whose name looks like the reader's
+  // word for themselves does too, so that the two differ.
+  const you = t('voice.you');
+  const spoken = (name: string) =>
+    asSeen(name).normalize('NFC').toLocaleLowerCase(i18n.language);
+  const shownName = asSeen(echoName) === '' ? t('conversation.echo') : echoName;
+  const echoLabel =
+    spoken(shownName) === spoken(you) ? t('conversation.echo') : shownName;
+
   const stateLabel = {
     idle: t('voice.tapToStart'),
     connecting: t('voice.connecting'),
@@ -347,7 +357,7 @@ export function VoiceSessionModal({
 
       {/* Echo name */}
       <h2 className="mbe-6 text-xl font-semibold text-text-primary">
-        {echoName}
+        {shownName}
       </h2>
 
       {/* Portrait / LivePortrait video */}
@@ -357,13 +367,13 @@ export function VoiceSessionModal({
         {videoFrame ? (
           <img
             src={videoFrame}
-            alt={echoName}
+            alt={shownName}
             className="size-full object-cover"
           />
         ) : avatarUrl ? (
           <img
             src={avatarUrl}
-            alt={echoName}
+            alt={shownName}
             className="size-full object-cover"
             loading="eager"
           />
@@ -400,7 +410,7 @@ export function VoiceSessionModal({
       </p>
 
       {/* Transcript / subtitles */}
-      {transcript &&
+      {transcript.length > 0 &&
         (state === 'listening' ||
           state === 'thinking' ||
           state === 'speaking') && (
@@ -408,19 +418,17 @@ export function VoiceSessionModal({
             ref={transcriptRef}
             className="mbe-4 max-h-48 max-w-md overflow-y-auto rounded-lg bg-surface-raised px-4 py-2 text-sm text-text-secondary"
           >
-            {transcript
-              .split('\n')
-              .filter(Boolean)
-              .map((line, i) => (
-                <p
-                  key={i}
-                  className={
-                    line.startsWith('[You]') ? undefined : 'text-accent'
-                  }
-                >
-                  {line}
-                </p>
-              ))}
+            {transcript.map((turn, i) => (
+              <p
+                key={i}
+                className={turn.speaker === 'echo' ? 'text-accent' : undefined}
+              >
+                <span className="block font-semibold">
+                  {turn.speaker === 'echo' ? echoLabel : you}
+                </span>{' '}
+                <span className="whitespace-pre-line">{turn.text}</span>
+              </p>
+            ))}
           </div>
         )}
 

@@ -8,13 +8,11 @@ import {
   FileType,
   CheckCircle,
   Loader,
-  Lock,
   ChevronDown,
   ChevronRight,
 } from 'lucide-react';
 import { Button } from './Button.tsx';
 import { account, echoes as echoesApi } from '../lib/api/endpoints.ts';
-import { ApiRequestError } from '../lib/api/client.ts';
 import { translateCaughtError } from '../lib/translateError.ts';
 import type { ExportFormat, DataExport } from '../types/api.ts';
 import { shardNameText } from '../lib/serverValueLabels.ts';
@@ -91,7 +89,6 @@ export function StoryExportModal({
   const [exportData, setExportData] = useState<DataExport | null>(null);
   const [isRequesting, setIsRequesting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [tierGated, setTierGated] = useState(false);
   const pollRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -185,7 +182,6 @@ export function StoryExportModal({
     if (selectedEchoIds.size === 0) return;
     setIsRequesting(true);
     setError(null);
-    setTierGated(false);
     try {
       const result = await account.requestExport({
         echo_ids: Array.from(selectedEchoIds),
@@ -213,11 +209,7 @@ export function StoryExportModal({
         pollRef.current = setTimeout(() => void pollStatus(), 3000);
       }
     } catch (err: unknown) {
-      if (err instanceof ApiRequestError && err.code === 'TIER_REQUIRED') {
-        setTierGated(true);
-      } else {
-        setError(translateCaughtError(err, t('export.errorRequesting')));
-      }
+      setError(translateCaughtError(err, t('export.errorRequesting')));
     } finally {
       setIsRequesting(false);
     }
@@ -265,7 +257,6 @@ export function StoryExportModal({
     }
     setExportData(null);
     setError(null);
-    setTierGated(false);
     setIsDownloading(false);
     setDateRangeOpen(false);
     setFromDate('');
@@ -307,7 +298,7 @@ export function StoryExportModal({
           {t('export.disclaimer')}
         </div>
 
-        {!exportData && !tierGated ? (
+        {!exportData ? (
           <>
             {/* Step 1: Echo selection */}
             <fieldset className="mbe-4">
@@ -460,20 +451,6 @@ export function StoryExportModal({
               </Button>
             </div>
           </>
-        ) : tierGated ? (
-          /* Tier gate CTA */
-          <div className="flex flex-col items-center gap-4 py-4">
-            <Lock size={32} className="text-text-muted" />
-            <p className="text-center text-sm text-text-secondary">
-              {t('export.tierRequired')}
-            </p>
-            <div className="flex gap-2">
-              <Button variant="ghost" onClick={handleClose}>
-                {t('common.cancel')}
-              </Button>
-              <Button onClick={handleClose}>{t('export.upgradeCta')}</Button>
-            </div>
-          </div>
         ) : (
           <>
             {/* Export progress + status */}

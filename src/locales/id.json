@@ -329,7 +329,6 @@
     "formerMember": "Mantan anggota komunitas",
     "viaDiscord": "melalui Discord",
     "unknownUser": "Pengguna Tidak Dikenal",
-    "reportSent": "Laporan terkirim",
     "editMessageLabel": "Edit pesan",
     "uploadImage": "Unggah gambar",
     "sharedImage": "Gambar yang dibagikan",
@@ -400,7 +399,6 @@
     "sound": "Suara",
     "soundEnabled": "Efek suara",
     "soundVolume": "Volume",
-    "languageNote": "Bahasa Inggris adalah satu-satunya bahasa yang didukung saat peluncuran. Bahasa lainnya akan segera hadir.",
     "notSet": "Belum diatur",
     "inAppOnly": "Hanya dalam aplikasi",
     "inAppAndEmail": "Dalam aplikasi + Email",
@@ -494,8 +492,6 @@
     "formatVideoDesc": "Video lini masa dengan overlay teks dan takarir",
     "request": "Ekspor",
     "errorRequesting": "Ekspor tidak dapat dimulai. Silakan coba lagi.",
-    "tierRequired": "Ekspor video memerlukan paket Core atau yang lebih tinggi. Tingkatkan paket untuk membukanya.",
-    "upgradeCta": "Lihat paket",
     "statusPending": "Ekspor dalam antrean...",
     "statusProcessing": "Membuat file ekspor...",
     "statusComplete": "Ekspor selesai!",
@@ -889,7 +885,6 @@
     "ogDesc": "Kami sedang dalam tahap beta tertutup. Bergabunglah dengan daftar tunggu dan kami akan mengirim email kepada Anda saat giliran Anda tiba.",
     "checkEmailTitle": "Periksa email Anda",
     "checkEmailDesc": "Kami telah mengirim tautan verifikasi ke {{email}}. Klik tautan tersebut untuk mengonfirmasi tempat Anda dan ceritakan sedikit tentang diri Anda.",
-    "alreadyWaiting": "orang sudah menunggu",
     "haveInviteCode": "Sudah punya kode undangan?",
     "registerHere": "Daftar di sini"
   },
@@ -1112,7 +1107,8 @@
     "send": "Kirim",
     "connectingShort": "Menghubungkan...",
     "durationWarning": "Panggilan berakhir dalam {{time}}",
-    "serverTimeout": "Server suara tidak tersedia"
+    "serverTimeout": "Server suara tidak tersedia",
+    "you": "You"
   },
   "moods": {
     "happy": "Bahagia",

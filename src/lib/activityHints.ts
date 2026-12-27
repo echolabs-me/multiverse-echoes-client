@@ -5,10 +5,10 @@
  * picks a random hint from the correct mood group and returns the
  * translated string via i18n.
  *
- * Moods match the 10 palettes from useMoodAtmosphere (Step 11).
+ * The words of a mood are in the app's one table (`moodLabel.ts`).
  */
 import i18n from '../i18n';
-import { ownValue } from './ownValue.ts';
+import { moodOf, type Mood } from './moodLabel.ts';
 
 const HINTS_PER_MOOD = 8;
 
@@ -21,39 +21,12 @@ const SHARD_THEMES: Record<string, { key: string; count: number }> = {
   australia: { key: 'australia', count: 4 },
 };
 
-/**
- * Normalise a free-form mood string from the LLM to one of the 10 core
- * palette keys. Fuzzy alias matching covers common LLM variations.
- */
-const MOOD_ALIASES: Record<string, string> = {
-  happy: 'happy',
-  joyful: 'happy',
-  content: 'content',
-  satisfied: 'content',
-  sad: 'sad',
-  lonely: 'sad',
-  melancholy: 'melancholy',
-  nostalgic: 'melancholy',
-  angry: 'angry',
-  frustrated: 'angry',
-  anxious: 'anxious',
-  nervous: 'anxious',
-  worried: 'anxious',
-  calm: 'calm',
-  peaceful: 'calm',
-  serene: 'calm',
-  excited: 'excited',
-  energetic: 'excited',
-  elated: 'excited',
-  contemplative: 'contemplative',
-  curious: 'contemplative',
-  reflective: 'contemplative',
-  neutral: 'neutral',
-};
+/** A mood with no hints of its own draws on another's. */
+const HINTS_OF: Partial<Record<Mood, Mood>> = { restless: 'neutral' };
 
-function normaliseMoodKey(mood: string | undefined | null): string {
-  if (!mood) return 'neutral';
-  return ownValue(MOOD_ALIASES, mood.toLowerCase()) ?? 'neutral';
+function hintMood(word: string | undefined | null): Mood {
+  const mood = moodOf(word ?? '') ?? 'neutral';
+  return HINTS_OF[mood] ?? mood;
 }
 
 /**
@@ -64,7 +37,7 @@ export function getRandomHint(
   mood: string | undefined | null,
   locationName?: string,
 ): string {
-  const key = normaliseMoodKey(mood);
+  const key = hintMood(mood);
 
   // Build a pool of i18n keys for this mood
   const pool: string[] = [];

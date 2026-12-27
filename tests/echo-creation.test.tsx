@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, act, fireEvent, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
 import i18n from 'i18next';
@@ -608,5 +609,93 @@ describe('EchoCreationPage', () => {
 
     expect(account.acknowledgeSharedShardNotice).toHaveBeenCalledTimes(1);
     expect(mocks.createEcho).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("the Shard picker's radio group (R873.3)", () => {
+  const shard = (shard_id: string, name: string, shard_type: string) => ({
+    shard_id,
+    name,
+    description: `${name} is a town.`,
+    shard_type,
+    status: 'Active',
+  });
+
+  beforeEach(() => {
+    vi.mocked(shards.list).mockResolvedValue([
+      shard('pub1', 'Harbour', 'Public'),
+      shard('pub2', 'Meadow', 'Public'),
+      shard('priv1', 'Attic', 'Private'),
+    ] as unknown as Awaited<ReturnType<typeof shards.list>>);
+    vi.mocked(account.getPrivacy).mockResolvedValue(
+      privacy('2026-10-02T00:00:00Z'),
+    );
+  });
+
+  /** The name of each Shard the group says is chosen. */
+  const chosen = () =>
+    screen
+      .getAllByRole('radio', { checked: true })
+      .map((radio) => (radio as HTMLInputElement).labels?.[0]?.textContent);
+
+  it('is reached, moved through and chosen from by keyboard alone', async () => {
+    const user = userEvent.setup();
+    await reachDestination();
+    const cancel = screen.getByRole('button', { name: 'Cancel' });
+    cancel.focus();
+
+    await user.tab();
+    expect(screen.getByRole('radio', { name: 'Harbour' })).toHaveFocus();
+    await user.keyboard('{ArrowDown}{ArrowDown}');
+    expect(screen.getByRole('radio', { name: 'Attic' })).toHaveFocus();
+    expect(chosen()).toEqual(['Attic']);
+    await user.keyboard('{ArrowUp}');
+    expect(chosen()).toEqual(['Meadow']);
+    // One stop for the group: the next is the page's buttons.
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Back' })).toHaveFocus();
+  });
+
+  it('chooses the Shard in focus with the space bar', async () => {
+    const user = userEvent.setup();
+    await reachDestination();
+    const meadow = screen.getByRole('radio', { name: 'Meadow' });
+    meadow.focus();
+    await user.keyboard(' ');
+    expect(chosen()).toEqual(['Meadow']);
+  });
+
+  it('tells a screen reader the group, each Shard, what it is and which is chosen', async () => {
+    await reachDestination();
+    const group = screen.getByRole('radiogroup', {
+      name: 'Choose destination',
+    });
+    const radios = within(group).getAllByRole('radio');
+    expect(radios).toHaveLength(3);
+    expect(radios[0]).toHaveAccessibleName('Harbour');
+    expect(radios[0]).toHaveAccessibleDescription('Public Harbour is a town.');
+    expect(radios[2]).toHaveAccessibleName('Attic');
+    expect(radios[2]).toHaveAccessibleDescription('Private Attic is a town.');
+    expect(radios.map((r) => (r as HTMLInputElement).checked)).toEqual([
+      true,
+      false,
+      false,
+    ]);
+    // The choice is seen by the radio's own mark, not by a border alone.
+    for (const radio of radios) {
+      expect(radio.className).not.toMatch(/sr-only|hidden|opacity-0/);
+    }
+  });
+
+  it('sends the Shard that is chosen', async () => {
+    const user = userEvent.setup();
+    await reachDestination();
+    await user.click(screen.getByText('Meadow'));
+    expect(chosen()).toEqual(['Meadow']);
+    await click(screen.getByRole('button', { name: 'Create Echo' }));
+    expect(mocks.createEcho).toHaveBeenCalledTimes(1);
+    expect(mocks.createEcho.mock.calls[0]?.[0]).toMatchObject({
+      shard_id: 'pub2',
+    });
   });
 });

@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams, Link } from 'react-router-dom';
 import { Input } from '../components/index.ts';
 import { PageMeta } from '../components/website/PageMeta.tsx';
-import { formatNumber } from '../lib/format.ts';
+import { WaitlistCount } from '../components/website/WaitlistCount.tsx';
 
 const WAITLIST_API = 'https://api.echolabs.me';
 
@@ -143,16 +143,9 @@ export function WaitlistPage() {
             {t('waitlist.heroSubtitle')}
           </p>
 
-          {/* Count banner — big number, same treatment as About › The Numbers */}
+          {/* Count banner: the number and its sentence, as the home page draws them */}
           <div className="mbe-10 rounded-xl border border-(--border) bg-(--surface) p-6 text-center">
-            <p className="text-4xl font-light text-accent">
-              {totalCount !== null
-                ? formatNumber(totalCount, i18n.language)
-                : '—'}
-            </p>
-            <p className="mbs-1 text-sm text-(--text-muted)">
-              {t('waitlist.alreadyWaiting')}
-            </p>
+            <WaitlistCount count={totalCount} className="text-accent" />
           </div>
 
           {/* Signup or success */}

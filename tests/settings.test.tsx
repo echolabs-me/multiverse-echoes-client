@@ -181,7 +181,6 @@ void testI18n.use(initReactI18next).init({
         'settings.enable3D': 'Enable 3D',
         'settings.3dDescription': '3D shard previews',
         'settings.language': 'Language',
-        'settings.languageNote': 'Language setting',
         'settings.apiKeyComingSoon': 'Coming soon',
         'settings.createApiKey': 'Create API Key',
         'settings.deleteAccountWarning':

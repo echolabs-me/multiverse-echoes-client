@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { translateCaughtError } from '../../../lib/translateError.ts';
+import { DUNNING_PHASES } from '../../../lib/dunningPhases.ts';
 import { dunningPhaseText } from '../../../lib/serverValueLabels.ts';
 import { Modal } from '../../Modal.tsx';
 import { Button } from '../../Button.tsx';
@@ -10,14 +11,6 @@ import type {
   CryptoBillingProvider,
   DunningPhase,
 } from '../../../types/generated.ts';
-
-const ALL_PHASES: DunningPhase[] = [
-  'active',
-  'renewal_pending',
-  'renewal_imminent',
-  'grace_period',
-  'lapsed',
-];
 
 const REASON_MAX = 500;
 
@@ -40,7 +33,7 @@ export function OverrideDunningPhaseModal({
 }: Props) {
   const { t } = useTranslation();
   const addToast = useToastStore((s) => s.addToast);
-  const targetPhases = ALL_PHASES.filter((p) => p !== currentPhase);
+  const targetPhases = DUNNING_PHASES.filter((p) => p !== currentPhase);
   const [targetPhase, setTargetPhase] = useState<DunningPhase>(targetPhases[0]);
   const [reason, setReason] = useState('');
   const [submitting, setSubmitting] = useState(false);

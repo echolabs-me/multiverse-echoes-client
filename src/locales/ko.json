@@ -329,7 +329,6 @@
     "formerMember": "이전 커뮤니티 멤버",
     "viaDiscord": "Discord에서 보냄",
     "unknownUser": "알 수 없는 사용자",
-    "reportSent": "신고가 접수되었어요",
     "editMessageLabel": "메시지 수정",
     "uploadImage": "이미지 업로드",
     "sharedImage": "공유된 이미지",
@@ -400,7 +399,6 @@
     "sound": "소리",
     "soundEnabled": "효과음",
     "soundVolume": "음량",
-    "languageNote": "출시 시점에는 영어만 지원해요. 더 많은 언어가 추가될 예정이에요.",
     "notSet": "설정 안 됨",
     "inAppOnly": "앱 내 알림만",
     "inAppAndEmail": "앱 내 알림 + 이메일",
@@ -494,8 +492,6 @@
     "formatVideoDesc": "텍스트 오버레이와 자막이 있는 타임라인 동영상",
     "request": "내보내기",
     "errorRequesting": "내보내기를 시작하지 못했어요. 다시 시도해 주세요.",
-    "tierRequired": "동영상 내보내기는 Core 플랜 이상에서 사용할 수 있어요. 업그레이드하고 이용해 보세요.",
-    "upgradeCta": "플랜 보기",
     "statusPending": "내보내기 대기 중...",
     "statusProcessing": "내보낼 파일 생성 중...",
     "statusComplete": "내보내기를 완료했어요!",
@@ -889,7 +885,6 @@
     "ogDesc": "지금은 비공개 베타 기간이에요. 대기자 명단에 등록하시면 차례가 될 때 이메일로 알려 드릴게요.",
     "checkEmailTitle": "이메일을 확인해 주세요",
     "checkEmailDesc": "{{email}} 주소로 인증 링크를 보냈어요. 링크를 클릭해 자리를 확정하고 간단한 자기소개를 들려주세요.",
-    "alreadyWaiting": "명이 이미 기다리고 있어요",
     "haveInviteCode": "이미 초대 코드가 있으신가요?",
     "registerHere": "여기에서 가입하기"
   },
@@ -1112,7 +1107,8 @@
     "send": "보내기",
     "connectingShort": "연결 중...",
     "durationWarning": "통화 종료까지 {{time}}",
-    "serverTimeout": "음성 서버를 사용할 수 없어요"
+    "serverTimeout": "음성 서버를 사용할 수 없어요",
+    "you": "You"
   },
   "moods": {
     "happy": "행복한",

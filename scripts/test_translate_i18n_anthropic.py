@@ -1147,12 +1147,14 @@ def test_every_note_is_of_a_text_and_each_kept_word_is_in_it() -> None:
         if re.search(r"(^|\.)\d+(\.|$)", key)
     }
     assert in_lists == {(name, key): english[name][key].english for name, key in in_lists}
-    # A word of the story export that the app shows too has the app's note, so
+    # A text of the story export that the app shows too has the app's note, so
     # one question asks for both.
     server, client = english["server-text"], english["client"]
     asked = {(v.english, tool.note_of(project.notes, v)) for v in client.values()}
-    words = [v for v in server.values() if v.key.startswith(("moods.", "relationshipTypes.", "export.unknownShard"))]
-    assert len(words) == 20
+    words = [v for v in server.values() if v.key.startswith((
+        "moods.", "relationshipTypes.", "export.unknownShard", "export.disclaimer",
+    ))]
+    assert len(words) == 21
     assert [v.key for v in words if (v.english, tool.note_of(project.notes, v)) not in asked] == []
     # Every term of the glossary says what it means.
     assert [v.key for v in english["glossary"].values() if not tool.note_of(project.notes, v).note] == []

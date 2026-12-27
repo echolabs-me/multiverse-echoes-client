@@ -329,7 +329,6 @@
     "formerMember": "元コミュニティメンバー",
     "viaDiscord": "Discord経由",
     "unknownUser": "不明なユーザー",
-    "reportSent": "通報を送信しました",
     "editMessageLabel": "メッセージを編集",
     "uploadImage": "画像をアップロード",
     "sharedImage": "共有された画像",
@@ -400,7 +399,6 @@
     "sound": "サウンド",
     "soundEnabled": "効果音",
     "soundVolume": "音量",
-    "languageNote": "リリース時の対応言語は英語のみです。今後、対応言語を追加する予定です。",
     "notSet": "未設定",
     "inAppOnly": "アプリ内のみ",
     "inAppAndEmail": "アプリ内+メール",
@@ -494,8 +492,6 @@
     "formatVideoDesc": "テキストオーバーレイと字幕付きのタイムライン動画",
     "request": "エクスポート",
     "errorRequesting": "エクスポートを開始できませんでした。もう一度お試しください。",
-    "tierRequired": "動画のエクスポートにはCoreプラン以上が必要です。アップグレードするとご利用いただけます。",
-    "upgradeCta": "プランを見る",
     "statusPending": "エクスポートの順番待ち中…",
     "statusProcessing": "エクスポートを生成中…",
     "statusComplete": "エクスポートが完了しました！",
@@ -889,7 +885,6 @@
     "ogDesc": "現在、クローズドベータを実施中です。ウェイトリストに登録すると、順番が来たときにメールでお知らせします。",
     "checkEmailTitle": "メールをご確認ください",
     "checkEmailDesc": "{{email}} に確認用リンクを送信しました。リンクをクリックして登録を確定し、あなたのことを少し教えてください。",
-    "alreadyWaiting": "人がすでに待っています",
     "haveInviteCode": "招待コードをすでにお持ちですか？",
     "registerHere": "登録はこちら"
   },
@@ -1112,7 +1107,8 @@
     "send": "送信",
     "connectingShort": "接続しています…",
     "durationWarning": "通話終了まで{{time}}",
-    "serverTimeout": "音声サーバーを利用できません"
+    "serverTimeout": "音声サーバーを利用できません",
+    "you": "You"
   },
   "moods": {
     "happy": "嬉しい",

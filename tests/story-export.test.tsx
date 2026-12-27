@@ -4,7 +4,6 @@ import { I18nextProvider } from 'react-i18next';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { StoryExportModal } from '../src/components/StoryExportModal.tsx';
-import { ApiRequestError } from '../src/lib/api/client.ts';
 import en from '../src/locales/en.json';
 
 // Mock the API.
@@ -53,8 +52,6 @@ void testI18n.use(initReactI18next).init({
         'export.formatVideoDesc': 'Timeline video with captions',
         'export.request': 'Export',
         'export.errorRequesting': 'Could not start export.',
-        'export.tierRequired': 'Video requires Core tier.',
-        'export.upgradeCta': 'View plans',
         'export.statusProcessing': 'Generating export...',
         'export.statusFailed': 'Export failed.',
         'export.comingPostLaunch': 'Coming post-launch',
@@ -247,40 +244,6 @@ describe('StoryExportModal', () => {
         format: 'text',
       }),
     );
-  });
-
-  it('shows tier gate for video on free tier', async () => {
-    mockRequestExport.mockRejectedValue(
-      new ApiRequestError(403, 'TIER_REQUIRED', 'Video export needs Core'),
-    );
-
-    await act(async () => {
-      render(
-        <Wrapper>
-          <StoryExportModal
-            open={true}
-            onClose={() => {}}
-            echoName="Test"
-            echoId="echo-123"
-          />
-        </Wrapper>,
-      );
-    });
-
-    // Select video format (disabled but click the label).
-    const videoLabel = screen.getByText('Video (MP4)').closest('label');
-    fireEvent.click(videoLabel!);
-
-    const exportBtn = screen.getByRole('button', {
-      name: /Export/,
-      hidden: true,
-    });
-    await act(async () => {
-      fireEvent.click(exportBtn);
-    });
-
-    expect(screen.getByText('Video requires Core tier.')).toBeInTheDocument();
-    expect(screen.getByText('View plans')).toBeInTheDocument();
   });
 
   it('shows AI disclaimer', async () => {

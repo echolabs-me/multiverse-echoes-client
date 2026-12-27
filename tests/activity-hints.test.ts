@@ -90,7 +90,7 @@ describe('hint pool size (en.json activityHints.*)', () => {
   });
 
   it('unknown mood resolves to the neutral pool', () => {
-    // normaliseMoodKey in activityHints.ts falls unknown moods back
+    // hintMood in activityHints.ts falls unknown moods back
     // to 'neutral'. Calling getRandomHint('nonsense') many times must
     // produce only strings that exist in the neutral pool (not any
     // other mood's pool, not a key).
