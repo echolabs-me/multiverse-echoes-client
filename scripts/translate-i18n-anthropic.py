@@ -11,8 +11,9 @@ repository's key, and `docs/runbooks/translation-generation.md` says how.
 What it reads, beside the catalogues (all in `client/scripts/`)
     i18n-tone.yaml              each language's register and form of address
     i18n-do-not-translate.yaml  names that stay in English everywhere
-    i18n-notes.json             what an unclear English text means, and the
-                                words its translation must hold as they are
+    i18n-notes.json             what an unclear English text means, the words
+                                its translation must hold as they are, and the
+                                texts whose translations it goes with
     i18n-plural-forms.json      the plural forms each language has
     i18n-glossary/en.json       the platform's terms: a catalogue, translated
                                 first and given with every later question
@@ -39,7 +40,7 @@ Modes
     is asked for while one of them is still pending. One English text with
     one note is asked for once: its answer is written to every key that has it.
     A term of the glossary that gets another translation makes every text
-    that uses it pending.
+    that uses it pending, and so does a text for each one whose note names it.
 
 Usage (the key is read from the environment variable `ANTHROPIC_API_KEY`,
 never typed on a command line; `--check` and `--sync` need none)
@@ -57,6 +58,7 @@ Exit codes
 from __future__ import annotations
 
 import argparse
+import graphlib
 import hashlib
 import itertools
 import json
@@ -67,7 +69,7 @@ import time
 import unicodedata
 from collections import Counter
 from collections.abc import Callable, Iterable, Iterator
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, NoReturn
 
@@ -266,6 +268,11 @@ class Value:
     base: str = ""
     form: str = ""
 
+    @property
+    def name(self) -> tuple[str, str]:
+        """What a note's `with` calls it, whichever its form."""
+        return self.catalogue, self.base or self.key
+
 
 @dataclass(frozen=True)
 class Catalogue:
@@ -418,18 +425,33 @@ def load_catalogues() -> list[Catalogue]:
 @dataclass(frozen=True)
 class Note:
     """What an English text means, words its translation holds as they are,
-    and, of a glossary term, its forms that do not begin as it does."""
+    of a glossary term its forms that do not begin as it does, and the texts
+    whose translations it goes with, each its catalogue and its key."""
 
     note: str = ""
     keep: tuple[str, ...] = ()
     forms: tuple[str, ...] = ()
+    named: tuple[tuple[str, str], ...] = ()
 
 
 def load_notes() -> dict[str, dict[str, Note]]:
-    """`i18n-notes.json`, by catalogue and key."""
+    """`i18n-notes.json`, by catalogue and key. A name in `with` is written
+    `<catalogue>:<key>`."""
+
+    def named(of: str, x: dict[str, Any]) -> tuple[tuple[str, str], ...]:
+        found: list[tuple[str, str]] = []
+        for name in x.get("with", []):
+            catalogue, _, key = name.partition(":")
+            if not (catalogue and key):
+                raise ToolError(f"i18n-notes.json: {of} goes with {name}, not <catalogue>:<key>")
+            found.append((catalogue, key))
+        return tuple(found)
+
     return {
         catalogue: {
-            key: Note(x.get("note", ""), tuple(x.get("keep", [])), tuple(x.get("forms", [])))
+            key: Note(
+                x.get("note", ""), tuple(x.get("keep", [])), tuple(x.get("forms", [])), named(f"{catalogue}: {key}", x)
+            )
             for key, x in notes.items()
         }
         for catalogue, notes in read_json(REPO / SCRIPTS / "i18n-notes.json").items()
@@ -438,14 +460,74 @@ def load_notes() -> dict[str, dict[str, Note]]:
 
 def note_of(notes: dict[str, dict[str, Note]], value: Value) -> Note:
     """The note of `value`: its own key's, its counted text's, or that of
-    the nearest group above it, written `<group>.*`."""
+    the nearest group above it, written `<group>.*`. A group's note can name
+    one of the group, which the others then go with, and not it with itself."""
     listed = notes.get(value.catalogue, {})
     parts = value.key.split(".")
     groups = [".".join(parts[:i]) + ".*" for i in range(len(parts) - 1, 0, -1)]
-    for key in (value.key, value.base, *groups):
+    for key in (value.key, value.base):
         if key in listed:
             return listed[key]
+    for key in groups:
+        if key in listed:
+            note = listed[key]
+            return replace(note, named=tuple(name for name in note.named if name != value.name))
     return Note()
+
+
+def question_of(notes: dict[str, dict[str, Note]], value: Value) -> tuple[str, Note, tuple[str, ...]]:
+    """What makes one question of several values: the same English with the
+    same note. A plural form is always its own."""
+    return value.english, note_of(notes, value), (value.catalogue, value.key) if value.form else ()
+
+
+def quoting(notes: dict[str, dict[str, Note]], values: list[Value]) -> list[Value]:
+    """Those of `values` that wait for the short texts they quote: the longer
+    ones, but for the glossary's terms and each text that shares a term's
+    question, which is asked before every other text."""
+    terms = {question_of(notes, value) for value in values if value.catalogue == "glossary"}
+    return [value for value in values if not is_short(value.english) and question_of(notes, value) not in terms]
+
+
+def waits_of(notes: dict[str, dict[str, Note]], values: list[Value]) -> dict[Value, list[Value]]:
+    """The others of `values` that each one waits for: those its note names,
+    in each of their plural forms, and, as `quoting` says, the short ones it
+    quotes. Two short texts can have the same English, and nothing says which
+    of them is quoted, so it waits for both. The texts of one question wait
+    for the same ones."""
+    named: dict[tuple[str, str], list[Value]] = {}
+    short: dict[str, list[Value]] = {}
+    for value in values:
+        named.setdefault(value.name, []).append(value)
+        if is_short(value.english):
+            short.setdefault(value.english, []).append(value)
+    waits = {value: [x for name in note_of(notes, value).named for x in named[name]] for value in values}
+    for value in quoting(notes, values):
+        waits[value] += [x for english in quoted(value.english) for x in short.get(english, [])]
+    return waits
+
+
+def check_named(notes: dict[str, dict[str, Note]], catalogues: list[Catalogue], forms: dict[str, list[str]]) -> None:
+    """Raise for a name in a note's `with` that no text has, and for texts
+    that would wait for each other for ever: a ring of names, or of names and
+    quotes, or a glossary term that names a text which waits for the whole
+    glossary. They are looked for in every plural form any language has: the
+    note of a counted text can reach only a form that English has not."""
+    every = {"en": sorted({form for of in forms.values() for form in of})}
+    values = [value for catalogue in catalogues for value in catalogue.values("en", every).values()]
+    known = {value.name for value in values}
+    for catalogue, listed in notes.items():
+        for key, note in listed.items():
+            for name in note.named:
+                if name not in known:
+                    raise ToolError(f"i18n-notes.json: {catalogue}: {key} goes with {':'.join(name)}, which is no text")
+                if catalogue == "glossary" != name[0]:
+                    raise ToolError(f"i18n-notes.json: the term {key} goes with {':'.join(name)}, which is no term")
+    try:
+        graphlib.TopologicalSorter(waits_of(notes, values)).prepare()
+    except graphlib.CycleError as e:
+        ring = " and ".join(f"{value.catalogue}:{value.key}" for value in e.args[1][1:])
+        raise ToolError(f"i18n-notes.json: these texts wait for each other: {ring}") from e
 
 
 # ---------------------------------------------------------------------------
@@ -524,7 +606,12 @@ def synced(
 _TOKENS = re.compile(
     r"\{\{.*?\}\}|\{%.*?%\}|\{#.*?#\}|</?[A-Za-z][^>]*>|<![^>]*>|(?<=\])\([^)\s]*\)|\*\*|`", re.DOTALL
 )
-_SEPARATED = re.compile(r"(?<=\d)[.,\u066b\u066c\u00a0\u202f'’](?=\d)")
+_SEPARATED = re.compile(r"(?<=\d)[.,\u066b\u066c'’](?=\d)")
+# A space, plain, thin or a no-break one of either width, also stands between
+# two numbers, so it separates only groups of three digits after a first one of
+# at most three: `95 000`, and not `2026 500`.
+_SPACES = r"[ \u00a0\u2009\u202f]"
+_SPACED = re.compile(rf"(?<!\d)(?<!\d[.,\u066b\u066c'’])\d{{1,3}}(?:{_SPACES}\d{{3}})+(?!\d)")
 _MONTHS = (
     "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
     "November", "December",
@@ -541,8 +628,9 @@ def tokens(text: str) -> Counter[str]:
 def numbers(text: str) -> Counter[str]:
     """The numbers written in `text`, in any language's digits, without their
     separators."""
-    plain = _TOKENS.sub(" ", text)
+    plain = _TOKENS.sub("\n", text)  # a line break, since a space can stand inside a number
     plain = "".join(str(unicodedata.digit(c)) if unicodedata.category(c) == "Nd" else c for c in plain)
+    plain = _SPACED.sub(lambda found: re.sub(_SPACES, "", found[0]), plain)
     return Counter(re.findall(r"\d+", _SEPARATED.sub("", plain)))
 
 
@@ -733,8 +821,8 @@ its interface. You are given a JSON list of texts. For each: its `english`; its 
 `keys`, which say where it stands; `beside`, the texts next to it; `source`, \
 lines of code that show it; `note`, what it means; `keep`, words your \
 translation holds exactly as they are; `plural`, the plural form it is; \
-`quotes`, how a button or a label it names is translated, to be quoted the same \
-way; and `fault`, what was wrong with an earlier translation of it. What is \
+`quotes`, how a button, a label or a term that it names or goes with is \
+translated, to be said the same way; and `fault`, what was wrong with an earlier translation of it. What is \
 missing is empty.
 
 - Translate the meaning the text has in its place, not the word alone. A button \
@@ -756,8 +844,8 @@ def reader_prompt(locale: str, tone: dict[str, str], names: list[str], glossary:
 You check translations of the platform's texts, as a native speaker. You are \
 given a JSON list. For each text: its `english`; its `keys`, which say where it \
 stands; `note`, what it means; `keep`, words that have to stand as they are; \
-`plural`, the plural form it is; `quotes`, how a button or label it names is \
-translated elsewhere; and `answer`, the translation.
+`plural`, the plural form it is; `quotes`, how a button, a label or a term that \
+it names or goes with is translated elsewhere; and `answer`, the translation.
 
 Report a translation only when it is wrong: it says something else than the \
 English does in its place, it loses or adds a meaning, it uses another form of \
@@ -937,12 +1025,21 @@ class Language:
         # What is pending when the run starts, as a term just added to the
         # glossary is: no finished text was made with its translation.
         self.new = {(value.catalogue, value.key) for value in self.pending()}
-        # The longer texts, by each English they quote.
-        self.quoting: dict[str, list[Value]] = {}
-        for values in self.values.values():
-            for value in values.values():
-                for x in quoted(value.english) if not is_short(value.english) else ():
-                    self.quoting.setdefault(x, []).append(value)
+        # The texts each one waits for, and those that wait for each.
+        every = [value for values in self.values.values() for value in values.values()]
+        self.waits = waits_of(project.notes, every)
+        self.given: dict[Value, list[Value]] = {value: [] for value in every}
+        for value, others in self.waits.items():
+            for other in others:
+                self.given[other].append(value)
+        # The values by the name a note's `with` has for them, and the short
+        # ones by their English.
+        self.named: dict[tuple[str, str], list[Value]] = {}
+        self.short: dict[str, list[Value]] = {}
+        for value in every:
+            self.named.setdefault(value.name, []).append(value)
+            if is_short(value.english):
+                self.short.setdefault(value.english, []).append(value)
         # Why each value that was asked for and not written is still pending.
         self.left: dict[str, str] = {}
         self.written = 0
@@ -972,9 +1069,9 @@ class Language:
     def outdate(self, given: Value) -> None:
         """Make every text that was given `given`'s translation pending: it was
         made with another one, or before there was one. A glossary term's is
-        given to each text that uses it, a short text's to the longer ones
-        that quote it."""
-        for value in self.quoting.get(given.english, ()) if is_short(given.english) else ():
+        given to each text that uses it, and any text's to those that wait for
+        it (`waits_of`)."""
+        for value in self.given[given]:
             self.record[value.catalogue].pop(value.key, None)
         if given.catalogue != "glossary":
             return
@@ -993,14 +1090,12 @@ class Language:
         )
 
     def groups(self) -> list[tuple[Note, list[Value]]]:
-        """The values by the question that asks for them: the same English
-        with the same note is one, and a plural form is always its own."""
+        """The values by the question that asks for them (`question_of`)."""
         found: dict[Any, tuple[Note, list[Value]]] = {}
         for values in self.values.values():
             for value in values.values():
-                own = (value.catalogue, value.key) if value.form else ()
-                note = note_of(self.project.notes, value)
-                found.setdefault((value.english, note, own), (note, []))[1].append(value)
+                question = question_of(self.project.notes, value)
+                found.setdefault(question, (question[1], []))[1].append(value)
         return list(found.values())
 
     def forget(self, wanted: Callable[[Value], bool]) -> None:
@@ -1015,53 +1110,110 @@ class Language:
     def questions(self, wanted: Callable[[Value], bool]) -> list[Question]:
         """What has to be asked for the `wanted` values that are pending. A
         value whose question another key has had answered takes that answer
-        unasked."""
-        asked: list[Question] = []
-        for note, members in self.groups():
+        unasked, but not while the question waits for another text, whose
+        translation may not be the one that answer goes with. Those are all
+        given first, since one can make pending a text whose question was
+        looked at before it. Once is enough: `outdate` makes the values of a
+        question pending together, but for a term whose question other texts
+        share. No call wants both a term and those, and they are looked at
+        with the glossary, before each text that waits for them."""
+        groups = self.groups()
+        for note, members in groups:
             waiting = [v for v in members if wanted(v) and self.is_pending(v)]
-            if not waiting:
-                continue
             done = next((v for v in members if not self.is_pending(v)), None)
-            if done:
+            if waiting and done and not self.late(note, members):
                 self.accept(Question(waiting, note, {}, []), self.texts[done.catalogue][done.key])
+        asked: list[Question] = []
+        for note, members in groups:
+            values = [v for v in members if self.is_pending(v)]
+            if not any(map(wanted, values)):
                 continue
-            first = members[0]
-            lines = [line for v in members for line in self.project.source.get(v.base or v.key, [])]
+            first = values[0]
+            lines = [line for v in values for line in self.project.source.get(v.base or v.key, [])]
             near = beside(first, self.values[first.catalogue])
             plural = form_text(first, self.project.examples[self.locale])
-            asked.append(Question(members, note, near, list(dict.fromkeys(lines)), plural))
+            asked.append(Question(values, note, near, list(dict.fromkeys(lines)), plural))
         return asked
 
-    def quote(self, questions: list[Question]) -> list[Question]:
-        """Give each question the translations of the short texts it quotes,
-        and return those that have them all. A longer text that quotes one
-        still pending is left. Two short texts can have the same English, and
-        nothing says which of them is quoted, so it waits for both."""
-        short: dict[str, list[str]] = {}
-        waiting: set[str] = set()
-        for values in self.values.values():
-            for value in values.values():
-                if is_short(value.english) and self.is_pending(value):
-                    waiting.add(value.english)
-                elif is_short(value.english):
-                    text = self.texts[value.catalogue][value.key]
-                    if text not in short.setdefault(value.english, []):
-                        short[value.english].append(text)
+    def late(self, note: Note, values: list[Value]) -> str:
+        """Why a question of `values` has to wait: the texts it waits for that
+        are still pending. Empty when there is none."""
+        late = [value for value in self.waits[values[0]] if self.is_pending(value)]
+        named = dict.fromkeys(":".join(value.name) for value in late if value.name in note.named)
+        short = dict.fromkeys(value.english for value in late if value.name not in note.named)
+        why = [f"it quotes {', '.join(short)}"] if short else []
+        why += [f"it goes with {', '.join(named)}"] if named else []
+        return f"{' and '.join(why)}, still pending" if why else ""
+
+    def ready(self, questions: list[Question]) -> tuple[list[Question], list[tuple[Question, str]]]:
+        """Give each question the translations it goes with: of the short
+        texts it quotes, and of the texts its note names. Returns those that
+        wait for none (`late`), and the others with what each waits for. A
+        glossary term is given only what its note names, since it is asked
+        before every other text."""
         ready: list[Question] = []
+        waiting: list[tuple[Question, str]] = []
         for question in questions:
-            named = quoted(question.english)
-            question.quoted = {x: short[x] for x in named if x in short}
-            missing = [x for x in named if x in waiting]
-            if missing and not is_short(question.english):
-                self.leave(question, f"it quotes {', '.join(missing)}, still pending")
+            term = any(value.catalogue == "glossary" for value in question.values)
+            given = [] if term else [v for english in quoted(question.english) for v in self.short.get(english, [])]
+            given += [v for name in question.note.named for v in self.named[name]]
+            question.quoted = {}
+            for value in (v for v in given if not self.is_pending(v)):
+                texts, text = question.quoted.setdefault(value.english, []), self.texts[value.catalogue][value.key]
+                if text not in texts:
+                    texts.append(text)
+            why = self.late(question.note, question.values)
+            if why:
+                waiting.append((question, why))
             else:
                 ready.append(question)
-        return ready
+        return ready, waiting
+
+    def _settled(self, ready: list[Question]) -> list[Question]:
+        """The `ready` questions that wait for no other of them, however many
+        texts stand between: a new answer for that one can make a text between
+        them pending, and then those that go with it, which would be asked for
+        twice."""
+        asked = {value for question in ready for value in question.values}
+
+        def waits(question: Question) -> bool:
+            seen: set[Value] = set()
+            left = [other for value in question.values for other in self.waits[value]]
+            while left:
+                other = left.pop()
+                if other in asked:
+                    return True
+                if other not in seen:
+                    seen.add(other)
+                    left += self.waits[other]
+            return False
+
+        return [question for question in ready if not waits(question)]
+
+    def _passes(
+        self, api: Api, wanted: Callable[[Value], bool], tone: dict[str, str], names: list[str], glossary: str
+    ) -> None:
+        """Ask for the `wanted` values that are pending, in as many passes as
+        it takes: a text is asked for once each one it waits for is accepted
+        and will not be asked for again in this run, the short ones of a pass
+        before the longer. They are looked for again before each pass, since a
+        new answer makes the texts that go with it pending. A text that was
+        asked for and not accepted is not asked for again, and one that still
+        waits at the end is left with why."""
+        while True:
+            open_ = [q for q in self.questions(wanted) if not self.left.keys() & set(q.names)]
+            ready, waiting = self.ready(open_)
+            if not ready:
+                break
+            settled = self._settled(ready)
+            self._run(api, [q for q in settled if is_short(q.english)] or settled, tone, names, glossary)
+        for question, why in waiting:
+            self.leave(question, why)
 
     def translate(self, api: Api, chosen: Chosen) -> None:
         """Translate what `chosen` names: the glossary's pending terms, then
-        the short texts, then the longer ones. Written after each list that
-        was read, since a run can be stopped at any time.
+        the other texts, each of the two in the order `_passes` gives. Written
+        after each list that was read, since a run can be stopped at any time.
 
         Raises GlossaryPending when a term is left pending and there are
         other texts to ask for: one made without that term would be recorded
@@ -1070,18 +1222,14 @@ class Language:
         if chosen.force:
             self.forget(chosen.has)
             self.save()  # so that a run stopped now leaves them pending
-        self._run(api, self.questions(lambda v: v.catalogue == "glossary"), tone, names, "")
+        self._passes(api, lambda v: v.catalogue == "glossary", tone, names, "")
         glossary = self.glossary()
         questions = self.questions(lambda v: v.catalogue != "glossary" and chosen.has(v))
         self.save()  # what was taken from an answer already had
         terms = sum(self.is_pending(value) for value in self.values["glossary"].values())
         if terms and questions:
             raise GlossaryPending(f"stopped after the glossary: {terms} of its terms still pending, and texts need all")
-        self._run(api, self.quote([q for q in questions if is_short(q.english)]), tone, names, glossary)
-        # Looked for again now, since a new answer for a short text makes the
-        # longer ones that quote it pending.
-        questions = self.questions(lambda v: v.catalogue != "glossary" and chosen.has(v))
-        self._run(api, self.quote([q for q in questions if not is_short(q.english)]), tone, names, glossary)
+        self._passes(api, lambda v: v.catalogue != "glossary" and chosen.has(v), tone, names, glossary)
 
     def _run(self, api: Api, questions: list[Question], tone: dict[str, str], names: list[str], glossary: str) -> None:
         ask = translator_prompt(self.locale, tone, names, glossary)
@@ -1225,6 +1373,7 @@ class Project:
         self.tone = load_tone()
         self.notes = load_notes()
         self.source = source_lines()
+        check_named(self.notes, self.catalogues, self.forms)
 
     def choose(self, catalogues: str | None, keys: str | None, force: bool) -> Chosen:
         """The choice an argument list makes. A name nothing has is an error."""

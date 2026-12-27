@@ -35,7 +35,7 @@ python client/scripts/translate-i18n-anthropic.py --check
 | --- | --- |
 | `i18n-catalogues.json` | The one list of what is translated, and where each language's files are. |
 | `i18n-glossary/` | The platform's terms, in English and as each language has them. |
-| `i18n-notes.json` | What an unclear English text means, and the words its translation must hold. |
+| `i18n-notes.json` | What an unclear English text means, the words its translation must hold, and the texts whose translations it goes with. |
 | `i18n-do-not-translate.yaml` | The names that stay in English in every language. |
 | `i18n-tone.yaml` | Each language's register and form of address. |
 | `i18n-plural-forms.json` | The plural forms each language has, and numbers that take each. |

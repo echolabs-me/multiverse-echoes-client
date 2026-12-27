@@ -185,6 +185,15 @@ def tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Tree:
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     made = Tree(tmp_path)
     monkeypatch.setattr(tool, "time", SimpleNamespace(sleep=made.waits.append))
+    passes: list[None] = []
+    run = tool.Language._run
+
+    def bounded(*given: Any) -> None:
+        passes.append(None)
+        assert len(passes) <= 50, "the passes of a run do not end"
+        run(*given)
+
+    monkeypatch.setattr(tool.Language, "_run", bounded)
     return made
 
 
@@ -447,6 +456,296 @@ def test_a_new_answer_for_a_changed_button_is_in_the_same_runs_longer_texts(tree
     assert api.asked(long)[0]["quotes"] == {"Save now": ["訳 Save now"]}
 
 
+PROMOTE = {"promote": "Promote", "hint": "User ID to promote to Moderator"}
+
+
+def names(tree: Tree, **named: list[str]) -> None:
+    """Give each text of `app` a note that names others."""
+    tree.write("client/scripts/i18n-notes.json", {"glossary": {}, "app": {k: {"with": x} for k, x in named.items()}})
+
+
+def test_a_text_goes_with_the_ones_its_note_names(tree: Tree) -> None:
+    names(tree, hint=["app:promote", "glossary:nudge"])
+    tree.write("app/en.json", PROMOTE)
+    api = StandIn()
+    assert tree.run(api) == 0
+    [hint] = api.asked(PROMOTE["hint"])
+    assert hint["quotes"] == {"Promote": ["訳 Promote"], "Nudge": ["訳 Nudge"]}
+    [read] = [x for items in api.sent(tool.READER) for x in items if x["english"] == PROMOTE["hint"]]
+    assert read["quotes"] == hint["quotes"]
+    # Both were there before the run: it asks once, with them.
+    tree.write("app/en.json", {**PROMOTE, "hint": "User ID to promote to the role"})
+    api = StandIn()
+    assert tree.run(api) == 0
+    assert [x["english"] for items in api.sent() for x in items] == ["User ID to promote to the role"]
+    assert api.asked("User ID to promote to the role")[0]["quotes"] == hint["quotes"]
+
+
+def test_a_named_text_is_accepted_before_the_one_that_names_it_is_asked_for(tree: Tree) -> None:
+    """Whatever their lengths, and through as many texts as it takes."""
+    texts = {"a": "Third", "b": "Second of all of them", "c": "First of all of them"}
+    names(tree, a=["app:b"], b=["app:c"])
+    tree.write("app/en.json", texts)
+    api = StandIn()
+    assert tree.run(api) == 0
+    asked = [[x["english"] for x in items] for items in api.sent()]
+    assert [asked[0], *asked[2:]] == [["Nudge"], [texts["c"]], [texts["b"]], [texts["a"]]]
+    assert api.asked("Third")[0]["quotes"] == {texts["b"]: [f"訳 {texts['b']}"]}
+
+
+def test_a_text_waits_for_one_that_its_named_text_goes_with(tree: Tree) -> None:
+    """The named one is finished when the run starts, and is asked for again
+    in it: the text that names it is asked for once, with the new one."""
+    names(tree, a=["app:b"], b=["app:c"])
+    tree.write("app/en.json", {"a": "Third", "b": "Second", "c": "First"})
+    tree.settle()
+    tree.write("app/en.json", {"a": "Third one", "b": "Second", "c": "First one"})
+    api = StandIn(lambda x: f"新 {x['english']}")
+    assert tree.run(api) == 0
+    assert [x["english"] for items in api.sent() for x in items] == ["First one", "Second", "Third one"]
+    assert api.asked("Third one")[0]["quotes"] == {"Second": ["新 Second"]}
+
+
+def test_a_text_is_asked_for_when_what_its_named_text_goes_with_is_not(tree: Tree) -> None:
+    """The named one has its translation, and nothing in this run changes it."""
+    names(tree, a=["app:b"], b=["app:c"])
+    tree.write("app/en.json", {"a": "Third", "b": "Second", "c": "First"})
+    tree.settle()
+    tree.write("app/en.json", {"a": "Third one", "b": "Second", "c": "First one"})
+    api = StandIn(fault=lambda x: "Wrong." if x["english"] == "First one" else None)
+    assert tree.run(api) == 2
+    assert [x["english"] for items in api.sent() for x in items] == ["First one", "First one", "Third one"]
+    assert api.asked("Third one")[0]["quotes"].keys() == {"Second"}
+
+
+def test_a_term_is_asked_for_when_a_text_of_its_english_waits_for_it(tree: Tree) -> None:
+    """The two are one question, and the text quotes a button whose note
+    names the term."""
+    long = "Press “Save now” when you are done"
+    names(tree, button=["glossary:end"])
+    tree.write("g/en.json", {"end": long})
+    tree.write("app/en.json", {"button": "Save now", "help": long})
+    api = StandIn()
+    assert tree.run(api) == 0
+    asked = [x["english"] for items in api.sent() for x in items]
+    assert [x for x in asked if x in (long, "Save now")] == [long, "Save now"]
+
+
+def test_a_text_that_shares_a_terms_question_waits_for_nothing_it_quotes(tree: Tree) -> None:
+    """The button's note names the text itself, which has its answer from the
+    term, so the two make no ring, and the button's answer changes neither."""
+    long = "Press “Save now” when you are done"
+    names(tree, button=["app:help"])
+    tree.write("g/en.json", {"end": long})
+    tree.write("app/en.json", {"button": "Save now", "help": long})
+    api = StandIn()
+    assert tree.run(api) == 0
+    asked = [x["english"] for items in api.sent() for x in items]
+    assert [x for x in asked if x in (long, "Save now")] == [long, "Save now"]
+    api = StandIn(lambda x: f"保存 {x['english']}")
+    assert tree.run(api, "--force", "--keys", "button") == 0
+    assert tree.record()["app"].keys() == {"button", "help"}
+
+
+def test_an_answer_taken_unasked_reaches_a_term_that_stands_before_it(tree: Tree) -> None:
+    """The new term's English has its answer in the app, and the term above
+    it goes with it, so that one is asked for in the same run."""
+    tree.write("client/scripts/i18n-notes.json", {"glossary": {"back": {"with": ["glossary:tier"]}}})
+    tree.write("g/en.json", {"back": "Go back up", "tier": "Tier"})
+    tree.write("app/en.json", {"level": "Tier"})
+    tree.settle()
+    record = tree.record()
+    del record["glossary"]["tier"]
+    tree.write("client/scripts/i18n-sources/ja.json", record)
+    tree.write("app/en.json", {"level": "Tier", "hello": "Hello there"})
+    api = StandIn()
+    assert tree.run(api) == 0
+    assert api.asked("Tier") == []
+    assert api.asked("Go back up")[0]["quotes"] == {"Tier": ["訳 Tier"]}
+
+
+def test_a_taken_answer_waits_for_what_its_text_goes_with(tree: Tree, capsys: pytest.CaptureFixture[str]) -> None:
+    """A new text with the English and the note of a finished one is not
+    finished with that answer while the text they go with is pending."""
+    names(tree, **{"x.*": ["app:promote"]})
+    text = "Nobody holds this role yet"
+    tree.write("app/en.json", {"promote": "Promote", "x": {"a": text}})
+    tree.settle()
+    old = tree.read("app/ja.json")["x"]["a"]
+    tree.write("app/en.json", {"promote": "Appoint", "x": {"a": text, "b": text}})
+    api = StandIn()
+    assert tree.run(api, "--keys", "x.b") == 2
+    assert api.sent() == []
+    assert "app: x.b: it goes with app:promote, still pending" in capsys.readouterr().out
+    assert tree.record()["app"].keys() == {"promote", "x.a"}
+
+    # Both are asked for once the other is there.
+    api = StandIn(lambda x: f"新 {x['english']}")
+    assert tree.run(api) == 0
+    [both] = api.asked(text)
+    assert both["keys"] == ["app: x.a", "app: x.b"]
+    assert both["quotes"] == {"Appoint": ["新 Appoint"]}
+    assert tree.read("app/ja.json")["x"]["a"] == tree.read("app/ja.json")["x"]["b"] != old
+
+
+def test_two_counted_texts_quote_each_other_in_different_forms(tree: Tree) -> None:
+    """Each form waits for its own texts, so these are no ring."""
+    tree.write("app/en.json", {
+        "a_one": 'Tap "Choice" to confirm {{count}}', "a_other": "Items",
+        "b_one": 'Tap "Items" to confirm {{count}}', "b_other": "Choice",
+    })
+    api = StandIn()
+    assert tree.run(api, locale="fr") == 0
+    assert api.asked('Tap "Items" to confirm {{count}}')[0]["quotes"] == {"Items": ["訳 Items"]}
+    assert api.asked('Tap "Choice" to confirm {{count}}')[0]["quotes"] == {"Choice": ["訳 Choice"]}
+
+
+def test_a_ring_only_a_form_english_lacks_is_in_is_refused(tree: Tree, capsys: pytest.CaptureFixture[str]) -> None:
+    """The two forms English has are told apart by notes of their own, so the
+    counted text's note, which names the button, is that of the others."""
+    tree.write("app/en.json", {"x_one": "{{count}} hour", "x_other": "{{count}} hours", "y": "Hours"})
+    tree.write("client/scripts/i18n-notes.json", {"app": {
+        "x_one": {"note": "One."}, "x_other": {"note": "Several."},
+        "x": {"with": ["app:y"]}, "y": {"with": ["app:x"]},
+    }})
+    assert tree.command("--check") == 1
+    assert "these texts wait for each other: app:" in capsys.readouterr().err
+
+
+def test_a_groups_note_names_one_of_the_group(tree: Tree) -> None:
+    """The others go with it, and it waits for nothing."""
+    names(tree, **{"x.*": ["app:x.promote"]})
+    tree.write("app/en.json", {"x": {"promote": "Promote", "hint": "To promote", "empty": "None to promote"}})
+    api = StandIn()
+    assert tree.run(api) == 0
+    assert "quotes" not in api.asked("Promote")[0]
+    for text in ("To promote", "None to promote"):
+        assert [x["quotes"] for x in api.asked(text)] == [{"Promote": ["訳 Promote"]}]
+
+
+def test_a_term_goes_with_the_term_its_note_names_in_the_glossarys_own_pass(tree: Tree) -> None:
+    tree.write("client/scripts/i18n-notes.json", {"glossary": {"back": {"with": ["glossary:tier"]}}})
+    tree.write("g/en.json", {"back": "upgrade back", "tier": "tier"})
+    api = StandIn()
+    assert tree.run(api) == 0
+    assert [[x["english"] for x in items] for items in api.sent()][:2] == [["tier"], ["upgrade back"]]
+    assert api.asked("upgrade back")[0]["quotes"] == {"tier": ["訳 tier"]}
+    assert len(api.asked("Good morning to everyone")) == 1
+
+
+def test_a_term_whose_named_one_stays_pending_stops_the_language(
+    tree: Tree, capsys: pytest.CaptureFixture[str]
+) -> None:
+    tree.write("client/scripts/i18n-notes.json", {"glossary": {"back": {"with": ["glossary:tier"]}}})
+    tree.write("g/en.json", {"back": "upgrade back", "tier": "tier"})
+    api = StandIn(fault=lambda x: "Wrong." if x["english"] == "tier" else None)
+    assert tree.run(api) == 2
+    assert {x["english"] for items in api.sent() for x in items} == {"tier"}
+    said = capsys.readouterr().out
+    assert "stopped after the glossary: 2 of its terms still pending" in said
+    assert "glossary: back: it goes with glossary:tier, still pending" in said
+
+
+@pytest.mark.parametrize("why", ["faulted", "not chosen"])
+def test_a_text_whose_named_one_stays_pending_is_left_and_says_so(
+    tree: Tree, capsys: pytest.CaptureFixture[str], why: str
+) -> None:
+    names(tree, hint=["app:promote"])
+    tree.write("app/en.json", PROMOTE)
+    api = StandIn(fault=lambda x: "Wrong." if x["english"] == "Promote" else None)
+    assert tree.run(api, "--keys", "hint" if why == "not chosen" else "hint,promote") == 2
+    assert api.asked(PROMOTE["hint"]) == []
+    assert len(api.asked("Promote")) == (2 if why == "faulted" else 0)
+    assert "app: hint: it goes with app:promote, still pending" in capsys.readouterr().out
+    assert tree.read("app/ja.json") == PROMOTE
+
+
+def test_a_text_that_quotes_and_names_pending_ones_says_both(tree: Tree, capsys: pytest.CaptureFixture[str]) -> None:
+    names(tree, help=["app:promote"])
+    tree.write("app/en.json", {**PROMOTE, "save": "Save now", "help": "Press “Save now” when you are done"})
+    assert tree.run(StandIn(), "--keys", "help") == 2
+    assert "app: help: it quotes Save now and it goes with app:promote, still pending" in capsys.readouterr().out
+
+
+def test_a_named_text_translated_anew_makes_those_that_name_it_pending(tree: Tree) -> None:
+    names(tree, hint=["app:promote"], far=["app:hint"])
+    tree.write("app/en.json", {**PROMOTE, "far": "Of the hint", "c": "Promote is not named"})
+    tree.settle()
+    # The same answer changes nothing.
+    assert tree.run(StandIn(), "--force", "--keys", "promote") == 0
+    assert tree.record()["app"].keys() == {"promote", "hint", "far", "c"}
+    anew = StandIn(lambda x: "任命" if x["english"] == "Promote" else f"訳 {x['english']}")
+    assert tree.run(anew, "--force", "--keys", "promote") == 0
+    assert tree.record()["app"].keys() == {"promote", "far", "c"}
+    # The next run asks for it with the new one, and for no other.
+    api = StandIn(lambda x: f"新 {x['english']}")
+    assert tree.run(api) == 0
+    assert [x["english"] for items in api.sent() for x in items] == [PROMOTE["hint"], "Of the hint"]
+    assert api.asked(PROMOTE["hint"])[0]["quotes"] == {"Promote": ["任命"]}
+    assert api.asked("Of the hint")[0]["quotes"] == {PROMOTE["hint"]: [f"新 {PROMOTE['hint']}"]}
+
+
+def test_a_named_text_that_is_new_makes_the_one_that_names_it_pending(tree: Tree) -> None:
+    """Its answer can be the text it holds already, as its English is."""
+    tree.write("app/en.json", {"hint": PROMOTE["hint"]})
+    tree.settle()
+    names(tree, hint=["app:promote"])
+    tree.write("app/en.json", PROMOTE)
+    api = StandIn(lambda x: "Promote" if x["english"] == "Promote" else "訳")
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(tool, "written_in", lambda text, locale: True)
+        assert tree.run(api) == 0
+    assert api.asked(PROMOTE["hint"])[0]["quotes"] == {"Promote": ["Promote"]}
+
+
+def test_a_counted_text_is_named_without_its_form(tree: Tree) -> None:
+    names(tree, hint=["app:votes"])
+    votes = {"votes_one": "{{count}} vote", "votes_other": "{{count}} votes"}
+    tree.write("app/en.json", {"hint": "How votes are said", **votes})
+    form = re.compile(r"(?<=the form `)[a-z]+")
+    api = StandIn(lambda x: f"да {''.join(form.findall(x.get('plural', '')))} {x['english']}")
+    assert tree.run(api, locale="ru") == 0
+    assert api.asked("How votes are said")[0]["quotes"] == {
+        "{{count}} vote": ["да one {{count}} vote"],
+        "{{count}} votes": [f"да {x} {{{{count}}}} votes" for x in ("few", "many", "other")],
+    }
+
+
+@pytest.mark.parametrize(
+    ("glossary", "app", "said"),
+    [
+        ({}, {"hint": ["app:promoted"]}, "app: hint goes with app:promoted, which is no text"),
+        ({}, {"hint": ["promote"]}, "app: hint goes with promote, not <catalogue>:<key>"),
+        ({}, {"hint": ["app:"]}, "app: hint goes with app:, not <catalogue>:<key>"),
+        ({}, {"hint": [":promote"]}, "app: hint goes with :promote, not <catalogue>:<key>"),
+        ({}, {"hint": ["apps:promote"]}, "app: hint goes with apps:promote, which is no text"),
+        ({}, {"hint": ["app:votes_one"]}, "app: hint goes with app:votes_one, which is no text"),
+        ({"nudge": ["app:promote"]}, {}, "the term nudge goes with app:promote, which is no term"),
+        ({}, {"hint": ["app:hint"]}, "these texts wait for each other: app:hint"),
+        ({}, {"hint": ["app:promote"], "promote": ["app:hint"]}, "these texts wait for each other: app:"),
+        ({"nudge": ["glossary:nudge"]}, {}, "these texts wait for each other: glossary:nudge"),
+        # A group's note names two of its own, so each waits for the other.
+        ({}, {"x.*": ["app:x.a", "app:x.b"]}, "these texts wait for each other: app:x."),
+        ({}, {"x.a": ["app:x.a"]}, "these texts wait for each other: app:x.a"),
+        # `help` waits for the button it quotes, too.
+        ({}, {"promote": ["app:help"]}, "these texts wait for each other: app:"),
+    ],
+)
+@pytest.mark.parametrize("mode", ["--check", "--sync"])
+def test_a_note_that_names_no_text_or_makes_a_ring_is_refused(
+    tree: Tree, capsys: pytest.CaptureFixture[str], glossary: dict[str, Any], app: dict[str, Any], said: str, mode: str
+) -> None:
+    tree.write("client/scripts/i18n-notes.json", {
+        name: {key: {"with": x} for key, x in named.items()} for name, named in (("glossary", glossary), ("app", app))
+    })
+    tree.write("app/en.json", {
+        **PROMOTE, "help": "Press “Promote” when you are sure",
+        "votes_one": "One vote", "votes_other": "{{count}} votes", "x": {"a": "Up", "b": "Down"},
+    })
+    assert tree.command(mode) == 1
+    assert said in capsys.readouterr().err
+
+
 def test_a_glossary_left_pending_stops_nothing_when_nothing_else_is_chosen(
     tree: Tree, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -602,6 +901,28 @@ NAMES = tool.load_names()
         ("Enable 3D portraits and environments", "3Dのポートレートと3Dの環境を有効にする", "ja", (), ""),
         ("1,000 coins", "1000 Münzen", "de", (), ""),
         ("1,234,567 lines", "12,34,567 पंक्तियाँ", "hi", (), ""),
+        # A plain, a no-break, a narrow no-break and a thin space.
+        ("95,000 lines", "95 000 lignes", "fr", (), ""),
+        ("95,000 lines", "95\u00a0000 lignes", "fr", (), ""),
+        ("95,000 lines", "95\u202f000 lignes", "fr", (), ""),
+        ("95,000 lines", "95\u2009000 lignes", "fr", (), ""),
+        ("1,234,567 lines", "1 234 567 lignes", "fr", (), ""),
+        ("1,234,567 lines", "1\u2009234\u2009567 lignes", "fr", (), ""),
+        ("1,234.56 euros", "1 234,56 euros", "fr", (), ""),
+        ("95,000 lines", "٩٥ ٠٠٠ سطر", "ar", (), ""),
+        ("In 2026, 500 people", "En 2026 500 personnes", "fr", (), ""),
+        ("In 2026, 500 people", "En 2026\u00a0500 personnes", "fr", (), ""),
+        ("In 2026, 500 people", "En 2026\u202f500 personnes", "fr", (), ""),
+        ("95,000 lines", "95\u00a000 lignes", "fr", (), "Its numbers differ: lost ['95000'], added ['00', '95']."),
+        ("1,234,567 lines", "1\u00a0234 567 lignes", "fr", (), ""),
+        ("1,234,567 lines", "1 234\u202f567 lignes", "fr", (), ""),
+        ("1,234.5 lines", "1\u202f234,5 lignes", "fr", (), ""),
+        ("1<br/>234 lines", "1<br/>\n234 lignes", "fr", (), ""),
+        ("1<br/>234 lines", "1234<br/> lignes", "fr", (), "Its numbers differ: lost ['1', '234'], added ['1234']."),
+        ("95,000 lines", "95 00 lignes", "fr", (), "Its numbers differ: lost ['95000'], added ['00', '95']."),
+        ("95,000 lines", "95 0000 lignes", "fr", (), "Its numbers differ: lost ['95000'], added ['0000', '95']."),
+        ("2,026,500 lines", "2026 500 lignes", "fr", (), "lost ['2026500'], added ['2026', '500']."),
+        ("1.5, then 200", "1,5 200", "fr", (), ""),
         ("On 5 May 2026", "2026年5月5日", "ja", (), ""),
         ("In May, and in May alone", "5月、5月だけ", "ja", (), ""),
         ("In May it ends", "5月に、つまり5月中に終わる", "ja", (), ""),
@@ -1136,8 +1457,8 @@ def test_every_note_is_of_a_text_and_each_kept_word_is_in_it() -> None:
             ]
             if not of:
                 lost.append(f"{name}: {key} is no text")
-            lost += [f"{v.key} has no {w}" for v in of for w in note.keep if tool.note_of(project.notes, v) == note
-                     and w not in v.english]
+            lost += [f"{v.key} has no {w}" for v in of for w in note.keep if w not in v.english
+                     and (n := tool.note_of(project.notes, v)).note == note.note and n.keep == note.keep]
     assert lost == []
     # A text in a list has only its place for a key, so its note says which
     # text it is of: a row put in before it would give the note to another.
@@ -1156,6 +1477,13 @@ def test_every_note_is_of_a_text_and_each_kept_word_is_in_it() -> None:
     ))]
     assert len(words) == 21
     assert [v.key for v in words if (v.english, tool.note_of(project.notes, v)) not in asked] == []
+    # A button and the texts about it are one act, and so are two terms.
+    promote = (("client", "admin.moderators.promote"),)
+    assert {key: note.named for notes in project.notes.values() for key, note in notes.items() if note.named} == {
+        "admin.moderators.promotePlaceholder": promote,
+        "admin.moderators.empty": promote,
+        "upgradeBack": (("glossary", "tier"),),
+    }
     # Every term of the glossary says what it means.
     assert [v.key for v in english["glossary"].values() if not tool.note_of(project.notes, v).note] == []
 

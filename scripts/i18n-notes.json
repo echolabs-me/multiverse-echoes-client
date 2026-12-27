@@ -190,7 +190,8 @@
     },
     "upgradeBack": {
       "note": "To return to the higher tier one had. The name of a choice on the pages about a downgrade. Tier is a level of subscription, as in “the Core tier”: say it with the word people use for that when they choose what to pay for.",
-      "forms": ["upgrading back", "re-upgrade"]
+      "forms": ["upgrading back", "re-upgrade"],
+      "with": ["glossary:tier"]
     },
     "sharedWorld": {
       "note": "A Shard in which the Echoes of many people live together. Shared as in common to all, not as in divided or passed on."
@@ -1386,10 +1387,12 @@
       "note": "In the list of the devices a person is signed in on now. One word for a session in the whole list."
     },
     "admin.moderators.promotePlaceholder": {
-      "note": "Promote is to make or appoint a person as a moderator, not to raise them in rank. The button here and the two texts about it mean the same act."
+      "note": "Promote is to make or appoint a person as a moderator, not to raise them in rank. The button here and the two texts about it mean the same act.",
+      "with": ["client:admin.moderators.promote"]
     },
     "admin.moderators.empty": {
-      "note": "Promote is to make or appoint a person as a moderator, not to raise them in rank. The button here and the two texts about it mean the same act."
+      "note": "Promote is to make or appoint a person as a moderator, not to raise them in rank. The button here and the two texts about it mean the same act.",
+      "with": ["client:admin.moderators.promote"]
     },
     "errors.USER_MUTED": {
       "note": "Told to a person who tries to write. Here “mute” is what a moderator does in a channel: for a time the person may not write there. Not a sound switched off. These two texts say it with one word: this one, and the one that says how long it lasts."
