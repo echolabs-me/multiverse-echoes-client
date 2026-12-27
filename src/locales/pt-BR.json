@@ -488,7 +488,7 @@
     "title": "Exportar história do Echo",
     "subtitle": "Exporte a história de {{name}} como arquivo",
     "subtitleMultiple": "Exporte as histórias dos Echoes selecionados como arquivo",
-    "disclaimer": "Esta exportação contém conteúdo gerado por IA. A narrativa foi criada de forma autônoma pelo motor de simulação e não representa acontecimentos nem pessoas reais.",
+    "disclaimer": "Este conteúdo foi gerado de forma autônoma por uma simulação de IA e não representa acontecimentos reais nem as opiniões de qualquer pessoa real.",
     "selectFormat": "Escolha o formato",
     "formatText": "Texto simples",
     "formatTextDesc": "Formato narrativo de fácil leitura",
@@ -507,7 +507,7 @@
     "comingPostLaunch": "Disponível após o lançamento",
     "selectEchoes": "Selecione os Echoes para exportar",
     "selectAll": "Selecionar tudo",
-    "dateRange": "Filtrar por período (opcional)",
+    "dateRange": "Filtrar por período (opcional, dias em UTC)",
     "dateFrom": "De",
     "dateTo": "Até",
     "download": "Baixar",
@@ -1120,7 +1120,7 @@
     "connectingShort": "Conectando...",
     "durationWarning": "A chamada termina em {{time}}",
     "serverTimeout": "Servidor de voz indisponível",
-    "you": "You"
+    "you": "Você"
   },
   "moods": {
     "happy": "Feliz",

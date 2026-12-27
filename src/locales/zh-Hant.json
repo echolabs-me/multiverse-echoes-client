@@ -480,7 +480,7 @@
     "title": "匯出 Echo 的故事",
     "subtitle": "將 {{name}} 的故事匯出為檔案",
     "subtitleMultiple": "將所選 Echoes 的故事匯出為檔案",
-    "disclaimer": "此匯出檔案包含 AI 生成內容。故事由模擬引擎自主創作，並不代表真實事件或真實人物。",
+    "disclaimer": "本內容由 AI 模擬自主生成，並不代表真實事件或任何真實人物的觀點。",
     "selectFormat": "選擇格式",
     "formatText": "純文字",
     "formatTextDesc": "易於閱讀的敘事格式",
@@ -499,7 +499,7 @@
     "comingPostLaunch": "正式推出後提供",
     "selectEchoes": "選擇要匯出的 Echoes",
     "selectAll": "全選",
-    "dateRange": "按日期範圍篩選（選填）",
+    "dateRange": "按日期範圍篩選（選填，日期以 UTC 計算）",
     "dateFrom": "由",
     "dateTo": "至",
     "download": "下載",
@@ -1108,7 +1108,7 @@
     "connectingShort": "正在連線……",
     "durationWarning": "通話將於 {{time}} 後結束",
     "serverTimeout": "語音伺服器無法使用",
-    "you": "You"
+    "you": "你"
   },
   "moods": {
     "happy": "快樂",

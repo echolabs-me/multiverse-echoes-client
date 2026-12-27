@@ -488,7 +488,7 @@
     "title": "Exportar la historia del Echo",
     "subtitle": "Exportar la historia de {{name}} como archivo",
     "subtitleMultiple": "Exportar las historias de los Echoes seleccionados como archivo",
-    "disclaimer": "Esta exportación incluye contenido generado por IA. La narración ha sido creada de forma autónoma por el motor de simulación y no representa hechos ni personas reales.",
+    "disclaimer": "Este contenido ha sido generado de forma autónoma por una simulación de IA y no representa hechos reales ni las opiniones de ninguna persona real.",
     "selectFormat": "Elegir formato",
     "formatText": "Texto sin formato",
     "formatTextDesc": "Formato narrativo de fácil lectura",
@@ -507,7 +507,7 @@
     "comingPostLaunch": "Disponible después del lanzamiento",
     "selectEchoes": "Seleccione los Echoes que desea exportar",
     "selectAll": "Seleccionar todo",
-    "dateRange": "Filtrar por intervalo de fechas (opcional)",
+    "dateRange": "Filtrar por intervalo de fechas (opcional, días en UTC)",
     "dateFrom": "Desde",
     "dateTo": "Hasta",
     "download": "Descargar",
@@ -1120,7 +1120,7 @@
     "connectingShort": "Conectando…",
     "durationWarning": "La llamada termina en {{time}}",
     "serverTimeout": "Servidor de voz no disponible",
-    "you": "You"
+    "you": "Usted"
   },
   "moods": {
     "happy": "Feliz",
@@ -1607,10 +1607,10 @@
       "commit": "Confirmar decisiones",
       "cancel": "Cancelar y decidir más tarde",
       "successMessage": "Se han aplicado sus decisiones sobre el cambio a un plan inferior.",
-      "upgradeBackHeld": "Los Shards marcados como {{upgradeBack}} se mantienen como {{included}} hasta que se agote el plazo para decidir y entonces se archivan, a menos que vuelva a un plan superior. Las demás decisiones se han aplicado."
+      "upgradeBackHeld": "Los Shards marcados con «{{upgradeBack}}» se mantienen como «{{included}}» hasta que se agote el plazo para decidir y entonces se archivan, a menos que usted vuelva antes al plan superior. Las demás decisiones ya se han aplicado."
     },
     "deletion": {
-      "echoHibernatedBanner": "Este Echo está hibernado y se eliminará el {{date}}, a menos que vuelva a un plan superior o libere una plaza para despertarlo.",
+      "echoHibernatedBanner": "Este Echo está en hibernación y se eliminará el {{date}}, a menos que antes usted vuelva al plan superior o libere un espacio para despertarlo.",
       "echoDeletesOn": "Se elimina el {{date}}",
       "shardArchivedBanner": "Este Shard está archivado. Sus ciclos se detienen y el Shard se eliminará el {{date}}, a menos que usted lo restaure volviendo a un plan superior o comprando el complemento.",
       "shardDeletesOn": "Se elimina el {{date}}",
@@ -1627,7 +1627,7 @@
         "echoesNoneHibernated_one": "No se hibernará ninguno de sus Echoes. El {{total}} que tiene cabe en el límite de {{cap}} del plan {{newTier}}.",
         "echoesNoneHibernated_many": "No se hibernará ninguno de sus Echoes. Los {{total}} caben en el límite de {{cap}} del plan {{newTier}}.",
         "echoesNoneHibernated_other": "No se hibernará ninguno de sus Echoes. Los {{total}} caben en el límite de {{cap}} del plan {{newTier}}.",
-        "echoesDeletion": "Los Echoes hibernados se eliminan de forma permanente 90 días después de la confirmación, a menos que antes los despierte liberando una plaza o vuelva a un plan superior.",
+        "echoesDeletion": "Los Echoes en hibernación se eliminan definitivamente 90 días después de confirmar las decisiones, a menos que, antes de que venza ese plazo, usted los despierte liberando un espacio o vuelva al plan superior.",
         "shardsHeader": "Shards privados",
         "shardsDecisionCount_one": "{{count}} Shard privado necesita una decisión en la pantalla siguiente: comprar como complemento, volver al plan superior o archivar.",
         "shardsDecisionCount_many": "{{count}} de Shards privados necesitan una decisión en la pantalla siguiente: comprar como complemento, volver al plan superior o archivar.",

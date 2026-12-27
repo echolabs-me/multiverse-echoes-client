@@ -62,6 +62,6 @@
   "displayName": "표시 이름",
   "privacyPolicy": "개인정보 처리방침",
   "deleteAccount": "계정 삭제",
-  "subject": "제목",
+  "subject": "문의 유형",
   "emailGreeting": "안녕하세요{% if user_name %} {{ user_name }}님{% endif %},"
 }

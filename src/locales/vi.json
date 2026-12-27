@@ -417,7 +417,7 @@
     "discordComingSoon": "Tính năng tích hợp Discord sắp ra mắt. Hãy đón chờ nhé!",
     "apiKeyComingSoon": "Tính năng quản lý khóa API sẽ có trong một bản cập nhật sau này.",
     "deleteAccount": "Xóa tài khoản",
-    "deleteAccountWarning": "Thao tác này sẽ xóa vĩnh viễn tài khoản của bạn và mọi dữ liệu liên quan sau thời gian gia hạn 30 ngày.",
+    "deleteAccountWarning": "Thao tác này sẽ xóa vĩnh viễn tài khoản của bạn và toàn bộ dữ liệu liên quan sau thời gian ân hạn 30 ngày.",
     "deleteAccountConfirm": "Nhập DELETE để xác nhận",
     "deleteAccountGrace_other": "Tài khoản của bạn đã được lên lịch xóa. Bạn có {{days}} ngày để hủy.",
     "cancelDeletion": "Hủy yêu cầu xóa",
@@ -480,7 +480,7 @@
     "title": "Xuất câu chuyện của Echo",
     "subtitle": "Xuất câu chuyện của {{name}} thành tệp",
     "subtitleMultiple": "Xuất câu chuyện của các Echoes đã chọn thành tệp",
-    "disclaimer": "Bản xuất này chứa nội dung do AI tạo ra. Câu chuyện được công cụ mô phỏng tự động tạo nên và không đại diện cho sự kiện có thật hoặc người thật.",
+    "disclaimer": "Nội dung này được tạo ra một cách tự động bởi một mô phỏng AI và không phản ánh các sự kiện có thật hay quan điểm của bất kỳ người thật nào.",
     "selectFormat": "Chọn định dạng",
     "formatText": "Văn bản thuần túy",
     "formatTextDesc": "Định dạng tường thuật dễ đọc",
@@ -499,7 +499,7 @@
     "comingPostLaunch": "Sẽ có sau khi ra mắt",
     "selectEchoes": "Chọn Echoes để xuất",
     "selectAll": "Chọn tất cả",
-    "dateRange": "Lọc theo khoảng thời gian (không bắt buộc)",
+    "dateRange": "Lọc theo khoảng ngày (không bắt buộc, ngày tính theo UTC)",
     "dateFrom": "Từ ngày",
     "dateTo": "Đến ngày",
     "download": "Tải xuống",
@@ -592,9 +592,9 @@
     "moderators": {
       "headingCount": "Người kiểm duyệt hiện tại ({{number}})",
       "promote": "Bổ nhiệm",
-      "promotePlaceholder": "ID người dùng cần thăng cấp lên Người kiểm duyệt",
+      "promotePlaceholder": "ID của người dùng cần bổ nhiệm làm người kiểm duyệt",
       "demote": "Bãi nhiệm",
-      "empty": "Chưa có Người kiểm duyệt nào. Hãy thăng cấp một người dùng Tiêu chuẩn bằng ID người dùng của họ.",
+      "empty": "Chưa có người kiểm duyệt nào. Hãy bổ nhiệm một người dùng thường bằng ID người dùng của họ.",
       "updatedAt": "Cập nhật lúc"
     },
     "feedbackQueue": "Hàng đợi góp ý",
@@ -729,7 +729,7 @@
           "provider": "Nhà cung cấp",
           "phase": "Giai đoạn",
           "periodEnd": "Kỳ kết thúc",
-          "graceUntil": "Thời gian gia hạn đến",
+          "graceUntil": "Ân hạn đến",
           "lastNotified": "Thông báo gần nhất",
           "actions": "Thao tác"
         },
@@ -737,7 +737,7 @@
           "active": "Đang hoạt động",
           "renewalPending": "Chờ gia hạn",
           "renewalImminent": "Sắp gia hạn",
-          "gracePeriod": "Thời gian gia hạn",
+          "gracePeriod": "Thời gian ân hạn",
           "lapsed": "Đã hết hiệu lực"
         },
         "empty": "Không có mục nhắc thanh toán nào.",
@@ -1108,7 +1108,7 @@
     "connectingShort": "Đang kết nối...",
     "durationWarning": "Cuộc gọi kết thúc sau {{time}}",
     "serverTimeout": "Máy chủ thoại không khả dụng",
-    "you": "You"
+    "you": "Bạn"
   },
   "moods": {
     "happy": "Vui vẻ",

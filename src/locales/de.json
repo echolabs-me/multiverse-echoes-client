@@ -484,7 +484,7 @@
     "title": "Echo-Geschichte exportieren",
     "subtitle": "Die Geschichte von {{name}} als Datei exportieren",
     "subtitleMultiple": "Die Geschichten ausgewählter Echoes als Datei exportieren",
-    "disclaimer": "Dieser Export enthält KI-generierte Inhalte. Die Erzählung wurde von der Simulations-Engine autonom erstellt und stellt keine realen Ereignisse oder realen Personen dar.",
+    "disclaimer": "Dieser Inhalt wurde autonom von einer KI-Simulation generiert und stellt weder reale Ereignisse noch die Ansichten einer realen Person dar.",
     "selectFormat": "Format wählen",
     "formatText": "Nur Text",
     "formatTextDesc": "Gut lesbares Erzählformat",
@@ -503,7 +503,7 @@
     "comingPostLaunch": "Kommt nach dem Start",
     "selectEchoes": "Echoes für den Export auswählen",
     "selectAll": "Alle auswählen",
-    "dateRange": "Nach Zeitraum filtern (optional)",
+    "dateRange": "Nach Zeitraum filtern (optional, Tage in UTC)",
     "dateFrom": "Von",
     "dateTo": "Bis",
     "download": "Herunterladen",
@@ -1114,7 +1114,7 @@
     "connectingShort": "Verbindung wird hergestellt …",
     "durationWarning": "Anruf endet in {{time}}",
     "serverTimeout": "Sprachserver nicht verfügbar",
-    "you": "You"
+    "you": "Sie"
   },
   "moods": {
     "happy": "Glücklich",
@@ -1598,7 +1598,7 @@
       "commit": "Entscheidungen bestätigen",
       "cancel": "Abbrechen – später entscheiden",
       "successMessage": "Ihre Entscheidungen zum Downgrade wurden übernommen.",
-      "upgradeBackHeld": "Mit „{{upgradeBack}}“ markierte Shards bleiben bis zum Ablauf der Entscheidungsfrist „{{included}}“ und werden dann archiviert, sofern Sie nicht wieder upgraden. Alle anderen Entscheidungen wurden übernommen."
+      "upgradeBackHeld": "Shards mit der Auswahl „{{upgradeBack}}“ behalten den Status „{{included}}“, bis die Entscheidungsfrist abläuft, und werden dann archiviert, sofern Sie bis dahin nicht zum höheren Tarif zurückgekehrt sind. Alle anderen Entscheidungen wurden umgesetzt."
     },
     "deletion": {
       "echoHibernatedBanner": "Dieses Echo wurde in den Winterschlaf versetzt und wird am {{date}} gelöscht, sofern Sie nicht zurück zum höheren Tarif wechseln oder einen Platz freigeben, um es aufzuwecken.",

@@ -1,6 +1,6 @@
 {
   "title": "Pernyataan Aksesibilitas",
-  "lastUpdated": "23 Desember 2026",
+  "lastUpdated": "26 Desember 2026",
   "sections": [
     {
       "heading": "Komitmen kami",
@@ -58,7 +58,7 @@
           "type": "ul",
           "items": [
             "**Pengujian pembaca layar secara manual** — Kami memiliki pengujian otomatis dengan axe-core, tetapi belum menyelesaikan pengujian manual yang menyeluruh dengan NVDA, JAWS, atau VoiceOver. Pengujian ini direncanakan sebelum peluncuran publik.",
-            "**Bahasa kanan ke kiri (RTL)** — Antarmuka menggunakan properti logis CSS sebagai persiapan untuk dukungan RTL, tetapi tata letak RTL belum diuji sepenuhnya.",
+            "**Bahasa yang ditulis dari kanan ke kiri (RTL)** — Bahasa Arab dan Urdu didukung, dan tata letak situs serta aplikasi dalam kedua bahasa tersebut disusun dari kanan ke kiri. Pengujian manual menyeluruh terhadap tata letak itu masih akan dilakukan.",
             "**Bahasa selain bahasa Inggris** — Situs dan aplikasi tersedia dalam 21 bahasa. Terjemahannya dibuat oleh mesin dan belum diperiksa oleh penutur masing-masing bahasa."
           ]
         }

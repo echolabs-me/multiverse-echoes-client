@@ -480,7 +480,7 @@
     "title": "Ekspor Kisah Echo",
     "subtitle": "Ekspor kisah {{name}} sebagai file",
     "subtitleMultiple": "Ekspor kisah Echoes yang dipilih sebagai file",
-    "disclaimer": "Ekspor ini berisi konten buatan AI. Narasinya dibuat secara otonom oleh mesin simulasi dan tidak menggambarkan peristiwa nyata atau orang nyata.",
+    "disclaimer": "Konten ini dihasilkan secara otonom oleh simulasi AI dan tidak menggambarkan peristiwa nyata ataupun mewakili pandangan orang sungguhan mana pun.",
     "selectFormat": "Pilih format",
     "formatText": "Teks Biasa",
     "formatTextDesc": "Format naratif yang mudah dibaca manusia",
@@ -499,7 +499,7 @@
     "comingPostLaunch": "Hadir setelah peluncuran",
     "selectEchoes": "Pilih Echoes untuk diekspor",
     "selectAll": "Pilih Semua",
-    "dateRange": "Filter menurut rentang tanggal (opsional)",
+    "dateRange": "Filter menurut rentang tanggal (opsional, hari dalam UTC)",
     "dateFrom": "Dari",
     "dateTo": "Sampai",
     "download": "Unduh",
@@ -1108,7 +1108,7 @@
     "connectingShort": "Menghubungkan...",
     "durationWarning": "Panggilan berakhir dalam {{time}}",
     "serverTimeout": "Server suara tidak tersedia",
-    "you": "You"
+    "you": "Anda"
   },
   "moods": {
     "happy": "Bahagia",
@@ -1585,7 +1585,7 @@
       "buyAddon": "Beli add-on ($4.99/bln)",
       "upgradeBack": "Kembali ke paket lebih tinggi",
       "archive": "Arsipkan (disimpan 90 hari)",
-      "archiveWarning": "Langkah simulasi Shard ini segera berhenti, dan Shard akan dihapus setelah 90 hari kecuali Anda memulihkannya dengan meningkatkan paket kembali atau membeli add-on.",
+      "archiveWarning": "Shard langsung berhenti menjalankan langkah simulasi dan akan dihapus setelah 90 hari, kecuali jika Anda memulihkannya dengan kembali ke paket lebih tinggi atau membeli add-on.",
       "commit": "Terapkan keputusan",
       "cancel": "Batal — putuskan nanti",
       "successMessage": "Keputusan turun paket Anda telah diterapkan.",
@@ -1594,7 +1594,7 @@
     "deletion": {
       "echoHibernatedBanner": "Echo ini sedang dihibernasikan dan akan dihapus pada {{date}} kecuali Anda kembali ke paket lebih tinggi atau mengosongkan satu slot untuk membangunkannya.",
       "echoDeletesOn": "Dihapus pada {{date}}",
-      "shardArchivedBanner": "Shard ini diarsipkan. Langkah simulasinya berhenti dan Shard ini akan dihapus pada {{date}} kecuali Anda memulihkannya dengan kembali ke paket semula atau membeli add-on.",
+      "shardArchivedBanner": "Shard ini diarsipkan. Langkah simulasinya berhenti dan Shard ini akan dihapus pada {{date}}, kecuali jika Anda memulihkannya dengan kembali ke paket lebih tinggi atau membeli add-on.",
       "shardDeletesOn": "Dihapus pada {{date}}",
       "consent": {
         "title": "Konfirmasi turun paket Anda",
@@ -1609,7 +1609,7 @@
         "shardsHeader": "Shards Pribadi",
         "shardsDecisionCount_other": "{{count}} Shards Pribadi memerlukan keputusan di layar berikutnya: Beli sebagai add-on, kembali ke paket lebih tinggi, atau arsipkan.",
         "shardsNoneToDecide": "Tidak ada keputusan Shard Pribadi yang diperlukan untuk turun paket ini.",
-        "shardsDeletion": "Shards yang Anda pilih untuk diarsipkan akan dihapus permanen 90 hari setelah konfirmasi kecuali Anda memulihkannya dengan membeli add-on atau kembali ke paket semula.",
+        "shardsDeletion": "Shards yang Anda pilih untuk diarsipkan akan dihapus secara permanen 90 hari setelah keputusan diterapkan, kecuali jika Anda memulihkannya dengan membeli add-on atau kembali ke paket lebih tinggi.",
         "checkboxLabel": "Saya memahami perubahan ini dan bahwa Echoes yang dihibernasikan serta Shards yang diarsipkan akan dihapus permanen setelah 90 hari kecuali saya mengambil tindakan.",
         "proceed": "Lanjutkan ke keputusan",
         "retry": "Coba lagi"

@@ -488,7 +488,7 @@
     "title": "Exporter l’histoire de l’Echo",
     "subtitle": "Exporter l’histoire de {{name}} dans un fichier",
     "subtitleMultiple": "Exporter les histoires des Echoes sélectionnés dans un fichier",
-    "disclaimer": "Cet export contient du contenu généré par IA. Le récit a été créé de manière autonome par le moteur de simulation et ne représente pas des événements réels ni des personnes réelles.",
+    "disclaimer": "Ce contenu a été généré de manière autonome par une simulation d’IA et ne représente ni des événements réels ni les opinions d’une quelconque personne réelle.",
     "selectFormat": "Choisir le format",
     "formatText": "Texte brut",
     "formatTextDesc": "Format narratif facile à lire",
@@ -507,7 +507,7 @@
     "comingPostLaunch": "Disponible après le lancement",
     "selectEchoes": "Sélectionnez les Echoes à exporter",
     "selectAll": "Tout sélectionner",
-    "dateRange": "Filtrer par période (facultatif)",
+    "dateRange": "Filtrer par période (facultatif, jours en UTC)",
     "dateFrom": "Du",
     "dateTo": "Au",
     "download": "Télécharger",
@@ -1120,7 +1120,7 @@
     "connectingShort": "Connexion…",
     "durationWarning": "L’appel se termine dans {{time}}",
     "serverTimeout": "Serveur vocal non disponible",
-    "you": "You"
+    "you": "Vous"
   },
   "moods": {
     "happy": "Heureux",
@@ -1402,10 +1402,10 @@
       "waitlistCount_one": "{{count, number}} personne attend déjà",
       "waitlistCount_many": "{{count, number}} de personnes attendent déjà",
       "waitlistCount_other": "{{count, number}} personnes attendent déjà",
-      "builtBy": "Built by a solo founder. 95,000 lines of code."
+      "builtBy": "Créé par un fondateur en solo. 95 000 lignes de code."
     },
     "founder": {
-      "brief": "Built by a 56-year-old who can't write a line of code. 95,000 lines of Rust and TypeScript.",
+      "brief": "Créé par une personne de 56 ans qui ne sait pas écrire une ligne de code. 95 000 lignes de Rust et de TypeScript.",
       "readMore": "Lire toute l’histoire"
     },
     "finalCta": {
@@ -1441,12 +1441,12 @@
     },
     "about": {
       "title": "À propos d’EchoLabsME — L’histoire du fondateur",
-      "metaDesc": "Créé par un fondateur non technique de 56 ans. 95 000 lignes de code. L'histoire de Multiverse Echoes.",
+      "metaDesc": "Créé par un fondateur de 56 ans sans formation technique. 95 000 lignes de code. L’histoire de Multiverse Echoes.",
       "originTitle": "L’origine",
       "originP1": "En février 2026, un consultant en stratégie de 56 ans qui n’avait jamais écrit une ligne de code s’est installé avec Claude et a demandé : « Et si vous pouviez créer une version IA de vous-même, la plonger dans une vie complètement différente et simplement… regarder ce qui se passe ? »",
       "originP2": "Cette question est devenue Multiverse Echoes — une plateforme de simulation de vie autonome où des Echoes IA de personnes réelles mènent une vie indépendante dans des mondes parallèles à thème, écrivent leur journal intime, nouent des relations et prennent des décisions que leurs créateurs n’avaient jamais prévues.",
       "buildTitle": "La construction",
-      "buildP1": "L'intégralité de la plateforme — 95 000 lignes de Rust et TypeScript — a été construite en partenariat avec Claude AI. Chaque ligne de code, chaque décision architecturale, chaque script de déploiement.",
+      "buildP1": "La plateforme entière — 95 000 lignes de Rust et de TypeScript — a été construite en partenariat avec Claude AI. Chaque ligne de code, chaque décision d’architecture, chaque script de déploiement.",
       "buildP2": "Le moteur fonctionne sur un seul GPU NVIDIA B200. Il traite 500 vies autonomes d’Echoes toutes les 9 minutes — chacune avec des entrées de journal, des images cinématographiques générées par IA, une synthèse vocale et une narration vidéo avec synchronisation labiale. Le tout en 21 langues.",
       "stackTitle": "Les technologies",
       "stackEngine": "Moteur",

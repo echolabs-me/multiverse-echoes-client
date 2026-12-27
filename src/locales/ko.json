@@ -480,7 +480,7 @@
     "title": "Echo 이야기 내보내기",
     "subtitle": "{{name}}의 이야기를 파일로 내보내요",
     "subtitleMultiple": "선택한 Echoes의 이야기를 파일로 내보내요",
-    "disclaimer": "이 내보내기 파일에는 AI 생성 콘텐츠가 포함되어 있어요. 이야기는 시뮬레이션 엔진이 자율적으로 만들었으며, 실제 사건이나 실존 인물을 나타내지 않아요.",
+    "disclaimer": "이 콘텐츠는 AI 시뮬레이션이 자율적으로 생성한 것이며, 실제 사건이나 실존 인물의 견해를 나타내지 않아요.",
     "selectFormat": "형식 선택",
     "formatText": "일반 텍스트",
     "formatTextDesc": "사람이 읽기 쉬운 이야기 형식",
@@ -499,7 +499,7 @@
     "comingPostLaunch": "출시 후 제공 예정",
     "selectEchoes": "내보낼 Echoes 선택",
     "selectAll": "모두 선택",
-    "dateRange": "기간으로 필터링(선택 사항)",
+    "dateRange": "기간으로 필터링(선택 사항, UTC 날짜 기준)",
     "dateFrom": "시작일",
     "dateTo": "종료일",
     "download": "다운로드",
@@ -591,10 +591,10 @@
     "tabShareTokens": "공유 링크",
     "moderators": {
       "headingCount": "현재 모더레이터({{number}})",
-      "promote": "콘텐츠 관리자로 지정",
-      "promotePlaceholder": "모더레이터로 승격할 사용자 ID",
-      "demote": "콘텐츠 관리자 해제",
-      "empty": "아직 모더레이터가 없어요. 사용자 ID로 일반 사용자를 승격해 주세요.",
+      "promote": "모더레이터로 지정",
+      "promotePlaceholder": "모더레이터로 지정할 사용자 ID",
+      "demote": "모더레이터 해제",
+      "empty": "아직 모더레이터가 없어요. 일반 사용자의 사용자 ID를 입력해 모더레이터로 지정하세요.",
       "updatedAt": "업데이트 날짜"
     },
     "feedbackQueue": "피드백 대기열",
@@ -1108,7 +1108,7 @@
     "connectingShort": "연결 중...",
     "durationWarning": "통화 종료까지 {{time}}",
     "serverTimeout": "음성 서버를 사용할 수 없어요",
-    "you": "You"
+    "you": "회원님"
   },
   "moods": {
     "happy": "행복한",
@@ -1609,7 +1609,7 @@
         "shardsHeader": "비공개 Shards",
         "shardsDecisionCount_other": "비공개 Shards {{count}}개는 다음 화면에서 결정이 필요해요. 추가 상품으로 구매, 이전 상위 플랜으로 복귀, 보관 중에서 선택해 주세요.",
         "shardsNoneToDecide": "이번 다운그레이드에서는 비공개 Shard에 대해 결정할 것이 없어요.",
-        "shardsDeletion": "보관하기로 선택한 Shards는 추가 상품을 구매하거나 다시 업그레이드해 복원하지 않으면 확정 후 90일이 지나 영구 삭제돼요.",
+        "shardsDeletion": "보관하기로 선택한 Shards는 추가 상품을 구매하거나 이전 상위 플랜으로 복귀해 복원하지 않으면 확정 90일 후에 영구 삭제돼요.",
         "checkboxLabel": "이 변경 사항을 이해했으며, 제가 조치하지 않으면 겨울잠을 자는 Echoes와 보관된 Shards가 90일 후 영구 삭제된다는 것을 알고 있어요.",
         "proceed": "결정 단계로 이동",
         "retry": "다시 시도"
@@ -1633,7 +1633,7 @@
     "description": "질문, 언론 문의, 버그 제보 등 무엇이든 여기로 보내 주세요. 48시간 이내에 답변을 드릴게요.",
     "labelName": "이름",
     "labelEmail": "이메일",
-    "labelSubject": "제목",
+    "labelSubject": "문의 유형",
     "labelMessage": "메시지",
     "subjectGeneral": "일반 문의",
     "subjectBug": "버그 제보",
@@ -1650,7 +1650,7 @@
     "errorNameRequired": "이름을 입력해 주세요.",
     "errorNameTooLong": "이름이 너무 길어요(최대 100자).",
     "errorInvalidEmail": "올바른 이메일 주소를 입력해 주세요.",
-    "errorSelectSubject": "제목을 선택해 주세요.",
+    "errorSelectSubject": "문의 유형을 선택해 주세요.",
     "errorMessageRequired": "메시지를 입력해 주세요.",
     "errorMessageTooLong_other": "메시지가 너무 길어요(최대 {{max}}자).",
     "errorCaptcha": "캡차를 완료해 주세요.",

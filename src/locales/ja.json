@@ -480,7 +480,7 @@
     "title": "Echoのストーリーをエクスポート",
     "subtitle": "{{name}}のストーリーをファイルとしてエクスポートします",
     "subtitleMultiple": "選択したEchoesのストーリーをファイルとしてエクスポートします",
-    "disclaimer": "このエクスポートにはAI生成コンテンツが含まれています。ストーリーはシミュレーションエンジンが自律的に作成したものであり、実在の出来事や人物を表すものではありません。",
+    "disclaimer": "このコンテンツは、AIシミュレーションによって自律的に生成されたものであり、実際の出来事や実在の人物の見解を示すものではありません。",
     "selectFormat": "形式を選択",
     "formatText": "プレーンテキスト",
     "formatTextDesc": "人が読みやすい物語形式",
@@ -499,7 +499,7 @@
     "comingPostLaunch": "リリース後に提供予定",
     "selectEchoes": "エクスポートするEchoesを選択",
     "selectAll": "すべて選択",
-    "dateRange": "期間で絞り込む（任意）",
+    "dateRange": "期間で絞り込む（任意、日付はUTC）",
     "dateFrom": "開始日",
     "dateTo": "終了日",
     "download": "ダウンロード",
@@ -1108,7 +1108,7 @@
     "connectingShort": "接続しています…",
     "durationWarning": "通話終了まで{{time}}",
     "serverTimeout": "音声サーバーを利用できません",
-    "you": "You"
+    "you": "あなた"
   },
   "moods": {
     "happy": "嬉しい",
@@ -1576,7 +1576,7 @@
       "sessionExpired": "ダウングレードに関する保留中の選択はありません。",
       "errorGeneric": "ダウングレードのセッションを読み込む際に問題が発生しました。",
       "pickIncludedTitle": "{{oldTier}}から{{newTier}}に移行します。",
-      "pickIncludedSubtitle": "「プラン込み」として残すプライベートShardを一つ選んでください。ほかのプライベートShardについては、次の画面で決定が必要です。",
+      "pickIncludedSubtitle": "「プランに含む」として残すプライベートShardを一つ選んでください。ほかのプライベートShardについては、次の画面で決定が必要です。",
       "shardDecisionTitle": "{{oldTier}}から{{newTier}}に移行します。プラン込みの枠から外れた各プライベートShardの扱いを決めてください。",
       "timeoutWarning_other": "選択の期限まで残り約{{hours}}時間です。期限までに選択されなかったShardsは、自動的にアーカイブされます。",
       "keepingIncluded": "{{shard}}は引き続きプランに含まれます。",
@@ -1589,7 +1589,7 @@
       "commit": "選択を確定",
       "cancel": "キャンセル（後で決める）",
       "successMessage": "ダウングレードに関する選択内容が適用されました。",
-      "upgradeBackHeld": "「{{upgradeBack}}」を選んだShardsは、選択期限まで「{{included}}」のままです。期限までに元のプランへアップグレードしない場合は、その時点でアーカイブされます。その他の選択内容は適用されました。"
+      "upgradeBackHeld": "「{{upgradeBack}}」を選んだShardsは、決定の期限まで「{{included}}」のままです。期限までに実際に上位プランに戻さない場合は、その時点でアーカイブされます。その他の決定はすでに適用されています。"
     },
     "deletion": {
       "echoHibernatedBanner": "このEchoは冬眠中です。上位プランに戻すか、枠を空けて目覚めさせない限り、{{date}}に削除されます。",
@@ -1609,7 +1609,7 @@
         "shardsHeader": "プライベートShards",
         "shardsDecisionCount_other": "{{count}}件のプライベートShardsについて、次の画面で「アドオンとして購入」「上位プランに戻す」「アーカイブ」のいずれかを決定する必要があります。",
         "shardsNoneToDecide": "今回のダウングレードでは、プライベートShardに関する選択は必要ありません。",
-        "shardsDeletion": "アーカイブを選択したShardsは、アドオンの購入または元のプランへのアップグレードによって復元しない限り、確定から90日後に完全に削除されます。",
+        "shardsDeletion": "アーカイブすることを選んだShardsは、アドオンを購入するか上位プランに戻して復元しない限り、決定の確定から90日後に完全に削除されます。",
         "checkboxLabel": "これらの変更内容と、自分で対応しない限り、冬眠中のEchoesとアーカイブされたShardsが90日後に完全に削除されることを理解しました。",
         "proceed": "選択に進む",
         "retry": "再試行"

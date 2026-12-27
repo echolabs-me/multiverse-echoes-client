@@ -484,7 +484,7 @@
     "title": "Echo hikâyesini dışa aktarın",
     "subtitle": "{{name}} adlı Echo’nun hikâyesini dosya olarak dışa aktarın",
     "subtitleMultiple": "Seçili Echoes hikâyelerini dosya olarak dışa aktarın",
-    "disclaimer": "Bu dışa aktarım, yapay zekâ tarafından üretilmiş içerik barındırır. Anlatı, simülasyon motoru tarafından otonom olarak oluşturulmuştur; gerçek olayları veya gerçek kişileri temsil etmez.",
+    "disclaimer": "Bu içerik bir yapay zekâ simülasyonu tarafından otonom olarak üretilmiştir; gerçek olayları veya herhangi bir gerçek kişinin görüşlerini yansıtmaz.",
     "selectFormat": "Biçim seçin",
     "formatText": "Düz metin",
     "formatTextDesc": "Kolay okunur anlatı biçimi",
@@ -503,7 +503,7 @@
     "comingPostLaunch": "Lansmandan sonra geliyor",
     "selectEchoes": "Dışa aktarılacak Echoes öğelerini seçin",
     "selectAll": "Tümünü seçin",
-    "dateRange": "Tarih aralığına göre filtreleyin (isteğe bağlı)",
+    "dateRange": "Tarih aralığına göre filtreleyin (isteğe bağlı, günler UTC’ye göredir)",
     "dateFrom": "Başlangıç",
     "dateTo": "Bitiş",
     "download": "İndirin",
@@ -1114,7 +1114,7 @@
     "connectingShort": "Bağlanıyor...",
     "durationWarning": "Aramanın bitmesine kalan süre: {{time}}",
     "serverTimeout": "Ses sunucusu kullanılamıyor",
-    "you": "You"
+    "you": "Siz"
   },
   "moods": {
     "happy": "Mutlu",
@@ -1601,7 +1601,7 @@
       "upgradeBackHeld": "{{upgradeBack}} olarak işaretlenen Shards, karar süresi dolana kadar {{included}} olarak kalır; üst plana geri dönmezseniz süre dolduğunda arşivlenir. Diğer tüm kararlar uygulandı."
     },
     "deletion": {
-      "echoHibernatedBanner": "Bu Echo kış uykusunda. Üst plana geri dönmezseniz veya onu uyandırmak için yer açmazsanız {{date}} tarihinde silinecek.",
+      "echoHibernatedBanner": "Bu Echo kış uykusunda ve {{date}} tarihinde silinecek. Bunu önlemek için o tarihten önce üst plana geri dönmeniz ya da bir yer açarak onu uyandırmanız yeterlidir.",
       "echoDeletesOn": "Silinme tarihi: {{date}}",
       "shardArchivedBanner": "Bu Shard arşivlendi. Zaman adımları durur ve planınızı yeniden yükselterek veya ek paketi satın alarak geri yüklemezseniz {{date}} tarihinde silinir.",
       "shardDeletesOn": "Silinme tarihi: {{date}}",
@@ -1616,12 +1616,12 @@
         "echoesHibernateCount_other": "Size ait {{total}} Echoes içinden {{count}} tanesi kış uykusuna yatırılacak.",
         "echoesNoneHibernated_one": "Echoes arasından hiçbiri kış uykusuna yatırılmayacak. Sahip olduğunuz {{total}} Echo, {{newTier}} planının {{cap}} olan sınırını aşmıyor.",
         "echoesNoneHibernated_other": "Echoes arasından hiçbiri kış uykusuna yatırılmayacak. {{total}} tanesinin tümü, {{newTier}} planının {{cap}} olan sınırını aşmıyor.",
-        "echoesDeletion": "Kış uykusundaki Echoes, bu süre dolmadan yer açarak onları uyandırmazsanız veya üst plana geri dönmezseniz, kararlarınızı onaylamanızdan 90 gün sonra kalıcı olarak silinir.",
+        "echoesDeletion": "Kış uykusundaki Echoes, kararlarınızı onaylamanızdan 90 gün sonra kalıcı olarak silinir. Bunu önlemek için bu süre dolmadan yer açarak onları uyandırmanız ya da üst plana geri dönmeniz yeterlidir.",
         "shardsHeader": "Özel Shards",
         "shardsDecisionCount_one": "{{count}} Özel Shard için bir sonraki ekranda karar vermeniz gerekiyor: Ek paket olarak satın al, üst plana geri dön veya arşivle.",
         "shardsDecisionCount_other": "{{count}} Özel Shards için bir sonraki ekranda karar vermeniz gerekiyor: Ek paket olarak satın al, üst plana geri dön veya arşivle.",
         "shardsNoneToDecide": "Bu alt plana geçişte hiçbir Özel Shard için karar vermeniz gerekmiyor.",
-        "shardsDeletion": "Arşivlemeyi seçtiğiniz Shards, ek paketi satın alarak veya önceki planınıza dönerek geri yüklemezseniz onayınızdan 90 gün sonra kalıcı olarak silinir.",
+        "shardsDeletion": "Arşivlemeyi seçtiğiniz Shards, kararlarınızı onaylamanızdan 90 gün sonra kalıcı olarak silinir. Bunu önlemek için bu süre dolmadan ek paketi satın alarak ya da üst plana geri dönerek onları geri yüklemeniz yeterlidir.",
         "checkboxLabel": "Bu değişiklikleri ve ben işlem yapmazsam kış uykusundaki Echoes ile arşivlenen Shards için 90 gün sonra kalıcı silme uygulanacağını anlıyorum.",
         "proceed": "Kararlara geç",
         "retry": "Yeniden dene"

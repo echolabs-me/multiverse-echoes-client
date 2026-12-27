@@ -1267,7 +1267,7 @@
       "note": "The page where one writes to us, and the link that opens it."
     },
     "shardBrowser.empty": {
-      "note": "Said where the list is empty: there are none at all so far. Not that those there are aren’t public."
+      "note": "Said where the list is empty: there are none at all so far. Not that those there are aren’t public. Not “none of the public Shards” either, which says that there are some."
     },
     "userProfile.echoesEmpty": {
       "note": "Said where the list is empty: there are none at all so far. Not that those there are aren’t public."
@@ -1294,7 +1294,7 @@
       "note": "An access list says who may enter. “Private Shards” is said as the glossary says it, in the plural, whatever the grammar of the words around it asks."
     },
     "errors.PRIVATE_SHARD_LIMIT": {
-      "note": "The person can make no more. “Plan” is the word for a tier."
+      "note": "The person can make no more. “Plan” is the word for a tier. “Shards” stands in it in the plural, as the English has it, whatever the grammar of the words around it asks."
     },
     "tiers.features.*": {
       "note": "A line in a plan’s list of what it has. Write each number as a digit, also where the language would say one or two in words. Echo, Echoes, Shard and Shards stand in it in Latin letters, in the English form that is used here, whatever the grammar asks after a number."
@@ -1398,7 +1398,7 @@
       "note": "Told to a person who tries to write. Here “mute” is what a moderator does in a channel: for a time the person may not write there. Not a sound switched off. These two texts say it with one word: this one, and the one that says how long it lasts."
     },
     "errors.INVALID_DURATION": {
-      "note": "Told to a moderator. Here “mute” is what a moderator does in a channel: for a time the person may not write there. Not a sound switched off. These two texts say it with one word: this one, and the one that says that one is muted."
+      "note": "Told to a moderator. Here “mute” is what a moderator does in a channel: for a time the person may not write there. Not a sound switched off. These two texts say it with one word: this one, and the one that says that one is muted. Write each number as a digit, the 1 of “1 hour” too."
     },
     "errors.SELF_RELATIONSHIP": {
       "note": "Follow, block and mute are the buttons on a person’s page: the same words as there."

@@ -1,6 +1,6 @@
 {
   "title": "Erişilebilirlik Beyanı",
-  "lastUpdated": "23 Aralık 2026",
+  "lastUpdated": "26 Aralık 2026",
   "sections": [
     {
       "heading": "Taahhüdümüz",
@@ -58,7 +58,7 @@
           "type": "ul",
           "items": [
             "**Manuel ekran okuyucu testleri** — axe-core ile otomatik testler yapıyoruz ancak NVDA, JAWS veya VoiceOver ile kapsamlı manuel testleri henüz tamamlamadık. Bunun genel kullanıma açılıştan önce yapılması planlanıyor.",
-            "**Sağdan sola (RTL) yazılan diller** — Arayüz, RTL desteğine hazırlık olarak CSS mantıksal özelliklerini kullanır ancak RTL düzeni henüz tam olarak test edilmemiştir.",
+            "**Sağdan sola yazılan (RTL) diller** — Arapça ve Urduca desteklenir; site ve uygulama bu dillerde sağdan sola doğru düzenlenir. Bu düzenin elle yapılacak kapsamlı testi ise henüz gerçekleştirilmedi.",
             "**İngilizce dışındaki diller** — Site ve uygulama 21 dilde sunuluyor. Çeviriler makine tarafından yapıldı ve henüz her dilde insanlar tarafından kontrol edilmedi."
           ]
         }

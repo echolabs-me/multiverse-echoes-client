@@ -1,6 +1,6 @@
 {
   "title": "Penyata Kebolehcapaian",
-  "lastUpdated": "23 Disember 2026",
+  "lastUpdated": "26 Disember 2026",
   "sections": [
     {
       "heading": "Komitmen kami",
@@ -58,7 +58,7 @@
           "type": "ul",
           "items": [
             "**Ujian manual pembaca skrin** — Kami mempunyai ujian automatik dengan axe-core tetapi belum menyelesaikan ujian manual yang menyeluruh dengan NVDA, JAWS atau VoiceOver. Ujian ini dirancang sebelum pelancaran awam.",
-            "**Bahasa kanan ke kiri (RTL)** — Antara muka menggunakan sifat logik CSS sebagai persediaan untuk sokongan RTL, tetapi susun atur RTL belum diuji sepenuhnya.",
+            "**Bahasa kanan ke kiri (RTL)** — Bahasa Arab dan bahasa Urdu disokong, dan laman web serta aplikasi disusun dari kanan ke kiri dalam bahasa tersebut. Ujian penuh secara manual bagi susun atur itu masih belum dilakukan.",
             "**Bahasa selain bahasa Inggeris** — Laman web dan aplikasi tersedia dalam 21 bahasa. Terjemahan dibuat oleh mesin dan belum disemak oleh manusia dalam setiap bahasa."
           ]
         }

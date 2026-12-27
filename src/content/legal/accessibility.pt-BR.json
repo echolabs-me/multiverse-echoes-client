@@ -1,6 +1,6 @@
 {
   "title": "Declaração de acessibilidade",
-  "lastUpdated": "23 de dezembro de 2026",
+  "lastUpdated": "26 de dezembro de 2026",
   "sections": [
     {
       "heading": "Nosso compromisso",
@@ -58,7 +58,7 @@
           "type": "ul",
           "items": [
             "**Testes manuais com leitores de tela** — Temos testes automatizados com o axe-core, mas ainda não concluímos testes manuais abrangentes com NVDA, JAWS ou VoiceOver. Isso está planejado para antes do lançamento público.",
-            "**Idiomas da direita para a esquerda (RTL)** — A interface usa propriedades lógicas de CSS em preparação para a compatibilidade com RTL, mas o layout RTL ainda não foi totalmente testado.",
+            "**Idiomas escritos da direita para a esquerda (RTL)** — Há suporte para o árabe e o urdu, e o site e o aplicativo são dispostos da direita para a esquerda nesses idiomas. Um teste manual completo desse layout ainda está por vir.",
             "**Idiomas além do inglês** — O site e o aplicativo estão em 21 idiomas. As traduções foram feitas por uma máquina e ainda não foram verificadas por pessoas em cada idioma."
           ]
         }

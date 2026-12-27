@@ -1,6 +1,6 @@
 {
   "title": "Erklärung zur Barrierefreiheit",
-  "lastUpdated": "23. Dezember 2026",
+  "lastUpdated": "26. Dezember 2026",
   "sections": [
     {
       "heading": "Unser Engagement",
@@ -58,7 +58,7 @@
           "type": "ul",
           "items": [
             "**Manuelle Screenreader-Tests** – Wir testen automatisiert mit axe-core, haben aber umfassende manuelle Tests mit NVDA, JAWS oder VoiceOver noch nicht abgeschlossen. Diese sind vor dem öffentlichen Start geplant.",
-            "**Von rechts nach links geschriebene Sprachen (RTL)** – Die Oberfläche verwendet logische CSS-Eigenschaften zur Vorbereitung auf die RTL-Unterstützung, das RTL-Layout wurde jedoch noch nicht vollständig getestet.",
+            "**Von rechts nach links geschriebene Sprachen (RTL)** – Arabisch und Urdu werden unterstützt, und die Website und die App sind in diesen Sprachen von rechts nach links aufgebaut. Ein vollständiger manueller Test dieses Layouts steht noch aus.",
             "**Andere Sprachen als Englisch** – Die Website und die App sind in 21 Sprachen verfügbar. Die Übersetzungen wurden maschinell erstellt und noch nicht in jeder Sprache von Menschen geprüft."
           ]
         }

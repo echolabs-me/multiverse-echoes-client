@@ -1,6 +1,6 @@
 {
   "title": "Tuyên bố về khả năng tiếp cận",
-  "lastUpdated": "23 tháng 12, 2026",
+  "lastUpdated": "26 tháng 12, 2026",
   "sections": [
     {
       "heading": "Cam kết của chúng tôi",
@@ -58,7 +58,7 @@
           "type": "ul",
           "items": [
             "**Kiểm thử thủ công với trình đọc màn hình** — Chúng tôi đã có kiểm thử tự động bằng axe-core nhưng chưa hoàn tất việc kiểm thử thủ công toàn diện với NVDA, JAWS hoặc VoiceOver. Việc này được lên kế hoạch thực hiện trước khi ra mắt công chúng.",
-            "**Ngôn ngữ viết từ phải sang trái (RTL)** — Giao diện sử dụng các thuộc tính logic của CSS để chuẩn bị hỗ trợ RTL, nhưng bố cục RTL chưa được kiểm thử đầy đủ.",
+            "**Ngôn ngữ viết từ phải sang trái (RTL)** — Tiếng Ả Rập và tiếng Urdu được hỗ trợ, trang web và ứng dụng được bố cục từ phải sang trái trong các ngôn ngữ này. Việc kiểm tra thủ công toàn diện bố cục đó vẫn chưa được thực hiện.",
             "**Các ngôn ngữ ngoài tiếng Anh** — Trang web và ứng dụng có 21 ngôn ngữ. Các bản dịch do máy thực hiện và chưa được người dùng từng ngôn ngữ kiểm tra."
           ]
         }

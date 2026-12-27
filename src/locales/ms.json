@@ -438,7 +438,7 @@
     "prefDigest": "Ringkasan harian",
     "prefMarketplace": "Marketplace",
     "prefBilling": "Pengebilan",
-    "prefModeration": "Penyederhanaan",
+    "prefModeration": "Penyederhanaan kandungan",
     "prefAccount": "Akaun",
     "prefSelectLabel": "Keutamaan {{label}}",
     "doNotSellLabel": "Jangan Jual Maklumat Peribadi Saya",
@@ -480,7 +480,7 @@
     "title": "Eksport Kisah Echo",
     "subtitle": "Eksport kisah {{name}} sebagai fail",
     "subtitleMultiple": "Eksport kisah Echoes yang dipilih sebagai fail",
-    "disclaimer": "Eksport ini mengandungi kandungan dijana AI. Naratif ini dicipta secara autonomi oleh enjin simulasi dan tidak menggambarkan peristiwa sebenar atau orang sebenar.",
+    "disclaimer": "Kandungan ini dijana secara autonomi oleh simulasi AI dan tidak menggambarkan peristiwa sebenar atau mewakili pandangan mana-mana individu sebenar.",
     "selectFormat": "Pilih format",
     "formatText": "Teks Biasa",
     "formatTextDesc": "Format naratif yang mudah dibaca manusia",
@@ -499,7 +499,7 @@
     "comingPostLaunch": "Akan datang selepas pelancaran",
     "selectEchoes": "Pilih Echoes untuk dieksport",
     "selectAll": "Pilih Semua",
-    "dateRange": "Tapis mengikut julat tarikh (pilihan)",
+    "dateRange": "Tapis mengikut julat tarikh (pilihan, hari dalam UTC)",
     "dateFrom": "Dari",
     "dateTo": "Hingga",
     "download": "Muat turun",
@@ -1108,7 +1108,7 @@
     "connectingShort": "Menyambung...",
     "durationWarning": "Panggilan tamat dalam {{time}}",
     "serverTimeout": "Pelayan suara tidak tersedia",
-    "you": "You"
+    "you": "Anda"
   },
   "moods": {
     "happy": "Gembira",

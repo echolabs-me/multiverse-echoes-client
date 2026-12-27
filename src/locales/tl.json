@@ -484,7 +484,7 @@
     "title": "I-export ang Kuwento ng Echo",
     "subtitle": "I-export ang kuwento ni {{name}} bilang file",
     "subtitleMultiple": "I-export ang mga kuwento ng mga napiling Echoes bilang file",
-    "disclaimer": "Naglalaman ang export na ito ng content na gawa ng AI. Ang salaysay ay kusang nilikha ng simulation engine at hindi kumakatawan sa mga totoong pangyayari o totoong tao.",
+    "disclaimer": "Ang nilalamang ito ay awtonomong binuo ng isang AI simulation at hindi kumakatawan sa mga totoong pangyayari o sa mga pananaw ng sinumang totoong tao.",
     "selectFormat": "Pumili ng format",
     "formatText": "Simpleng Teksto",
     "formatTextDesc": "Format na pasalaysay na madaling basahin ng tao",
@@ -503,7 +503,7 @@
     "comingPostLaunch": "Darating pagkatapos ng paglulunsad",
     "selectEchoes": "Pumili po ng Echoes na ie-export",
     "selectAll": "Piliin Lahat",
-    "dateRange": "I-filter ayon sa saklaw ng petsa (opsyonal)",
+    "dateRange": "I-filter ayon sa saklaw ng petsa (opsyonal, mga araw sa UTC)",
     "dateFrom": "Mula",
     "dateTo": "Hanggang",
     "download": "I-download",
@@ -600,7 +600,7 @@
       "promote": "Gawing Moderator",
       "promotePlaceholder": "User ID ng gagawing Moderator",
       "demote": "Alisin bilang Moderator",
-      "empty": "Wala pa pong mga Moderator. Mag-promote ng Standard na user gamit ang kaniyang User ID.",
+      "empty": "Wala pa pong mga Moderator. Gawing Moderator ang isang Standard na user gamit ang kanyang User ID.",
       "updatedAt": "Na-update"
     },
     "feedbackQueue": "Pila ng Feedback",
@@ -1114,7 +1114,7 @@
     "connectingShort": "Kumokonekta...",
     "durationWarning": "Matatapos ang tawag sa loob ng {{time}}",
     "serverTimeout": "Hindi available ang voice server",
-    "you": "You"
+    "you": "Kayo po"
   },
   "moods": {
     "happy": "Masaya",
@@ -1592,18 +1592,18 @@
       "keepIncluded": "Panatilihing Kasama",
       "included": "Kasama",
       "buyAddon": "Bumili ng add-on ($4.99/buwan)",
-      "upgradeBack": "Bumalik sa mas mataas na plan",
+      "upgradeBack": "Bumalik sa mas mataas na antas",
       "archive": "I-archive (90 araw na pagpapanatili)",
-      "archiveWarning": "Hihinto agad ang mga tick ng Shard at buburahin ito pagkalipas ng 90 araw maliban kung ibabalik po ninyo ito sa pamamagitan ng muling pag-upgrade o pagbili ng add-on.",
+      "archiveWarning": "Hihinto kaagad ang mga tick ng Shard at buburahin ito pagkalipas ng 90 araw maliban kung ire-restore po ninyo ito sa pamamagitan ng pagbalik sa mas mataas na antas o pagbili ng add-on.",
       "commit": "Pagtibayin ang mga pasya",
       "cancel": "Kanselahin — magpasya mamaya",
       "successMessage": "Nailapat na po ang inyong mga pasya sa pag-downgrade.",
-      "upgradeBackHeld": "Ang Shards na may markang {{upgradeBack}} ay mananatiling {{included}} hanggang maubos ang panahon para magpasya, at ia-archive na po pagkatapos noon maliban kung babalik kayo sa mas mataas na plan. Nailapat na po ang anumang iba pang pasya."
+      "upgradeBackHeld": "Ang Shards na minarkahan ng “{{upgradeBack}}” ay mananatiling “{{included}}” hanggang sa maubos ang panahon para magpasya, at ia-archive na pagdating niyon maliban kung nakabalik na po kayo sa mas mataas na antas. Nailapat na po ang iba pang mga desisyon."
     },
     "deletion": {
-      "echoHibernatedBanner": "Nahihimbing po ang Echo na ito at buburahin sa {{date}} maliban kung babalik kayo sa mas mataas na plan o magbabakante ng slot upang gisingin ito.",
+      "echoHibernatedBanner": "Pinahimbing ang Echo na ito at buburahin sa {{date}} maliban kung bumalik po kayo sa mas mataas na antas o magbakante ng slot para gisingin ito.",
       "echoDeletesOn": "Mabubura sa {{date}}",
-      "shardArchivedBanner": "Naka-archive ang Shard na ito. Hihinto ang mga tick nito at buburahin ito sa {{date}} maliban kung ibabalik po ninyo ito sa pamamagitan ng muling pag-upgrade o pagbili ng add-on.",
+      "shardArchivedBanner": "Naka-archive na po ang Shard na ito. Huminto na ang mga tick nito at buburahin ito sa {{date}} maliban kung ire-restore po ninyo ito sa pamamagitan ng pagbalik sa mas mataas na antas o pagbili ng add-on.",
       "shardDeletesOn": "Mabubura sa {{date}}",
       "consent": {
         "title": "Kumpirmahin po ang inyong pag-downgrade",
@@ -1616,12 +1616,12 @@
         "echoesHibernateCount_other": "{{count}} po sa inyong {{total}} na Echoes ang pahihimbingin.",
         "echoesNoneHibernated_one": "Walang Echoes na pahihimbingin. Pasok po ang {{total}} na mayroon kayo sa limitasyon ng {{newTier}} na {{cap}}.",
         "echoesNoneHibernated_other": "Walang Echoes na pahihimbingin. Pasok po ang lahat ng {{total}} sa limitasyon ng {{newTier}} na {{cap}}.",
-        "echoesDeletion": "Ang mga pinahimbing na Echoes ay permanente pong buburahin 90 araw pagkatapos ng pagkumpirma maliban kung gigisingin ninyo ang mga ito sa pamamagitan ng pagbabakante ng slot o babalik kayo sa mas mataas na plan bago iyon.",
+        "echoesDeletion": "Permanenteng buburahin ang pinahimbing na Echoes 90 araw matapos kumpirmahin ang mga desisyon maliban kung bago iyon ay gisingin po ninyo ang mga ito sa pamamagitan ng pagbabakante ng slot o bumalik kayo sa mas mataas na antas.",
         "shardsHeader": "Mga Pribadong Shards",
-        "shardsDecisionCount_one": "{{count}} Pribadong Shard ang nangangailangan po ng pasya sa susunod na screen: Bilhin bilang add-on, bumalik sa mas mataas na plan, o i-archive.",
-        "shardsDecisionCount_other": "{{count}} Pribadong Shards ang nangangailangan po ng pasya sa susunod na screen: Bilhin bilang add-on, bumalik sa mas mataas na plan, o i-archive.",
+        "shardsDecisionCount_one": "Kailangan po ng desisyon para sa {{count}} Pribadong Shard sa susunod na screen: Bilhin bilang add-on, bumalik sa mas mataas na antas, o i-archive.",
+        "shardsDecisionCount_other": "Kailangan po ng desisyon para sa {{count}} Pribadong Shards sa susunod na screen: Bilhin bilang add-on, bumalik sa mas mataas na antas, o i-archive.",
         "shardsNoneToDecide": "Wala po kayong kailangang pagpasyahan na Pribadong Shard sa pag-downgrade na ito.",
-        "shardsDeletion": "Permanenteng buburahin ang Shards na pipiliin po ninyong i-archive 90 araw pagkatapos ng kumpirmasyon maliban kung ibabalik ninyo ang mga ito sa pamamagitan ng pagbili ng add-on o pag-upgrade pabalik.",
+        "shardsDeletion": "Ang Shards na pipiliin po ninyong i-archive ay permanenteng buburahin 90 araw matapos kumpirmahin ang mga desisyon maliban kung ire-restore ninyo ang mga ito sa pamamagitan ng pagbili ng add-on o pagbalik sa mas mataas na antas.",
         "checkboxLabel": "Nauunawaan ko po ang mga pagbabagong ito at na permanenteng buburahin ang mga pinahimbing na Echoes at mga naka-archive na Shards pagkalipas ng 90 araw maliban kung kikilos ako.",
         "proceed": "Magpatuloy sa mga pasya",
         "retry": "Subukang muli"

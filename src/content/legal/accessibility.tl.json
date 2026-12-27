@@ -1,6 +1,6 @@
 {
   "title": "Pahayag sa Accessibility",
-  "lastUpdated": "Ika-23 ng Disyembre 2026",
+  "lastUpdated": "Ika-26 ng Disyembre 2026",
   "sections": [
     {
       "heading": "Ang aming pangako",
@@ -58,7 +58,7 @@
           "type": "ul",
           "items": [
             "**Manu-manong pagsubok sa screen reader** — May awtomatikong pagsubok po kami gamit ang axe-core ngunit hindi pa namin nakukumpleto ang komprehensibong manu-manong pagsubok gamit ang NVDA, JAWS, o VoiceOver. Nakaplano ito bago ang pampublikong paglulunsad.",
-            "**Mga wikang right-to-left (RTL)** — Gumagamit po ang interface ng mga CSS logical property bilang paghahanda sa suporta sa RTL, ngunit hindi pa ganap na nasusubok ang RTL na layout.",
+            "**Mga wikang isinusulat mula kanan pakaliwa (RTL)** — Sinusuportahan po ang Arabic at Urdu, at nakaayos mula kanan pakaliwa ang site at ang app sa mga wikang ito. Hindi pa naisasagawa ang ganap na manu-manong pagsubok sa layout na iyon.",
             "**Mga wika bukod sa Ingles** — Nasa 21 wika po ang site at ang app. Makina ang gumawa ng mga salin at hindi pa nasusuri ang mga ito ng mga tao sa bawat wika."
           ]
         }
